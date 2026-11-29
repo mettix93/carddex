@@ -1,3 +1,8 @@
+## v576
+- Scambi: limite di 10 carte al giorno per ogni coppia di amici (giorno solare, mezzanotte ora italiana), contato sugli scambi accettati. Offri/Chiedi mostra il massimo rimasto ("Offri (0/4)", "Oggi con Giulia puoi scambiare ancora 4 carte"); a zero Invia e "Proponi uno scambio" sono disattivati; non si può accettare una proposta che supera il limite.
+- Server: carddex-supabase-6.sql (da eseguire una volta in Supabase) applica lo stesso limite a invio e accettazione. Senza, il limite vale solo nell'app.
+- Simulatore: gli scambi di esempio sono datati 2 giorni fa, così non consumano il limite. Test tests/trade_day.js.
+
 ## PullBinder c44
 - Segnalini sulle miniature uniformati come in PullTime (v574/v575): cerchi da 20px (16px nel riepilogo e negli scambi), stile scuro con bordo chiaro, oro per holo e nuovo Pokémon; modalità notte: rarità e Pokédollari neri con simbolo bianco (in chiaro restano bianchi), contatori − / + con bordo uniforme.
 
