@@ -1699,6 +1699,9 @@ html body #frm .frr i.frph{visibility:hidden}
 .pkgd .pkn,.pkfl .pkn,#frm .frdc .pkn{height:16px;padding:0 5px;border-radius:8px;font-size:9px;line-height:14px}
 .pkgd .pkn.dxc,.pkfl .pkn.dxc,#frm .frdc .pkn.dxc{width:16px;padding:0!important;border-radius:50%!important}
 #pkbdg .pkn{height:auto;line-height:1.35}
+/* v575: modalità notte: rarità/Pokédollari e contatori − + come gli altri segnalini (nero, bordo chiaro, simbolo bianco); in chiaro restano bianchi */
+html:not(.gml) body .cvr,html:not(.gml) body .cvr .coin{color:#fff!important}html:not(.gml) body .cvr .coin circle{fill:#000b!important;stroke:#ffffff66!important}html:not(.gml) body .cvr .rcn g{fill:#fff!important}
+html:not(.gml) body .cvc{border-color:#ffffff55}
 .pkgd .hs,.pkfl .hs{width:16px;height:16px;right:3px;top:3px}.pkgd .hs svg,.pkfl .hs svg{width:10px;height:10px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&display=swap&text=POPACKRTE%205%20-">
 </head><body><div id="bgl"></div>
@@ -1736,7 +1739,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v574";
+const APPV="v575";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();

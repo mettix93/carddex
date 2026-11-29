@@ -1,3 +1,6 @@
+## v575
+- Modalità notte: rarità e Pokédollari sulle carte di PokéBank e Scambi ora sono neri con simbolo bianco (come gli altri segnalini); i contatori − / + hanno lo stesso bordo chiaro. In modalità chiara restano bianchi.
+
 ## v574
 - Segnalini sulle miniature uniformati: cerchi da 20px (16px nel riepilogo bustine e negli scambi), stile scuro con bordo chiaro, oro solo per holo e nuovo Pokémon. Nota ora tonda come gli altri, "3x" alto 20px. Angoli come prima (preferita alto sx, holo alto dx, quantità basso sx, nota/numero tasca basso dx); nel riepilogo "NUOVA!"/"2x" restano in alto a sinistra e l'holo in alto a destra.
 - Test tests/pk_badges.js.
