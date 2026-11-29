@@ -1,3 +1,6 @@
+## PullBinder c44
+- Segnalini sulle miniature uniformati come in PullTime (v574/v575): cerchi da 20px (16px nel riepilogo e negli scambi), stile scuro con bordo chiaro, oro per holo e nuovo Pokémon; modalità notte: rarità e Pokédollari neri con simbolo bianco (in chiaro restano bianchi), contatori − / + con bordo uniforme.
+
 ## v575
 - Modalità notte: rarità e Pokédollari sulle carte di PokéBank e Scambi ora sono neri con simbolo bianco (come gli altri segnalini); i contatori − / + hanno lo stesso bordo chiaro. In modalità chiara restano bianchi.
 
