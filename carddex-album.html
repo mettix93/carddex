@@ -1702,6 +1702,7 @@ html body #frm .frr i.frph{visibility:hidden}
 /* v575: modalità notte: rarità/Pokédollari e contatori − + come gli altri segnalini (nero, bordo chiaro, simbolo bianco); in chiaro restano bianchi */
 html:not(.gml) body .cvr,html:not(.gml) body .cvr .coin{color:#fff!important}html:not(.gml) body .cvr .coin circle{fill:#000b!important;stroke:#ffffff66!important}html:not(.gml) body .cvr .rcn g{fill:#fff!important}
 html:not(.gml) body .cvc{border-color:#ffffff55}
+.frq{font:700 .8em -apple-system,system-ui,sans-serif;opacity:.75;margin-left:2px}
 .pkgd .hs,.pkfl .hs{width:16px;height:16px;right:3px;top:3px}.pkgd .hs svg,.pkfl .hs svg{width:10px;height:10px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&display=swap&text=POPACKRTE%205%20-">
 </head><body><div id="bgl"></div>
@@ -1739,7 +1740,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v578";
+const APPV="v579";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4037,7 +4038,7 @@ const frX='<button class="cvx" data-a="x" aria-label="Chiudi"><svg viewBox="0 0 
 const frAv=n=>'<span class="fra">'+esc((n||"?")[0].toUpperCase())+"</span>";
 function frFaces(ids,max){ids=ids.slice(0,max||12);return'<div class="trr">'+ids.map(i=>{const c=trCard(i);return c?'<div class="trfc"><div class="cvf">'+face(c,0)+"</div></div>":""}).join("")+"</div>"}
 function frTile(id,mx,k){const c=trCard(id);if(!c)return"";return'<button class="frt'+(k?" on":"")+'" data-a="tg" data-i="'+id+'" data-m="'+mx+'"><div class="cvf">'+face(c,0)+"</div>"+(mx>1||k?'<b class="frn">'+(k?k+"/":"×")+mx+"</b>":"")+"</button>"}
-function frLeft(t){const m=Math.max(0,Date.parse(t.expires_at)-Date.now()),h=Math.floor(m/36e5);const mm=Math.max(1,Math.ceil(m/6e4)%60||(h>=1?0:1));return h>=1?"scade tra "+h+" h"+(mm?" "+mm+" min":""):"scade tra "+Math.max(1,Math.ceil(m/6e4))+" min"}
+function frLeft(t){const m=Math.max(0,Date.parse(t.expires_at)-Date.now()),h=Math.floor(m/36e5);const mm=Math.max(1,Math.ceil(m/6e4)%60||(h>=1?0:1));return h>=1?"scade tra "+h+" h"+(mm&&h<3?" "+mm+" min":""):"scade tra "+Math.max(1,Math.ceil(m/6e4))+" min"}
 function frList(){const me=FR.me&&FR.me.uid;return FR.fs.map(f=>{const u=f.requester===me?f.addressee:f.requester;return{f,u,p:FR.pr[u]||{name:"?"},acc:f.status==="accepted",inc:f.status==="pending"&&f.addressee===me}})}
 const FRMAXC=10;
 /* v576: limite di 10 carte al giorno (giorno solare, ora italiana) per ogni coppia di amici; conta gli scambi accettati */
@@ -4088,7 +4089,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
     let h='<div class="frst"><div><span>Carte scoperte</span><b>'+tot+'</b></div><div><span>Carte doppie</span><b>'+dbl+'</b></div></div>';
     h+='<div class="frst frst2"><div><span>Doppie di '+nm+' che mancano a te</span><b>'+need+'</b></div><div><span>Tue doppie che mancano a '+nm+'</span><b>'+gv+'</b></div></div>';
     if(!can)h+='<p class="trn frem">Per scambiare servono doppie da entrambe le parti.</p>';else if(frPairLeft(u)<=0)h+='<p class="trn frem">Limite di oggi raggiunto con '+nm+' ('+FRMAXC+' carte al giorno): riprova domani.</p>';h+=frTrSec(me,FR.tr.filter(t=>t.from_user===u||t.to_user===u));if(me.ad)h+='<button class="frb2 frdn frlk" data-a="rm" data-u="'+u+'">Rimuovi dalla community</button>';
-    return W(nm,"",h,'<div class="frft frpk"><button class="frb2" data-a="coll">Vedi i preferiti</button><button class="frb2 p" data-a="prop"'+(can&&frPairLeft(u)>0?"":" disabled")+'>Proponi uno scambio</button></div>').replace(frX,frX.replace('data-a="x"','data-a="bk" data-v="home"'))}
+    return W(nm,"",h,'<div class="frft frpk"><button class="frb2" data-a="coll">Vedi i preferiti</button><button class="frb2 p" data-a="prop"'+(can&&frPairLeft(u)>0?"":" disabled")+'>'+(frPairLeft(u)<=0?"Limite raggiunto "+FRMAXC+"/"+FRMAXC:'Proponi uno scambio <small class="frq">'+(FRMAXC-frPairLeft(u))+"/"+FRMAXC+"</small>")+'</button></div>').replace(frX,frX.replace('data-a="x"','data-a="bk" data-v="home"'))}
   if(v==="co"){const f=(FR.cf[u]||[]).filter(i=>CARDS[i]),my=frColl(),nm=esc(frNm(u));
     return W("Preferiti di "+nm,"fr",f.length?'<p class="frlg"><i class="frnw s"></i>nuova per te</p><div class="frg frg3">'+f.map(i=>{const cd=trCard(i);return cd?'<div class="frt"><div class="cvf">'+face(cd,0)+"</div>"+(my[i]?"":'<i class="frnw"></i>')+"</div>":""}).join("")+"</div>":'<p class="trn frem">'+nm+" non ha ancora carte preferite.</p>")}
   if(v==="cs"){const co=FR.co[u]||{},c=GCOLS.find(x=>x.k===FR.sk),ids=c?(st[c.k]||[]).map(s=>s.id).filter(Boolean):[];
@@ -4096,7 +4097,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
   if(v==="pr"){const X=frCtx(),p=FR.pr[u]||{name:"?"},nm=esc(p.name),cap=t=>t[0].toUpperCase()+t.slice(1),give=FR.tab==="give",MX=frMx(u),LF=frPairLeft(u);
     const hdr='<div class="cvhd frhd hdt"><div class="cvtb frtb"><button data-a="tab" data-t="give" class="'+(give?"on":"")+'">Offri ('+X.ga.length+'/'+MX+')</button><button data-a="tab" data-t="get" class="'+(!give?"on":"")+'">Chiedi ('+X.ta.length+'/'+MX+')</button></div><button class="cvx" data-a="bk" data-v="fr" aria-label="Indietro">'+IC('<path d="M18 6L6 18M6 6L18 18"/>')+"</button></div>";let h="";
     const rows=TRO;let hint;
-    if(LF<=0)hint="Limite di oggi raggiunto con "+nm+": riprova domani";else if(!X.ga.length&&!X.ta.length)hint=LF<FRMAXC?"Oggi con "+nm+" puoi scambiare ancora "+LF+(LF===1?" carta":" carte"):"Scegli cosa offri e cosa chiedi";else if(X.same)hint="Pronto: "+X.ga.length+" per "+X.ta.length;else hint=(LF<FRMAXC?"Oggi con "+nm+": massimo "+LF+" carte":"Massimo "+FRMAXC+" carte al giorno per amico")+", delle stesse rarità";
+    if(LF<=0)hint="Limite di oggi raggiunto con "+nm+": riprova domani";else if(!X.ga.length&&!X.ta.length)hint=LF<FRMAXC?"Oggi con "+nm+" puoi scambiare ancora "+LF+(LF===1?" carta":" carte"):"Scegli cosa offri e cosa chiedi";else if(X.same)hint="Pronto: "+X.ga.length+" per "+X.ta.length;else hint=(LF<FRMAXC?"Oggi con "+nm+": massimo "+LF+" carte":"Massimo "+FRMAXC+" carte")+", delle stesse rarità";
     const bx='<div class="frbx">'+rows.map(k=>{const g=X.tg[k]||0,t=X.tt[k]||0;return'<div class="'+(g||t?(g===t?"ok":"bad"):"")+'"><span class="frbs">'+RCOIN(k)+"</span><em>"+cap(TRN[k][1])+"</em><b>Offri "+g+" · Chiedi "+t+"</b></div>"}).join("")+"</div>";
     const src=give?X.my:X.fs,sel=give?X.G:X.T,ids=Object.keys(src);
     const nwf=i=>give?!X.co[i]:!X.mc[i],gA=ids.filter(nwf),gB=ids.filter(i=>!nwf(i));

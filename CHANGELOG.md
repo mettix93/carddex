@@ -1,3 +1,8 @@
+## v579
+- Offri/Chiedi: il testo in basso torna corto ("Massimo 10 carte, delle stesse rarità"), così sta su una riga e la barra non si allarga.
+- Pagina amico: il pulsante mostra il contatore del giorno ("Proponi uno scambio 3/10"); a 10/10 diventa "Limite raggiunto 10/10" e si disattiva.
+- Proposte in arrivo: il tempo che manca non viene più tagliato ("scade tra 23 h", i minuti compaiono solo nell'ultima ora o due).
+
 ## v578
 - Offri/Chiedi: il testo in basso dice "Massimo 10 carte al giorno per amico, delle stesse rarità" (prima "Massimo 10 carte, ..."), così il limite giornaliero si capisce senza aggiungere altre scritte.
 
