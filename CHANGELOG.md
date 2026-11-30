@@ -1,3 +1,6 @@
+## v577 / PullBinder c45
+- Suono della barra di luce che scopre il Pokémon nuovo nel Pokédex: volume un pelo più alto (circa +15%), in entrambe le app.
+
 ## v576
 - Scambi: limite di 10 carte al giorno per ogni coppia di amici (giorno solare, mezzanotte ora italiana), contato sugli scambi accettati. Offri/Chiedi mostra il massimo rimasto ("Offri (0/4)", "Oggi con Giulia puoi scambiare ancora 4 carte"); a zero Invia e "Proponi uno scambio" sono disattivati; non si può accettare una proposta che supera il limite.
 - Server: carddex-supabase-6.sql (da eseguire una volta in Supabase) applica lo stesso limite a invio e accettazione. Senza, il limite vale solo nell'app.
