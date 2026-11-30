@@ -1,3 +1,6 @@
+## v578
+- Offri/Chiedi: il testo in basso dice "Massimo 10 carte al giorno per amico, delle stesse rarità" (prima "Massimo 10 carte, ..."), così il limite giornaliero si capisce senza aggiungere altre scritte.
+
 ## v577 / PullBinder c45
 - Suono della barra di luce che scopre il Pokémon nuovo nel Pokédex: volume un pelo più alto (circa +15%), in entrambe le app.
 
