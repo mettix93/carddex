@@ -16,9 +16,9 @@ for(const sz of [1,2,3]){
 await p.evaluate(()=>{BCH=[{id:'tz',nm:'Prova',o:'g',al:null,st:'w',sz:3,cards:[]}];BCK=null;BCI=0;goTab("c")});await p.waitForTimeout(1200);
 await p.evaluate(()=>{drawAsl();bcList();BCK={b:BCH[0],i:0,chain:1,sel:['B4','B29','B58'],cap:3};bcPkOk()});
 await p.waitForTimeout(900);ok(await p.evaluate(()=>!!document.getElementById('bcfx')),'ingresso: livello effetti presente');
-for(const [t,n] of [[1100,'a'],[1000,'b'],[1300,'c'],[1500,'d']]){await p.waitForTimeout(t);await p.screenshot({path:'/tmp/bcin_'+n+'.png'})}
+for(const [t,n] of [[900,'a'],[900,'b'],[1500,'c'],[1300,'d'],[900,'e'],[900,'f']]){await p.waitForTimeout(t);await p.screenshot({path:'/tmp/bcin_'+n+'.png'})}
 const mid=await p.evaluate(()=>document.querySelectorAll('#bcfx i').length);ok(mid>0,'ingresso: particelle in scena ('+mid+')');
-await p.waitForTimeout(6500);
+await p.waitForTimeout(7000);
 const fin=await p.evaluate(()=>({fx:!!document.getElementById('bcfx'),s:[...document.querySelectorAll('#set .bsl.f')].map(e=>{const c=getComputedStyle(e);return c.opacity+'/'+c.translate+'/'+c.scale+'/'+c.zIndex})}));
 ok(!fin.fx,'ingresso: effetti ripuliti a fine animazione');
 ok(fin.s.length===3&&fin.s.every(x=>/^1\/none\/none\//.test(x)),'ingresso: carte visibili e a posto ('+fin.s.join(' ')+')');
