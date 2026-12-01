@@ -1,3 +1,8 @@
+## v587 / PullBinder c51
+- Bacheche, ingresso delle carte: movimento della carta più ordinato e fluido (arriva, sosta ferma davanti alla teca, poi scivola dritta rimpicciolendosi nello spazio, senza oscillazioni).
+- Suoni: il suono di scorrimento ora parte durante il movimento della carta verso lo spazio; tolti il suono quando la carta è già dentro e il suonino di completamento. Resta un solo suono finale, quando il vetro si appoggia.
+- Al posto dei coriandoli, nel finale cadono scintille dorate e bianche.
+
 ## v586 / PullBinder c50
 - Bacheche, ingresso delle carte: il vetro che scende è il vetro vero della teca (prima non c'è, arriva a carte posate e poi resta com'è di default), non più un secondo vetro sovrapposto.
 - Bacheca in legno: la carta grande arriva interamente davanti alla teca, senza essere coperta dal tetto e dai bordi, finché rimpicciolendosi non entra nello spazio.

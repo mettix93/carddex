@@ -7,7 +7,7 @@ for(const st of ['w','g','m']){
  await p.evaluate(st=>{BCH=[{id:'t',nm:'Prova',o:'g',al:null,st,sz:2,cards:[]}];BCK=null;BCI=0;goTab("c")},st);await p.waitForTimeout(1200);
  await p.evaluate(()=>{drawAsl();bcList()});await p.waitForTimeout(900);
  const base=await p.evaluate(()=>{const g=document.querySelector('#set .bgl'),c=getComputedStyle(g),k=document.querySelector('#set .bcase'),bn=getComputedStyle(k.querySelector('.bin'));return{op:c.opacity,bg:bn.backgroundImage.length+'|'+bn.boxShadow}});
- await p.evaluate(()=>{BCK={b:BCH[0],i:0,chain:1,sel:['B4','B29'],cap:2};bcPkOk()});await p.waitForTimeout(900);
+ await p.evaluate(()=>{window.__s=[];const o=window.sfx;window.sfx=n=>{window.__s.push(n);try{o(n)}catch(e){}};BCK={b:BCH[0],i:0,chain:1,sel:['B4','B29'],cap:2};bcPkOk()});await p.waitForTimeout(900);
  const mid=await p.evaluate(()=>{const k=document.querySelector('#set .bcase'),g=k.querySelector('.bgl');return{bgx:k.classList.contains('bgx'),op:getComputedStyle(g).opacity,pane:!!k.querySelector('.bgp'),clone:document.querySelectorAll('#bcfx .bcfc').length}});
  ok(mid.bgx&&mid.op==='0'&&!mid.pane,st+': vetro assente mentre arrivano le carte');
  if(st==='w'){ // la carta grande del legno è un doppione davanti a tutto, tutta dentro lo schermo
@@ -18,6 +18,7 @@ for(const st of ['w','g','m']){
  await p.waitForTimeout(1200);
  const end=await p.evaluate(()=>{const k=document.querySelector('#set .bcase'),g=k.querySelector('.bgl'),c=getComputedStyle(g),bn=getComputedStyle(k.querySelector('.bin'));return{bgx:k.classList.contains('bgx'),pane:!!k.querySelector('.bgp'),op:c.opacity,bg:bn.backgroundImage.length+'|'+bn.boxShadow,vis:[...k.querySelectorAll('.bsl.f')].map(e=>getComputedStyle(e).opacity)}});
  ok(!end.bgx&&!end.pane&&end.op===base.op&&end.bg===base.bg,st+': a fine il vetro è quello di default, uno solo ('+JSON.stringify(end)+')');
+ const sn=await p.evaluate(()=>window.__s.join());ok(sn==='swipe,swipe,swipe,rare',st+': suoni: scorrimento per ogni carta, scorrimento del vetro, un solo finale ('+sn+')');
  ok(end.vis.length===2&&end.vis.every(v=>v==='1'),st+': carte visibili');
  await p.close()}
 await b.close();process.exit(bad)})();
