@@ -1,3 +1,6 @@
+## v583 / PullBinder c47
+- Bacheche: l'ingresso delle carte è molto più scenografico. Ogni carta scelta vola grande al centro con un alone dorato, poi si posa nella teca con onda di luce, scintille, rimbalzo della teca e lampo sul vetro. Con l'ultima carta passa anche un riflesso di luce sulla teca e piovono coriandoli. Suoni e vibrazione a ogni impatto.
+
 ## v582 / PullBinder c46
 - Bacheche in legno: toccare uno spazio vuoto non apriva la scelta della carta (la teca 3D copriva gli spazi); ora funziona con 1, 2 e 3 carte.
 - Nuova animazione: scelte le carte dall'album, entrano nella bacheca una dopo l'altra (arrivano ingrandite, si posano con un lampo di luce, suono e vibrazione per ogni carta).
