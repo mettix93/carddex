@@ -1,3 +1,7 @@
+## v584 / PullBinder c48
+- Bacheche: il pallino di scorrimento che compare trascinando sui pallini delle pagine ora è centrato sul pallino (era più in basso). Corretto in modo che resti allineato anche se la pagina è spostata dal bordo dello schermo.
+- Animazione d'ingresso delle carte: onde di luce e scintille centrate sulla carta.
+
 ## v583 / PullBinder c47
 - Bacheche: l'ingresso delle carte è molto più scenografico. Ogni carta scelta vola grande al centro con un alone dorato, poi si posa nella teca con onda di luce, scintille, rimbalzo della teca e lampo sul vetro. Con l'ultima carta passa anche un riflesso di luce sulla teca e piovono coriandoli. Suoni e vibrazione a ogni impatto.
 
