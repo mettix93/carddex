@@ -16,7 +16,7 @@ ok(await p.evaluate(()=>getComputedStyle(document.querySelector('#dbgl')).displa
 await p.evaluate(()=>SCN.trade());await p.waitForTimeout(600);
 const nm=await p.evaluate(()=>[document.querySelector('.anme').textContent,document.querySelector('.anth').textContent,FR.dn.give.join(),FR.dn.get.join()]);
 ok(nm.join('|')==='Giovannino|Pierpiero|B29|F37','scambio: nomi e carte ('+nm.join('|')+')');
-await p.waitForTimeout(9500);await p.screenshot({path:'/tmp/sc1.png'});
+ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.anth')).transform==='none'),'scambio: nome dell\'altro dritto');await p.waitForTimeout(9500);await p.screenshot({path:'/tmp/sc1.png'});
 ok(await p.evaluate(()=>FR.v==='done'&&/Pierpiero/.test(document.querySelector('#frm').textContent)),'scambio: arriva al riepilogo con Pierpiero');
 await p.evaluate(()=>{FRS.on=0;FR.me=null;FR.tr=[];FR.fs=[];FR.v='home';document.querySelector('#frm').hidden=true});
 // 3) pokedex con Pikachu

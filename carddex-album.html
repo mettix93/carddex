@@ -1580,7 +1580,7 @@ html body #frm.anm{background:radial-gradient(ellipse at 50% 50%,#142347,#05070d
 .anw{position:absolute;inset:-1px;background:#fff;opacity:0;pointer-events:none;border-radius:inherit}
 .anbm{position:absolute;left:0;right:0;top:50%;height:26px;margin-top:-13px;background:linear-gradient(180deg,rgba(190,225,255,0) 0,rgba(190,225,255,.3) 30%,rgba(255,255,255,.9) 44%,#fff 50%,rgba(255,255,255,.9) 56%,rgba(190,225,255,.3) 70%,rgba(190,225,255,0) 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);opacity:0;pointer-events:none}
 .anfl{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff,rgba(255,255,255,0) 65%);opacity:0;pointer-events:none}
-.annm{position:absolute;left:0;right:0;text-align:center;font:600 15px -apple-system,system-ui,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.7);margin:0;pointer-events:none}.annm.anme{top:calc(50% + 27vh + var(--lah)/2 + 28px)}.annm.anth{bottom:calc(50% + 27vh + var(--lah)/2 + 28px);transform:rotate(180deg)}
+.annm{position:absolute;left:0;right:0;text-align:center;font:600 15px -apple-system,system-ui,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.7);margin:0;pointer-events:none}.annm.anme{top:calc(50% + 27vh + var(--lah)/2 + 28px)}.annm.anth{bottom:calc(50% + 27vh + var(--lah)/2 + 28px)}
 html body #frm .frann svg{width:54px;height:54px;opacity:.8;color:#0a84ff}
 html body #frm .frxw{margin-top:8px}html body #frm .frxw .frr{margin-top:0}html body #frm .frx i{transition:transform .2s}html body #frm .frxw.open .frx i{transform:rotate(90deg)}html body #frm .frxw.open .frx{border-radius:18px 18px 0 0}
 html body #frm .frxb{padding:2px 14px 14px;border-radius:0 0 18px 18px;background:rgba(120,120,128,.1)}html.gml body #frm .frxb{background:#fff}html:not(.gml) body #frm .frxb{background:rgba(255,255,255,.08)}
@@ -1742,7 +1742,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v580";
+const APPV="v581";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();

@@ -1,3 +1,6 @@
+## v581
+- Animazione dello scambio: il nome dell'altro utente, in alto, ora è dritto (era capovolto).
+
 ## v580
 - Solo DEV: nuova sezione "Scene video" in Impostazioni, per registrare il trailer. Tre scene con le animazioni vere e dati finti: scambio Giovannino/Pierpiero (Haunter contro Graveler), bustina Charizard (energia incolore doppia, poi Charizard holo), Pikachu che si registra nel Pokédex con lo scorrimento. Il salvataggio torna com'era (stesso meccanismo dei Lucky/God forzati).
 - Interruttore "Ripresa pulita": nasconde badge DEV, riga di debug e pulsanti Normale/Lucky/God; si spegne da solo al riavvio.
