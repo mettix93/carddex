@@ -1,3 +1,7 @@
+## v580
+- Solo DEV: nuova sezione "Scene video" in Impostazioni, per registrare il trailer. Tre scene con le animazioni vere e dati finti: scambio Giovannino/Pierpiero (Haunter contro Graveler), bustina Charizard (energia incolore doppia, poi Charizard holo), Pikachu che si registra nel Pokédex con lo scorrimento. Il salvataggio torna com'era (stesso meccanismo dei Lucky/God forzati).
+- Interruttore "Ripresa pulita": nasconde badge DEV, riga di debug e pulsanti Normale/Lucky/God; si spegne da solo al riavvio.
+
 ## v579
 - Offri/Chiedi: il testo in basso torna corto ("Massimo 10 carte, delle stesse rarità"), così sta su una riga e la barra non si allarga.
 - Pagina amico: il pulsante mostra il contatore del giorno ("Proponi uno scambio 3/10"); a 10/10 diventa "Limite raggiunto 10/10" e si disattiva.
