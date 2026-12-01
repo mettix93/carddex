@@ -1,3 +1,7 @@
+## v582 / PullBinder c46
+- Bacheche in legno: toccare uno spazio vuoto non apriva la scelta della carta (la teca 3D copriva gli spazi); ora funziona con 1, 2 e 3 carte.
+- Nuova animazione: scelte le carte dall'album, entrano nella bacheca una dopo l'altra (arrivano ingrandite, si posano con un lampo di luce, suono e vibrazione per ogni carta).
+
 ## v581
 - Animazione dello scambio: il nome dell'altro utente, in alto, ora è dritto (era capovolto).
 

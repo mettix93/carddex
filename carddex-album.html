@@ -964,6 +964,7 @@ html:not(.gml) .bcmd.ptc{background:linear-gradient(180deg,#252b48,#171b30)!impo
 .bcase.bsw_::before{display:none!important}
 .bcase.bsw_::after{left:-12%;right:-12%;bottom:calc(var(--cw)*-0.34);height:calc(var(--cw)*0.22);background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,0) 70%);filter:blur(7px);transform:translateZ(calc(var(--cw)*-0.5))}
 .bcase.bsw_ .tm{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.bcase.bsw_:not(.mini){pointer-events:none}.bcase.bsw_ .bsl{pointer-events:auto}
 .b3{position:absolute;transform-style:preserve-3d}.b3>i{position:absolute;display:block}
 .b3>i{background:linear-gradient(var(--sh,transparent),var(--sh,transparent)),var(--wd)}
 .b3>.f{inset:0;transform:translateZ(calc(var(--d)/2))}.b3>.k{inset:0;--sh:rgba(0,0,0,.5);transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
@@ -1742,7 +1743,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v581";
+const APPV="v582";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3659,7 +3660,7 @@ function bcFace(c,mini){if(!c.h||mini)return face(c,1);try{pkCloneCss()}catch(e)
 function bcCase(b,mini){let h=`<div class="bcase ${BCSC[b.st]||"bsg_"} n${b.sz}${mini?" mini":""}"><div class="bin">`;
   for(let i=0;i<b.sz;i++){const id=b.cards[i],c=id&&CARDS[id];h+=c?`<div class="bsl f" data-i="${i}">${bcFace(c,mini)}</div>`:`<div class="bsl e" data-i="${i}">${mini?"":BCPL}</div>`}
   return h+'</div><i class="bgl"></i>'+(b.st==="w"&&!mini?'<div class="tm"><i class="tbw"></i><div class="b3 tpl"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><div class="b3 tpr"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><div class="b3 tlt"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><div class="b3 tsl"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><div class="b3 tbs1"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><div class="b3 tbs2"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><div class="b3 trg"><i class="f"></i><i class="k"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i></div><i class="trf trfa"></i><i class="trf trfb"></i><i class="tg tgl"></i><i class="tg tgr"></i><i class="tef"></i></div><i class="bsr"></i><i class="bsb"></i>':'')+'</div>'}
-let BCI=0,BCT={ax:0,ay:0},BCD=0,BCDN=0;function bcKnob(){let k=document.getElementById("bdk");if(!BCDN){if(k)k.remove();return}const i=document.querySelector("#set .bcdt i.on");if(!i)return;if(!k){k=document.createElement("div");k.id="bdk";document.body.appendChild(k)}const r=i.getBoundingClientRect();k.style.left=(r.left+r.width/2)+"px";k.style.top=(r.top+r.height/2)+"px"}
+let BCI=0,BCT={ax:0,ay:0},BCD=0,BCDN=0,BCNEW=[];function bcKnob(){let k=document.getElementById("bdk");if(!BCDN){if(k)k.remove();return}const i=document.querySelector("#set .bcdt i.on");if(!i)return;if(!k){k=document.createElement("div");k.id="bdk";document.body.appendChild(k)}const r=i.getBoundingClientRect();k.style.left=(r.left+r.width/2)+"px";k.style.top=(r.top+r.height/2)+"px"}
 function bcLt(el,ay,ax){const a=((ay%360)+540)%360-180,k=clamp(a/45,-1,1),m=clamp(ax/35,-1,1);el.style.setProperty("--gx",(50-k*45)+"%");el.style.setProperty("--gy",(50+m*45)+"%");el.style.setProperty("--hx",(50+k*50)+"%");el.style.setProperty("--hy",(50+m*50)+"%");if(el.dataset.h==="1"){const hl=el.querySelector(".hl");if(hl){const fu=hl.classList.contains("full");hl.style.opacity=(fu?.55:.5)+(fu?.45:.5)*Math.min(1,Math.hypot(k,m))}}}
 function bcApply(c,gy,gx){if(!c)return;gy=gy||0;gx=gx||0;const wd=[0,0];c.style.transform=`perspective(${Math.round(Math.max(520,(c.offsetWidth||250)*3.4))}px) rotateX(${BCT.ax+wd[0]}deg) rotateY(${BCT.ay+wd[1]}deg)`;const A=BCT.ay+gy,X=BCT.ax+gx;c.style.setProperty("--gp",(50+A*1.7-X*.8).toFixed(1)+"%");c.style.setProperty("--gq",(50+A*.9).toFixed(1)+"%");try{c.querySelectorAll(".pkc").forEach(el=>bcLt(el,A*1.6,X*1.6))}catch(e){}}
 function bcGy(dx,dy){const c=document.querySelector("#bcfs .bcase")||document.querySelector("#set .bcase");if(!c||BCD)return;c.style.transition="transform .12s linear";bcApply(c,clamp(dx*.55,-14,14)*2.4*.5,clamp(dy*.45,-12,12)*2.4*.5)}
@@ -3682,6 +3683,7 @@ function bcList(anim){const e=$("#set");e.onclick=null;e.scrollTop=0;e.onscroll=
   const add=e.querySelector("[data-a=new]");if(add)add.onclick=()=>bcModal();
   const stg=e.querySelector(".bst"),sl=stg.querySelector(".bcs"),cs=stg.querySelector(".bcase");bcApply(cs);bcLay();requestAnimationFrame(bcLay);setTimeout(bcLay,380);
   if(anim&&sl.animate)sl.animate([{opacity:0,transform:`translateX(${anim*90}px) scale(.94)`},{opacity:1,transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"});
+  if(BCNEW.length){const L=BCNEW;BCNEW=[];bcIn(e,L)}
   let q=null;
   stg.onpointerdown=ev=>{BCD=1;const t=ev.target.closest(".bsl");q={x:ev.clientX,y:ev.clientY,a:BCT.ay,b:BCT.ax,mode:0,lp:0,h:0,i:t?+t.dataset.i:null};
     if(cs&&t&&b&&b.cards[q.i])q.h=setTimeout(()=>{if(q&&!q.mode){q.lp=1;const ix=q.i;sheet([["Sostituisci carta",()=>bcPick(b,ix)],["Rimuovi dalla bacheca",()=>{b.cards[ix]=null;bcSave();bcList()},1]],"Carta in bacheca")}},520);
@@ -3713,9 +3715,13 @@ function bcPkBar(){let o=$("#bcpb");if(!BCK){if(o)o.remove();return}if(!o){o=doc
   o.querySelector(".no").onclick=bcPkCancel;o.querySelector(".ok").onclick=bcPkOk}
 document.addEventListener("click",e=>{if(BCK&&e.target.closest&&e.target.closest("#acx,#set button[aria-label=Chiudi]")){e.stopPropagation();e.preventDefault();bcPkCancel()}},true);
 function bcPkCancel(){bcPkEnd();bcBack()}
-function bcPkOk(){if(!BCK||!BCK.sel.length)return;const b=BCK.b,sel=BCK.sel.slice();
-  if(b.cards[BCK.i]&&!BCK.chain){b.cards[BCK.i]=sel[0]}else{const em=[];for(let j=0;j<b.sz;j++){const k=(BCK.i+j)%b.sz;if(!b.cards[k])em.push(k)}sel.forEach((id,j)=>{if(em[j]!=null)b.cards[em[j]]=id})}
-  bcSave();sfx("own");hap(1);bcPkEnd();BCI=Math.max(0,BCH.indexOf(b));bcBack()}
+/* le carte appena scelte entrano nella bacheca una dopo l'altra (proprietà translate/scale: non toccano il transform 3D della teca) */
+function bcIn(e,L){if(!e.animate)return;L.forEach((ix,j)=>{const el=e.querySelector('.bsl.f[data-i="'+ix+'"]');if(!el)return;try{el.getAnimations().forEach(a=>a.cancel())}catch(x){}
+  const a=el.animate([{opacity:0,translate:"0 46px",scale:"1.45"},{opacity:1,translate:"0 -4px",scale:"1.03",offset:.72},{opacity:1,translate:"0 0",scale:"1"}],{duration:620,delay:260+j*240,easing:"cubic-bezier(.2,.8,.25,1)",fill:"backwards"});
+  setTimeout(()=>{try{sfx("own");hap(1)}catch(x){}},260+j*240+430);a.onfinish=()=>{try{const g=e.querySelector(".bgl");if(g)g.animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:380})}catch(x){}}})}
+function bcPkOk(){if(!BCK||!BCK.sel.length)return;const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
+  if(b.cards[BCK.i]&&!BCK.chain){b.cards[BCK.i]=sel[0];BCNEW=[BCK.i]}else{const em=[];for(let j=0;j<b.sz;j++){const k=(BCK.i+j)%b.sz;if(!b.cards[k])em.push(k)}sel.forEach((id,j)=>{if(em[j]!=null){b.cards[em[j]]=id;BCNEW.push(em[j])}})}
+  bcSave();bcPkEnd();BCI=Math.max(0,BCH.indexOf(b));bcBack()}
 function bcPkEnd(){BCK=null;bcPkBar()}
 function bcBack(){const go=()=>{bcList()};if(document.body.classList.contains("asl")&&$("#set .aslw")){go();return}aslOpen();let n=0;const w=()=>{if(document.body.classList.contains("asl")&&$("#set .aslw")||++n>30){go();return}setTimeout(w,80)};setTimeout(w,200)}
 function bcPick(b,i){let em=0;for(let j=0;j<b.sz;j++)if(!b.cards[j])em++;BCK={b,i,chain:!b.cards[i],sel:[],cap:b.cards[i]?1:Math.max(1,em)};const m=b.o==="g"?"g":"c";aslGo(m);
