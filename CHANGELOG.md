@@ -1,3 +1,7 @@
+## v586 / PullBinder c50
+- Bacheche, ingresso delle carte: il vetro che scende è il vetro vero della teca (prima non c'è, arriva a carte posate e poi resta com'è di default), non più un secondo vetro sovrapposto.
+- Bacheca in legno: la carta grande arriva interamente davanti alla teca, senza essere coperta dal tetto e dai bordi, finché rimpicciolendosi non entra nello spazio.
+
 ## v585 / PullBinder c49
 - Bacheche, nuovo ordine dell'animazione: la carta arriva davanti alla teca, sosta con l'alone dorato, poi si rimpicciolisce ed entra nello spazio. Alla fine, a carte posate, il vetro scende sulla teca e solo quando si appoggia scattano il suono finale, l'esplosione di luce, il riflesso e i coriandoli. Per ogni carta resta un piccolo effetto di appoggio.
 
