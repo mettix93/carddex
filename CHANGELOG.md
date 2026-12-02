@@ -1,3 +1,7 @@
+## v588
+- Solo DEV, Scene video: nuova scena "Missione Mew antico". Apre le missioni con la missione "Un Pokémon misterioso" già pronta (le missioni di prova DEV spariscono), il riscatto fa partire l'animazione completa con la carta segreta da girare e l'effetto promo, poi si apre la carta. Non salva nulla: chiudendo il pannello tutto torna com'era.
+- PullBinder invariato (c51).
+
 ## v587 / PullBinder c51
 - Bacheche, ingresso delle carte: movimento della carta più ordinato e fluido (arriva, sosta ferma davanti alla teca, poi scivola dritta rimpicciolendosi nello spazio, senza oscillazioni).
 - Suoni: il suono di scorrimento ora parte durante il movimento della carta verso lo spazio; tolti il suono quando la carta è già dentro e il suonino di completamento. Resta un solo suono finale, quando il vetro si appoggia.
