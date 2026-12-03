@@ -1578,13 +1578,17 @@ html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
 html body #frm .frch{overscroll-behavior:contain}
 #frm .chl{display:flex;flex:none;flex-direction:column;min-height:100%;justify-content:flex-end}#frm .chl>*{flex:none}
 #frm .chdy{align-self:center;margin:14px 0 6px;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93}
-#frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px;box-sizing:border-box}
-#frm .chm.f{margin-top:10px}
+#frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px;padding:0;box-sizing:border-box}
+#frm .chm.f{margin-top:13px}
 #frm .chm.me{align-self:flex-end;align-items:flex-end;margin-left:auto}#frm .chm.th{align-self:flex-start;align-items:flex-start;margin-right:auto}
 #frm .chm.th{position:relative;padding-left:38px}
 #frm .chav{position:absolute;left:0;bottom:0}#frm .chav .fra{width:30px;height:30px;font-size:14px}
 .fra.avc,.uav.avc{position:relative;overflow:hidden;background:#222}.avc img{position:absolute;display:block;width:184.6%;height:auto;left:-44.5%;top:-29.2%;max-width:none;pointer-events:none}.avx img{width:193.2%;left:-46.6%;top:-27.3%}
-#frm .chn{margin:0 12px 3px;font:600 12px -apple-system,system-ui,sans-serif;color:#8e8e93}
+#frm .chn{display:block;margin:0 0 2px;font:700 14px/1.25 -apple-system,system-ui,sans-serif;color:#0a84ff}
+html:not(.gml) #frm .chn{color:#4da3ff}
+#frm .chnc{flex:0 0 100%;margin:0 0 5px 4px}#frm .chm .chc{flex-wrap:wrap}
+#frm .chm.th.l>.chb:last-child,#frm .chm.th.l>.chc:last-child{border-bottom-left-radius:6px}
+#frm .chm.me.l>.chb:last-child,#frm .chm.me.l>.chc:last-child{border-bottom-right-radius:6px}
 #frm .chb{padding:9px 14px;border-radius:20px;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gtx);background:var(--gbg);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:left;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 #frm .chm.me .chb{color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(52,152,255,.96),rgba(10,120,245,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(10,132,255,.28)}
 #frm .chm time{font:400 10.5px/1 -apple-system,system-ui,sans-serif;color:#8e8e93;white-space:nowrap}
@@ -1798,7 +1802,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v598";
+const APPV="v599";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4307,16 +4311,17 @@ function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user
   return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
 const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
-function chCardH(m,mine,tm){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
-  const inner='<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>"+(tm?"<time>"+tm+"</time>":"");
+function chCardH(m,mine,tm,nn){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
+  const inner=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>"+(tm?"<time>"+tm+"</time>":"");
   if(k==="e")return'<button class="chc" data-a="chv" data-i="'+c.id+'" aria-label="'+esc(c.name||"")+'">'+inner+"</button>";
   return mine?'<div class="chc" role="button" data-a="chdel" data-id="'+m.id+'">'+inner+"</div>":'<button class="chc" data-a="op" data-u="'+m.user_id+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
 function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p class="trn frem">Ancora nessun messaggio.<br>Scrivi per primo!</p>';
   let h="",pd="",pu="";L.forEach((m,ix)=>{const d=new Date(m.created_at),dk=d.toDateString(),mine=m.user_id===me,first=pu!==m.user_id||pd!==dk,nx=L[ix+1],last=!nx||nx.user_id!==m.user_id||new Date(nx.created_at).toDateString()!==dk;
     if(pd!==dk)h+='<div class="chdy">'+chDay(m.created_at)+"</div>";pd=dk;pu=m.user_id;
     const tm=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-    h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+'">'+(!mine&&last?'<span class="chav">'+frAv(m.name,m.user_id)+"</span>":"")+(!mine&&first?'<span class="chn">'+esc(m.name||"?")+"</span>":"")+
-      (String(m.body||"").trim()?(mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">'+esc(m.body)+(m.card&&trCard(m.card)?"":"<time>"+tm+"</time>")+"</div>":'<div class="chb">'+esc(m.body)+(m.card&&trCard(m.card)?"":"<time>"+tm+"</time>")+"</div>"):"")+chCardH(m,mine,tm)+"</div>"});
+    const nm=!mine&&first?esc(m.name||"?"):"",hb=String(m.body||"").trim(),hc=m.card&&trCard(m.card);
+    h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+(last?" l":"")+'">'+(!mine&&last?'<span class="chav">'+frAv(m.name,m.user_id)+"</span>":"")+
+      (hb?(mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">':'<div class="chb">')+(nm?'<span class="chn">'+nm+"</span>":"")+esc(m.body)+(hc?"":"<time>"+tm+"</time>")+"</div>":"")+chCardH(m,mine,tm,hb?"":nm?(m.name||"?"):"")+"</div>"});
   return h}
 function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}
 function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==="o"?"o":d.k==="e"?"e":"c";

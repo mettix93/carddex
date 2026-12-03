@@ -1,3 +1,6 @@
+## v599
+- Chat in stile WhatsApp: nome in blu grassetto dentro la nuvoletta del primo messaggio di ogni serie (anche sulle carte); messaggi consecutivi più vicini e serie più distanziate; angolo a coda sull'ultimo messaggio di ogni serie, vicino all'avatar.
+
 ## v598
 - Foto profilo: ritaglio preciso dell'illustrazione, tarato sul riquadro reale delle carte (serie classiche e serie EX) con cerchio inscritto nel riquadro.
 
