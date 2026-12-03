@@ -1,3 +1,6 @@
+## v591
+- Chat: con la tastiera aperta la chat si adatta alla parte visibile dello schermo (focus sull'input + visualViewport, con stima se iOS non segnala la tastiera).
+
 ## v590
 - Chat: al posto di Cerco e Offro c'è un pulsante + nel cerchietto che apre il menu Cerco / Offro / Esibisci.
 - Nuovo Esibisci: scegli una carta dall'album con la stessa selezione delle bacheche (Annulla / Conferma); in chat compare la miniatura e toccandola gli altri la aprono in grande, come nell'album, poi tornano in chat.

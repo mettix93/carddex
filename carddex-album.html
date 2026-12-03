@@ -1787,7 +1787,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v590";
+const APPV="v591";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3665,7 +3665,7 @@ SCN.trade=()=>{if(!PKDEV)return;try{FRS.setup();FR.me.name="Giovannino";FR.dn={w
 SCN.pack=()=>{if(!PKDEV)return;PKSCN=["B96","B4"];PKCUR="B";pkSel=1;try{localStorage.setItem(GK("carddex_pks"),"B")}catch(e){}goTab("b");toast("Scena pronta: apri la bustina Charizard")};
 SCN.mew=()=>{if(!PKDEV)return;SCN.mx=1;SCN.mxd=0;try{msGo("mewx")}catch(e){errRep(e,"scena mew")}};
 SCN.dex=()=>{if(!PKDEV)return;try{pkTestBegin();COLS.forEach(co=>st[co.k].forEach(x=>{const c=CARDS[x.id];if(c&&c.dex===25&&x.o){x.o=0;x.q=0}}));pkAdd(CARDS.B58);PKDQ=[25];dxQSave();save();dxBadge();goTab("d")}catch(e){errRep(e,"scena pokedex")}};
-(function(){try{if(!PKDEV)return;const d=document.createElement("div");d.id="dbgl";d.style.cssText="position:fixed;left:34px;bottom:1px;z-index:2147483646;font:8px/1 ui-monospace,Menlo,monospace;color:#e5530a;pointer-events:none;text-shadow:0 0 2px #fff";document.body.appendChild(d);setInterval(()=>{try{const n=document.getElementById("nvp"),r=n?n.getBoundingClientRect():null,cs=getComputedStyle(document.documentElement),pk=document.getElementById("pk");d.textContent=APPV+" iH"+innerHeight+" sab"+(cs.getPropertyValue("--sab")||"-")+" pkb"+(cs.getPropertyValue("--pkb")||"-")+" pk"+(pk&&pk.style.getPropertyValue("--pkb")||"-")+" nvB"+(r?Math.round(innerHeight-r.bottom):"-")+" ls"+(localStorage.getItem("cd_sab")||"-")}catch(e){}},700)}catch(e){}})();
+(function(){try{if(!PKDEV)return;const d=document.createElement("div");d.id="dbgl";d.style.cssText="position:fixed;left:34px;bottom:1px;z-index:2147483646;font:8px/1 ui-monospace,Menlo,monospace;color:#e5530a;pointer-events:none;text-shadow:0 0 2px #fff";document.body.appendChild(d);setInterval(()=>{try{const n=document.getElementById("nvp"),r=n?n.getBoundingClientRect():null,cs=getComputedStyle(document.documentElement),pk=document.getElementById("pk");d.textContent=APPV+" iH"+innerHeight+(window.visualViewport?" vv"+Math.round(visualViewport.height)+"/"+Math.round(visualViewport.offsetTop):"")+" sab"+(cs.getPropertyValue("--sab")||"-")+" pkb"+(cs.getPropertyValue("--pkb")||"-")+" pk"+(pk&&pk.style.getPropertyValue("--pkb")||"-")+" nvB"+(r?Math.round(innerHeight-r.bottom):"-")+" ls"+(localStorage.getItem("cd_sab")||"-")}catch(e){}},700)}catch(e){}})();
 function sabSync(){try{const R=document.documentElement;if(innerHeight<=innerWidth){if(R.style.getPropertyValue("--sab")){R.style.removeProperty("--sab");try{pkAlign()}catch(e){}}return}
   if(!sabP){sabP=document.createElement("div");sabP.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(sabP)}
   const h=Math.round(sabP.getBoundingClientRect().height);let o=0;try{o=+localStorage.getItem("cd_sab")||0}catch(e){}
@@ -4301,15 +4301,20 @@ function chView(HD,IC){const v=esc(FR.chv||"");
   return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
 function chAfter(){const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scrollTop=b.scrollHeight;chBtn();chKb()}
 /* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
-let chKbOn=0;
-let chKbR=0;
-function chKbFix(){if(chKbR)return;chKbR=requestAnimationFrame(()=>{chKbR=0;const e=$("#frm"),vv=window.visualViewport;if(!e||!vv||FR.v!=="ch"||e.hidden)return;
-  if(vv.height>=innerHeight-90&&vv.offsetTop<2){chKbOff();return}
-  e.style.bottom="auto";e.style.top="0px";e.style.height=vv.height+"px";const r=e.getBoundingClientRect(),dy=vv.offsetTop-r.top;if(Math.abs(dy)>.5)e.style.top=dy+"px";
-  const r2=e.getBoundingClientRect(),ex=(vv.offsetTop+vv.height)-r2.bottom;if(Math.abs(ex)>.5)e.style.height=(vv.height+ex)+"px";
-  try{window.scrollTo(0,0)}catch(x){}const bd=e.querySelector(".frch");if(bd&&document.activeElement&&document.activeElement.id==="chin")bd.scrollTop=bd.scrollHeight})}
+let chKbR=0,chKbOn=0,chKbT=0;
 function chKbOff(){const e=$("#frm");if(e){e.style.height="";e.style.top="";e.style.bottom=""}}
-function chKb(){const vv=window.visualViewport;if(!vv||chKbOn)return;chKbOn=1;vv.addEventListener("resize",chKbFix);vv.addEventListener("scroll",chKbFix)}
+function chKbFix(){if(chKbR)return;chKbR=requestAnimationFrame(()=>{chKbR=0;const e=$("#frm"),vv=window.visualViewport;if(!e||!vv||FR.v!=="ch"||e.hidden)return;
+  if(!(document.activeElement&&document.activeElement.id==="chin")){chKbOff();return}
+  let H=vv.height;/* se iOS non segnala nulla ma la tastiera c'è, stimo la sua altezza (circa il 40% dello schermo) */
+  if(H>=innerHeight-20&&vv.offsetTop<2&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&Date.now()-(FR.kbT0||0)>450)H=Math.round(innerHeight*.6);
+  e.style.bottom="auto";e.style.top="0px";e.style.height=H+"px";
+  const r=e.getBoundingClientRect(),dy=vv.offsetTop-r.top;if(Math.abs(dy)>.5)e.style.top=dy+"px";
+  const r2=e.getBoundingClientRect(),ex=(vv.offsetTop+H)-r2.bottom;if(Math.abs(ex)>.5)e.style.height=(H+ex)+"px";
+  try{window.scrollTo(0,0)}catch(x){}const bd=e.querySelector(".frch");if(bd)bd.scrollTop=bd.scrollHeight})}
+/* la tastiera di iOS non restringe sempre la pagina: ogni volta che l'input ha il fuoco adatto la chat alla parte davvero visibile */
+function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){vv.addEventListener("resize",chKbFix);vv.addEventListener("scroll",chKbFix)}
+  document.addEventListener("focusin",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbT0=Date.now();chKbFix();clearInterval(chKbT);let n=0;chKbT=setInterval(()=>{chKbFix();if(++n>14)clearInterval(chKbT)},180)}});
+  document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin")setTimeout(chKbFix,150)})}
 function chMenu(){const i=document.getElementById("chin");if(i)FR.chv=i.value;
   const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};
   sheet([["Cerco una carta",pk("c")],["Offro una carta",pk("o")],["Esibisci una carta",chPickAlbum]],"Allega una carta")}
