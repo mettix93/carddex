@@ -1,3 +1,10 @@
+## v589
+- Nuova chat di gruppo nella pagina Community (da Account → Community): riga "Chat della community" in cima, un solo canale per tutti i membri approvati, solo in app (nessuna notifica fuori dall'app). Messaggi con nome e ora, i propri si cancellano toccandoli.
+- Pulsanti Cerco e Offro: Cerco apre le carte che non hai (per set, con ricerca per nome), Offro le tue doppie. La carta scelta compare nel messaggio e un tocco sulla carta di un altro apre il suo profilo per proporre lo scambio.
+- Pallino blu sull'icona Account, sulla riga Community e numero sulla riga Chat quando ci sono messaggi nuovi.
+- Richiede il file carddex-supabase-7.sql da eseguire una volta in Supabase (tabella chat_msgs, solo membri approvati, ultimi 200 messaggi).
+- Test: tests/chat.js (simulazione offline).
+
 ## v588
 - Solo DEV, Scene video: nuova scena "Missione Mew antico". Apre le missioni con la missione "Un Pokémon misterioso" già pronta (le missioni di prova DEV spariscono), il riscatto fa partire l'animazione completa con la carta segreta da girare e l'effetto promo, poi si apre la carta. Non salva nulla: chiudendo il pannello tutto torna com'era.
 - PullBinder invariato (c51).

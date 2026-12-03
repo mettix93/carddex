@@ -1567,6 +1567,45 @@ html body #frm .frft span{flex:1;font:600 14px -apple-system,system-ui,sans-seri
 html body #frm .frft span.ok{color:#1f9d4d}html:not(.gml) body #frm .frft span.ok{color:#5ee08a}
 html body #frm .frft .frb2{width:auto;height:50px;margin:0;padding:0 26px;border-radius:25px;flex:1}
 html body #frm .frft span+.frb2{flex:none}
+
+/* v589: chat della community */
+html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
+#frm .chl{display:flex;flex:none;flex-direction:column;min-height:100%;justify-content:flex-end}#frm .chl>*{flex:none}
+#frm .chdy{align-self:center;margin:14px 0 6px;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93}
+#frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px}
+#frm .chm.f{margin-top:10px}
+#frm .chm.me{align-self:flex-end;align-items:flex-end}#frm .chm.th{align-self:flex-start;align-items:flex-start}
+#frm .chn{margin:0 12px 3px;font:600 12px -apple-system,system-ui,sans-serif;color:#8e8e93}
+#frm .chb{padding:9px 14px;border-radius:20px;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gtx);background:var(--gbg);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:left}
+#frm .chm.me .chb{color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(52,152,255,.96),rgba(10,120,245,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(10,132,255,.28)}
+#frm .chm.me button.chb{font:inherit;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif}
+#frm .chm time{margin:2px 12px 0;font:400 11px -apple-system,system-ui,sans-serif;color:#8e8e93}
+#frm .chc{display:flex;align-items:center;gap:12px;width:min(270px,100%);margin-top:4px;padding:8px 14px 8px 8px;border-radius:22px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx);text-align:left;font:inherit;box-sizing:border-box}
+#frm .chcf{flex:none;width:58px;display:block}#frm .chcf .cvf{width:100%;aspect-ratio:63/88;border-radius:4px;overflow:hidden;position:relative;background:rgba(27,42,73,.08)}#frm .chcf .cvf .ph{font-size:5px}
+#frm .chct{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+#frm .chct b{font:600 15px/1.2 -apple-system,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#frm .chct small{font:400 12px/1.2 -apple-system,system-ui,sans-serif;color:#8e8e93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#frm .chk{align-self:flex-start;margin-bottom:3px;padding:2px 9px;border-radius:999px;font:700 11px/16px -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:rgba(10,132,255,.16);color:#0a84ff}
+#frm .chk.o{background:rgba(48,180,90,.18);color:#1f9d4d}
+html:not(.gml) #frm .chk.o{color:#5ee08a}
+#frm .chdk{flex:none;margin:6px 16px var(--fbb,20px)}
+#frm .chpv{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:8px 8px 8px 8px;border-radius:22px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx)}
+#frm .chpv .chcf{width:44px}
+#frm .chpv .chx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(120,120,128,.2);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}
+#frm .chpv .chx svg{width:16px;height:16px}
+#frm .chbar{display:flex;align-items:center;gap:6px;height:58px;padding:0 7px 0 8px;border-radius:29px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx);box-sizing:border-box}
+#frm .chq{flex:none;height:36px;padding:0 13px;border:0;border-radius:18px;background:rgba(120,120,128,.18);color:inherit;font:600 14px -apple-system,system-ui,sans-serif}
+#frm .chq.on{background:#0a84ff;color:#fff}
+#frm #chin{flex:1;min-width:0;height:44px;padding:0 6px;border:0;outline:0;background:transparent;color:inherit;font:400 16px -apple-system,"SF Pro Text",system-ui,sans-serif}
+#frm #chin::placeholder{color:#8e8e93}
+#frm .chs{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .15s,transform .15s}
+#frm .chs svg{width:22px;height:22px}#frm .chs:disabled{opacity:.35}
+#frm .cpq{width:100%;height:44px;margin:4px 0 8px;padding:0 16px;border:1px solid var(--gbd);border-radius:22px;outline:0;background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi);color:inherit;font:400 16px -apple-system,"SF Pro Text",system-ui,sans-serif;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+#frm .cpch{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#frm .cpch::-webkit-scrollbar{display:none}
+#frm .cpc{flex:none;height:34px;padding:0 14px;border:0;border-radius:17px;background:rgba(120,120,128,.18);color:inherit;font:600 13px -apple-system,system-ui,sans-serif;white-space:nowrap}
+#frm .cpc em{font-style:normal;font-weight:400;opacity:.65;margin-left:5px}
+#frm .cpc.on{background:#0a84ff;color:#fff}
+#frm .chi svg{width:19px;height:19px}
 html body #frm .frbx{margin:8px 0 0;gap:8px}
 html body #frm .frbx>div{padding:8px 4px}
 html body #frm .frc{margin-top:10px;padding:12px;border-radius:20px}
@@ -1747,7 +1786,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v588";
+const APPV="v589";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4045,7 +4084,7 @@ async function frLoad(){if(FRS.on){FR.ts=Date.now();return true}if(!cuGet()||FR.
     FR.pd=me.ad&&me.st==="approved"?(await sbReq("/rest/v1/profiles?status=eq.pending&select=user_id,name,code")||[]):[];const ids=[...new Set(FR.fs.map(f=>f.requester===me.uid?f.addressee:f.requester))];
     if(ids.length){const ps=await sbReq("/rest/v1/profiles?user_id=in.("+ids.join(",")+")&select=user_id,name,code");(ps||[]).forEach(p=>FR.pr[p.user_id]=p)}
     FR.ts=Date.now();ok=true}catch(e){}
-  FR.bz=0;if(ok){frApplyDone();frBadge()}return ok}
+  FR.bz=0;if(ok){frApplyDone();frBadge();chPoll()}return ok}
 const frByT=(a,b)=>(Date.parse(b.updated_at||b.created_at)||0)-(Date.parse(a.updated_at||a.created_at)||0);
 function frDt(x){const d=new Date(x);if(isNaN(d))return"";const n=new Date(),o={day:"numeric",month:"short"};if(d.getFullYear()!==n.getFullYear())o.year="numeric";return d.toLocaleDateString("it-IT",o).replace(/\./g,"")+", "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}
 function frTrSec(me,tr){const rc=tr.filter(t=>t.status==="pending"&&t.to_user===me.uid&&!frExp(t)),sn=tr.filter(t=>t.status==="pending"&&t.from_user===me.uid&&!frExp(t)),fn=tr.filter(frNew),cl=tr.filter(t=>!rc.includes(t)&&!sn.includes(t)&&!fn.includes(t)).sort(frByT).slice(0,15);rc.sort(frByT);sn.sort(frByT);fn.sort(frByT);let h="";
@@ -4067,7 +4106,7 @@ async function frSee(t){if(!t)return;if(!trSpare(t.give)){frapAdd(t.id);toast("L
   const R=FRS.on?FRS.apply(t.give,t.get):trApply(t.give,t.get);try{if(!FRS.on)msTrade(t.give,t.get,t.id)}catch(e){}frapAdd(t.id);FR.dn={who:frNm(t.to_user),give:t.give.slice(),get:t.get.slice(),nw:R.nw,dx:R.dx};FR.v="anim";FR.dnA=null;try{if(!FRS.on)cuSync("push")}catch(e){}frBadge(1);frDraw()}
 function frCount(){const me=FR.me&&FR.me.uid;if(!me)return 0;return (FR.pd||[]).length+FR.tr.filter(t=>t.status==="pending"&&t.to_user===me&&!frExp(t)).length+FR.tr.filter(frNew).length}
 function frReq(){return (FR.pd||[]).length}
-function frDots(n){const r=frReq();document.querySelectorAll(".cvtb button[data-m=f]").forEach(b=>b.classList.toggle("dot",n>0));document.querySelectorAll("#pkbc,.nvp button[data-t=b],.nvp button[data-t=s],.ufr").forEach(b=>{const q=b.matches(".ufr,[data-t=s]")?r:n;let d=b.querySelector(":scope>.fdt");if(q>0){if(!d){d=document.createElement("span");d.className="fdt";b.appendChild(d)}}else if(d)d.remove()})}
+function frDots(n){const r=frReq();document.querySelectorAll(".cvtb button[data-m=f]").forEach(b=>b.classList.toggle("dot",n>0));document.querySelectorAll("#pkbc,.nvp button[data-t=b],.nvp button[data-t=s],.ufr").forEach(b=>{const q=b.matches(".ufr,[data-t=s]")?r+((FR.cn||0)>0?1:0):n;let d=b.querySelector(":scope>.fdt");if(q>0){if(!d){d=document.createElement("span");d.className="fdt";b.appendChild(d)}}else if(d)d.remove()})}
 let frSig="",frNt=new Set(),frNf=1;
 function frBadge(force){const n=FR.n=frCount();document.querySelectorAll(".cvtb button[data-m=f]").forEach(b=>b.classList.toggle("dot",n>0));try{frDots(n)}catch(e){}
   const me=FR.me&&FR.me.uid;if(me){const nw=[];FR.tr.forEach(t=>{const k=t.id+":"+t.status;if(frNt.has(k))return;frNt.add(k);if(t.status==="pending"&&t.to_user===me&&!frExp(t))nw.push("Proposta di scambio da "+frNm(t.from_user));else if(frNew(t))nw.push(frNm(t.to_user)+" ha accettato il tuo scambio!")});
@@ -4126,7 +4165,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
   if(v==="home"){const nvF2=x=>FR.tr.filter(t=>(t.status==="pending"&&t.to_user===me.uid&&t.from_user===x.u&&!frExp(t))||(frNew(t)&&t.to_user===x.u)).length;const L=frList(),inc=L.filter(x=>x.inc),fr=L.filter(x=>x.acc).map((x,i)=>[x,i]).sort((a,b)=>(nvF2(b[0])>0)-(nvF2(a[0])>0)||a[1]-b[1]).map(a=>a[0]),out=L.filter(x=>!x.acc&&!x.inc),nm=FR.tr.filter(t=>t.status==="pending"&&t.to_user===me.uid&&!frExp(t)).length+FR.tr.filter(frNew).length,A=FR.md==="a";
     const reqs=inc.length?'<div class="trl">Richieste di amicizia</div>'+inc.map(x=>'<div class="frr">'+frAv(x.p.name)+'<span class="frn1">'+esc(x.p.name)+'<small>vuole aggiungerti</small></span><button class="frs p" data-a="ok" data-f="'+x.f.id+'">Accetta</button><button class="frs" data-a="no" data-f="'+x.f.id+'">Rifiuta</button></div>').join(""):"";
     const nvF=x=>FR.tr.filter(t=>(t.status==="pending"&&t.to_user===me.uid&&t.from_user===x.u&&!frExp(t))||(frNew(t)&&t.to_user===x.u)).length,rowF=x=>{const k=nvF(x);return'<button class="frr" data-a="op" data-u="'+x.u+'">'+frAv(x.p.name)+'<span class="frn1">'+esc(x.p.name)+"</span>"+(k&&!A?'<em class="frb">'+k+"</em>":"")+CH+"</button>"};
-    if(A){const ad=me.ad,pd=FR.pd||[];let h='<div class="frr"><span class="frn1"><small>'+(ad?"Sei l’admin della community":"La tua community")+'</small><b>'+(fr.length+1)+' membri</b></span></div>';
+    if(A){const ad=me.ad,pd=FR.pd||[];let h=chRow(CH)+'<div class="frr"><span class="frn1"><small>'+(ad?"Sei l’admin della community":"La tua community")+'</small><b>'+(fr.length+1)+' membri</b></span></div>';
       if(ad&&pd.length)h+='<div class="trl">Vogliono entrare</div>'+pd.map(x=>'<div class="frr">'+frAv(x.name)+'<span class="frn1">'+esc(x.name||"?")+'<small>chiede di entrare</small></span><button class="frs p" data-a="cok" data-u="'+x.user_id+'">Accetta</button><button class="frs" data-a="cno" data-u="'+x.user_id+'">Rifiuta</button></div>').join("");
       h+='<div class="trl">Membri</div><div class="frr frme">'+frAv(me.name)+'<span class="frn1">'+esc(me.name||"?")+' <span class="frtu">(Tu)</span></span></div>'+(fr.length?fr.map(rowF).join(""):'');
       return W("Community","",h)}
@@ -4163,13 +4202,16 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
     if(D.nw.length||D.dx.length)h+='<p class="trn frem">Le carte nuove ti aspettano nell’album'+(D.dx.length?" e nel Pokédex":"")+": cerca il pallino blu.</p>";
     return W("Scambio concluso!","",h,'<div class="frft frpk"><button class="frb2" data-a="alb">Vai all’album</button><button class="frb2 p" data-a="dn">'+(FR.dq.length?"Avanti":"Fatto")+"</button></div>")}
   if(v==="sim")return frSimView(W,IC);
+  if(v==="ch")return chView(HD,IC);
+  if(v==="cp")return cpView(HD,IC);
   if(v==="mail"){let h=frTrSec(me,FR.tr);
     if(!h)h='<div class="frem2">'+ENV+'<b>Nessuna proposta</b><span>Le proposte di scambio ricevute e inviate compaiono qui.</span></div>';
         return W("Posta","home",h)}
   return""}
-function frDraw(){const e=$("#frm");if(!e||e.hidden)return;if(FR.v==="anim"&&e.querySelector(".anst"))return;const b=e.querySelector(".frbody"),y=b?b.scrollTop:0,sc=e.querySelector(".frscr"),y2=sc?sc.scrollTop:0,i=e.querySelector("#frin"),iv=i?i.value:"";
+function frDraw(){const e=$("#frm");if(!e||e.hidden)return;if(FR.v==="anim"&&e.querySelector(".anst"))return;{const ci=e.querySelector("#chin");if(ci)FR.chv=ci.value}const b=e.querySelector(".frbody"),y=b?b.scrollTop:0,sc=e.querySelector(".frscr"),y2=sc?sc.scrollTop:0,i=e.querySelector("#frin"),iv=i?i.value:"";
   e.innerHTML=frView();const an=FR.v==="anim";e.classList.toggle("anm",an);if(an&&FR.anV!==FR.dn){FR.anV=FR.dn;setTimeout(frStage,40)}try{topRefresh()}catch(x){}const b2=e.querySelector(".frbody");if(b2)b2.scrollTop=y;const s2=e.querySelector(".frscr");if(s2)s2.scrollTop=y2;const i2=e.querySelector("#frin");if(i2&&iv)i2.value=iv;
-  if(FR.v==="done"&&FR.dn&&FR.dn!==FR.dnA){FR.dnA=FR.dn;setTimeout(frAnim,60)}}
+  if(FR.v==="done"&&FR.dn&&FR.dn!==FR.dnA){FR.dnA=FR.dn;setTimeout(frAnim,60)}
+  if(FR.v==="ch")chAfter();else if(e.style.height)chKbOff()}
 function frEl(){let e=$("#frm");
   if(!e){e=document.createElement("div");e.id="frm";e.hidden=true;document.body.appendChild(e);
     e.onclick=async ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=b.dataset;
@@ -4191,18 +4233,95 @@ function frEl(){let e=$("#frm");
         if(dir>0&&frCtx()[FR.tab==="give"?"ga":"ta"].length>=frMx(FR.u)){toast(frPairLeft(FR.u)<FRMAXC?"Limite di oggi con questo amico raggiunto":"Limite di "+FRMAXC+" carte raggiunto");return}
         if(dir>0&&frRoom(id)<=0){const c=trCard(id),q=c?trK(c):"C",X=frCtx();if(FR.tab==="get"&&!(X.tg[q]||0))toast("Per chiedere "+(TRN[q]?TRN[q][0]:"questa carta")+" devi darne una");else if(FR.tab==="get"&&(X.tt[q]||0)>=(X.tg[q]||0))toast("Hai già chiesto tutte le "+TRN[q][1]+" che dai");else toast("Non hai altre copie doppie");return}
         if(k<0)k=0;if(k)o[id]=k;else delete o[id];try{hap(1)}catch(x){}frDraw()}
+      else if(a==="ch"){chOpen()}
+      else if(a==="chq"){FR.cpk={k:d.k,q:"",ci:null};FR.v="cp";frDraw()}
+      else if(a==="chx"){FR.chd=null;chPv()}
+      else if(a==="chs"){chSend()}
+      else if(a==="chdel"){confirmSheet("Cancellare questo messaggio?",async()=>{try{if(FRS.on)FRS.chat=(FRS.chat||[]).filter(m=>String(m.id)!==d.id);else await sbReq("/rest/v1/chat_msgs?id=eq."+d.id,{m:"DELETE",h:{Prefer:"return=minimal"}});await chFetch();chList()}catch(x){toast(x.message||"Errore")}})}
+      else if(a==="cps"){FR.cpk.ci=+d.ci;cpGrid()}
+      else if(a==="cpick"){FR.chd={card:d.i,k:FR.cpk.k};FR.v="ch";frDraw()}
       else if(a==="alb"){frAlb()}else if(a==="dn"){if(FRS.on){FR.dn=null;FR.v="sim";frDraw()}else if(FR.dq.length){FR.dn=FR.dq[0];FR.v="ann";FR.dnA=null;frDraw()}else{FR.dn=null;e.hidden=true;FR.v="home";frLoad()}}
       else if(a==="send"){const tl=o=>{const r=[];Object.keys(o).forEach(i=>{for(let k=0;k<o[i];k++)r.push(i)});return r};b.disabled=true;try{await frSend(FR.u,tl(FR.gv),tl(FR.gt));toast("Proposta inviata: vale 24 ore");FR.v="mail"}catch(x){toast(x.message||"Errore")}frDraw()}
       else if(a==="see"){if(FR.dq[0]===FR.dn)FR.dq.shift();frDqSave();FR.v="anim";FR.dnA=null;frDraw()}else if(a==="skip"){frSkip()}else if(a==="ex"){if(FR.ex.has(d.t))FR.ex.delete(d.t);else FR.ex.add(d.t);frDraw()}else if(a==="cvc"){e.hidden=true;trTab("c")}else if(a==="inf"){cvInfo("t")}else if(a==="mail"){FR.v="mail";frDraw()}else if(a==="cod"){e.hidden=true;trTab("t")}
       else if(a==="vt"){const t=FR.tr.find(x=>x.id===d.t);if(t){b.disabled=true;await frSee(t)}}
       else if(a==="acc"){const t=FR.tr.find(x=>x.id===d.t);if(t){b.disabled=true;await frAccept(t)}}
       else if(a==="dec"||a==="can"){const t=FR.tr.find(x=>x.id===d.t);if(t){b.disabled=true;try{await frAnswer(t,a==="dec"?"declined":"cancelled")}catch(x){toast(x.message||"Errore")}frDraw()}}
-      }catch(x){toast(x.message||"Errore");frDraw()}}}
+      }catch(x){toast(x.message||"Errore");frDraw()}}
+    e.oninput=ev=>{const t=ev.target;if(t.id==="cpq"){FR.cpk.q=t.value;cpGrid()}else if(t.id==="chin"){FR.chv=t.value;chBtn()}};
+    e.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.id==="chin"){ev.preventDefault();chSend()}}}
   return e}
 async function frOpen(md){const e=frEl();FR.md=md||"t";
   FR.v=(!cuGet()||!(usrGet().n||"").trim())&&!FRS.on?"need":FRS.on?"sim":"home";FR.ld=FRS.on?0:1;e.hidden=false;frDraw();
   if(FR.v==="need")return;
-  await frPub(1);await frLoad();FR.ld=0;frDraw()}
+  await frPub(1);await frLoad();FR.ld=0;try{await chFetch();await chPoll(1)}catch(x){}frDraw()}
+
+
+/* ===== v589: chat della community (un solo canale, solo in app) ===== */
+const CHK="cd_chseen";
+const chSeen=()=>{try{return +localStorage.getItem(CHK)||0}catch(e){return 0}},chSeenSet=n=>{try{localStorage.setItem(CHK,String(n))}catch(e){}};
+const chIC=(d,w)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+"</svg>";
+const CHSV=chIC('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',2);
+function chSeed(){const nm=u=>(FR.pr[u]||{}).name||"Giulia",a=(FRS.pool?FRS.pool("R"):[]),b=(FRS.pool?FRS.pool("U"):[]),t=Date.now();
+  FRS.chat=[{id:1,user_id:"sim-g",name:nm("sim-g"),body:"Ciao a tutti! Ho appena aperto una bustina fortunata 🍀",created_at:new Date(t-72e5).toISOString()},
+    {id:2,user_id:"sim-m",name:nm("sim-m"),body:"Cerco questa, qualcuno ce l'ha doppia?",card:a[5]||null,kind:a[5]?"c":null,created_at:new Date(t-36e5).toISOString()},
+    {id:3,user_id:"sim-g",name:nm("sim-g"),body:"Io la offro volentieri!",card:b[2]||null,kind:b[2]?"o":null,created_at:new Date(t-18e5).toISOString()}]}
+async function chFetch(){if(!FR.me)return;if(FRS.on){if(!FRS.chat)chSeed();FR.ch=FRS.chat.slice(-100);return}
+  const r=await sbReq("/rest/v1/chat_msgs?select=id,user_id,name,body,card,kind,created_at&order=id.desc&limit=100");FR.ch=(r||[]).reverse()}
+function chMark(){const m=FR.ch.length?FR.ch[FR.ch.length-1].id:0;if(m>chSeen())chSeenSet(m);FR.cn=0;try{frDots(FR.n||0)}catch(e){}}
+async function chPoll(force){if(!FR.me)return;try{let n=0;
+  if(FRS.on){if(!FRS.chat)chSeed();n=FRS.chat.filter(m=>m.id>chSeen()&&m.user_id!==FR.me.uid).length}
+  else{const r=await sbReq("/rest/v1/chat_msgs?select=id&id=gt."+chSeen()+"&user_id=neq."+FR.me.uid+"&limit=50");n=(r||[]).length}
+  const e=$("#frm"),open=e&&!e.hidden&&FR.v==="ch";
+  if(open){if(n>0||force){await chFetch();chMark();chList()}}
+  else{const was=FR.cn||0;FR.cn=n;try{frDots(FR.n||0)}catch(x){}if(n!==was&&e&&!e.hidden&&FR.v==="home"&&FR.md==="a"){try{if(!FR.ch.length||n>0)await chFetch()}catch(x){}frDraw()}}
+  }catch(e){}}
+function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(m.body||"")):"Scrivi ai membri della community";
+  return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
+const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
+function chCardH(m,mine){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":"c",set=(PKSET[c.sid]||{}).n||"";
+  const inner='<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+(k==="o"?"Offro":"Cerco")+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>";
+  return mine?'<div class="chc">'+inner+"</div>":'<button class="chc" data-a="op" data-u="'+m.user_id+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
+function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p class="trn frem">Ancora nessun messaggio.<br>Scrivi per primo!</p>';
+  let h="",pd="",pu="";L.forEach(m=>{const d=new Date(m.created_at),dk=d.toDateString(),mine=m.user_id===me,first=pu!==m.user_id||pd!==dk;
+    if(pd!==dk)h+='<div class="chdy">'+chDay(m.created_at)+"</div>";pd=dk;pu=m.user_id;
+    const tm=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+    h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+'">'+(!mine&&first?'<span class="chn">'+esc(m.name||"?")+"</span>":"")+
+      (mine?'<button class="chb" data-a="chdel" data-id="'+m.id+'">'+esc(m.body)+"</button>":'<div class="chb">'+esc(m.body)+"</div>")+chCardH(m,mine)+"<time>"+tm+"</time></div>"});
+  return h}
+function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}
+function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==="o"?"o":"c";
+  return'<div class="chpv"><span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+(k==="o"?"Offro":"Cerco")+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
+function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();document.querySelectorAll("#frm .chq").forEach(b=>b.classList.toggle("on",!!FR.chd&&b.dataset.k===FR.chd.k));chBtn()}
+function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
+function chView(HD,IC){const v=esc(FR.chv||"");
+  return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chq'+(FR.chd&&FR.chd.k==="c"?" on":"")+'" data-a="chq" data-k="c">Cerco</button><button class="chq'+(FR.chd&&FR.chd.k==="o"?" on":"")+'" data-a="chq" data-k="o">Offro</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
+function chAfter(){const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scrollTop=b.scrollHeight;chBtn();chKb()}
+/* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
+let chKbOn=0;
+function chKbFix(){const e=$("#frm"),vv=window.visualViewport;if(!e||!vv||FR.v!=="ch"||e.hidden)return;e.style.height=vv.height+"px";e.style.top=vv.offsetTop+"px";e.style.bottom="auto";try{window.scrollTo(0,0)}catch(x){}const b=e.querySelector(".frch");if(b&&document.activeElement&&document.activeElement.id==="chin")b.scrollTop=b.scrollHeight}
+function chKbOff(){const e=$("#frm");if(e){e.style.height="";e.style.top="";e.style.bottom=""}}
+function chKb(){const vv=window.visualViewport;if(!vv||chKbOn)return;chKbOn=1;vv.addEventListener("resize",chKbFix);vv.addEventListener("scroll",chKbFix)}
+async function chOpen(){FR.v="ch";FR.chd=null;FR.chv="";frDraw();try{await chFetch();chMark();chList();const b=document.querySelector("#frm .frch");if(b)b.scrollTop=b.scrollHeight}catch(x){toast(x.message||"Errore")}}
+async function chSend(){const i=document.getElementById("chin");if(!i||FR.chs)return;const t=(i.value||"").trim().slice(0,400),d=FR.chd;if(!t&&!d)return;
+  const row={body:t||(d.k==="o"?"Offro questa carta!":"Cerco questa carta!"),card:d?d.card:null,kind:d?d.k:null};FR.chs=1;const b=document.querySelector("#frm .chs");if(b)b.disabled=true;
+  try{if(FRS.on){if(!FRS.chat)chSeed();FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}
+    else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row});
+    i.value="";FR.chv="";FR.chd=null;await chFetch();chMark();chPv();chList();const bd=document.querySelector("#frm .frch");if(bd)bd.scrollTop=bd.scrollHeight;try{hap(1)}catch(x){}}
+  catch(x){toast(x.message||"Messaggio non inviato")}
+  FR.chs=0;chBtn();try{i.focus()}catch(x){}}
+/* scelta della carta: Cerco = carte che non hai, Offro = le tue doppie */
+function cpGroups(){const k=FR.cpk.k,my=frColl();let ids;
+  if(k==="o"){const sp=frSpareOf(my,frResv());ids=Object.keys(sp).filter(i=>trCard(i))}
+  else{ids=[];GCOLS.forEach(co=>(st[co.k]||[]).forEach(x=>{const c=x&&x.id&&trCard(x.id);if(c&&!my[x.id]&&c.sid!=="Q"&&c.sid!=="X")ids.push(x.id)}))}
+  return frSets(ids)}
+function cpGridH(G){const q=(FR.cpk.q||"").trim().toLowerCase();let L;
+  if(q){L=[];G.forEach(S=>S.ids.forEach(i=>{const c=trCard(i);if(c&&String(c.name||"").toLowerCase().includes(q))L.push(i)}));L=L.slice(0,60)}
+  else{const S=G.find(x=>x.ci===FR.cpk.ci)||G[0];L=S?S.ids:[]}
+  if(!L.length)return'<p class="trn frem">'+(q?"Nessuna carta trovata.":FR.cpk.k==="o"?"Non hai doppie da offrire.":"Hai tutte le carte!")+"</p>";
+  return'<div class="frg frg3">'+L.map(i=>{const c=trCard(i);return c?'<button class="frt" data-a="cpick" data-i="'+i+'" aria-label="'+esc(c.name||"")+'"><div class="cvf">'+face(c,0)+"</div></button>":""}).join("")+"</div>"}
+function cpGrid(){const G=cpGroups(),g=document.getElementById("cpg");if(!g)return;g.innerHTML=cpGridH(G);document.querySelectorAll("#frm .cpc").forEach(b=>b.classList.toggle("on",!(FR.cpk.q||"").trim()&&+b.dataset.ci===(FR.cpk.ci==null?G[0]&&G[0].ci:FR.cpk.ci)))}
+function cpView(HD,IC){const G=cpGroups(),o=FR.cpk.k==="o";if(FR.cpk.ci==null&&G[0])FR.cpk.ci=G[0].ci;
+  return HD(o?"Offro una carta":"Cerco una carta","ch")+'<div class="frbody"><input id="cpq" class="cpq" type="search" placeholder="Cerca per nome" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(FR.cpk.q||"")+'"><div class="cpch">'+G.map(S=>{const co=GCOLS[S.ci];return'<button class="cpc'+(S.ci===FR.cpk.ci&&!(FR.cpk.q||"").trim()?" on":"")+'" data-a="cps" data-ci="'+S.ci+'">'+esc(co?co.t:"Altre")+"<em>"+S.ids.length+"</em></button>"}).join("")+'</div><div id="cpg">'+cpGridH(G)+"</div></div>"}
 
 /* ===== v467 Community: senza account approvato dall'admin non si gioca ===== */
 const gtOn=()=>{try{return localStorage.getItem("cd_gate")==="on"||!navigator.webdriver}catch(e){return true}};
