@@ -1,3 +1,9 @@
+## v600
+- Community: tolto il riquadro con i membri; il numero è accanto al titolo Membri. Accanto al nome dell'admin compare "Admin" (a te "Tu · Admin").
+- Chat: bubbles di Cerco/Offro/Esibisco tutte della stessa larghezza (orario in basso a destra senza togliere spazio al nome); spaziature uniformi (la carta non aggiunge più 4px, il separatore del giorno non raddoppia, l'orario a capo non esce più dalla nuvoletta).
+- Chat: reazione con doppio tap (un solo cuoricino per utente, con gli avatar di chi l'ha messa; nuova tabella `chat_reacts`, carddex-supabase-9.sql). Il tap singolo su carta/messaggio proprio aspetta una frazione di secondo per distinguere il doppio tap.
+- Chat: aprendo una carta esibita non si vede più la pagina rossa dei preferiti: schermo scuro finché la carta è pronta.
+
 ## v599
 - Chat in stile WhatsApp: nome in blu grassetto dentro la nuvoletta del primo messaggio di ogni serie (anche sulle carte); messaggi consecutivi più vicini e serie più distanziate; angolo a coda sull'ultimo messaggio di ogni serie, vicino all'avatar.
 
