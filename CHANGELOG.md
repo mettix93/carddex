@@ -1,3 +1,6 @@
+## v602
+- Chat: reazioni raddoppiate. Due aggiornamenti della chat in contemporanea aggiungevano due volte lo stesso utente; ora la lista si costruisce a parte e i doppioni non si mostrano.
+
 ## v601
 - Chat: reazioni nella stessa posizione (a cavallo del bordo inferiore) sui messaggi tuoi e degli altri; sistemato uno spazio extra di 12px tra gli elementi di un messaggio (nome, testo, carta) che falsava le spaziature; la coda dell'ultimo messaggio resta anche con la reazione.
 

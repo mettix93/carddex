@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v601";
+const APPV="v602";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4311,10 +4311,10 @@ function chSeed(){const nm=u=>(FR.pr[u]||{}).name||"Giulia",a=(FRS.pool?FRS.pool
     {id:3,user_id:"sim-g",name:nm("sim-g"),body:"Io la offro volentieri!",card:b[2]||null,kind:b[2]?"o":null,created_at:new Date(t-18e5).toISOString()}]}
 async function chFetch(){if(!FR.me)return;if(FRS.on){if(!FRS.chat)chSeed();FR.ch=FRS.chat.slice(-100);FR.rx=FRS.rx=FRS.rx||{};return}
   const r=await sbReq("/rest/v1/chat_msgs?select=id,user_id,name,body,card,kind,created_at&order=id.desc&limit=100");FR.ch=(r||[]).reverse();await rxLoad();const us=[...new Set(FR.ch.map(m=>m.user_id))];if(FR.me)us.push(FR.me.uid);Object.values(FR.rx||{}).forEach(a=>a.forEach(u=>us.push(u)));await avLoad([...new Set(us)])}
-async function rxLoad(){const ids=(FR.ch||[]).map(m=>m.id);FR.rx={};if(!ids.length)return;try{const r=await sbReq("/rest/v1/chat_reacts?select=msg_id,user_id&msg_id=in.("+ids.join(",")+")&order=created_at.asc");(r||[]).forEach(x=>{(FR.rx[x.msg_id]=FR.rx[x.msg_id]||[]).push(x.user_id)})}catch(e){}}
+async function rxLoad(){const ids=(FR.ch||[]).map(m=>m.id);const o={};try{if(ids.length){const r=await sbReq("/rest/v1/chat_reacts?select=msg_id,user_id&msg_id=in.("+ids.join(",")+")&order=created_at.asc");(r||[]).forEach(x=>{const l=o[x.msg_id]=o[x.msg_id]||[];if(!l.includes(x.user_id))l.push(x.user_id)})}FR.rx=o}catch(e){if(!FR.rx)FR.rx={}}}
 async function chReact(id){const me=FR.me&&FR.me.uid;if(!me)return;FR.rx=FR.rx||{};const a=(FR.rx[id]||[]).slice(),had=a.includes(me),n=had?a.filter(u=>u!==me):a.concat(me);if(n.length)FR.rx[id]=n;else delete FR.rx[id];if(FRS.on)FRS.rx=FR.rx;try{hap(1)}catch(x){}chList();
   if(FRS.on)return;try{if(had)await sbReq("/rest/v1/chat_reacts?msg_id=eq."+id+"&user_id=eq."+me,{m:"DELETE",h:{Prefer:"return=minimal"}});else await sbReq("/rest/v1/chat_reacts",{m:"POST",h:{Prefer:"return=minimal"},b:{msg_id:+id}})}catch(x){if(a.length)FR.rx[id]=a;else delete FR.rx[id];chList();toast("Reazione non inviata")}}
-function rxH(m,nmap){const a=(FR.rx||{})[m.id];if(!a||!a.length)return"";return'<span class="rx"><span class="rxh">'+HEARTI+"</span>"+a.map(u=>frAv(nmap[u]||(FR.pr[u]||{}).name||"?",u)).join("")+"</span>"}
+function rxH(m,nmap){const a=[...new Set((FR.rx||{})[m.id]||[])];if(!a.length)return"";return'<span class="rx"><span class="rxh">'+HEARTI+"</span>"+a.map(u=>frAv(nmap[u]||(FR.pr[u]||{}).name||"?",u)).join("")+"</span>"}
 let chTap={id:"",t:0,tm:0,pass:0};
 function chTapInit(){const e=$("#frm");if(!e||e._tap)return;e._tap=1;e.addEventListener("click",ev=>{if(FR.v!=="ch"||chTap.pass)return;const mm=ev.target.closest&&ev.target.closest("#chl .chm");if(!mm)return;
   const id=mm.dataset.mid,now=Date.now();
