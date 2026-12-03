@@ -1,3 +1,11 @@
+## v590
+- Chat: al posto di Cerco e Offro c'è un pulsante + nel cerchietto che apre il menu Cerco / Offro / Esibisci.
+- Nuovo Esibisci: scegli una carta dall'album con la stessa selezione delle bacheche (Annulla / Conferma); in chat compare la miniatura e toccandola gli altri la aprono in grande, come nell'album, poi tornano in chat.
+- Barra di scrittura: con la tastiera aperta ora segue la parte visibile dello schermo misurando lo scarto reale (prima poteva finire sotto la tastiera).
+- Messaggi miei: sempre allineati a destra (bolle ora non più dei bottoni, testo a sinistra).
+- I fogli del menu (anche "Rimuovi dalla community") ora compaiono sopra la schermata Community invece che dietro.
+- Richiede l'aggiornamento SQL in fondo a carddex-supabase-7.sql (già eseguito).
+
 ## v589
 - Nuova chat di gruppo nella pagina Community (da Account → Community): riga "Chat della community" in cima, un solo canale per tutti i membri approvati, solo in app (nessuna notifica fuori dall'app). Messaggi con nome e ora, i propri si cancellano toccandoli.
 - Pulsanti Cerco e Offro: Cerco apre le carte che non hai (per set, con ricerca per nome), Offro le tue doppie. La carta scelta compare nel messaggio e un tocco sulla carta di un altro apre il suo profilo per proporre lo scambio.

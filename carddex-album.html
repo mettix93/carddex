@@ -1569,16 +1569,16 @@ html body #frm .frft .frb2{width:auto;height:50px;margin:0;padding:0 26px;border
 html body #frm .frft span+.frb2{flex:none}
 
 /* v589: chat della community */
+body:has(#frm:not([hidden])) #sh,body:has(#frm:not([hidden])) #sh2{z-index:95}
 html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
 #frm .chl{display:flex;flex:none;flex-direction:column;min-height:100%;justify-content:flex-end}#frm .chl>*{flex:none}
 #frm .chdy{align-self:center;margin:14px 0 6px;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93}
-#frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px}
+#frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px;box-sizing:border-box}
 #frm .chm.f{margin-top:10px}
-#frm .chm.me{align-self:flex-end;align-items:flex-end}#frm .chm.th{align-self:flex-start;align-items:flex-start}
+#frm .chm.me{align-self:flex-end;align-items:flex-end;margin-left:auto}#frm .chm.th{align-self:flex-start;align-items:flex-start;margin-right:auto}
 #frm .chn{margin:0 12px 3px;font:600 12px -apple-system,system-ui,sans-serif;color:#8e8e93}
-#frm .chb{padding:9px 14px;border-radius:20px;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gtx);background:var(--gbg);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:left}
+#frm .chb{padding:9px 14px;border-radius:20px;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gtx);background:var(--gbg);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:left;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 #frm .chm.me .chb{color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(52,152,255,.96),rgba(10,120,245,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(10,132,255,.28)}
-#frm .chm.me button.chb{font:inherit;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif}
 #frm .chm time{margin:2px 12px 0;font:400 11px -apple-system,system-ui,sans-serif;color:#8e8e93}
 #frm .chc{display:flex;align-items:center;gap:12px;width:min(270px,100%);margin-top:4px;padding:8px 14px 8px 8px;border-radius:22px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx);text-align:left;font:inherit;box-sizing:border-box}
 #frm .chcf{flex:none;width:58px;display:block}#frm .chcf .cvf{width:100%;aspect-ratio:63/88;border-radius:4px;overflow:hidden;position:relative;background:rgba(27,42,73,.08)}#frm .chcf .cvf .ph{font-size:5px}
@@ -1587,7 +1587,8 @@ html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
 #frm .chct small{font:400 12px/1.2 -apple-system,system-ui,sans-serif;color:#8e8e93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #frm .chk{align-self:flex-start;margin-bottom:3px;padding:2px 9px;border-radius:999px;font:700 11px/16px -apple-system,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:rgba(10,132,255,.16);color:#0a84ff}
 #frm .chk.o{background:rgba(48,180,90,.18);color:#1f9d4d}
-html:not(.gml) #frm .chk.o{color:#5ee08a}
+#frm .chk.e{background:rgba(175,82,222,.16);color:#af52de}
+html:not(.gml) #frm .chk.o{color:#5ee08a}html:not(.gml) #frm .chk.e{color:#d99bff}
 #frm .chdk{flex:none;margin:6px 16px var(--fbb,20px)}
 #frm .chpv{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:8px 8px 8px 8px;border-radius:22px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx)}
 #frm .chpv .chcf{width:44px}
@@ -1595,7 +1596,7 @@ html:not(.gml) #frm .chk.o{color:#5ee08a}
 #frm .chpv .chx svg{width:16px;height:16px}
 #frm .chbar{display:flex;align-items:center;gap:6px;height:58px;padding:0 7px 0 8px;border-radius:29px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx);box-sizing:border-box}
 #frm .chq{flex:none;height:36px;padding:0 13px;border:0;border-radius:18px;background:rgba(120,120,128,.18);color:inherit;font:600 14px -apple-system,system-ui,sans-serif}
-#frm .chq.on{background:#0a84ff;color:#fff}
+#frm .chp{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(120,120,128,.2);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}#frm .chp svg{width:22px;height:22px}
 #frm #chin{flex:1;min-width:0;height:44px;padding:0 6px;border:0;outline:0;background:transparent;color:inherit;font:400 16px -apple-system,"SF Pro Text",system-ui,sans-serif}
 #frm #chin::placeholder{color:#8e8e93}
 #frm .chs{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .15s,transform .15s}
@@ -1786,7 +1787,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v589";
+const APPV="v590";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3760,7 +3761,7 @@ function bcPkBar(){let o=$("#bcpb");if(!BCK){if(o)o.remove();return}if(!o){o=doc
   const n=BCK.sel.length,cap=BCK.cap;o.innerHTML='<span>'+(cap>1?"Scegli le carte "+n+"/"+cap:"Scegli la carta")+'</span><button class="no">Annulla</button><button class="ok"'+(n?"":" disabled")+'>Conferma</button>';
   o.querySelector(".no").onclick=bcPkCancel;o.querySelector(".ok").onclick=bcPkOk}
 document.addEventListener("click",e=>{if(BCK&&e.target.closest&&e.target.closest("#acx,#set button[aria-label=Chiudi]")){e.stopPropagation();e.preventDefault();bcPkCancel()}},true);
-function bcPkCancel(){bcPkEnd();bcBack()}
+function bcPkCancel(){const ch=BCK&&BCK.chat;bcPkEnd();if(ch){chBack(null);return}bcBack()}
 /* le carte appena scelte entrano nella teca una alla volta: arrivo davanti alla teca, sosta con alone dorato, poi si rimpiccioliscono e si posano; alla fine scende il vetro e solo allora scatta il finale (luce, suono, coriandoli) */
 function bcIn(e,L){if(!e.animate||!L.length)return;const old=document.getElementById("bcfx");if(old)old.remove();
   const fx=document.createElement("div");fx.id="bcfx";document.body.appendChild(fx);const FO=fx.getBoundingClientRect(),OX=FO.left,OY=FO.top,cs=e.querySelector(".bcase"),bin=cs&&cs.querySelector(".bin"),W=innerWidth,H=innerHeight,FL=1500,STEP=1350,T0=420;
@@ -3794,7 +3795,7 @@ function bcIn(e,L){if(!e.animate||!L.length)return;const old=document.getElement
     setTimeout(()=>{burst(el.getBoundingClientRect(),0);try{hap(1)}catch(x){}},FL*.97);
     a.onfinish=()=>{el.style.zIndex="";if(WD){el.style.opacity=1;fl.remove()}if(j===els.length-1)setTimeout(glass,260)}},T0+j*STEP)});
   setTimeout(()=>{els.forEach(el=>{el.style.opacity="";el.style.zIndex=""});if(cs)cs.classList.remove("bgx");fx.remove()},T0+(els.length-1)*STEP+FL+260+850+3200)}
-function bcPkOk(){if(!BCK||!BCK.sel.length)return;const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
+function bcPkOk(){if(!BCK||!BCK.sel.length)return;if(BCK.chat){const id=BCK.sel[0];bcPkEnd();chBack(id);return}const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
   if(b.cards[BCK.i]&&!BCK.chain){b.cards[BCK.i]=sel[0];BCNEW=[BCK.i]}else{const em=[];for(let j=0;j<b.sz;j++){const k=(BCK.i+j)%b.sz;if(!b.cards[k])em.push(k)}sel.forEach((id,j)=>{if(em[j]!=null){b.cards[em[j]]=id;BCNEW.push(em[j])}})}
   bcSave();bcPkEnd();BCI=Math.max(0,BCH.indexOf(b));bcBack()}
 function bcPkEnd(){BCK=null;bcPkBar()}
@@ -3974,7 +3975,7 @@ function pfPub(){try{return pfList(dxRaw(MODE==="g"?"g":"c")).filter(x=>x.id&&x.
 function pfPers(){try{localStorage.setItem("carddex_gord",JSON.stringify(GORD));localStorage.setItem("carddex_gcu",JSON.stringify(GCU))}catch(e){}}
 function pfSync(){if(PFRO)return;const ids=st.zPF.map(x=>x.id||"");let ch=JSON.stringify(GCU.zPF)!==JSON.stringify(ids);GCU.zPF=ids;if(GORD.zPF!=="dex"&&GORD.zPF!=="cu"&&st.zPF.some(x=>!x.id)){GORD.zPF="cu";ch=1}if(ch)pfPers()}
 function pfRefresh(){if(PFRO)return;const fresh=pfList(st),fs=new Set(fresh),keep=(st.zPF||[]).filter(x=>!x.id||fs.has(x)),ks=new Set(keep);fresh.forEach(x=>{if(!ks.has(x))keep.push(x)});st.zPF=keep}
-function pfRoExit(){const u=PFRO&&PFRO.u;try{pfOff()}catch(e){}try{tabs();render();navSync()}catch(e){}if(u!=null){const e=frEl();FR.u=u;FR.v="fr";e.hidden=false;frDraw()}}
+function pfRoExit(){const u=PFRO&&PFRO.u,ch=PFRO&&PFRO.ch;try{pfOff()}catch(e){}try{tabs();render();navSync()}catch(e){}if(ch){chBack(null);return}if(u!=null){const e=frEl();FR.u=u;FR.v="fr";e.hidden=false;frDraw()}}
 function frFav(u){const l=(FR.cf[u]||[]).filter(i=>CARDS[i]);if(!l.length){toast("Non ha ancora preferiti");return}const e=$("#frm");e.hidden=true;const c=$("#cvs");if(c)c.hidden=true;PFRO={u,n:frNm(u),l};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);setTimeout(()=>{if(PFRO&&!PFM)try{pfOn()}catch(x){}},900)}
 function pfOn(){PFM=1;document.body.classList.add("pfm");COLS=[PFCOL];st.zPF=PFRO?PFRO.l.map(id=>({id,o:1,q:1,fav:1,n:""})):pfList(st);cur="zPF";PREV="zPF";pg=0;sp=0;FLT="a";SR=[];SQ="";tabs();render();navSync()}
 function pfOff(){if(PFRO){PFRO=null;document.body.classList.remove("pfro");const b=document.getElementById("pfrb");if(b)b.remove()}if(!PFM)return;PFM=0;document.body.classList.remove("pfm");COLS=MODE==="g"?GCOLS.filter(c=>c.k!=="gS"):PCOLS;delete st.zPF;cur=COLS[0].k;PREV=cur;pg=0;sp=0;SR=[];SQ=""}
@@ -4234,7 +4235,8 @@ function frEl(){let e=$("#frm");
         if(dir>0&&frRoom(id)<=0){const c=trCard(id),q=c?trK(c):"C",X=frCtx();if(FR.tab==="get"&&!(X.tg[q]||0))toast("Per chiedere "+(TRN[q]?TRN[q][0]:"questa carta")+" devi darne una");else if(FR.tab==="get"&&(X.tt[q]||0)>=(X.tg[q]||0))toast("Hai già chiesto tutte le "+TRN[q][1]+" che dai");else toast("Non hai altre copie doppie");return}
         if(k<0)k=0;if(k)o[id]=k;else delete o[id];try{hap(1)}catch(x){}frDraw()}
       else if(a==="ch"){chOpen()}
-      else if(a==="chq"){FR.cpk={k:d.k,q:"",ci:null};FR.v="cp";frDraw()}
+      else if(a==="chp"){chMenu()}
+      else if(a==="chv"){chShow(d.i)}
       else if(a==="chx"){FR.chd=null;chPv()}
       else if(a==="chs"){chSend()}
       else if(a==="chdel"){confirmSheet("Cancellare questo messaggio?",async()=>{try{if(FRS.on)FRS.chat=(FRS.chat||[]).filter(m=>String(m.id)!==d.id);else await sbReq("/rest/v1/chat_msgs?id=eq."+d.id,{m:"DELETE",h:{Prefer:"return=minimal"}});await chFetch();chList()}catch(x){toast(x.message||"Errore")}})}
@@ -4278,32 +4280,51 @@ async function chPoll(force){if(!FR.me)return;try{let n=0;
 function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(m.body||"")):"Scrivi ai membri della community";
   return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
-function chCardH(m,mine){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":"c",set=(PKSET[c.sid]||{}).n||"";
-  const inner='<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+(k==="o"?"Offro":"Cerco")+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>";
+const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
+function chCardH(m,mine){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
+  const inner='<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>";
+  if(k==="e")return'<button class="chc" data-a="chv" data-i="'+c.id+'" aria-label="'+esc(c.name||"")+'">'+inner+"</button>";
   return mine?'<div class="chc">'+inner+"</div>":'<button class="chc" data-a="op" data-u="'+m.user_id+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
 function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p class="trn frem">Ancora nessun messaggio.<br>Scrivi per primo!</p>';
   let h="",pd="",pu="";L.forEach(m=>{const d=new Date(m.created_at),dk=d.toDateString(),mine=m.user_id===me,first=pu!==m.user_id||pd!==dk;
     if(pd!==dk)h+='<div class="chdy">'+chDay(m.created_at)+"</div>";pd=dk;pu=m.user_id;
     const tm=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
     h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+'">'+(!mine&&first?'<span class="chn">'+esc(m.name||"?")+"</span>":"")+
-      (mine?'<button class="chb" data-a="chdel" data-id="'+m.id+'">'+esc(m.body)+"</button>":'<div class="chb">'+esc(m.body)+"</div>")+chCardH(m,mine)+"<time>"+tm+"</time></div>"});
+      (mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">'+esc(m.body)+"</div>":'<div class="chb">'+esc(m.body)+"</div>")+chCardH(m,mine)+"<time>"+tm+"</time></div>"});
   return h}
 function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}
-function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==="o"?"o":"c";
-  return'<div class="chpv"><span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+(k==="o"?"Offro":"Cerco")+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
-function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();document.querySelectorAll("#frm .chq").forEach(b=>b.classList.toggle("on",!!FR.chd&&b.dataset.k===FR.chd.k));chBtn()}
+function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==="o"?"o":d.k==="e"?"e":"c";
+  return'<div class="chpv"><span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
+function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();chBtn()}
 function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
 function chView(HD,IC){const v=esc(FR.chv||"");
-  return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chq'+(FR.chd&&FR.chd.k==="c"?" on":"")+'" data-a="chq" data-k="c">Cerco</button><button class="chq'+(FR.chd&&FR.chd.k==="o"?" on":"")+'" data-a="chq" data-k="o">Offro</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
+  return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
 function chAfter(){const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scrollTop=b.scrollHeight;chBtn();chKb()}
 /* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
 let chKbOn=0;
-function chKbFix(){const e=$("#frm"),vv=window.visualViewport;if(!e||!vv||FR.v!=="ch"||e.hidden)return;e.style.height=vv.height+"px";e.style.top=vv.offsetTop+"px";e.style.bottom="auto";try{window.scrollTo(0,0)}catch(x){}const b=e.querySelector(".frch");if(b&&document.activeElement&&document.activeElement.id==="chin")b.scrollTop=b.scrollHeight}
+let chKbR=0;
+function chKbFix(){if(chKbR)return;chKbR=requestAnimationFrame(()=>{chKbR=0;const e=$("#frm"),vv=window.visualViewport;if(!e||!vv||FR.v!=="ch"||e.hidden)return;
+  if(vv.height>=innerHeight-90&&vv.offsetTop<2){chKbOff();return}
+  e.style.bottom="auto";e.style.top="0px";e.style.height=vv.height+"px";const r=e.getBoundingClientRect(),dy=vv.offsetTop-r.top;if(Math.abs(dy)>.5)e.style.top=dy+"px";
+  const r2=e.getBoundingClientRect(),ex=(vv.offsetTop+vv.height)-r2.bottom;if(Math.abs(ex)>.5)e.style.height=(vv.height+ex)+"px";
+  try{window.scrollTo(0,0)}catch(x){}const bd=e.querySelector(".frch");if(bd&&document.activeElement&&document.activeElement.id==="chin")bd.scrollTop=bd.scrollHeight})}
 function chKbOff(){const e=$("#frm");if(e){e.style.height="";e.style.top="";e.style.bottom=""}}
 function chKb(){const vv=window.visualViewport;if(!vv||chKbOn)return;chKbOn=1;vv.addEventListener("resize",chKbFix);vv.addEventListener("scroll",chKbFix)}
+function chMenu(){const i=document.getElementById("chin");if(i)FR.chv=i.value;
+  const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};
+  sheet([["Cerco una carta",pk("c")],["Offro una carta",pk("o")],["Esibisci una carta",chPickAlbum]],"Allega una carta")}
+/* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
+function chPickAlbum(){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
+  try{bcPick({o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK)BCK.chat=1}catch(x){e.hidden=false;toast("Album non disponibile")}}
+function chBack(id){const e=frEl();FR.md="a";if(id)FR.chd={card:id,k:"e"};FR.v="ch";try{goTab("s")}catch(x){}setTimeout(()=>{e.hidden=false;frDraw();chFetch().then(()=>{chMark();chList()}).catch(()=>{})},260)}
+/* tocco su una carta esibita: si apre aperta, come nell'album */
+function chShow(id){const c=trCard(id)||CARDS[id];if(!c)return;const e=$("#frm");e.hidden=true;chKbOff();
+  PFRO={u:null,n:"",l:[id],ch:1};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);
+  setTimeout(()=>{if(!PFRO)return;if(!PFM)try{pfOn()}catch(x){}try{openCard(0)}catch(x){}const vw=$("#vw");if(vw){const mo=new MutationObserver(()=>{if(vw.hidden){mo.disconnect();setTimeout(chLeave,140)}});mo.observe(vw,{attributes:true,attributeFilter:["hidden"]})}},900)}
+function chLeave(){if(!(PFRO&&PFRO.ch))return;try{pfOff()}catch(e){}try{tabs();render();navSync()}catch(e){}chBack(null)}
 async function chOpen(){FR.v="ch";FR.chd=null;FR.chv="";frDraw();try{await chFetch();chMark();chList();const b=document.querySelector("#frm .frch");if(b)b.scrollTop=b.scrollHeight}catch(x){toast(x.message||"Errore")}}
 async function chSend(){const i=document.getElementById("chin");if(!i||FR.chs)return;const t=(i.value||"").trim().slice(0,400),d=FR.chd;if(!t&&!d)return;
-  const row={body:t||(d.k==="o"?"Offro questa carta!":"Cerco questa carta!"),card:d?d.card:null,kind:d?d.k:null};FR.chs=1;const b=document.querySelector("#frm .chs");if(b)b.disabled=true;
+  const row={body:t||(d.k==="o"?"Offro questa carta!":d.k==="e"?"Guardate questa carta!":"Cerco questa carta!"),card:d?d.card:null,kind:d?d.k:null};FR.chs=1;const b=document.querySelector("#frm .chs");if(b)b.disabled=true;
   try{if(FRS.on){if(!FRS.chat)chSeed();FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}
     else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row});
     i.value="";FR.chv="";FR.chd=null;await chFetch();chMark();chPv();chList();const bd=document.querySelector("#frm .frch");if(bd)bd.scrollTop=bd.scrollHeight;try{hap(1)}catch(x){}}

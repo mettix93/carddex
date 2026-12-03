@@ -7,7 +7,7 @@ create table if not exists public.chat_msgs (
   name text not null default '',
   body text not null default '' check (char_length(body) between 1 and 400),
   card text check (card is null or char_length(card) <= 20),
-  kind text check (kind is null or kind in ('c','o')),
+  kind text check (kind is null or kind in ('c','o','e')),
   created_at timestamptz not null default now()
 );
 
@@ -48,3 +48,7 @@ drop trigger if exists chat_b on public.chat_msgs;
 create trigger chat_b before insert on public.chat_msgs for each row execute function public.chat_before();
 drop trigger if exists chat_a on public.chat_msgs;
 create trigger chat_a after insert on public.chat_msgs for each row execute function public.chat_after();
+
+-- aggiornamento v590: aggiunge il tipo 'e' (Esibisci) a chi ha già creato la tabella
+alter table public.chat_msgs drop constraint if exists chat_msgs_kind_check;
+alter table public.chat_msgs add constraint chat_msgs_kind_check check (kind is null or kind in ('c','o','e'));
