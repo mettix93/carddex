@@ -8,7 +8,7 @@ console.log('base',JSON.stringify(base));
 for(const [h,t] of [[540,0],[500,60]]){
  await p.evaluate(([h,t])=>{const vv=window.visualViewport;Object.defineProperty(vv,'height',{value:h,configurable:true});Object.defineProperty(vv,'offsetTop',{value:t,configurable:true});document.getElementById('chin').focus();vv.dispatchEvent(new Event('resize'))},[h,t]);await p.waitForTimeout(500);
  const r=await p.evaluate(()=>{const e=document.querySelector('#frm').getBoundingClientRect(),d=document.querySelector('.chdk').getBoundingClientRect();return{t:Math.round(e.top),b:Math.round(e.bottom),dock:Math.round(d.bottom)}});
- ok(Math.abs(r.t-t)<=1&&Math.abs(r.b-(t+h))<=1,'tastiera h'+h+' off'+t+': chat nella parte visibile ('+JSON.stringify(r)+')');
+ ok(Math.abs(r.t-t-14)<=1&&Math.abs(r.b-(t+h))<=1,'tastiera h'+h+' off'+t+': chat nella parte visibile ('+JSON.stringify(r)+')');
  ok(r.dock<=t+h,'barra di scrittura sopra la tastiera (bottom '+r.dock+' <= '+(t+h)+')');
 }
 await p.screenshot({path:'/tmp/kb1.png'});

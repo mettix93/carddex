@@ -5,6 +5,9 @@
 - Chat: chiudendo una carta esibita non si vede più la pagina dei preferiti; schermo di copertura dello stesso colore della chat, e fascia in alto che segue il cambio.
 - Profilo degli altri: tolte le Carte doppie; ora Bustine aperte, Carte ottenute, Carte scoperte (x/y) e Set completati (x/y), con lo stesso stile delle statistiche personali (pubblicate insieme alla collezione; fino al loro prossimo aggiornamento mostrano un trattino).
 
+## v605
+- Chat: con la tastiera aperta l'intestazione resta ferma (prima la chat veniva spostata di 14px verso l'alto e i bottoni finivano sotto la barra di stato).
+
 ## v603
 - Chat: tolto il bordino chiaro in alto sulle bolle blu.
 - Chat: il tasto + tornava a vedersi solo uscendo dalla chat (il foglio veniva nascosto dalla regola che nasconde la pagina sotto): ora si vede subito. Voci all'imperativo: Cerca / Offri / Esibisci una carta.
