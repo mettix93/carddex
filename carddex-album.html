@@ -1570,6 +1570,10 @@ html body #frm .frft span+.frb2{flex:none}
 
 /* v589: chat della community */
 body:has(#frm:not([hidden])) #sh,body:has(#frm:not([hidden])) #sh2{z-index:95}
+/* chat aperta: la pagina sotto non deve mai intravedersi (la barra della tastiera di iOS è traslucida) */
+body:has(#frm:not([hidden]) #chin)>*:not(#frm):not(#tst):not(#sh):not(#sh2){visibility:hidden!important}
+html:has(#frm:not([hidden]) #chin){background:#f2f2f7!important}
+html:not(.gml):has(#frm:not([hidden]) #chin){background:#000!important}
 html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
 #frm .chl{display:flex;flex:none;flex-direction:column;min-height:100%;justify-content:flex-end}#frm .chl>*{flex:none}
 #frm .chdy{align-self:center;margin:14px 0 6px;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93}
@@ -1787,7 +1791,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v592";
+const APPV="v593";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();

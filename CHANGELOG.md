@@ -1,3 +1,6 @@
+## v593
+- Chat: con la tastiera aperta non si intravede più la pagina Account sotto la barra di scrittura (nascosta mentre la chat è aperta).
+
 ## v592
 - Chat: niente frase automatica con Cerco/Offro/Esibisci (solo la carta).
 - Chat: sistemato il layout dopo l'invio (la chat non resta più ristretta con la tastiera chiusa), niente più scroll forzato che faceva traballare la lista.
