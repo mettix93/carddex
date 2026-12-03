@@ -16,7 +16,7 @@ await p.screenshot({path:'/tmp/ch2.png'});
 // Cerco: apre il selettore
 ok(await p.evaluate(()=>!!document.querySelector('#frm .chp')&&!document.querySelector('#frm .chq')),'un solo pulsante + al posto di Cerco e Offro');
 await p.evaluate(()=>document.querySelector('#frm .chp').click());await p.waitForTimeout(750);
-ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(b=>b.textContent).join('|')==='Cerco una carta|Offro una carta|Esibisci una carta'),'menu del +: Cerco, Offro, Esibisci');
+ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(b=>b.textContent).join('|')==='Cerca una carta|Offri una carta|Esibisci una carta'),'menu del +: Cerco, Offro, Esibisci');
 await p.screenshot({path:'/tmp/ch7.png'});
 await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[0].click());await p.waitForTimeout(600);
 ok(await p.evaluate(()=>FR.v==='cp'&&document.querySelectorAll('#frm .cpc').length>1&&document.querySelectorAll('#frm [data-a=cpick]').length>3),'selettore Cerco: set e carte mancanti');

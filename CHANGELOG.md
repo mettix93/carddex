@@ -1,3 +1,10 @@
+## v603
+- Chat: tolto il bordino chiaro in alto sulle bolle blu.
+- Chat: il tasto + tornava a vedersi solo uscendo dalla chat (il foglio veniva nascosto dalla regola che nasconde la pagina sotto): ora si vede subito. Voci all'imperativo: Cerca / Offri / Esibisci una carta.
+- Chat: i messaggi scorrono dietro intestazione e barra di scrittura, con sfumatura prima di sparire.
+- Admin: nel profilo di un membro compare il suo codice di accesso, sopra "Rimuovi dalla community" (solo per l'admin; ogni utente salva una copia leggibile solo dall'admin, tabella `profile_secrets`, carddex-supabase-10.sql).
+- Scelta carta: in Offri contatore delle copie e simbolo holo (stessi stili dell'album); in Cerca le carte sono ingrigite come quelle mancanti, con simbolo holo.
+
 ## v602
 - Chat: reazioni raddoppiate. Due aggiornamenti della chat in contemporanea aggiungevano due volte lo stesso utente; ora la lista si costruisce a parte e i doppioni non si mostrano.
 
