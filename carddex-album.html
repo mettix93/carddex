@@ -1787,7 +1787,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v591";
+const APPV="v592";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4277,20 +4277,20 @@ async function chPoll(force){if(!FR.me)return;try{let n=0;
   if(open){if(n>0||force){await chFetch();chMark();chList()}}
   else{const was=FR.cn||0;FR.cn=n;try{frDots(FR.n||0)}catch(x){}if(n!==was&&e&&!e.hidden&&FR.v==="home"&&FR.md==="a"){try{if(!FR.ch.length||n>0)await chFetch()}catch(x){}frDraw()}}
   }catch(e){}}
-function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(m.body||"")):"Scrivi ai membri della community";
+function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(String(m.body||"").trim()||(m.card?"ha allegato una carta":""))):"Scrivi ai membri della community";
   return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
 const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
 function chCardH(m,mine){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
   const inner='<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>";
   if(k==="e")return'<button class="chc" data-a="chv" data-i="'+c.id+'" aria-label="'+esc(c.name||"")+'">'+inner+"</button>";
-  return mine?'<div class="chc">'+inner+"</div>":'<button class="chc" data-a="op" data-u="'+m.user_id+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
+  return mine?'<div class="chc" role="button" data-a="chdel" data-id="'+m.id+'">'+inner+"</div>":'<button class="chc" data-a="op" data-u="'+m.user_id+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
 function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p class="trn frem">Ancora nessun messaggio.<br>Scrivi per primo!</p>';
   let h="",pd="",pu="";L.forEach(m=>{const d=new Date(m.created_at),dk=d.toDateString(),mine=m.user_id===me,first=pu!==m.user_id||pd!==dk;
     if(pd!==dk)h+='<div class="chdy">'+chDay(m.created_at)+"</div>";pd=dk;pu=m.user_id;
     const tm=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
     h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+'">'+(!mine&&first?'<span class="chn">'+esc(m.name||"?")+"</span>":"")+
-      (mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">'+esc(m.body)+"</div>":'<div class="chb">'+esc(m.body)+"</div>")+chCardH(m,mine)+"<time>"+tm+"</time></div>"});
+      (String(m.body||"").trim()?(mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">'+esc(m.body)+"</div>":'<div class="chb">'+esc(m.body)+"</div>"):"")+chCardH(m,mine)+"<time>"+tm+"</time></div>"});
   return h}
 function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}
 function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==="o"?"o":d.k==="e"?"e":"c";
@@ -4303,18 +4303,17 @@ function chAfter(){const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scroll
 /* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
 let chKbR=0,chKbOn=0,chKbT=0;
 function chKbOff(){const e=$("#frm");if(e){e.style.height="";e.style.top="";e.style.bottom=""}}
-function chKbFix(){if(chKbR)return;chKbR=requestAnimationFrame(()=>{chKbR=0;const e=$("#frm"),vv=window.visualViewport;if(!e||!vv||FR.v!=="ch"||e.hidden)return;
-  if(!(document.activeElement&&document.activeElement.id==="chin")){chKbOff();return}
-  let H=vv.height;/* se iOS non segnala nulla ma la tastiera c'è, stimo la sua altezza (circa il 40% dello schermo) */
-  if(H>=innerHeight-20&&vv.offsetTop<2&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&Date.now()-(FR.kbT0||0)>450)H=Math.round(innerHeight*.6);
+function chKbFix(){if(chKbR)return;chKbR=requestAnimationFrame(()=>{chKbR=0;const e=$("#frm"),vv=window.visualViewport;if(!e||!vv)return;
+  if(FR.v!=="ch"||e.hidden||!(document.activeElement&&document.activeElement.id==="chin")||(vv.height>=innerHeight-90&&vv.offsetTop<2)){if(e.style.height||e.style.top)chKbOff();return}
+  const H=vv.height,k=Math.round(H)+"/"+Math.round(vv.offsetTop);
   e.style.bottom="auto";e.style.top="0px";e.style.height=H+"px";
   const r=e.getBoundingClientRect(),dy=vv.offsetTop-r.top;if(Math.abs(dy)>.5)e.style.top=dy+"px";
   const r2=e.getBoundingClientRect(),ex=(vv.offsetTop+H)-r2.bottom;if(Math.abs(ex)>.5)e.style.height=(H+ex)+"px";
-  try{window.scrollTo(0,0)}catch(x){}const bd=e.querySelector(".frch");if(bd)bd.scrollTop=bd.scrollHeight})}
+  if(FR.kbK!==k){FR.kbK=k;const bd=e.querySelector(".frch");if(bd)bd.scrollTop=bd.scrollHeight}})}
 /* la tastiera di iOS non restringe sempre la pagina: ogni volta che l'input ha il fuoco adatto la chat alla parte davvero visibile */
 function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){vv.addEventListener("resize",chKbFix);vv.addEventListener("scroll",chKbFix)}
-  document.addEventListener("focusin",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbT0=Date.now();chKbFix();clearInterval(chKbT);let n=0;chKbT=setInterval(()=>{chKbFix();if(++n>14)clearInterval(chKbT)},180)}});
-  document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin")setTimeout(chKbFix,150)})}
+  document.addEventListener("focusin",ev=>{if(ev.target&&ev.target.id==="chin"){chKbFix();clearInterval(chKbT);let n=0;chKbT=setInterval(()=>{chKbFix();if(++n>14)clearInterval(chKbT)},180)}});
+  document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
 function chMenu(){const i=document.getElementById("chin");if(i)FR.chv=i.value;
   const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};
   sheet([["Cerco una carta",pk("c")],["Offro una carta",pk("o")],["Esibisci una carta",chPickAlbum]],"Allega una carta")}
@@ -4329,12 +4328,12 @@ function chShow(id){const c=trCard(id)||CARDS[id];if(!c)return;const e=$("#frm")
 function chLeave(){if(!(PFRO&&PFRO.ch))return;try{pfOff()}catch(e){}try{tabs();render();navSync()}catch(e){}chBack(null)}
 async function chOpen(){FR.v="ch";FR.chd=null;FR.chv="";frDraw();try{await chFetch();chMark();chList();const b=document.querySelector("#frm .frch");if(b)b.scrollTop=b.scrollHeight}catch(x){toast(x.message||"Errore")}}
 async function chSend(){const i=document.getElementById("chin");if(!i||FR.chs)return;const t=(i.value||"").trim().slice(0,400),d=FR.chd;if(!t&&!d)return;
-  const row={body:t||(d.k==="o"?"Offro questa carta!":d.k==="e"?"Guardate questa carta!":"Cerco questa carta!"),card:d?d.card:null,kind:d?d.k:null};FR.chs=1;const b=document.querySelector("#frm .chs");if(b)b.disabled=true;
+  const row={body:t||" ",card:d?d.card:null,kind:d?d.k:null};FR.chs=1;const b=document.querySelector("#frm .chs");if(b)b.disabled=true;
   try{if(FRS.on){if(!FRS.chat)chSeed();FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}
     else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row});
     i.value="";FR.chv="";FR.chd=null;await chFetch();chMark();chPv();chList();const bd=document.querySelector("#frm .frch");if(bd)bd.scrollTop=bd.scrollHeight;try{hap(1)}catch(x){}}
   catch(x){toast(x.message||"Messaggio non inviato")}
-  FR.chs=0;chBtn();try{i.focus()}catch(x){}}
+  FR.chs=0;chBtn();try{if(d)i.blur();else i.focus()}catch(x){}setTimeout(chKbFix,200)}
 /* scelta della carta: Cerco = carte che non hai, Offro = le tue doppie */
 function cpGroups(){const k=FR.cpk.k,my=frColl();let ids;
   if(k==="o"){const sp=frSpareOf(my,frResv());ids=Object.keys(sp).filter(i=>trCard(i))}

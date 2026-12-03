@@ -15,8 +15,8 @@ await p.screenshot({path:'/tmp/kb1.png'});
 await p.evaluate(()=>{const vv=window.visualViewport;delete vv.height;delete vv.offsetTop;document.getElementById('chin').blur()});await p.waitForTimeout(500);
 const r2=await p.evaluate(()=>{const r=document.querySelector('#frm').getBoundingClientRect();return{t:Math.round(r.top),b:Math.round(r.bottom)}});
 ok(r2.t===base.t&&r2.b===base.b,'tastiera chiusa: layout come prima ('+JSON.stringify(r2)+')');
-// iOS che non segnala la tastiera: stima
-await p.evaluate(()=>{Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)',configurable:true});document.getElementById('chin').focus();FR.kbT0=Date.now()-1000;chKbFix()});await p.waitForTimeout(500);
-const r3=await p.evaluate(()=>{const e=document.querySelector('#frm').getBoundingClientRect(),d=document.querySelector('.chdk').getBoundingClientRect();return{t:Math.round(e.top),b:Math.round(e.bottom),dock:Math.round(d.bottom),ih:innerHeight}});
-ok(r3.t===0&&r3.b<r3.ih*.65&&r3.dock<=r3.b,'tastiera non segnalata: la chat si alza della stima ('+JSON.stringify(r3)+')');
+// tastiera chiusa ma input col fuoco: nessuno stile bloccato
+await p.evaluate(()=>{document.getElementById('chin').focus();chKbFix()});await p.waitForTimeout(400);
+const r3=await p.evaluate(()=>{const r=document.querySelector('#frm').getBoundingClientRect();return{t:Math.round(r.top),b:Math.round(r.bottom)}});
+ok(r3.t===base.t&&r3.b===base.b,'senza tastiera: chat a tutto schermo ('+JSON.stringify(r3)+')');
 await b.close();process.exit(bad)})();

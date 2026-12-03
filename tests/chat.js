@@ -41,7 +41,7 @@ await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[1].click());awa
 ok(await p.evaluate(()=>{const sp=frSpareOf(frColl(),frResv()),L=[...document.querySelectorAll('#frm [data-a=cpick]')];return L.length>0&&L.every(x=>sp[x.dataset.i])}),'Offro: solo le tue doppie');
 await p.evaluate(()=>{document.querySelector('#frm [data-a=cpick]').click()});await p.waitForTimeout(400);
 await p.evaluate(()=>document.querySelector('#frm .chs').click());await p.waitForTimeout(500);
-ok(await p.evaluate(()=>FRS.chat[4]&&FRS.chat[4].kind==='o'&&/Offro/.test(FRS.chat[4].body)),'Offro senza testo: frase automatica');
+ok(await p.evaluate(()=>FRS.chat[4]&&FRS.chat[4].kind==='o'&&!FRS.chat[4].body.trim()),'Offro senza testo: nessuna frase automatica');
 await p.screenshot({path:'/tmp/ch5.png'});
 // Esibisci: scelta dall'album come le bacheche, poi miniatura in chat che si apre aperta
 await p.evaluate(()=>{pkTestBegin();pkAdd(CARDS.B58)});
@@ -55,7 +55,7 @@ await p.evaluate(i=>bcPkTap(i),si);await p.waitForTimeout(200);
 await p.evaluate(()=>document.querySelector('#bcpb .ok').click());await p.waitForTimeout(1200);
 ok(await p.evaluate(()=>!document.querySelector('#frm').hidden&&FR.v==='ch'&&FR.chd&&FR.chd.k==='e'&&FR.chd.card==='B58'),'Esibisci: torno in chat con la carta scelta');
 await p.evaluate(()=>document.querySelector('#frm .chs').click());await p.waitForTimeout(600);
-ok(await p.evaluate(()=>{const m=FRS.chat[FRS.chat.length-1];return m.kind==='e'&&m.card==='B58'&&/Guardate/.test(m.body)}),'Esibisci: messaggio inviato');
+ok(await p.evaluate(()=>{const m=FRS.chat[FRS.chat.length-1];return m.kind==='e'&&m.card==='B58'&&!m.body.trim()}),'Esibisci: messaggio inviato');
 await p.screenshot({path:'/tmp/ch9.png'});
 await p.evaluate(()=>document.querySelector('#frm .chc[data-a=chv]').click());await p.waitForTimeout(2200);
 ok(await p.evaluate(()=>document.querySelector('#frm').hidden&&!document.querySelector('#vw').hidden),'tocco sulla miniatura: la carta si apre aperta');

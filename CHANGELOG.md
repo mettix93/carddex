@@ -1,3 +1,7 @@
+## v592
+- Chat: niente frase automatica con Cerco/Offro/Esibisci (solo la carta).
+- Chat: sistemato il layout dopo l'invio (la chat non resta più ristretta con la tastiera chiusa), niente più scroll forzato che faceva traballare la lista.
+
 ## v591
 - Chat: con la tastiera aperta la chat si adatta alla parte visibile dello schermo (focus sull'input + visualViewport, con stima se iOS non segnala la tastiera).
 
