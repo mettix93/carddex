@@ -1,3 +1,6 @@
+## v596
+- Chat: orario piccolo dentro la nuvoletta (in basso a destra, anche sulle carte) invece che sotto ogni messaggio.
+
 ## v595
 - Chat: scorrendo in alto/basso con la tastiera aperta la schermata non viene più trascinata e non traballa (bloccato il trascinamento a fine corsa, niente più inseguimento dello scorrimento).
 
