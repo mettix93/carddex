@@ -1,3 +1,6 @@
+## v594
+- Chat: toccando Invia o + con la tastiera aperta basta un tocco (prima il primo tocco chiudeva solo la tastiera).
+
 ## v593
 - Chat: con la tastiera aperta non si intravede più la pagina Account sotto la barra di scrittura (nascosta mentre la chat è aperta).
 

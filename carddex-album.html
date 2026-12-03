@@ -1791,7 +1791,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v593";
+const APPV="v594";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4253,6 +4253,9 @@ function frEl(){let e=$("#frm");
       else if(a==="acc"){const t=FR.tr.find(x=>x.id===d.t);if(t){b.disabled=true;await frAccept(t)}}
       else if(a==="dec"||a==="can"){const t=FR.tr.find(x=>x.id===d.t);if(t){b.disabled=true;try{await frAnswer(t,a==="dec"?"declined":"cancelled")}catch(x){toast(x.message||"Errore")}frDraw()}}
       }catch(x){toast(x.message||"Errore");frDraw()}}
+    /* iOS: toccare Invia o + non deve togliere il fuoco al campo (altrimenti la tastiera si chiude e serve un secondo tocco) */
+    e.addEventListener("pointerdown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin")ev.preventDefault()});
+    e.addEventListener("mousedown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin")ev.preventDefault()});
     e.oninput=ev=>{const t=ev.target;if(t.id==="cpq"){FR.cpk.q=t.value;cpGrid()}else if(t.id==="chin"){FR.chv=t.value;chBtn()}};
     e.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.id==="chin"){ev.preventDefault();chSend()}}}
   return e}
