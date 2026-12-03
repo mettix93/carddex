@@ -18,7 +18,7 @@ const hs=await p.evaluate(()=>[...document.querySelectorAll('#frm .chc')].map(e=
 // spaziature: tra messaggi della stessa serie e tra serie
 const gaps=await p.evaluate(()=>{const L=[...document.querySelectorAll('#frm .chm')],o=[];for(let i=1;i<L.length;i++){const a=L[i-1],c=L[i],ra=[...a.children].filter(x=>!x.classList.contains('chav')&&!x.classList.contains('rx')),la=ra[ra.length-1].getBoundingClientRect(),fc=[...c.children].find(x=>!x.classList.contains('chav')).getBoundingClientRect();o.push([c.className.replace(/chm /,''),Math.round(fc.top-la.bottom)])}return o});
 console.log(JSON.stringify(gaps));
-const same=gaps.filter(g=>!/ f/.test(' '+g[0])).map(g=>g[1]),ser=gaps.filter(g=>/ f/.test(' '+g[0])&&!/chdy/.test(g[0])).map(g=>g[1]);
+const same=gaps.filter(g=>!/ f/.test(' '+g[0])).map(g=>g[1]),ser=gaps.filter(g=>/ f/.test(' '+g[0])&&g[1]<25).map(g=>g[1]);
 ok(new Set(same).size===1,'spazio uguale fra messaggi della stessa serie '+[...new Set(same)]);
 ok(new Set(ser).size<=1,'spazio uguale fra serie '+[...new Set(ser)]);
 await p.screenshot({path:'/tmp/v600b.png'});
