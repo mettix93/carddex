@@ -1578,7 +1578,7 @@ html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
 html body #frm .frch{overscroll-behavior:contain}
 #frm .chl{display:flex;flex:none;flex-direction:column;min-height:100%;justify-content:flex-end}#frm .chl>*{flex:none}
 #frm .chdy{align-self:center;margin:14px 0 6px;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93}
-#frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px;padding:0;box-sizing:border-box}
+#frm .chm{display:flex;flex-direction:column;gap:0;justify-content:flex-start;max-width:84%;margin-top:3px;padding:0;box-sizing:border-box}
 #frm .chm.f{margin-top:13px}
 #frm .chm.me{align-self:flex-end;align-items:flex-end;margin-left:auto}#frm .chm.th{align-self:flex-start;align-items:flex-start;margin-right:auto}
 #frm .chm.th{position:relative;padding-left:38px}
@@ -1598,8 +1598,8 @@ html:not(.gml) #frm .rx{--rxb:#000}
 #frm .rxh svg{width:13px;height:13px;display:block}#frm .rxh svg path{fill:#ff375f;stroke:#ff375f}
 #chcv{position:fixed;inset:-2px;z-index:900;background:#05060a;pointer-events:none}
 #frm .chnc{flex:0 0 100%;margin:0 0 5px 4px}#frm .chm .chc{flex-wrap:wrap}
-#frm .chm.th.l>.chb:last-child,#frm .chm.th.l>.chc:last-child{border-bottom-left-radius:6px}
-#frm .chm.me.l>.chb:last-child,#frm .chm.me.l>.chc:last-child{border-bottom-right-radius:6px}
+#frm .chm.th.l>.chb:last-child,#frm .chm.th.l>.chc:last-child,#frm .chm.th.l.x>:nth-last-child(2){border-bottom-left-radius:6px}
+#frm .chm.me.l>.chb:last-child,#frm .chm.me.l>.chc:last-child,#frm .chm.me.l.x>:nth-last-child(2){border-bottom-right-radius:6px}
 #frm .chb{display:flow-root;padding:9px 14px;border-radius:20px;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gtx);background:var(--gbg);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:left;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 #frm .chm.me .chb{color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(52,152,255,.96),rgba(10,120,245,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(10,132,255,.28)}
 #frm .chm time{font:400 10.5px/1 -apple-system,system-ui,sans-serif;color:#8e8e93;white-space:nowrap}
@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v600";
+const APPV="v601";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();

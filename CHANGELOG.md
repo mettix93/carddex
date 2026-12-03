@@ -1,3 +1,6 @@
+## v601
+- Chat: reazioni nella stessa posizione (a cavallo del bordo inferiore) sui messaggi tuoi e degli altri; sistemato uno spazio extra di 12px tra gli elementi di un messaggio (nome, testo, carta) che falsava le spaziature; la coda dell'ultimo messaggio resta anche con la reazione.
+
 ## v600
 - Community: tolto il riquadro con i membri; il numero è accanto al titolo Membri. Accanto al nome dell'admin compare "Admin" (a te "Tu · Admin").
 - Chat: bubbles di Cerco/Offro/Esibisco tutte della stessa larghezza (orario in basso a destra senza togliere spazio al nome); spaziature uniformi (la carta non aggiunge più 4px, il separatore del giorno non raddoppia, l'orario a capo non esce più dalla nuvoletta).
