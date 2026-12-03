@@ -1,3 +1,6 @@
+## v595
+- Chat: scorrendo in alto/basso con la tastiera aperta la schermata non viene più trascinata e non traballa (bloccato il trascinamento a fine corsa, niente più inseguimento dello scorrimento).
+
 ## v594
 - Chat: toccando Invia o + con la tastiera aperta basta un tocco (prima il primo tocco chiudeva solo la tastiera).
 

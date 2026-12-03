@@ -1575,6 +1575,7 @@ body:has(#frm:not([hidden]) #chin)>*:not(#frm):not(#tst):not(#sh):not(#sh2){visi
 html:has(#frm:not([hidden]) #chin){background:#f2f2f7!important}
 html:not(.gml):has(#frm:not([hidden]) #chin){background:#000!important}
 html body #frm .frch{display:flex;flex-direction:column;padding-top:4px}
+html body #frm .frch{overscroll-behavior:contain}
 #frm .chl{display:flex;flex:none;flex-direction:column;min-height:100%;justify-content:flex-end}#frm .chl>*{flex:none}
 #frm .chdy{align-self:center;margin:14px 0 6px;font:600 11px -apple-system,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93}
 #frm .chm{display:flex;flex-direction:column;max-width:84%;margin-top:3px;box-sizing:border-box}
@@ -1791,7 +1792,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v594";
+const APPV="v595";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4318,8 +4319,12 @@ function chKbFix(){if(chKbR)return;chKbR=requestAnimationFrame(()=>{chKbR=0;cons
   const r2=e.getBoundingClientRect(),ex=(vv.offsetTop+H)-r2.bottom;if(Math.abs(ex)>.5)e.style.height=(H+ex)+"px";
   if(FR.kbK!==k){FR.kbK=k;const bd=e.querySelector(".frch");if(bd)bd.scrollTop=bd.scrollHeight}})}
 /* la tastiera di iOS non restringe sempre la pagina: ogni volta che l'input ha il fuoco adatto la chat alla parte davvero visibile */
-function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){vv.addEventListener("resize",chKbFix);vv.addEventListener("scroll",chKbFix)}
+function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){vv.addEventListener("resize",chKbFix)}
   document.addEventListener("focusin",ev=>{if(ev.target&&ev.target.id==="chin"){chKbFix();clearInterval(chKbT);let n=0;chKbT=setInterval(()=>{chKbFix();if(++n>14)clearInterval(chKbT)},180)}});
+  /* con la tastiera aperta iOS trascina tutta la pagina quando lo scorrimento arriva a fine corsa: lo blocco */
+  let ty=0;document.addEventListener("touchstart",ev=>{ty=ev.touches[0]?ev.touches[0].clientY:0},{passive:true});
+  document.addEventListener("touchmove",ev=>{if(!(document.activeElement&&document.activeElement.id==="chin"))return;const f=ev.target.closest&&ev.target.closest(".frch");if(!f){if(!(ev.target.closest&&ev.target.closest("#chin")))ev.preventDefault();return}
+    const y=ev.touches[0]?ev.touches[0].clientY:ty,d=y-ty;if((f.scrollTop<=0&&d>0)||(f.scrollTop+f.clientHeight>=f.scrollHeight-1&&d<0))ev.preventDefault()},{passive:false});
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
 function chMenu(){const i=document.getElementById("chin");if(i)FR.chv=i.value;
   const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};
