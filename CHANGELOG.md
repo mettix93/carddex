@@ -1,3 +1,6 @@
+## v598
+- Foto profilo: ritaglio preciso dell'illustrazione, tarato sul riquadro reale delle carte (serie classiche e serie EX) con cerchio inscritto nel riquadro.
+
 ## v597
 - Chat: avatar degli altri sull'ultimo messaggio di ogni serie; nuova icona della chat.
 - Foto profilo: puoi scegliere l'illustrazione di una carta dell'album (stessa selezione delle bacheche), ritagliata nel cerchio; di default resta l'iniziale. Visibile a tutti nella chat e nei Membri (nuova colonna `avatar`, carddex-supabase-8.sql).

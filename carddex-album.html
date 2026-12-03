@@ -1583,7 +1583,7 @@ html body #frm .frch{overscroll-behavior:contain}
 #frm .chm.me{align-self:flex-end;align-items:flex-end;margin-left:auto}#frm .chm.th{align-self:flex-start;align-items:flex-start;margin-right:auto}
 #frm .chm.th{position:relative;padding-left:38px}
 #frm .chav{position:absolute;left:0;bottom:0}#frm .chav .fra{width:30px;height:30px;font-size:14px}
-.fra.avc,.uav.avc{position:relative;overflow:hidden;background:#222}.avc img{position:absolute;display:block;width:175%;height:auto;left:-37.5%;top:-30.7%;max-width:none;pointer-events:none}
+.fra.avc,.uav.avc{position:relative;overflow:hidden;background:#222}.avc img{position:absolute;display:block;width:184.6%;height:auto;left:-44.5%;top:-29.2%;max-width:none;pointer-events:none}.avx img{width:193.2%;left:-46.6%;top:-27.3%}
 #frm .chn{margin:0 12px 3px;font:600 12px -apple-system,system-ui,sans-serif;color:#8e8e93}
 #frm .chb{padding:9px 14px;border-radius:20px;font:400 16px/1.32 -apple-system,"SF Pro Text",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gtx);background:var(--gbg);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:left;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 #frm .chm.me .chb{color:#fff;border-color:rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(52,152,255,.96),rgba(10,120,245,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(10,132,255,.28)}
@@ -1798,7 +1798,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v597";
+const APPV="v598";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3910,7 +3910,7 @@ function bdSave(u,bd){const t=new Date();u.bd=bd;u.bs=t.getFullYear()+"-"+String
 function bdTxt(u){return u.bd?(+u.bd.slice(3,5))+" "+BDM[+u.bd.slice(0,2)-1]:""}
 let USV="",PNS="na";
 function usrCard(){const u=usrGet(),n=(u.n||"").trim(),c=cuGet(),esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-  const aa=u.av?avArt(u.av):"",avc=/^<img/.test(aa),av=avc?aa:n?esc(n[0].toUpperCase()):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>';
+  const aa=u.av?avArt(u.av):"",avc=/^<img/.test(aa),avx=avc&&/\/en\/ex\//.test(aa),av=avc?aa:n?esc(n[0].toUpperCase()):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>';
   let sub,rows="";const R=(k,t)=>'<button class="row act" data-u="'+k+'">'+t+'</button>';
   if(c){sub=c.er?'Non salvato: '+esc(c.er)+' · riprovo da solo':!c.ack?'Salva il tuo codice di accesso, serve per ritrovare i dati':'Tutto salvato nel cloud';
     rows=R("co","Codice di accesso");{const uu=usrGet();rows+=uu.bd?'<div class="row" style="opacity:.75">Compleanno: '+bdTxt(uu)+'</div>':bdSel('ubd')+R("bd","Salva il compleanno")}
@@ -3919,7 +3919,7 @@ function usrCard(){const u=usrGet(),n=(u.n||"").trim(),c=cuGet(),esc=t=>String(t
   else{sub="Salva la tua collezione nel cloud: la ritrovi anche se cambi telefono";
     rows=(usrGet().bd?'<div class="row" style="opacity:.75">Compleanno: '+bdTxt(usrGet())+'</div>':bdSel('ubd'))+R("cr","Crea account")+R("lg","Ho già un codice");
     if(USV==="login")rows+='<div class="row ucp"><input id="ulc" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="ucl" data-u="go">Accedi</button></div>'}
-  return '<div class="ucw"><div class="ucd'+(c?" hasf":"")+'"><button class="uav'+(avc?" avc":"")+'" data-u="av" aria-label="Foto profilo">'+av+'</button><div class="uin"><input id="unm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Scegli il tuo nome" value="'+esc(n)+'"><small>'+sub+'</small></div>'+(c?'<button class="ufr" data-u="fr" aria-label="Community"><i><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 21V19C22 17.1362 20.7252 15.5701 19 15.126M15.5 3.29076C16.9659 3.88415 18 5.32131 18 7C18 8.67869 16.9659 10.1159 15.5 10.7092M17 21C17 19.1362 17 18.2044 16.6955 17.4693C16.2895 16.4892 15.5108 15.7105 14.5307 15.3045C13.7956 15 12.8638 15 11 15H8C6.13623 15 5.20435 15 4.46927 15.3045C3.48915 15.7105 2.71046 16.4892 2.30448 17.4693C2 18.2044 2 19.1362 2 21M13.5 7C13.5 9.20914 11.7091 11 9.5 11C7.29086 11 5.5 9.20914 5.5 7C5.5 4.79086 7.29086 3 9.5 3C11.7091 3 13.5 4.79086 13.5 7Z" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'+(frReq()>0?'<span class="fdt"></span>':"")+'<span>Community</span></button>':"")+'</div>'+usrStats()+'<div class="ush">Account</div><div class="sgt">Salvataggio</div><div class="sgr ucg">'+rows+'</div>'+'</div>'}
+  return '<div class="ucw"><div class="ucd'+(c?" hasf":"")+'"><button class="uav'+(avc?" avc":"")+(avx?" avx":"")+'" data-u="av" aria-label="Foto profilo">'+av+'</button><div class="uin"><input id="unm" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Scegli il tuo nome" value="'+esc(n)+'"><small>'+sub+'</small></div>'+(c?'<button class="ufr" data-u="fr" aria-label="Community"><i><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 21V19C22 17.1362 20.7252 15.5701 19 15.126M15.5 3.29076C16.9659 3.88415 18 5.32131 18 7C18 8.67869 16.9659 10.1159 15.5 10.7092M17 21C17 19.1362 17 18.2044 16.6955 17.4693C16.2895 16.4892 15.5108 15.7105 14.5307 15.3045C13.7956 15 12.8638 15 11 15H8C6.13623 15 5.20435 15 4.46927 15.3045C3.48915 15.7105 2.71046 16.4892 2.30448 17.4693C2 18.2044 2 19.1362 2 21M13.5 7C13.5 9.20914 11.7091 11 9.5 11C7.29086 11 5.5 9.20914 5.5 7C5.5 4.79086 7.29086 3 9.5 3C11.7091 3 13.5 4.79086 13.5 7Z" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'+(frReq()>0?'<span class="fdt"></span>':"")+'<span>Community</span></button>':"")+'</div>'+usrStats()+'<div class="ush">Account</div><div class="sgt">Salvataggio</div><div class="sgr ucg">'+rows+'</div>'+'</div>'}
 /* foto profilo = illustrazione di una carta scelta dall'album (stessa selezione delle bacheche) */
 function avPick(){try{bcPick({o:"g",sz:1,cards:[null],nm:"Avatar"},0);if(BCK)BCK.av=1}catch(x){toast("Album non disponibile")}}
 function avBack(){try{goTab("s")}catch(x){}setTimeout(()=>{try{cuUi()}catch(x){}},300)}
@@ -4146,7 +4146,7 @@ const frX='<button class="cvx" data-a="x" aria-label="Chiudi"><svg viewBox="0 0 
 /* avatar: iniziale oppure illustrazione di una carta ritagliata nel cerchio */
 FR.av=FR.av||{};
 function avArt(id){const c=id&&(trCard(id)||CARDS[id]);if(!c)return"";return face(c,0)}
-const frAv=(n,u)=>{const id=u&&FR.av&&FR.av[u],a=id&&avArt(id);return a&&/^<img/.test(a)?'<span class="fra avc">'+a+"</span>":'<span class="fra">'+esc((n||"?")[0].toUpperCase())+"</span>"};
+const frAv=(n,u)=>{const id=u&&FR.av&&FR.av[u],a=id&&avArt(id);return a&&/^<img/.test(a)?'<span class="fra avc'+(/\/en\/ex\//.test(a)?" avx":"")+'">'+a+"</span>":'<span class="fra">'+esc((n||"?")[0].toUpperCase())+"</span>"};
 async function avLoad(ids){if(FRS.on||!ids.length)return;const need=ids.filter(u=>u&&!(FR.avT&&FR.avT[u]&&Date.now()-FR.avT[u]<60000));if(!need.length)return;FR.avT=FR.avT||{};need.forEach(u=>FR.avT[u]=Date.now());
   try{const r=await sbReq("/rest/v1/profiles?user_id=in.("+need.join(",")+")&select=user_id,avatar");(r||[]).forEach(p=>{FR.av[p.user_id]=p.avatar||""})}catch(e){}}
 function frFaces(ids,max){ids=ids.slice(0,max||12);return'<div class="trr">'+ids.map(i=>{const c=trCard(i);return c?'<div class="trfc"><div class="cvf">'+face(c,0)+"</div></div>":""}).join("")+"</div>"}
