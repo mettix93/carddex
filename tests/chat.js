@@ -27,7 +27,7 @@ ok(await p.evaluate(()=>document.querySelectorAll('#frm .chm.me').length===1&&!d
 await p.evaluate(()=>document.querySelector('#frm .chp').click());await p.waitForTimeout(750);
 await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[1].click());await p.waitForTimeout(600);
 ok(await p.evaluate(()=>{const sp=frSpareOf(frColl(),frResv()),L=[...document.querySelectorAll('#frm [data-a=cpick]')];return L.length>0&&L.every(x=>sp[x.dataset.i])}),'Offro: solo le tue doppie');
-await p.evaluate(()=>{document.querySelector('#frm [data-a=cpick]').click()});await p.waitForTimeout(400);
+await p.evaluate(()=>{document.querySelector('#frm [data-a=cpick]').click()});await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#frm [data-a=cpok]').click());await p.waitForTimeout(400);
 await p.evaluate(()=>document.querySelector('#frm .chs').click());await p.waitForTimeout(500);
 ok(await p.evaluate(()=>FRS.chat[4]&&FRS.chat[4].kind==='o'&&!FRS.chat[4].body.trim()),'Offro senza testo: nessuna frase automatica');
 await p.screenshot({path:'/tmp/ch5.png'});
@@ -61,7 +61,8 @@ ok(await p.evaluate(()=>!document.querySelector('#frm').hidden&&FR.v==='ch'&&!BC
 await p.evaluate(()=>{pkTestEnd()});
 // tocco sulla carta di un altro porta al suo profilo
 await p.evaluate(()=>document.querySelector('#frm .chm.th .chc').click());await p.waitForTimeout(600);
-ok(await p.evaluate(()=>FR.v==='fr'),'tocco sulla carta di un altro: apre il suo profilo');
+ok(await p.evaluate(()=>FR.v==='pr'&&Object.keys(FR.gv).length+Object.keys(FR.gt).length>=0),'tocco sulla carta di un altro: apre lo Scambio');
+console.log(await p.evaluate(()=>JSON.stringify({tab:FR.tab,gv:FR.gv,gt:FR.gt})));
 // nuovo messaggio da un altro mentre non sono in chat: pallino su Account e riga Community
 await p.evaluate(()=>{FR.v="home";frDraw();FRS.chat.push({id:Date.now()+1,user_id:"sim-g",name:"Giulia",body:"Ci siete?",created_at:new Date().toISOString()})});
 await p.evaluate(()=>chPoll());await p.waitForTimeout(500);

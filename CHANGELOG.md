@@ -1,3 +1,7 @@
+## v625
+- Chat · Offro: scegli fino a 10 doppie (solo set sbloccati, quantità e segno holo) e conferma.
+- Chat: tocco su una bolla Cerco/Offro di un altro apre lo Scambio con le carte già selezionate (modificabili). Bolla chiusa quando tutte le carte sono ottenute.
+
 ## v624
 - Chat · Cerco: ora si apre il tuo album (come Esibisci): scegli fino a 10 carte che ti mancano (non quelle che hai, né ?/promo, né set bloccati). In chat compaiono miniature ingrigite.
 

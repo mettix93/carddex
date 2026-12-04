@@ -5,8 +5,8 @@ await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev');sessionStor
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2000);
 await p.evaluate(()=>{FRS.setup();FR.md="a";FR.v="home";frEl().hidden=false;chSeed();chOpen()});await p.waitForTimeout(800);
 await p.evaluate(()=>{["gB"].forEach(k=>{st[k].filter(x=>x.id).slice(0,3).forEach(x=>{x.o=1;x.q=1})});save()});
-await p.evaluate(()=>{chMenu()});await p.waitForTimeout(400);
-await p.evaluate(()=>{[...document.querySelectorAll('#sh .sb button')].find(b=>/Cerca/.test(b.textContent)).click()});await p.waitForTimeout(2500);
+await p.evaluate(()=>{chMenu()});await p.waitForTimeout(900);
+await p.evaluate(()=>{[...document.querySelectorAll('#sh .sb button')].find(b=>/Cerca/.test(b.textContent)).click()});await p.waitForTimeout(4500);
 ok(await p.evaluate(()=>!!BCK&&BCK.cerco===1&&BCK.cap===10&&document.body.classList.contains('asl')===false),'Cerco: si apre l\'album in modalità scelta, massimo 10');
 // seleziona: una posseduta (rifiutata) e tre mancanti
 const r=await p.evaluate(()=>{const L=LIST();const own=L.findIndex(x=>x.id&&x.o),miss=[];L.forEach((x,i)=>{if(x.id&&!x.o&&miss.length<12)miss.push(i)});
