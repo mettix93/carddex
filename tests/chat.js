@@ -59,9 +59,11 @@ ok(await p.evaluate(()=>{const m=FRS.chat[FRS.chat.length-1];return m.kind==='e'
 await p.screenshot({path:'/tmp/ch9.png'});
 await p.evaluate(()=>document.querySelector('#frm .chc[data-a=chv]').click());await p.waitForTimeout(2200);
 ok(await p.evaluate(()=>document.querySelector('#frm').hidden&&!document.querySelector('#vw').hidden),'tocco sulla miniatura: la carta si apre aperta');
+ok(await p.evaluate(()=>document.body.classList.contains('chcard')&&getComputedStyle(document.querySelector('#app')).visibility==='hidden'),'carta aperta: la pagina dietro è nascosta');
 await p.screenshot({path:'/tmp/ch10.png'});
 await p.evaluate(()=>{const v=document.querySelector('#vw');v.hidden=true});await p.waitForTimeout(1500);
 ok(await p.evaluate(()=>!document.querySelector('#frm').hidden&&FR.v==='ch'&&!PFRO),'chiudendo la carta si torna in chat');
+ok(await p.evaluate(()=>!document.body.classList.contains('chcard')&&!document.getElementById('chcv')),'uscita: copertura e classe rimosse');
 // annulla la scelta
 await p.evaluate(()=>document.querySelector('#frm .chp').click());await p.waitForTimeout(750);
 await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[2].click());await p.waitForTimeout(1800);

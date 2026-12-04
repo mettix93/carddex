@@ -1603,6 +1603,7 @@ html:not(.gml) #frm .rx{--rxb:#000}
 #frm .rxh{display:flex;align-items:center;justify-content:center;background:#fff;color:#ff375f}html:not(.gml) #frm .rxh{background:#2c2c2e}
 #frm .rxh svg{width:13px;height:13px;display:block}#frm .rxh svg path{fill:#ff375f;stroke:#ff375f}
 #chcv{position:fixed;inset:-2px;z-index:900;background:#05060a;pointer-events:none}
+body.chcard>*:not(#vw):not(#chcv):not(#tst):not([id^="sh"]){visibility:hidden!important}
 html body #bcpb,html.gml body #bcpb{left:16px;right:auto;transform:none!important;width:calc(100% - 32px);max-width:none;height:64px;bottom:max(6px,var(--sab,env(safe-area-inset-bottom,0px)));padding:0 10px 0 18px;box-sizing:border-box;border-radius:32px;background:var(--gbg);border:1px solid var(--gbd);color:var(--gtx);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:none}
 html body #bcpb span{flex:1}html body #bcpb button{padding:11px 18px}html body #bcpb::before{display:none}
 #frm .chnc{flex:0 0 100%;margin:0 0 5px 4px}#frm .chm .chc{flex-wrap:wrap}
@@ -1822,7 +1823,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v607";
+const APPV="v608";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4390,17 +4391,18 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
 function chMenu(){const i=document.getElementById("chin");if(i)FR.chv=i.value;
   const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};
-  sheet([["Cerca una carta",pk("c")],["Offri una carta",pk("o")],["Esibisci una carta",chPickAlbum]],"Allega una carta")}
+  const go=()=>sheet([["Cerca una carta",pk("c")],["Offri una carta",pk("o")],["Esibisci una carta",chPickAlbum]],"Allega una carta");if(i&&document.activeElement===i){i.blur();chKbOff();setTimeout(go,260)}else go()}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
 function chPickAlbum(){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
   try{bcPick({o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK)BCK.chat=1}catch(x){e.hidden=false;toast("Album non disponibile")}}
 function chBack(id){const e=frEl();FR.md="a";if(id)FR.chd={card:id,k:"e"};FR.v="ch";try{goTab("s")}catch(x){}setTimeout(()=>{e.hidden=false;frDraw();setTimeout(chUncover,90);chFetch().then(()=>{chMark();chList()}).catch(()=>{})},260)}
 /* tocco su una carta esibita: si apre aperta, come nell'album */
-function chCover(col){let o=document.getElementById("chcv");if(!o){o=document.createElement("div");o.id="chcv";document.body.appendChild(o)}o.style.background=col;clearTimeout(o._t);o._t=setTimeout(chUncover,2200);try{setTC(col)}catch(e){}document.documentElement.style.setProperty("background",col,"important")}
-function chUncover(){const o=document.getElementById("chcv");if(o)o.remove();document.documentElement.style.removeProperty("background");try{topRefresh()}catch(e){}}
+function chCover(col){let o=document.getElementById("chcv");if(!o){o=document.createElement("div");o.id="chcv";document.body.appendChild(o)}o.style.background=col;clearTimeout(o._t);o._t=setTimeout(()=>{const q=document.getElementById("chcv");if(q)q.remove()},2200);document.body.classList.add("chcard");try{setTC(col)}catch(e){}document.documentElement.style.setProperty("background",col,"important")}
+function chCvOff(){const o=document.getElementById("chcv");if(o)o.remove()}
+function chUncover(){const o=document.getElementById("chcv");if(o)o.remove();document.body.classList.remove("chcard");document.documentElement.style.removeProperty("background");try{topRefresh()}catch(e){}}
 function chShow(id){const c=trCard(id)||CARDS[id];if(!c)return;const e=$("#frm");e.hidden=true;chKbOff();
   PFRO={u:null,n:"",l:[id],ch:1};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);
-  chCover("#05060a");setTimeout(()=>{if(!PFRO)return;if(!PFM)try{pfOn()}catch(x){}try{openCard(0)}catch(x){}setTimeout(chUncover,140);const vw=$("#vw");if(vw){const mo=new MutationObserver(()=>{if(vw.hidden){mo.disconnect();chCover(document.documentElement.classList.contains("gml")?"#f2f2f7":"#000");setTimeout(chLeave,140)}});mo.observe(vw,{attributes:true,attributeFilter:["hidden"]})}},300)}
+  chCover("#05060a");setTimeout(()=>{if(!PFRO)return;if(!PFM)try{pfOn()}catch(x){}try{openCard(0)}catch(x){}setTimeout(chCvOff,140);setTimeout(()=>{const v=$("#vw");if(PFRO&&PFRO.ch&&v&&v.hidden)chLeave()},900);const vw=$("#vw");if(vw){const mo=new MutationObserver(()=>{if(vw.hidden){mo.disconnect();chCover(document.documentElement.classList.contains("gml")?"#f2f2f7":"#000");setTimeout(chLeave,140)}});mo.observe(vw,{attributes:true,attributeFilter:["hidden"]})}},300)}
 function chLeave(){if(!(PFRO&&PFRO.ch)){chUncover();return}try{pfOff()}catch(e){}try{tabs();render();navSync()}catch(e){}chBack(null)}
 async function chOpen(){FR.v="ch";FR.chd=null;FR.chv="";frDraw();try{await chFetch();chMark();chList();const b=document.querySelector("#frm .frch");if(b)b.scrollTop=b.scrollHeight}catch(x){toast(x.message||"Errore")}}
 async function chSend(){const i=document.getElementById("chin");if(!i||FR.chs)return;const t=(i.value||"").trim().slice(0,400),d=FR.chd;if(!t&&!d)return;
