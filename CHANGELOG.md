@@ -1,3 +1,8 @@
+## v630
+- Bustine: "Prossime bustine tra…"; nel pop-up "Fino a un massimo di 6".
+- Offri: barra Scegli le carte alla stessa posizione/larghezza delle altre barre in basso.
+- Chat · Cerco: miniature (anteprima e messaggio) a colori; ingrigite solo quelle già ottenute.
+
 ## v629
 - Scambio Offri/Chiedi: pillole allineate al margine sinistro come le carte.
 - Testo sotto PokéBank e Scambi (con la (i)) allineato a sinistra.

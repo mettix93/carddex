@@ -18,6 +18,6 @@ const q=await p.evaluate(()=>({card:FR.chd&&FR.chd.card,k:FR.chd&&FR.chd.k,pv:do
 console.log(JSON.stringify(q));
 ok(q.k==='c'&&q.card.split(',').length===3&&q.pv===3&&!q.hid,'tornati in chat con 3 carte pronte (anteprima grigia)');
 await p.evaluate(()=>{chSend()});await p.waitForTimeout(800);
-const m=await p.evaluate(()=>({n:document.querySelectorAll('#chl .chmu').length,g:document.querySelectorAll('#chl .chmu .chg').length}));
-ok(m.n>=1&&m.g===3,'messaggio con 3 miniature ingrigite '+JSON.stringify(m));
+const m=await p.evaluate(()=>{const ids=FRS.chat[FRS.chat.length-1].card.split(','),mc=frColl();return{n:document.querySelectorAll('#chl .chmu').length,g:document.querySelectorAll('#chl .chmu .chg').length,own:ids.filter(i=>mc[i]>0).length}});
+ok(m.n>=1&&m.g===m.own,'miniature a colori, grigie solo quelle già ottenute '+JSON.stringify(m));
 ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad)})();

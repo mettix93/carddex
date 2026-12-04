@@ -1831,7 +1831,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v629";
+const APPV="v630";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3369,7 +3369,7 @@ let PKG=0;function pkAlign(){try{if(document.querySelector("#frm:not([hidden]) #
   const e=$("#pk");if(e&&!e.hidden){const b=e.getBoundingClientRect();if(b.height){const w=Math.max(0,b.bottom-(innerHeight-v));if(Math.abs(w-v)>1)e.style.setProperty("--pkb",w+"px");else e.style.removeProperty("--pkb")}}}catch(x){}}
 addEventListener("resize",pkAlign);addEventListener("orientationchange",()=>setTimeout(pkAlign,300));addEventListener("pageshow",pkAlign);try{visualViewport.addEventListener("resize",pkAlign)}catch(e){}
 function pkBarUpd(){pkAlign();const a=$("#pkbpn"),b=$("#pkbkn");if(a){const v=pkSt().pts||0;a.innerHTML=COINL;const bp=$("#pkbp");if(bp){let d=bp.querySelector(":scope>.fdt");if(v>=PKCOST||(pkSt().pp||0)>0){if(!d){d=document.createElement("span");d.className="fdt";bp.appendChild(d)}}else if(d)d.remove()}}if(b)b.textContent=PKTEST?"∞":pkAvail();{const pn=$("#ppn"),pc=$("#ppc"),o=pkSt();if(pn)pn.textContent=o.pp||"";if(pc){let d=pc.querySelector(":scope>.fdt");if((o.pts||0)>=PKCOST){if(!d){d=document.createElement("span");d.className="fdt";pc.appendChild(d)}}else if(d)d.remove()}const h=$("#pkbar .pbt");if(h)h.textContent=PKPOP?"Pop Pack":"Bustine"}if(MODE==="g")try{tabs()}catch(e){}pkNone();requestAnimationFrame(pkTtl)}
-function pkNone(){const p=$("#pkp");if(!p)return;const z=!PKTEST&&pkAvail()<1,t=p.querySelector(".pkpt");p.classList.toggle("none",z);if(t){if(z)t.textContent=PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossima bustina tra "+pkLeft();else pkSetTtl()}}
+function pkNone(){const p=$("#pkp");if(!p)return;const z=!PKTEST&&pkAvail()<1,t=p.querySelector(".pkpt");p.classList.toggle("none",z);if(t){if(z)t.textContent=PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossime bustine tra "+pkLeft();else pkSetTtl()}}
 
 /* ===== scambio doppie con codici (solo carte delle bustine) ===== */
 let TRM="c",TR={reply:null};
@@ -3453,7 +3453,7 @@ function cvOpen(){pkAlign();const e=cvBuild();cvSel={};CVC=null;TR.reply=null;tr
 
 let bkT=0;
 function bkBuild(){let e=$("#bks");if(e)return e;e=document.createElement("div");e.id="bks";e.className="ptsw";e.hidden=true;
-  e.innerHTML='<div class="ptc"><button class="cvx" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6L18 18"/></svg></button><small>'+PKDAILY+' nuove bustine ogni giorno</small><b id="bkn">0</b><div class="bk6" id="bk6"><i id="bkf"></i></div><p id="bkt"></p><div id="bkc"></div><p style="margin:10px 0 0;font-size:13px;opacity:.65">Se non le apri si accumulano, fino a un massimo di '+PKCAP+'.</p></div>';
+  e.innerHTML='<div class="ptc"><button class="cvx" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6L18 18"/></svg></button><small>'+PKDAILY+' nuove bustine ogni giorno</small><b id="bkn">0</b><div class="bk6" id="bk6"><i id="bkf"></i></div><p id="bkt"></p><div id="bkc"></div><p style="margin:10px 0 0;font-size:13px;opacity:.65">Fino a un massimo di '+PKCAP+'</p></div>';
   document.body.appendChild(e);const cl=()=>{e.hidden=true;clearInterval(bkT)};e.querySelector(".cvx").onclick=cl;e.onclick=ev=>{if(ev.target===e)cl()};return e}
 function bkDraw(){const n=PKTEST?"∞":pkAvail(),d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),ms=m-d;$("#bkn").innerHTML=PKTEST?n:n+'<span class="sl"></span>'+PKCAP;$("#bkf").style.width=(PKTEST?100:Math.min(100,n/PKCAP*100))+"%";
   $("#bkt").textContent=PKTEST?"Puoi aprire bustine illimitate (prova)":n===1?"Puoi aprire 1 bustina":"Puoi aprire "+n+" bustine";
@@ -3507,7 +3507,7 @@ function pkStage(i,from){if(PKPOP)setTimeout(ppFit,0);const e=pkBuild(),S=PKSET[
   $("#pkn").textContent=S.n;$("#pkcnt").textContent=PKTEST?"Bustine illimitate (prova)":n>0?PKU(n):(PKPOP?"Nessun Pop Pack disponibile":"Nessuna bustina disponibile");
   const pk0=$("#pk");pk0.classList.remove("holo");pk0.classList.remove("god","lucky","sm","gband");pkForce="";pkDvHide();pk0.style.setProperty("--cc",pkP()[i].c);try{$("#pkw").getAnimations({subtree:true}).forEach(a=>a.cancel())}catch(e){}$("#pks").hidden=false;$("#pkd").hidden=true;$("#pkd").innerHTML="";$("#pksum").hidden=true;$("#pksum").innerHTML="";$("#pkg").classList.remove("on");$("#pkc2").textContent="";
   const w=$("#pkw");w.style.display="";w.style.opacity=n>0?1:.45;w.style.transition="none";w.querySelectorAll(".pkcap,.pkbody,.pkct,.pkcl").forEach(f=>{f.style.opacity="";f.style.display=""});pkApply();w.style.setProperty("--cut",0);w.classList.remove("rl","cutting");
-  $("#pkm").textContent=n>0?"":(PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossima bustina tra "+pkLeft()+" (a mezzanotte)");pk0.classList.remove("chain");pkQ(n);
+  $("#pkm").textContent=n>0?"":(PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossime bustine tra "+pkLeft()+" (a mezzanotte)");pk0.classList.remove("chain");pkQ(n);
   void w.offsetWidth;w.style.transition="";pkPh="show";pk0.classList.remove("close");pk0.classList.add("studio");pkTheme(STC());
   if(from){const t=$("#pkw").getBoundingClientRect(),k=from.width/t.width,dx=from.left+from.width/2-(t.left+t.width/2),dy=from.top+from.height/2-(t.top+t.height/2);try{$("#pkwr").animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:"none"}],{duration:980,easing:"cubic-bezier(.3,.7,.25,1)"})}catch(e){}return}
   try{$("#pkwr").animate([{transform:"translateY(-110vh) rotate(18deg)",easing:"cubic-bezier(.45,0,.9,.6)"},{transform:"translateY(16px) rotate(-3deg)",offset:.6,easing:"ease-out"},{transform:"translateY(-6px) rotate(1deg)",offset:.8},{transform:"none"}],{duration:1100})}catch(e){}}
@@ -4376,9 +4376,9 @@ const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=
 const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
 const chIds=x=>String(x||"").split(",").filter(Boolean);
 function chCardH(m,mine,tm,nn){const ids=chIds(m.card).filter(i=>trCard(i)),c=ids.length&&trCard(ids[0]);if(!c)return"";const mc=frColl(),oc=FR.co[m.user_id]||null,dne=i=>m.kind==="e"?0:mine?(m.kind==="c"&&mc[i]>0):(m.kind==="o"?mc[i]>0:!!(oc&&oc[i]>0)),dn=!mine&&m.kind!=="e"&&ids.every(dne)?" chdn":"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
-  if(ids.length>1){const th=ids.map(i=>'<span class="chcf'+((k==="c"||dne(i))?" chg":"")+'"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join(""),inn=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+" carte</b></span><span class=\"chtl\">"+th+"</span>"+(tm?"<time>"+tm+"</time>":"");
+  if(ids.length>1){const th=ids.map(i=>'<span class="chcf'+(dne(i)?" chg":"")+'"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join(""),inn=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+" carte</b></span><span class=\"chtl\">"+th+"</span>"+(tm?"<time>"+tm+"</time>":"");
     return mine?'<div class="chc chmu" role="button" data-a="chdel" data-id="'+m.id+'">'+inn+"</div>":'<button class="chc chmu'+dn+'" data-a="chtr" data-u="'+m.user_id+'" data-k="'+k+'" data-ids="'+ids.join(",")+'">'+inn+"</button>"}
-  const inner=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chcf'+((k==="c"||dne(c.id))?" chg":"")+'"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>"+(tm?"<time>"+tm+"</time>":"");
+  const inner=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chcf'+(dne(c.id)?" chg":"")+'"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>"+(tm?"<time>"+tm+"</time>":"");
   if(k==="e")return'<button class="chc" data-a="chv" data-i="'+c.id+'" aria-label="'+esc(c.name||"")+'">'+inner+"</button>";
   return mine?'<div class="chc" role="button" data-a="chdel" data-id="'+m.id+'">'+inner+"</div>":'<button class="chc'+dn+'" data-a="chtr" data-u="'+m.user_id+'" data-k="'+k+'" data-ids="'+ids.join(",")+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
 function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p class="trn frem">Ancora nessun messaggio.<br>Scrivi per primo!</p>';
@@ -4392,7 +4392,7 @@ function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p 
 function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}
 function chPvH(){const d=FR.chd,ids=d?chIds(d.card).filter(i=>trCard(i)):[],c=ids.length&&trCard(ids[0]);if(!c)return"";const k=d.k==="o"?"o":d.k==="e"?"e":"c";
   if(ids.length>1)return'<div class="chpv"><span class="chtl chpt">'+ids.slice(0,10).map(i=>'<span class="chcf"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join("")+'</span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+' carte</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>";
-  return'<div class="chpv"><span class="chcf'+(k==="c"?" chg":"")+'"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
+  return'<div class="chpv"><span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
 function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();chBtn();chLay()}
 function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
 function chView(HD,IC){const v=esc(FR.chv||"");
@@ -4459,7 +4459,7 @@ function cpView(HD,IC){const G=cpGroups();if(FR.cpk.ci==null&&G[0])FR.cpk.ci=G[0
 function cpBarSync(){let o=$("#bcpb");const e=$("#frm"),on=FR.v==="cp"&&e&&!e.hidden;if(!on){if(o&&!BCK)o.remove();return}
   if(BCK)return;if(!o){o=document.createElement("div");o.id="bcpb";document.body.appendChild(o)}
   const n=(FR.cpk.sel||[]).length;o.innerHTML="<span>"+(n?"Scegli le carte "+n+"/10":"Scegli le carte")+'</span><button class="no">Annulla</button><button class="ok"'+(n?"":" disabled")+">Conferma</button>";
-  o.style.bottom="calc(env(safe-area-inset-bottom,0px) + 20px)";
+  o.style.cssText="bottom:var(--fbb,20px);left:16px;right:16px;width:auto;max-width:none;transform:none;justify-content:flex-end;height:64px;padding:0 7px 0 22px";
   o.querySelector(".no").onclick=()=>{FR.cpk.sel=[];FR.v="ch";frDraw()};o.querySelector(".ok").onclick=()=>{const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}}
 function cpKb(){const v=window.visualViewport;if(!v||FR.v!=="cp")return;FR.cpkb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));const e=$("#frm");if(e)e.style.setProperty("--cpkb",FR.cpkb+"px");cpBarSync()}
 if(window.visualViewport){visualViewport.addEventListener("resize",cpKb);visualViewport.addEventListener("scroll",cpKb)}
