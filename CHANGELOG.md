@@ -5,6 +5,10 @@
 - Chat: chiudendo una carta esibita non si vede più la pagina dei preferiti; schermo di copertura dello stesso colore della chat, e fascia in alto che segue il cambio.
 - Profilo degli altri: tolte le Carte doppie; ora Bustine aperte, Carte ottenute, Carte scoperte (x/y) e Set completati (x/y), con lo stesso stile delle statistiche personali (pubblicate insieme alla collezione; fino al loro prossimo aggiornamento mostrano un trattino).
 
+## v610
+- Ripristinato il campo di testo normale della chat (la versione modificabile non toglieva la barra ^ v ✓, che è di iOS e non si può nascondere dal web).
+- Numero di versione piccolo accanto a "Chat della community", per capire quale versione è caricata.
+
 ## v609
 - Carta esibita dalla chat: nascondo anche le pagine dell'album interne (#pg restava visibile e si vedeva volare la carta verso la pagina preferiti in apertura e chiusura).
 

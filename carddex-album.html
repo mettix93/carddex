@@ -1634,7 +1634,8 @@ html:not(.gml) #frm .chk.o{color:#5ee08a}html:not(.gml) #frm .chk.e{color:#d99bf
 #frm .chbar{display:flex;align-items:center;gap:6px;height:58px;padding:0 7px 0 8px;border-radius:29px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx);box-sizing:border-box}
 #frm .chq{flex:none;height:36px;padding:0 13px;border:0;border-radius:18px;background:rgba(120,120,128,.18);color:inherit;font:600 14px -apple-system,system-ui,sans-serif}
 #frm .chp{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(120,120,128,.2);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}#frm .chp svg{width:22px;height:22px}
-#frm #chin{flex:1;min-width:0;height:44px;padding:0 6px;border:0;outline:0;background:transparent;color:inherit;font:400 16px -apple-system,"SF Pro Text",system-ui,sans-serif;line-height:44px;white-space:pre;overflow:hidden;-webkit-user-select:text;user-select:text;-webkit-user-modify:read-write-plaintext-only;caret-color:#0a84ff}#frm #chin:empty::before{content:attr(data-ph);color:#8e8e93;pointer-events:none}
+#frm #chin{flex:1;min-width:0;height:44px;padding:0 6px;border:0;outline:0;background:transparent;color:inherit;font:400 16px -apple-system,"SF Pro Text",system-ui,sans-serif}
+#frm #chin::placeholder{color:#8e8e93}
 
 #frm .chs{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#0a84ff;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .15s,transform .15s}
 #frm .chs svg{width:22px;height:22px}#frm .chs:disabled{opacity:.35}
@@ -1824,7 +1825,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v609";
+const APPV="v610";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4308,7 +4309,7 @@ function frEl(){let e=$("#frm");
     /* iOS: toccare Invia o + non deve togliere il fuoco al campo (altrimenti la tastiera si chiude e serve un secondo tocco) */
     e.addEventListener("pointerdown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin")ev.preventDefault()});
     e.addEventListener("mousedown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin")ev.preventDefault()});
-    e.oninput=ev=>{const t=ev.target;if(t.id==="cpq"){FR.cpk.q=t.value;cpGrid()}else if(t.id==="chin"){if(t.textContent.length>400){t.textContent=t.textContent.slice(0,400)}FR.chv=t.value;chBtn()}};
+    e.oninput=ev=>{const t=ev.target;if(t.id==="cpq"){FR.cpk.q=t.value;cpGrid()}else if(t.id==="chin"){FR.chv=t.value;chBtn()}};
     e.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.id==="chin"){ev.preventDefault();chSend()}}}
   return e}
 async function frOpen(md){const e=frEl();FR.md=md||"t";
@@ -4347,7 +4348,7 @@ async function chPoll(force){if(!FR.me)return;try{let n=0;
   else{const was=FR.cn||0;FR.cn=n;try{frDots(FR.n||0)}catch(x){}if(n!==was&&e&&!e.hidden&&FR.v==="home"&&FR.md==="a"){try{if(!FR.ch.length||n>0)await chFetch()}catch(x){}frDraw()}}
   }catch(e){}}
 function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(String(m.body||"").trim()||(m.card?"ha allegato una carta":""))):"Scrivi ai membri della community";
-  return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
+  return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<span style="font:500 10px -apple-system,system-ui;opacity:.4;margin-left:7px">'+APPV+'</span><small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
 const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
 function chCardH(m,mine,tm,nn){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
@@ -4367,9 +4368,8 @@ function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==
   return'<div class="chpv"><span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
 function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();chBtn();chLay()}
 function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
-try{Object.defineProperty(HTMLDivElement.prototype,"value",{configurable:true,get(){return this.id==="chin"?(this.textContent||"").replace(/\n/g," "):undefined},set(v){if(this.id==="chin")this.textContent=v}})}catch(x){}
 function chView(HD,IC){const v=esc(FR.chv||"");
-  return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><div id="chin" contenteditable="plaintext-only" role="textbox" autocapitalize="sentences" enterkeyhint="send" spellcheck="true" data-ph="Scrivi un messaggio">'+v+'</div><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
+  return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
 function chLay(){const e=$("#frm");if(e&&!e.classList.contains("chkb")&&!e.style.top&&!e.hidden)FR.kbBase=e.getBoundingClientRect().top;const b=e&&e.querySelector(".frch"),h=e&&e.querySelector(".cvhd"),d=e&&e.querySelector(".chdk");if(!b||!h||!d)return;const er=e.getBoundingClientRect(),hh=Math.round(h.getBoundingClientRect().bottom-er.top),dd=Math.round(er.bottom-d.getBoundingClientRect().top);e.style.setProperty("--chh",hh+"px");e.style.setProperty("--chd",dd+"px");if(!d._ro&&window.ResizeObserver){d._ro=new ResizeObserver(()=>{const x=$("#frm");if(x&&x.querySelector(".chdk")===d)chLay()});d._ro.observe(d)}}
 function chAfter(){chTapInit();chLay();const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scrollTop=b.scrollHeight;chBtn();chKb()}
 /* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
