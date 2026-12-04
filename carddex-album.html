@@ -51,6 +51,7 @@ footer button{background:none;border:0;color:var(--mut);font:inherit;text-decora
 #aqh b{display:block;white-space:nowrap;font:600 15px -apple-system,system-ui,sans-serif}#aqh small{display:block;white-space:nowrap;font:500 12px -apple-system,system-ui,sans-serif;opacity:.75;margin-top:2px}
 @keyframes aqhd{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
 @keyframes aqnd{0%,62%,100%{transform:translateY(0)}74%{transform:translateY(12px)}86%{transform:translateY(-3px)}93%{transform:translateY(2px)}}
+#aqp .aqc:not(:first-of-type)::after{content:"";position:absolute;inset:0;border-radius:6px;background:rgba(255,255,255,.5);pointer-events:none;z-index:5}
 #aqp.hint .aqc:first-child{animation:aqnd 2.4s ease-in-out infinite}
 #aqp .aqpa{position:sticky;right:12px;flex:none;z-index:3;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:inherit;font:inherit}
 #aqp.auto .aqpa{display:none}
@@ -1825,7 +1826,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v610";
+const APPV="v611";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2895,7 +2896,7 @@ function aqpStart(k){if(aqpOn)return;if(FLT!=="a"){FLT="a";tabs();render()}
   el.querySelector(".aqpl").addEventListener("click",ev=>{if(!ev.target.closest(".aqpa"))return;if(aqpBusy||aqpT)return;aqpAuto()});
   el.querySelector(".aqpl").addEventListener("pointerdown",aqpDown);el.querySelector(".aqpl").addEventListener("scroll",aqpEdge,{passive:true});
   try{el.animate([{opacity:0,transform:"translateY(-10px)"},{opacity:1,transform:"none"}],{duration:300,easing:"ease-out"})}catch(x){}
-  aqpLay();aqpDraw();aqpHint(1);[250,600,1200].forEach(t=>setTimeout(()=>{if(aqpOn){aqpLay()}},t));clearInterval(aqpW);aqpW=setInterval(()=>{if(!aqpOn){clearInterval(aqpW);return}if(!aqpAlive()||!PKAQ.some(e=>e.k===aqpK))aqpOff()},400)}
+  aqpLay();aqpDraw();aqpHint(1);setTimeout(()=>{try{aqpPulse()}catch(x){}},60);[250,600,1200].forEach(t=>setTimeout(()=>{if(aqpOn){aqpLay()}},t));clearInterval(aqpW);aqpW=setInterval(()=>{if(!aqpOn){clearInterval(aqpW);return}if(!aqpAlive()||!PKAQ.some(e=>e.k===aqpK)){aqpOff();return}if(!aqpT||!aqpT.drag)try{aqpPulse()}catch(x){}},400)}
 let AQHX=0;
 document.addEventListener("pointerdown",()=>{if(!aqpOn)return;AQHX=1;if($("#aqh"))aqpHint(0)},true);
 function aqpHint(on){
@@ -2934,6 +2935,7 @@ function aqpMove(e){const T=aqpT;if(!T||e.pointerId!==T.pid)return;
   aqpHit()}
 function aqpHit(){const T=aqpT;if(!T||!T.gh)return null;const el=aqpSlot(T.i);document.querySelectorAll(".slot.aqt").forEach(x=>{if(x!==el)x.classList.remove("aqt")});if(!el)return null;aqpRing(el,0);
   const a=T.gh.getBoundingClientRect(),b=el.getBoundingClientRect(),iw=Math.min(a.right,b.right)-Math.max(a.left,b.left),ih=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top),hit=iw>8&&ih>8;el.classList.toggle("aqt",hit);aqpRing(el,hit);return hit?el:null}
+function aqpPulse(){if(!aqpOn)return;const T=aqpT;let i;if(T&&T.drag)i=T.i;else{const Q=aqpList(aqpK);if(!Q.length)return;i=Q[0].i}const el=aqpSlot(i);document.querySelectorAll(".aqring").forEach(x=>{if(!el||x.parentNode!==el)x.remove()});if(el&&!(T&&T.drag))aqpRing(el,0)}
 function aqpRing(el,hit){document.querySelectorAll(".aqring").forEach(x=>{if(x.parentNode!==el)x.remove()});let r=el.querySelector(":scope>.aqring");if(!r){r=document.createElement("i");r.className="aqring";el.appendChild(r)}r.classList.toggle("hit",!!hit)}
 function aqpUp(e,cancel){const T=aqpT;if(!T||(e&&e.pointerId!==T.pid))return;clearTimeout(T.t);clearTimeout(aqpFt);aqpZ=0;
   if(!T.drag){aqpT=null;if(!cancel&&!T.mv&&e&&Math.hypot(e.clientX-T.x,e.clientY-T.y)<8)aqpTap(T);return}

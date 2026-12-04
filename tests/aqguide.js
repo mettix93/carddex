@@ -12,5 +12,6 @@ ok(Math.abs(o.gx-200)<2&&Math.abs(o.gb-500)<2,'dito al centro del bordo inferior
 ok(o.hl.join()==='1','tasca di destinazione pulsa');
 await p.screenshot({path:'/tmp/p3.png'});
 await p.mouse.up();await p.waitForTimeout(900);
-ok(await p.evaluate(()=>!document.querySelector('.aqring')),'pulsazione tolta a fine trascinamento');
+ok(await p.evaluate(()=>[...document.querySelectorAll('.aqring')].map(e=>e.parentNode.dataset.i).join()==='1'),'a fine trascinamento pulsa la tasca della prima carta');
+ok(await p.evaluate(()=>getComputedStyle(document.querySelectorAll('#aqp .aqc')[1],'::after').content!=='none'),'carte successive sbiadite');
 ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad?1:0)})();
