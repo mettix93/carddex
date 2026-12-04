@@ -1,3 +1,9 @@
+## v622
+- Chat: il foglio del + con la tastiera aperta arriva fino alla tastiera, con «Annulla» sopra la barra di scrittura che resta nascosta.
+
+## v621
+- Diagnostica: il riquadro dei 5 tocchi in alto a sinistra ora elenca anche gli ultimi cambi di pagina (tocco o codice) per capire il ritorno casuale su Account.
+
 ## v620
 - Chat: il + con la tastiera aperta mostra lo stesso foglio «Allega una carta» di quando la tastiera è chiusa, ma sopra la barra di scrittura (la tastiera resta aperta). Tolto il menu alternativo.
 - Pop Pack: (<) al posto della (x), a sinistra prima del titolo; la pastiglia resta a destra.
