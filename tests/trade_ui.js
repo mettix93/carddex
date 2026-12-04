@@ -59,7 +59,7 @@ ok(pk0&&await p.evaluate(()=>document.querySelector('#pk').hidden&&!document.bod
 ok(await p.evaluate(()=>cur===__ks[1]),'"Vai all\'album" apre il primo set con carte da aggiungere ('+await p.evaluate(()=>cur+' invece di '+__ks[3])+')');
 // pagina amico: tasti fissi + scambi sotto l'amico
 await p.evaluate(()=>{frOpen("t")});await p.waitForTimeout(300);await p.evaluate(()=>{FRS.on||FRS.setup();FR.u="sim-g";FR.v="fr";frDraw()});
-ok(await p.evaluate(()=>!document.querySelector('#frm .cvbk')&&document.querySelector('#frm .cvx').dataset.a==='bk'&&!!document.querySelector('#frm .frft.frpk [data-a=prop]')&&!!document.querySelector('#frm .frft.frpk [data-a=coll]')&&document.querySelectorAll('#frm .frxw,#frm [data-a=vt]').length>0),'pagina amico: scambi sotto, tasti fissi in fondo');
+ok(await p.evaluate(()=>document.querySelectorAll('#frm .cvx').length===1&&document.querySelector('#frm .cvbk').dataset.a==='bk'&&!!document.querySelector('#frm .frft.frpk [data-a=prop]')&&!!document.querySelector('#frm .frft.frpk [data-a=coll]')&&document.querySelectorAll('#frm .frxw,#frm [data-a=vt]').length>0),'pagina amico: scambi sotto, tasti fissi in fondo');
 ok(await p.evaluate(()=>{FR.v="home";frDraw();return !document.querySelector('#frm [data-a=mail]')&&!!document.querySelector('#frm .frb')}),'elenco amici: niente Posta, numerino sull\'amico');
 ok(errs.length===0,'nessun errore JS '+errs.join('|'));
 await b.close();console.log(bad?'FALLITO':'TUTTO OK');process.exit(bad?1:0)})();

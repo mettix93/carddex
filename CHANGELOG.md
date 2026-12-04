@@ -1,3 +1,8 @@
+## v618
+- Frecce (<) a sinistra al posto della (x): Community, Missioni, PokéBank, bustina selezionata e Pop Pack, pagina Scambi e profilo amico. Chat, Posta e Simulatore hanno solo la (<).
+- Restano (x): carta aperta, Bacheche, Album, Preferiti, popup informativi, «Scambio concluso».
+- PokéBank: la pastiglia (Pokédollari e Pop Pack) va al margine destro.
+
 ## v617
 - Sblocco set: servono l'85% del blocco precedente (prima 80%) e la data 15 gennaio 2027. Toccando un set bloccato si apre un foglio con due spunte (percentuale e «Disponibile dal 15 gennaio»).
 - Pop Pack: costo 50 Pokédollari; nei Pop Pack la rara è holo 1 volta su 2 (moltiplicatore POPHM = 1,5; le bustine normali restano 1/3).
