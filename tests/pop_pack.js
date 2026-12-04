@@ -3,11 +3,11 @@ const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c
 (async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'}),p=await c.newPage();
 p.on('pageerror',e=>{console.log('ERR',e.message);bad=1});await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('carddex_env','app'));
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1800);
-await p.evaluate(()=>{const o=pkSt();o.pts=95;o.pp=0;o.start=pkDay();o.lim3=0;pkSv(o);goTab("b")});await p.waitForTimeout(900);
+await p.evaluate(()=>{const o=pkSt();o.pts=115;o.pp=0;o.start=pkDay();o.lim3=0;pkSv(o);goTab("b")});await p.waitForTimeout(900);
 const dl0=await p.evaluate(()=>pkSt().dl);
 await p.click('#pkbp');await p.waitForTimeout(600);
 let s=await p.evaluate(()=>({pp:pkSt().pp,pts:pkSt().pts,t:document.querySelector('#cvs .cvhd b').textContent,btn:!!document.querySelector('#cvcv')&&!!document.querySelector('#cvpp')}));
-ok(s.t==='PokéBank'&&s.btn,'PokéBank con convertitore e contatore in alto');ok(s.pp===2&&s.pts===15,'95 Pokédollari -> 2 Pop Pack, avanzo 15 ('+s.pp+','+s.pts+')');
+ok(s.t==='PokéBank'&&s.btn,'PokéBank con convertitore e contatore in alto');ok(s.pp===2&&s.pts===15,'115 Pokédollari -> 2 Pop Pack, avanzo 15 ('+s.pp+','+s.pts+')');
 await p.click('#ptx');await p.waitForTimeout(1500);
 s=await p.evaluate(()=>({pop:PKPOP,cls:document.querySelector('#pk').className,pp:pkSt().pp}));ok(s.pop===1&&/pop/.test(s.cls),'Apri ora porta ai Pop Pack');
 await p.evaluate(()=>pkStage(pkSel||0));await p.waitForTimeout(1500);await p.evaluate(()=>pkOpen());await p.waitForTimeout(5500);
@@ -49,7 +49,7 @@ await p.evaluate(()=>pkSelect(Math.round(pkCPos||0)));await p.waitForTimeout(180
 ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.pkci.sel .pkpopb')||document.body).visibility==='hidden'||!document.querySelector('.pkci.sel')),'nessuna fascetta ferma nel carosello dopo la selezione');
 await p.evaluate(()=>pkOpen());await p.waitForTimeout(6000);await p.evaluate(()=>pkSummary());await p.waitForTimeout(1000);await p.evaluate(()=>pkX());await p.waitForTimeout(2500);
 ok(await p.evaluate(()=>PKPOP===0&&!document.querySelector('#cvs').hidden),'finiti i Pop Pack, chiudendo il riepilogo si torna a PokéBank');
-await p.evaluate(()=>{const o=pkSt();o.pts=95;o.pp=0;pkSv(o);PKPOP=0;document.querySelector('#cvs').hidden=true;document.querySelector('#pk').hidden=true;goTab("b")});await p.waitForTimeout(900);
+await p.evaluate(()=>{const o=pkSt();o.pts=115;o.pp=0;pkSv(o);PKPOP=0;document.querySelector('#cvs').hidden=true;document.querySelector('#pk').hidden=true;goTab("b")});await p.waitForTimeout(900);
 await p.click('#pkbp');await p.waitForTimeout(800);
 ok(await p.evaluate(()=>document.querySelector('#cvh').textContent==='15'),'contatore Pokédollari in fondo aggiornato subito dopo la conversione automatica');
 console.log(bad?'FALLITO':'TUTTO OK');await b.close();process.exit(bad)})();

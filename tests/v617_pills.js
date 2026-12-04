@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();
+const p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.addInitScript(()=>{localStorage.setItem('carddex_devok','1');localStorage.setItem('carddex_env','app')});await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2200);
+await p.evaluate(()=>{pkCov=()=>0.5;Date.now=(o=>()=>Date.parse("2027-01-20T10:00:00+01:00"))();});
+await p.evaluate(()=>{const e=document.getElementById("pk");try{pkOpen()}catch(x){e.hidden=false}pkRender()});await p.waitForTimeout(600);
+const n0=await p.evaluate(()=>document.querySelectorAll('#pkst .tab.lk').length);
+await p.evaluate(()=>{pkCov=()=>0.9;ulCheck()});await p.waitForTimeout(300);
+const n1=await p.evaluate(()=>document.querySelectorAll('#pkst .tab.lk').length);
+console.log(n0,n1);ok(n0>0&&n1<n0,'pillole bloccate prima ('+n0+'), sbloccate subito dopo ('+n1+')');
+ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad)})();

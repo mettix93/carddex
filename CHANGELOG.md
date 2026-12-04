@@ -1,3 +1,11 @@
+## v617
+- Sblocco set: servono l'85% del blocco precedente (prima 80%) e la data 15 gennaio 2027. Toccando un set bloccato si apre un foglio con due spunte (percentuale e «Disponibile dal 15 gennaio»).
+- Pop Pack: costo 50 Pokédollari; nei Pop Pack la rara è holo 1 volta su 2 (moltiplicatore POPHM = 1,5; le bustine normali restano 1/3).
+- Bustine: «3 nuove bustine ogni giorno» e nota sul massimo di 6 accumulabili.
+- Bug: quando si sbloccano i set mentre sei nelle bustine, le pillole non restano più grigie.
+- Missioni: «Completate» ora è un divisore come quelli del Pokédex.
+- Filtri album: tolta l'opzione Preferite (c'è già l'album Preferiti).
+
 ## v616
 - Selettore carte (Cerca/Offri/Esibisci): si apre sempre in cima, con la ricerca visibile, senza spazio vuoto.
 

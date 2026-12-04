@@ -7,10 +7,10 @@ async function open(env,page,pre){const p=await b.newPage({viewport:{width:402,h
 let p=await open('app','carddex-album.html');
 let r=await p.evaluate(()=>({ph:relPh(),ms:msAll().length,lk:pkLk("R"),pend:ulPend()}));console.log(JSON.stringify(r));
 ok(r.ph===1&&r.ms===19&&r.lk===1&&!r.pend,'App nuova: fase 1 (19 missioni), Rocket bloccato, nessun pop-up');
-// 2) base all'80%: sblocco Rocket+Gym -> fase 2 + pop-up set poi missioni
-r=await p.evaluate(()=>{const ids=[...PKIDS[0]||new Set(Object.values(CARDS).filter(c=>PKBLK[0].includes(c.sid)&&!c.go).map(c=>c.id))];
+// 2) base all'85% + data 15 gennaio: sblocco Rocket+Gym -> fase 2 + pop-up set poi missioni
+r=await p.evaluate(()=>{Date.now=()=>Date.parse('2027-02-01T00:00:00+01:00');const ids=[...PKIDS[0]||new Set(Object.values(CARDS).filter(c=>PKBLK[0].includes(c.sid)&&!c.go).map(c=>c.id))];
   PKBLK[0].forEach(sid=>{const L=st["g"+sid];let n=0;const tot=L.filter(x=>x.id).length;L.forEach(x=>{if(x.id&&n<tot){x.o=1;n++}})});save();ulCheck();return {ph:relPh(),ms:msAll().length,lk:pkLk("R"),U:JSON.stringify(ulGet())}});
-console.log(JSON.stringify(r));ok(r.ph===2&&r.ms===37&&r.lk===0,'Dopo 80%: sbloccati Rocket+Gym, fase 2 (37 missioni)');
+console.log(JSON.stringify(r));ok(r.ph===2&&r.ms===37&&r.lk===0,'Dopo 85% e 15 gennaio: sbloccati Rocket+Gym, fase 2 (37 missioni)');
 await p.evaluate(()=>{msPop=0;msCheck()});await p.waitForTimeout(900);
 let t=await p.evaluate(()=>{const e=document.getElementById("trm");return e&&!e.hidden?e.querySelector(".trt").textContent+"|"+e.querySelector(".trn").textContent+"|"+e.querySelectorAll(".ulf img").length:""});
 console.log(t);ok(/Nuovi set sbloccati!\|Team Rocket, Gym Heroes e Gym Challenge\|3/.test(t),'Pop-up 1: set sbloccati con 3 bustine');
@@ -27,7 +27,7 @@ ok(!p.errs.length,'App: nessun errore JS '+p.errs.join('|'));await p.close();
 // 3) Neo (G,D pubblicati): Rocket/Gym all'80% -> fase 3
 fs.writeFileSync('_ul_gd.html',fs.readFileSync('carddex-album.html','utf8').replace('const REL_ON=["B","J","F","R","Y","Z"]','const REL_ON=["B","J","F","R","Y","Z","G","D"]'));
 p=await open('app','_ul_gd.html');
-r=await p.evaluate(()=>{[0,1].forEach(b=>PKBLK[b].forEach(sid=>{st["g"+sid].forEach(x=>{if(x.id)x.o=1})}));save();ulCheck();return {ph:relPh(),ms:msAll().length,dx:DXR.map(x=>x[0]).join(),U:Object.keys(ulGet()).join()}});
+r=await p.evaluate(()=>{Date.now=()=>Date.parse('2027-02-01T00:00:00+01:00');[0,1].forEach(b=>PKBLK[b].forEach(sid=>{st["g"+sid].forEach(x=>{if(x.id)x.o=1})}));save();ulCheck();return {ph:relPh(),ms:msAll().length,dx:DXR.map(x=>x[0]).join(),U:Object.keys(ulGet()).join()}});
 console.log(JSON.stringify(r));ok(r.ph===3&&r.ms===55&&r.dx==='Kanto,Johto'&&r.U==='1,2','Neo sbloccati: fase 3 (55 missioni), Johto nel Pokédex');
 ok(!p.errs.length,'Neo: nessun errore JS');await p.close();fs.unlinkSync('_ul_gd.html');
 // 4) Dev: bottoni prova pop-up, tutto visibile
