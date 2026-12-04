@@ -1826,7 +1826,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v612";
+const APPV="v613";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4309,7 +4309,7 @@ function frEl(){let e=$("#frm");
       else if(a==="dec"||a==="can"){const t=FR.tr.find(x=>x.id===d.t);if(t){b.disabled=true;try{await frAnswer(t,a==="dec"?"declined":"cancelled")}catch(x){toast(x.message||"Errore")}frDraw()}}
       }catch(x){toast(x.message||"Errore");frDraw()}}
     /* iOS: toccare Invia o + non deve togliere il fuoco al campo (altrimenti la tastiera si chiude e serve un secondo tocco) */
-    e.addEventListener("pointerdown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin")ev.preventDefault()});
+    e.addEventListener("pointerdown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin"){ev.preventDefault();if(ev.target.closest(".chp"))chMenu()}});
     e.addEventListener("mousedown",ev=>{if(ev.target.closest&&ev.target.closest(".chs,.chp")&&document.activeElement&&document.activeElement.id==="chin")ev.preventDefault()});
     e.oninput=ev=>{const t=ev.target;if(t.id==="cpq"){FR.cpk.q=t.value;cpGrid()}else if(t.id==="chin"){FR.chv=t.value;chBtn()}};
     e.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.id==="chin"){ev.preventDefault();chSend()}}}
@@ -4392,7 +4392,7 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
   document.addEventListener("touchmove",ev=>{if(!(document.activeElement&&document.activeElement.id==="chin"))return;const f=ev.target.closest&&ev.target.closest(".frch");if(!f){const y0=ev.touches[0]?ev.touches[0].clientY:ty;if(y0-ty>46&&ev.target.closest&&ev.target.closest(".chdk")){const i=document.getElementById("chin");if(i)i.blur();return}if(!(ev.target.closest&&ev.target.closest("#chin")))ev.preventDefault();return}
     const y=ev.touches[0]?ev.touches[0].clientY:ty,d=y-ty;if(d>46){const i=document.getElementById("chin");if(i)i.blur();return}if((f.scrollTop<=0&&d>0)||(f.scrollTop+f.clientHeight>=f.scrollHeight-1&&d<0))ev.preventDefault()},{passive:false});
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
-function chMenu(){const i=document.getElementById("chin");if(i)FR.chv=i.value;
+function chMenu(){if(Date.now()-(FR.mt||0)<900)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;
   const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};
   const go=()=>sheet([["Cerca una carta",pk("c")],["Offri una carta",pk("o")],["Esibisci una carta",chPickAlbum]],"Allega una carta");if(i&&document.activeElement===i){i.blur();chKbOff();setTimeout(go,260)}else go()}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
