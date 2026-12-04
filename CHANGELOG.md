@@ -1,3 +1,6 @@
+## v633
+- Pokédex: le alternative di una carta ora includono anche i Gym (Heroes e Challenge), solo se sbloccati; il nome del Pokémon resta pulito (senza "di Brock").
+
 ## v632
 - Versione pubblica 1.0 per tutti; build (v632), debug a 5 tocchi, ?dbg e Diagnostica solo in dev.
 

@@ -1831,7 +1831,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v632";
+const APPV="v633";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4522,7 +4522,7 @@ const DXI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
  PERI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.3163 19.4384C5.92462 18.0052 7.34492 17 9 17H15C16.6551 17 18.0754 18.0052 18.6837 19.4384M16 9.5C16 11.7091 14.2091 13.5 12 13.5C9.79086 13.5 8 11.7091 8 9.5C8 7.29086 9.79086 5.5 12 5.5C14.2091 5.5 16 7.29086 16 9.5ZM22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/></svg>';
 function dxRaw(src){if(MODE===src)return st;try{return JSON.parse(localStorage.getItem(src==="c"?CK("carddex2"):GK("carddex2g")))||{}}catch(e){return{}}}
 /* Pokédex: niente Topps; i set di una generazione contano solo i Pokémon di quella generazione (Neo: non Kanto; EX: non Kanto/Johto) */
-const dxOk=c=>c.sid!=="S"&&c.sid!=="Y"&&c.sid!=="Z"&&c.sid!=="Q"&&genOk(c);
+const dxOk=c=>c.sid!=="S"&&c.sid!=="Q"&&genOk(c);
 function dxData(){const eP=s=>{const c=CARDS[s.id];if(!c)return null;if(c.opts)return CARDS[s.o&&c.opts.includes(s.v)?s.v:c.opts[0]];return c.alt&&s.o&&s.v==="n"?CARDS[c.alt]:c};
   const own={c:{},g:{}},sets={c:new Set(),g:new Set()};
   PCOLS.forEach(a=>a.s.forEach(x=>sets.c.add(x)));GCOLS.forEach(a=>a.s.forEach(x=>sets.g.add(x)));
@@ -4531,7 +4531,7 @@ function dxData(){const eP=s=>{const c=CARDS[s.id];if(!c)return null;if(c.opts)r
   const all={};Object.values(CARDS).forEach(c=>{if(c.kd==="p"&&c.dex&&c.dex<=386&&!c.opts&&c.sid!=="X"&&dxOk(c))(all[c.dex]=all[c.dex]||[]).push(c)});
   const rk=(a,b)=>RK.indexOf(a.sid)-RK.indexOf(b.sid)||a.num-b.num;Object.values(all).forEach(L=>L.sort(rk));
   return{own,sets,all,rk}}
-function dxName(d,all){const L=all[d];if(L&&L.length)return L[0].name.replace(/ ex$/i,"").replace(/ \[.\]$/,"");return d<=151?DEXN[d-1]:d<=251?DEXG2[d-152]:DEXG3[d-252]}
+function dxName(d,all){const L=all[d];if(L&&L.length)return L[0].name.replace(/ ex$/i,"").replace(/ \[.\]$/,"").replace(/ di [A-Z][^ ]*(?: [A-Z][^ ]*)?$/,"");return d<=151?DEXN[d-1]:d<=251?DEXG2[d-152]:DEXG3[d-252]}
 function dxScope(D,d){const S=DXS;const o=S==="t"?[...(D.own.c[d]||[]),...(D.own.g[d]||[])]:(D.own[S][d]||[]);o.sort((a,b)=>D.rk(a.c,b.c));
   const cand=(D.all[d]||[]).filter(c=>(S==="t"?(D.sets.c.has(c.sid)||D.sets.g.has(c.sid)):D.sets[S].has(c.sid))&&!pkLkS(c.sid));return{o,cand}}
 let DXPF={};try{DXPF=JSON.parse(localStorage.getItem(GK("carddex_dxp")))||{}}catch(e){}
