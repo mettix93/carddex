@@ -1,3 +1,8 @@
+## v629
+- Scambio Offri/Chiedi: pillole allineate al margine sinistro come le carte.
+- Testo sotto PokéBank e Scambi (con la (i)) allineato a sinistra.
+- Missioni: "Completate" nello stesso stile di "Doppie totali".
+
 ## v628
 - Lente di ricerca in alto anche in Scambio Offri/Chiedi; Offri: lente e x non ricreano più le carte (niente lampeggio).
 - Miniature: caricamento/decodifica immediata nelle pagine community e PokéBank (meno lampeggi ovunque).
