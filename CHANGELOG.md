@@ -1,3 +1,7 @@
+## v626
+- Offro: titolo "Offri", nessun lampeggio al tocco, contorno blu sulle carte scelte, barra Annulla/Conferma come l'album, ricerca con lente in basso come nell'album.
+- Cerco: anteprima ingrigita anche con una sola carta; SQL 10 (campo carta più lungo) necessario per inviare più di 6 carte.
+
 ## v625
 - Chat · Offro: scegli fino a 10 doppie (solo set sbloccati, quantità e segno holo) e conferma.
 - Chat: tocco su una bolla Cerco/Offro di un altro apre lo Scambio con le carte già selezionate (modificabili). Bolla chiusa quando tutte le carte sono ottenute.

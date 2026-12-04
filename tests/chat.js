@@ -27,7 +27,7 @@ ok(await p.evaluate(()=>document.querySelectorAll('#frm .chm.me').length===1&&!d
 await p.evaluate(()=>document.querySelector('#frm .chp').click());await p.waitForTimeout(750);
 await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[1].click());await p.waitForTimeout(600);
 ok(await p.evaluate(()=>{const sp=frSpareOf(frColl(),frResv()),L=[...document.querySelectorAll('#frm [data-a=cpick]')];return L.length>0&&L.every(x=>sp[x.dataset.i])}),'Offro: solo le tue doppie');
-await p.evaluate(()=>{document.querySelector('#frm [data-a=cpick]').click()});await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#frm [data-a=cpok]').click());await p.waitForTimeout(400);
+await p.evaluate(()=>{document.querySelector('#frm [data-a=cpick]').click()});await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#bcpb .ok').click());await p.waitForTimeout(400);
 await p.evaluate(()=>document.querySelector('#frm .chs').click());await p.waitForTimeout(500);
 ok(await p.evaluate(()=>FRS.chat[4]&&FRS.chat[4].kind==='o'&&!FRS.chat[4].body.trim()),'Offro senza testo: nessuna frase automatica');
 await p.screenshot({path:'/tmp/ch5.png'});
