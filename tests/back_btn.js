@@ -20,4 +20,13 @@ await p.click('#msx');await p.waitForTimeout(400);ok(await p.evaluate(()=>docume
 await p.evaluate(()=>{cvOpen()});await p.waitForTimeout(600);
 const c=await p.evaluate(()=>{const x=document.querySelector('#cvs .cvx').getBoundingClientRect(),pl=document.querySelector('#cvs .cvpl').getBoundingClientRect();return[Math.round(x.left),Math.round(402-pl.right)]});
 ok(c[0]===16&&c[1]<=17,'PokéBank: (<) a sinistra, pastiglia al margine destro '+c);
+await p.evaluate(()=>{cvOpen()});await p.waitForTimeout(300);
+await p.evaluate(()=>{document.getElementById("cvs").hidden=true;const o=pkSt();o.pp=2;pkSv(o);PKPOP=1;goTab("b");pkRender()});await p.waitForTimeout(500);
+await p.evaluate(()=>{PKPOP=1;try{pkPopSet&&0}catch(e){}});
+const pp=await p.evaluate(()=>{document.getElementById("pk").classList.add("pop");const x=document.getElementById("ppx").getBoundingClientRect(),t=document.querySelector("#pkbar .pbt").getBoundingClientRect(),pl=document.querySelector("#pkbar .ppr").getBoundingClientRect();return{l:Math.round(x.left),ok:x.right<=t.left+1,pr:Math.round(402-pl.right),path:document.querySelector("#ppx path").getAttribute("d")}});
+console.log(JSON.stringify(pp));ok(pp.l===16&&pp.ok&&pp.path.startsWith("M15"),'Pop Pack: (<) a sinistra prima del titolo, nessuna (x)');
+await p.evaluate(()=>{FRS.on||FRS.setup();frOpen("t");FR.v="home";frDraw()});await p.waitForTimeout(400);
+const sc=await p.evaluate(()=>{const h=document.querySelector("#frm .cvhd"),x=h.querySelector(".cvbk").getBoundingClientRect(),t=h.querySelector("b").getBoundingClientRect();return{a:h.querySelector(".cvbk").dataset.a,ok:x.right<=t.left+1,n:h.querySelectorAll(".cvx").length}});
+console.log(JSON.stringify(sc));ok(sc.a==="x"&&sc.ok&&sc.n===1,'Scambi: (<) funzionante, titolo non sovrapposto');
+await p.click('#frm .cvbk');await p.waitForTimeout(400);ok(await p.evaluate(()=>frEl().hidden),'(<) di Scambi chiude la pagina');
 ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad)})();

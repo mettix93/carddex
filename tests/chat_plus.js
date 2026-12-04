@@ -11,12 +11,12 @@ await p.evaluate(()=>{document.getElementById('sh').hidden=true});await p.waitFo
 // con tastiera: menu dentro la chat, campo ancora a fuoco
 await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);
 c=await plus();await p.mouse.click(...c);await p.waitForTimeout(500);
-ok(await p.evaluate(()=>document.querySelectorAll('.chpop button').length===3),'con tastiera: menu con 3 voci nella chat');
+ok(await p.evaluate(()=>{const s=document.getElementById('sh');return !s.hidden&&s.querySelectorAll('.sb button').length===3&&/Allega una carta/.test(s.textContent)}),'con tastiera: stesso foglio "Allega una carta" con 3 voci');
 ok(await p.evaluate(()=>document.activeElement.id==='chin'),'il campo resta a fuoco');
-ok(await p.evaluate(()=>{const r=document.querySelector('.chpop').getBoundingClientRect(),d=document.querySelector('#frm .chdk').getBoundingClientRect();return r.bottom<=d.top+1&&r.top>0}),'il menu sta sopra la barra, visibile');
-await p.mouse.click(200,300);await p.waitForTimeout(300);
-ok(await p.evaluate(()=>!document.querySelector('.chpop')),'tocco fuori: il menu si chiude');
-await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);c=await plus();await p.mouse.click(...c);await p.waitForTimeout(400);
-await p.evaluate(()=>document.querySelectorAll('.chpop button')[0].click());await p.waitForTimeout(500);
-ok(await p.evaluate(()=>FR.v==='cp'&&!document.querySelector('.chpop')),'voce scelta: si apre il selettore carte');
+ok(await p.evaluate(()=>{const b=document.querySelector('#sh .sb').getBoundingClientRect(),c=document.querySelector('#sh .sbc').getBoundingClientRect(),d=document.querySelector('#frm .chdk').getBoundingClientRect();return c.bottom<=d.top+1&&b.top>0}),'il foglio sta sopra la barra di scrittura, visibile');
+await p.mouse.click(200,100);await p.waitForTimeout(500);
+ok(await p.evaluate(()=>document.getElementById('sh').hidden),'tocco fuori: il foglio si chiude');
+await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);c=await plus();await p.mouse.click(...c);await p.waitForTimeout(600);
+await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[0].click());await p.waitForTimeout(500);
+ok(await p.evaluate(()=>FR.v==='cp'),'voce scelta: si apre il selettore carte');
 ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad?1:0)})();

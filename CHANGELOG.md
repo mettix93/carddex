@@ -1,3 +1,8 @@
+## v620
+- Chat: il + con la tastiera aperta mostra lo stesso foglio «Allega una carta» di quando la tastiera è chiusa, ma sopra la barra di scrittura (la tastiera resta aperta). Tolto il menu alternativo.
+- Pop Pack: (<) al posto della (x), a sinistra prima del titolo; la pastiglia resta a destra.
+- Scambi: (<) funziona (chiude la pagina) e il titolo non è più coperto.
+
 ## v619
 - PokéBank e Scambio: pillole dei set (solo quelli sbloccati) per passare da un set all'altro; la selezione resta tra un set e l'altro. Nello Scambio la (x) è diventata (<) a sinistra.
 
