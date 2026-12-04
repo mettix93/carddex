@@ -1,3 +1,6 @@
+## v627
+- Offri: la lente di ricerca è in alto a destra, come nell'album; si allarga accanto al titolo con la (x) a destra. Barra Annulla/Conferma in basso.
+
 ## v626
 - Offro: titolo "Offri", nessun lampeggio al tocco, contorno blu sulle carte scelte, barra Annulla/Conferma come l'album, ricerca con lente in basso come nell'album.
 - Cerco: anteprima ingrigita anche con una sola carta; SQL 10 (campo carta più lungo) necessario per inviare più di 6 carte.
