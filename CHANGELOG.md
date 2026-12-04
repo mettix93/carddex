@@ -1,3 +1,8 @@
+## v631
+- Versione app spostata in fondo alle Impostazioni (5 tocchi veloci sulla versione aprono il debug).
+- Chat: miniature Cerco/Offro ingrigite solo se il Cerco è stato ottenuto da chi cercava o l'Offro non è più doppio per chi offriva.
+- Pokédex in orizzontale: tolta la fascia vuota in alto.
+
 ## v630
 - Bustine: "Prossime bustine tra…"; nel pop-up "Fino a un massimo di 6".
 - Offri: barra Scegli le carte alla stessa posizione/larghezza delle altre barre in basso.
