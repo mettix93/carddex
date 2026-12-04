@@ -6,5 +6,5 @@ await p.evaluate(()=>{FRS.setup();FR.md="a";FR.v="home";frEl().hidden=false;chSe
 await p.evaluate(()=>{chBack("B58")});await p.waitForTimeout(1200);
 await p.evaluate(()=>{const bd=document.querySelector('#frm .frbody');bd.scrollTop=99999});
 await p.evaluate(()=>{FR.cpk={k:'c',q:'',ci:null};FR.v='cp';frDraw()});await p.waitForTimeout(300);
-const r=await p.evaluate(()=>{const e=document.querySelector('#frm .frbody');const q=document.getElementById('cpq').getBoundingClientRect();return[e.scrollTop,q.top]});
+const r=await p.evaluate(()=>{const e=document.querySelector('#frm .frbody');const q=document.getElementById('cpg').getBoundingClientRect();return[e.scrollTop,q.top]});
 ok(r[0]===0&&r[1]>0,'selettore in cima '+r);await b.close()})();

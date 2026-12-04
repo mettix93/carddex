@@ -1,3 +1,10 @@
+## v628
+- Lente di ricerca in alto anche in Scambio Offri/Chiedi; Offri: lente e x non ricreano più le carte (niente lampeggio).
+- Miniature: caricamento/decodifica immediata nelle pagine community e PokéBank (meno lampeggi ovunque).
+- Pillole dei set con icona e senza numero (Offri, Scambio, PokéBank), sempre nella stessa posizione; tolti i nomi dei set sopra le carte.
+- Offri/Chiedi: titoletti "Mancanti…" e "Le ha già/Le hai già" sempre presenti, anche a 0.
+- PokéBank: spaziature tra pillole, Doppie totali e carte; placeholder ricerca "Cerca…" come in album.
+
 ## v627
 - Offri: la lente di ricerca è in alto a destra, come nell'album; si allarga accanto al titolo con la (x) a destra. Barra Annulla/Conferma in basso.
 
