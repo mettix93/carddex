@@ -60,6 +60,7 @@ await p.screenshot({path:'/tmp/ch9.png'});
 await p.evaluate(()=>document.querySelector('#frm .chc[data-a=chv]').click());await p.waitForTimeout(2200);
 ok(await p.evaluate(()=>document.querySelector('#frm').hidden&&!document.querySelector('#vw').hidden),'tocco sulla miniatura: la carta si apre aperta');
 ok(await p.evaluate(()=>document.body.classList.contains('chcard')&&getComputedStyle(document.querySelector('#app')).visibility==='hidden'),'carta aperta: la pagina dietro è nascosta');
+ok(await p.evaluate(()=>{const e=document.querySelector('#app .sheet');return !e||getComputedStyle(e).visibility==='hidden'}),'carta aperta: le pagine dell\'album sono nascoste');
 await p.screenshot({path:'/tmp/ch10.png'});
 await p.evaluate(()=>{const v=document.querySelector('#vw');v.hidden=true});await p.waitForTimeout(1500);
 ok(await p.evaluate(()=>!document.querySelector('#frm').hidden&&FR.v==='ch'&&!PFRO),'chiudendo la carta si torna in chat');

@@ -1604,6 +1604,7 @@ html:not(.gml) #frm .rx{--rxb:#000}
 #frm .rxh svg{width:13px;height:13px;display:block}#frm .rxh svg path{fill:#ff375f;stroke:#ff375f}
 #chcv{position:fixed;inset:-2px;z-index:900;background:#05060a;pointer-events:none}
 body.chcard>*:not(#vw):not(#chcv):not(#tst):not([id^="sh"]){visibility:hidden!important}
+body.chcard #app,body.chcard #app *{visibility:hidden!important}
 html body #bcpb,html.gml body #bcpb{left:16px;right:auto;transform:none!important;width:calc(100% - 32px);max-width:none;height:64px;bottom:max(6px,var(--sab,env(safe-area-inset-bottom,0px)));padding:0 10px 0 18px;box-sizing:border-box;border-radius:32px;background:var(--gbg);border:1px solid var(--gbd);color:var(--gtx);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:none}
 html body #bcpb span{flex:1}html body #bcpb button{padding:11px 18px}html body #bcpb::before{display:none}
 #frm .chnc{flex:0 0 100%;margin:0 0 5px 4px}#frm .chm .chc{flex-wrap:wrap}
@@ -1823,7 +1824,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v608";
+const APPV="v609";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
