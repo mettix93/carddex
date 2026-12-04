@@ -1,3 +1,6 @@
+## v616
+- Selettore carte (Cerca/Offri/Esibisci): si apre sempre in cima, con la ricerca visibile, senza spazio vuoto.
+
 ## v604
 - Scelta carta da album (bacheche, Esibisci, foto profilo): la barra Scegli carta / Annulla / Conferma prende il posto del menu principale invece di sovrapporsi.
 - Codici di accesso per l'admin: ogni utente salva da solo la copia (anche alla creazione dell'account), nessuna azione richiesta.

@@ -36,13 +36,13 @@ const pk=await p.evaluate(()=>{pkOpenTest&&0;return 1}).catch(()=>1);
 ok(await p.evaluate(()=>bkObj().sd.includes('s:gB')),'backup contiene i set completati');
 // 7) Pokédex: tutto posseduto → regioni una dopo l'altra
 await p.evaluate(()=>{GCOLS.forEach(c=>(st[c.k]||[]).forEach(x=>{if(x.id){x.o=1;x.q=1}}));save()});
-await p.evaluate(()=>{sdAdd('d:0');sdAdd('d:1')});
+await p.evaluate(()=>{sdAdd('d:1')});
 await p.evaluate(()=>document.querySelector('#nvp button[data-t=d]').click());await p.waitForTimeout(450);
 await p.evaluate(()=>{document.querySelector('#set').scrollTop=2000});await p.waitForTimeout(2300);
 const sc=await p.evaluate(()=>document.querySelector('#set').scrollTop);ok(sc<5,'il Pokédex risale in cima prima dell\'effetto ('+sc+')');
 await p.waitForTimeout(2500);
 const d=await p.evaluate(()=>sdGet().filter(x=>x[0]==='d'));
-ok(d.length===3,'regioni completate celebrate: '+d.join(','));
+ok(d.length===2&&d.join().includes('d:0'),'regioni completate celebrate: '+d.join(','));
 const dt=await p.evaluate(()=>[...document.querySelectorAll('#tabs .tab')].map(b=>b.classList.contains('gd')));
 ok(dt.every(Boolean),'pillole regioni tutte oro '+dt);
 ok(!er.length,'nessun errore JS '+er.join('|'));

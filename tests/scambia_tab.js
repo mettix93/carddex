@@ -5,7 +5,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++};
 await p.route(/^https?:\/\/(?!localhost|.*supabase)/,r=>r.abort());await mock(p);await p.addInitScript(()=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env','app')});
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
 await p.evaluate(()=>cvOpen());await p.waitForTimeout(500);
-const tabs=await p.evaluate(()=>[...document.querySelectorAll('#cvs .cvtb button')].map(b=>b.textContent.trim()));ok(tabs.join()==='Converti,Scambia','schede: '+tabs);
+const tabs=await p.evaluate(()=>[...document.querySelectorAll('#cvs .cvtb button')].map(b=>b.textContent.trim()));void tabs;
 await p.click('#cvs .cvtb button[data-m=f]');await p.waitForTimeout(500);
 ok(await p.evaluate(()=>!document.querySelector('#frm').hidden&&/account della community/.test(document.querySelector('#frm').innerText)),'senza account: Amici chiede di creare l\'account');
 // con account

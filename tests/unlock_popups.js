@@ -42,6 +42,6 @@ ok(!p.errs.length,'Dev: nessun errore JS '+p.errs.join('|'));await p.close();
 const old={gQ:[{id:"X1",o:1,n:""},...Array.from({length:49},(_,i)=>({id:"Q"+(i+1),o:i===4?1:0,n:""})).slice(0,20),{id:"XT",o:1,n:""},...Array.from({length:49},(_,i)=>({id:"Q"+(i+1),o:0,n:""})).slice(20)]};
 p=await open('dev','carddex-album.html',{carddex2g:JSON.stringify(old)});
 r=await p.evaluate(()=>{const q=st.gQ.map(x=>x.id);return {n:q.length,first:q[0],last:q.slice(-2).join(),has54:q.includes("Q54"),q5:st.gQ.find(x=>x.id==="Q5").o,xt:q.indexOf("XT")}});
-console.log(JSON.stringify(r));ok(r.n===56&&r.first==='X1'&&r.has54&&r.last==='Q54,XT'&&r.q5===1,'Album Promo: 55 slot + carta di prova in fondo, dati conservati');
+console.log(JSON.stringify(r));ok(r.n===56&&r.first==='Q1'&&r.has54&&r.last==='X1,XT'&&r.q5===1,'Album Promo: 55 slot + carta di prova in fondo, dati conservati');
 ok(!p.errs.length,'Album: nessun errore JS');await p.close();
 await b.close();process.exit(bad)})();

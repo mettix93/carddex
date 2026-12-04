@@ -1831,7 +1831,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v615";
+const APPV="v616";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4274,7 +4274,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
         return W("Posta","home",h)}
   return""}
 function frDraw(){const e=$("#frm");if(!e||e.hidden)return;if(FR.v==="anim"&&e.querySelector(".anst"))return;{const ci=e.querySelector("#chin");if(ci)FR.chv=ci.value}const b=e.querySelector(".frbody"),y=b?b.scrollTop:0,sc=e.querySelector(".frscr"),y2=sc?sc.scrollTop:0,i=e.querySelector("#frin"),iv=i?i.value:"";
-  e.innerHTML=frView();const an=FR.v==="anim";e.classList.toggle("anm",an);if(an&&FR.anV!==FR.dn){FR.anV=FR.dn;setTimeout(frStage,40)}try{topRefresh()}catch(x){}const b2=e.querySelector(".frbody");if(b2)b2.scrollTop=y;const s2=e.querySelector(".frscr");if(s2)s2.scrollTop=y2;const i2=e.querySelector("#frin");if(i2&&iv)i2.value=iv;
+  e.innerHTML=frView();const an=FR.v==="anim";e.classList.toggle("anm",an);if(an&&FR.anV!==FR.dn){FR.anV=FR.dn;setTimeout(frStage,40)}try{topRefresh()}catch(x){}const vch=FR.lvv!==FR.v;FR.lvv=FR.v;const b2=e.querySelector(".frbody");if(b2&&!(vch&&FR.v==="cp"))b2.scrollTop=y;const s2=e.querySelector(".frscr");if(s2)s2.scrollTop=y2;const i2=e.querySelector("#frin");if(i2&&iv)i2.value=iv;
   if(FR.v==="done"&&FR.dn&&FR.dn!==FR.dnA){FR.dnA=FR.dn;setTimeout(frAnim,60)}
   if(FR.v==="ch")chAfter();else if(e.style.height)chKbOff()}
 function frEl(){let e=$("#frm");
