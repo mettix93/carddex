@@ -1630,6 +1630,7 @@ html:not(.gml) #frm .chk.o{color:#5ee08a}html:not(.gml) #frm .chk.e{color:#d99bf
 #frm .chdk{flex:none;margin:6px 16px var(--fbb,20px)}#frm.chkb .chdk{margin-bottom:8px}
 #frm .chpv{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:8px 8px 8px 8px;border-radius:22px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx)}
 #frm .chpv .chcf{width:44px}
+#frm .chg{filter:grayscale(1);opacity:.72}#frm .chc.chmu{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px;text-align:left}#frm .chmu .chct{flex-direction:row;align-items:baseline;gap:8px}#frm .chmu .chtl{display:flex;flex-wrap:wrap;gap:5px}#frm .chmu .chtl .chcf{width:38px}#frm .chmu time{align-self:flex-end}#frm .chpv .chpt{display:flex;gap:4px;flex:none;max-width:150px;overflow:hidden}#frm .chpv .chpt .chcf{width:30px}
 #frm .chpv .chx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(120,120,128,.2);color:inherit;display:flex;align-items:center;justify-content:center;padding:0}
 #frm .chpv .chx svg{width:16px;height:16px}
 #frm .chbar{display:flex;align-items:center;gap:6px;height:58px;padding:0 7px 0 8px;border-radius:29px;border:1px solid var(--gbd);background:var(--gbg);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);color:var(--gtx);box-sizing:border-box}
@@ -1830,7 +1831,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v623";
+const APPV="v624";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2162,7 +2163,7 @@ const FVB='<span class="fvb"><svg viewBox="0 0 24 24" fill="none" xmlns="http://
 const MYS='<div class="mys"><div class="dxf"></div><div class="dxy"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13M12 17H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><s></s></div>';
 function slot(i){const s=LIST()[i],c=s.id&&eff(s),my=c&&(!s.o||(cur!=="?"&&aqHas(cur,s.id)))&&MODE==="g"&&ENV!=="dev"&&(c.sid==="Q"||c.sid==="X");
   if(my)return `<div class="slot my" data-i="${i}">${MYS}<u class="sn">${i+1}</u></div>`;
-  return `<div class="slot ${s.o&&c&&!(cur!=="?"&&aqHas(cur,s.id))?"on":""}${BCK&&BCK.sel&&BCK.sel.length&&s.id&&BCK.sel.includes(bcRes(s))?" bsel":""} ${c?"":"em"} ${c&&!s.o&&s.a?"ar":""}" data-i="${i}">${c?face(c):""}${c&&c.h?HOLO:""}<u class="sn">${i+1}</u>${s.n?NOTE:""}${s.fav?FVB:""}${s.id&&s.q>1?`<span class="cp">${s.q}x</span>`:""}</div>`}
+  return `<div class="slot ${s.o&&c&&!(cur!=="?"&&aqHas(cur,s.id))?"on":""}${BCK&&BCK.sel&&BCK.sel.length&&s.id&&BCK.sel.includes(BCK.cerco?s.id:bcRes(s))?" bsel":""} ${c?"":"em"} ${c&&!s.o&&s.a?"ar":""}" data-i="${i}">${c?face(c):""}${c&&c.h?HOLO:""}<u class="sn">${i+1}</u>${s.n?NOTE:""}${s.fav?FVB:""}${s.id&&s.q>1?`<span class="cp">${s.q}x</span>`:""}</div>`}
 
 /* ===== pagine: copertina, piega dall'angolo, doppia pagina ===== */
 let LS=false,sp=0,PG=[],busy=0,D=null;
@@ -3845,7 +3846,7 @@ function bcIn(e,L){if(!e.animate||!L.length)return;const old=document.getElement
     setTimeout(()=>{burst(el.getBoundingClientRect(),0);try{hap(1)}catch(x){}},FL*.97);
     a.onfinish=()=>{el.style.zIndex="";if(WD){el.style.opacity=1;fl.remove()}if(j===els.length-1)setTimeout(glass,260)}},T0+j*STEP)});
   setTimeout(()=>{els.forEach(el=>{el.style.opacity="";el.style.zIndex=""});if(cs)cs.classList.remove("bgx");fx.remove()},T0+(els.length-1)*STEP+FL+260+850+3200)}
-function bcPkOk(){if(!BCK||!BCK.sel.length)return;if(BCK.av){const id=BCK.sel[0];bcPkEnd();avBack();avSet(id);return}if(BCK.chat){const id=BCK.sel[0];bcPkEnd();chBack(id);return}const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
+function bcPkOk(){if(!BCK||!BCK.sel.length)return;if(BCK.av){const id=BCK.sel[0];bcPkEnd();avBack();avSet(id);return}if(BCK.chat){const cr=BCK.cerco,id=cr?BCK.sel.join(","):BCK.sel[0];bcPkEnd();chBack(id,cr?"c":"e");return}const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
   if(b.cards[BCK.i]&&!BCK.chain){b.cards[BCK.i]=sel[0];BCNEW=[BCK.i]}else{const em=[];for(let j=0;j<b.sz;j++){const k=(BCK.i+j)%b.sz;if(!b.cards[k])em.push(k)}sel.forEach((id,j)=>{if(em[j]!=null){b.cards[em[j]]=id;BCNEW.push(em[j])}})}
   bcSave();bcPkEnd();BCI=Math.max(0,BCH.indexOf(b));bcBack()}
 function bcPkEnd(){BCK=null;bcPkBar()}
@@ -3853,7 +3854,12 @@ function bcBack(){const go=()=>{bcList()};if(document.body.classList.contains("a
 function bcPick(b,i){let em=0;for(let j=0;j<b.sz;j++)if(!b.cards[j])em++;BCK={b,i,chain:!b.cards[i],sel:[],cap:b.cards[i]?1:Math.max(1,em)};const m=b.o==="g"?"g":"c";aslGo(m);
   let n=0;const w=()=>{if(!BCK)return;if(MODE===m&&!document.body.classList.contains("asl")&&!document.body.classList.contains("sett")||++n>30){if(b.o==="c"&&COLS.some(c=>c.k===b.al)){cur=b.al;FLT="a";SR=[];SQ="";pg=0;sp=0;tabs();render()}bcPkBar();return}setTimeout(w,80)};setTimeout(w,250)}
 function bcRes(s){if(!s||!s.id||!s.o)return null;const g=BCK.b.o==="g";let c=CARDS[s.id];if(!c)return null;if(c.opts)c=CARDS[c.opts.includes(s.v)?s.v:c.opts[0]];else if(c.alt&&!g&&s.v==="n")c=CARDS[c.alt];return c?c.id:null}
-function bcPkTap(i){const s=LIST()[i];if(!s||!s.id){return}if(!s.o){toast("Non hai ancora questa carta");return}const id=bcRes(s);if(!id)return;
+function bcPkTap(i){const s=LIST()[i];if(!s||!s.id){return}
+  if(BCK.cerco){const c=CARDS[s.id],el=document.querySelector('#book .slot[data-i="'+i+'"]');if(!c)return;if(s.o){toast("Questa carta ce l’hai già");return}if(c.sid==="Q"||c.sid==="X"||c.sid==="S"||pkLkS(c.sid)){toast("Questa carta non è disponibile");return}
+    const k=BCK.sel.indexOf(s.id);if(k>=0){BCK.sel.splice(k,1);if(el)el.classList.remove("bsel");bcPkBar();return}
+    if(BCK.sel.length>=BCK.cap){toast("Puoi cercare al massimo "+BCK.cap+" carte");return}
+    BCK.sel.push(s.id);if(el)el.classList.add("bsel");hap(1);bcPkBar();return}
+  if(!s.o){toast("Non hai ancora questa carta");return}const id=bcRes(s);if(!id)return;
   const b=BCK.b,ix=BCK.i,el=document.querySelector('#book .slot[data-i="'+i+'"]'),k=BCK.sel.indexOf(id);
   if(k>=0){BCK.sel.splice(k,1);if(el)el.classList.remove("bsel");bcPkBar();return}
   if(b.cards.some((x,j)=>x===id&&!(j===ix&&b.cards[ix]&&!BCK.chain))){toast("È già in questa bacheca");return}
@@ -4362,20 +4368,24 @@ function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user
   return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<span style="font:500 10px -apple-system,system-ui;opacity:.4;margin-left:7px">'+APPV+'</span><small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
 const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
-function chCardH(m,mine,tm,nn){const c=m.card&&trCard(m.card);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
-  const inner=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>"+(tm?"<time>"+tm+"</time>":"");
+const chIds=x=>String(x||"").split(",").filter(Boolean);
+function chCardH(m,mine,tm,nn){const ids=chIds(m.card).filter(i=>trCard(i)),c=ids.length&&trCard(ids[0]);if(!c)return"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
+  if(ids.length>1){const th=ids.map(i=>'<span class="chcf'+(k==="c"?" chg":"")+'"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join(""),inn=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+" carte</b></span><span class=\"chtl\">"+th+"</span>"+(tm?"<time>"+tm+"</time>":"");
+    return mine?'<div class="chc chmu" role="button" data-a="chdel" data-id="'+m.id+'">'+inn+"</div>":'<button class="chc chmu" data-a="op" data-u="'+m.user_id+'">'+inn+"</button>"}
+  const inner=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chcf'+(k==="c"?" chg":"")+'"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+"</b><small>"+esc(set)+"</small></span>"+(tm?"<time>"+tm+"</time>":"");
   if(k==="e")return'<button class="chc" data-a="chv" data-i="'+c.id+'" aria-label="'+esc(c.name||"")+'">'+inner+"</button>";
   return mine?'<div class="chc" role="button" data-a="chdel" data-id="'+m.id+'">'+inner+"</div>":'<button class="chc" data-a="op" data-u="'+m.user_id+'" aria-label="'+esc((m.name||"")+": "+(c.name||""))+'">'+inner+"</button>"}
 function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p class="trn frem">Ancora nessun messaggio.<br>Scrivi per primo!</p>';
   let h="",pd="",pu="";const nmap={};L.forEach(m=>nmap[m.user_id]=m.name);if(FR.me)nmap[FR.me.uid]=FR.me.name;L.forEach((m,ix)=>{const d=new Date(m.created_at),dk=d.toDateString(),mine=m.user_id===me,first=pu!==m.user_id||pd!==dk,nx=L[ix+1],last=!nx||nx.user_id!==m.user_id||new Date(nx.created_at).toDateString()!==dk;
     if(pd!==dk)h+='<div class="chdy">'+chDay(m.created_at)+"</div>";pd=dk;pu=m.user_id;
     const tm=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
-    const nm=!mine&&first?esc(m.name||"?"):"",hb=String(m.body||"").trim(),hc=m.card&&trCard(m.card);
+    const nm=!mine&&first?esc(m.name||"?"):"",hb=String(m.body||"").trim(),hc=chIds(m.card).some(i=>trCard(i));
     const rx=rxH(m,nmap);h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+(last?" l":"")+(hc?" k":"")+(rx?" x":"")+'" data-mid="'+m.id+'">'+(!mine&&last?'<span class="chav">'+frAv(m.name,m.user_id)+"</span>":"")+
       (hb?(mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">':'<div class="chb">')+(nm?'<span class="chn">'+nm+"</span>":"")+esc(m.body)+(hc?"":"<time>"+tm+"</time>")+"</div>":"")+chCardH(m,mine,tm,hb?"":nm?(m.name||"?"):"")+rx+"</div>"});
   return h}
 function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}
-function chPvH(){const d=FR.chd,c=d&&trCard(d.card);if(!c)return"";const k=d.k==="o"?"o":d.k==="e"?"e":"c";
+function chPvH(){const d=FR.chd,ids=d?chIds(d.card).filter(i=>trCard(i)):[],c=ids.length&&trCard(ids[0]);if(!c)return"";const k=d.k==="o"?"o":d.k==="e"?"e":"c";
+  if(ids.length>1)return'<div class="chpv"><span class="chtl chpt">'+ids.slice(0,10).map(i=>'<span class="chcf'+(k==="c"?" chg":"")+'"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join("")+'</span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+' carte</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>";
   return'<div class="chpv"><span class="chcf"><div class="cvf">'+face(c,0)+'</div></span><span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+esc(c.name||"")+'</b></span><button class="chx" data-a="chx" aria-label="Rimuovi">'+chIC('<path d="M18 6L6 18M6 6L18 18"/>',2.4)+"</button></div>"}
 function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();chBtn();chLay()}
 function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
@@ -4401,11 +4411,11 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
   document.addEventListener("touchmove",ev=>{if(!(document.activeElement&&document.activeElement.id==="chin"))return;const f=ev.target.closest&&ev.target.closest(".frch");if(!f){const y0=ev.touches[0]?ev.touches[0].clientY:ty;if(y0-ty>46&&ev.target.closest&&ev.target.closest(".chdk")){const i=document.getElementById("chin");if(i)i.blur();return}if(!(ev.target.closest&&ev.target.closest("#chin")))ev.preventDefault();return}
     const y=ev.touches[0]?ev.touches[0].clientY:ty,d=y-ty;if(d>46){const i=document.getElementById("chin");if(i)i.blur();return}if((f.scrollTop<=0&&d>0)||(f.scrollTop+f.clientHeight>=f.scrollHeight-1&&d<0))ev.preventDefault()},{passive:false});
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
-function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const items=[["Cerca una carta",pk("c")],["Offri una carta",pk("o")],["Esibisci una carta",chPickAlbum]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
+function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const items=[["Cerca una carta",()=>chPickAlbum(1)],["Offri una carta",pk("o")],["Esibisci una carta",()=>chPickAlbum()]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
-function chPickAlbum(){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
-  try{bcPick({o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK)BCK.chat=1}catch(x){e.hidden=false;toast("Album non disponibile")}}
-function chBack(id){const e=frEl();FR.md="a";if(id)FR.chd={card:id,k:"e"};FR.v="ch";try{goTab("s")}catch(x){}setTimeout(()=>{e.hidden=false;frDraw();setTimeout(chUncover,90);chFetch().then(()=>{chMark();chList()}).catch(()=>{})},260)}
+function chPickAlbum(cerco){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
+  try{bcPick(cerco===1?{o:"g",sz:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
+function chBack(id,k){const e=frEl();FR.md="a";if(id)FR.chd={card:id,k:k||"e"};FR.v="ch";try{goTab("s")}catch(x){}setTimeout(()=>{e.hidden=false;frDraw();setTimeout(chUncover,90);chFetch().then(()=>{chMark();chList()}).catch(()=>{})},260)}
 /* tocco su una carta esibita: si apre aperta, come nell'album */
 function chCover(col){let o=document.getElementById("chcv");if(!o){o=document.createElement("div");o.id="chcv";document.body.appendChild(o)}o.style.background=col;clearTimeout(o._t);o._t=setTimeout(()=>{const q=document.getElementById("chcv");if(q)q.remove()},2200);document.body.classList.add("chcard");try{setTC(col)}catch(e){}document.documentElement.style.setProperty("background",col,"important")}
 function chCvOff(){const o=document.getElementById("chcv");if(o)o.remove()}

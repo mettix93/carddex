@@ -1,3 +1,6 @@
+## v624
+- Chat · Cerco: ora si apre il tuo album (come Esibisci): scegli fino a 10 carte che ti mancano (non quelle che hai, né ?/promo, né set bloccati). In chat compaiono miniature ingrigite.
+
 ## v623
 - Chat: il foglio del + con la tastiera aperta ha lo sfondo grigio fino in fondo allo schermo, anche dietro la tastiera.
 

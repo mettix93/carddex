@@ -18,20 +18,8 @@ ok(await p.evaluate(()=>!!document.querySelector('#frm .chp')&&!document.querySe
 await p.evaluate(()=>document.querySelector('#frm .chp').click());await p.waitForTimeout(750);
 ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(b=>b.textContent).join('|')==='Cerca una carta|Offri una carta|Esibisci una carta'),'menu del +: Cerco, Offro, Esibisci');
 await p.screenshot({path:'/tmp/ch7.png'});
-await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[0].click());await p.waitForTimeout(600);
-ok(await p.evaluate(()=>FR.v==='cp'&&document.querySelectorAll('#frm .cpc').length>1&&document.querySelectorAll('#frm [data-a=cpick]').length>3),'selettore Cerco: set e carte mancanti');
-ok(await p.evaluate(()=>{const my=frColl();return [...document.querySelectorAll('#frm [data-a=cpick]')].every(x=>!my[x.dataset.i])}),'Cerco: solo carte che non hai');
-await p.screenshot({path:'/tmp/ch3.png'});
-// ricerca per nome
-await p.fill('#cpq','char');await p.waitForTimeout(300);
-ok(await p.evaluate(()=>[...document.querySelectorAll('#frm [data-a=cpick]')].every(x=>/char/i.test(CARDS[x.dataset.i].name))),'ricerca per nome filtra');
-await p.fill('#cpq','');await p.waitForTimeout(200);
-// scelgo una carta
-const cid=await p.evaluate(()=>{const x=document.querySelector('#frm [data-a=cpick]');const i=x.dataset.i;x.click();return i});await p.waitForTimeout(500);
-ok(await p.evaluate(i=>FR.v==='ch'&&FR.chd&&FR.chd.card===i&&!!document.querySelector('#frm .chpv'),cid),'torno in chat con la carta in anteprima');
-ok(await p.evaluate(()=>!document.querySelector('#frm .chs').disabled),'invio attivo con la sola carta');
-await p.fill('#chin','Chi ce l\'ha doppia?');
-await p.screenshot({path:'/tmp/ch4.png'});
+// Cerco ora apre l'album (vedi cerco_album.js): qui mando un messaggio Cerco già pronto
+await p.evaluate(()=>{FR.chd={card:'B4',k:'c'};chPv()});await p.fill('#chin','Chi ce l\'ha doppia?');
 await p.evaluate(()=>document.querySelector('#frm .chs').click());await p.waitForTimeout(700);
 ok(await p.evaluate(()=>FRS.chat.length===4&&FRS.chat[3].kind==='c'&&FRS.chat[3].body==='Chi ce l\'ha doppia?'),'messaggio con carta inviato');
 ok(await p.evaluate(()=>document.querySelectorAll('#frm .chm.me').length===1&&!document.querySelector('#frm .chpv')&&document.getElementById('chin').value===''),'anteprima e testo svuotati');

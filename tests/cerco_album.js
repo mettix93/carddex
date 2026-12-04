@@ -1,0 +1,23 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev');sessionStorage.setItem('cdmode','g')});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2000);
+await p.evaluate(()=>{FRS.setup();FR.md="a";FR.v="home";frEl().hidden=false;chSeed();chOpen()});await p.waitForTimeout(800);
+await p.evaluate(()=>{["gB"].forEach(k=>{st[k].filter(x=>x.id).slice(0,3).forEach(x=>{x.o=1;x.q=1})});save()});
+await p.evaluate(()=>{chMenu()});await p.waitForTimeout(400);
+await p.evaluate(()=>{[...document.querySelectorAll('#sh .sb button')].find(b=>/Cerca/.test(b.textContent)).click()});await p.waitForTimeout(2500);
+ok(await p.evaluate(()=>!!BCK&&BCK.cerco===1&&BCK.cap===10&&document.body.classList.contains('asl')===false),'Cerco: si apre l\'album in modalità scelta, massimo 10');
+// seleziona: una posseduta (rifiutata) e tre mancanti
+const r=await p.evaluate(()=>{const L=LIST();const own=L.findIndex(x=>x.id&&x.o),miss=[];L.forEach((x,i)=>{if(x.id&&!x.o&&miss.length<12)miss.push(i)});
+ bcPkTap(own);const a=BCK.sel.length;miss.slice(0,3).forEach(i=>bcPkTap(i));const b=BCK.sel.length;miss.slice(3,12).forEach(i=>bcPkTap(i));const c=BCK.sel.length;bcPkTap(miss[11]);return{a,b,c,d:BCK.sel.length}});
+console.log(JSON.stringify(r));
+ok(r.a===0,'una carta già posseduta non si può scegliere');ok(r.b===3,'3 carte mancanti scelte');ok(r.c===10&&r.d===10,'limite 10');
+await p.evaluate(()=>{BCK.sel=BCK.sel.slice(0,3);bcPkBar();bcPkOk()});await p.waitForTimeout(1500);
+const q=await p.evaluate(()=>({card:FR.chd&&FR.chd.card,k:FR.chd&&FR.chd.k,pv:document.querySelectorAll('#chpv .chpt .chcf').length,hid:frEl().hidden}));
+console.log(JSON.stringify(q));
+ok(q.k==='c'&&q.card.split(',').length===3&&q.pv===3&&!q.hid,'tornati in chat con 3 carte pronte (anteprima grigia)');
+await p.evaluate(()=>{chSend()});await p.waitForTimeout(800);
+const m=await p.evaluate(()=>({n:document.querySelectorAll('#chl .chmu').length,g:document.querySelectorAll('#chl .chmu .chg').length}));
+ok(m.n>=1&&m.g===3,'messaggio con 3 miniature ingrigite '+JSON.stringify(m));
+ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad)})();

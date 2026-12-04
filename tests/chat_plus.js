@@ -17,6 +17,6 @@ ok(await p.evaluate(()=>{const s=document.getElementById('sh').getBoundingClient
 await p.mouse.click(200,100);await p.waitForTimeout(500);
 ok(await p.evaluate(()=>document.getElementById('sh').hidden),'tocco fuori: il foglio si chiude');
 await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);c=await plus();await p.mouse.click(...c);await p.waitForTimeout(600);
-await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[0].click());await p.waitForTimeout(500);
+await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[1].click());await p.waitForTimeout(500);
 ok(await p.evaluate(()=>FR.v==='cp'),'voce scelta: si apre il selettore carte');
 ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad?1:0)})();
