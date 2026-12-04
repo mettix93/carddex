@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('carddex_devok','1');localStorage.setItem('carddex_env','dev');sessionStorage.setItem('cdmode','g')});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2000);
+await p.evaluate(()=>{["gB","gJ","gF"].forEach((k,j)=>{(st[k]||[]).filter(x=>x.id).slice(0,6+j).forEach((x,i)=>{x.o=1;x.q=2+(i%2)})});save();goTab("b")});await p.waitForTimeout(800);
+await p.evaluate(()=>{cvOpen()});await p.waitForTimeout(800);
+const n0=await p.evaluate(()=>document.querySelectorAll('#cvch .cpc').length);ok(n0>=3,'pillole dei set presenti ('+n0+')');
+ok(await p.evaluate(()=>document.querySelectorAll('#cvs .cvw:not(.cvtot)').length===1),'si vede un solo set alla volta');
+await p.click('#cvs .cvt .cvm[data-d="1"]');await p.waitForTimeout(200);
+await p.click('#cvch .cpc:nth-child(2)');await p.waitForTimeout(400);
+await p.click('#cvs .cvt .cvm[data-d="1"]');await p.waitForTimeout(200);
+const t=await p.evaluate(()=>document.querySelector('#cvp').textContent.trim());ok(+t>=2,'la selezione resta tra i set: da convertire '+t);
+await p.click('#cvch .cpc:nth-child(1)');await p.waitForTimeout(400);
+ok(await p.evaluate(()=>document.querySelector('#cvs .cvt.on')!==null),'tornando al primo set la carta resta selezionata');
+// sets bloccati non compaiono (modo app)
+const q=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();
+await q.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await q.addInitScript(()=>{localStorage.setItem('carddex_devok','1');localStorage.setItem('carddex_env','app');sessionStorage.setItem('cdmode','g')});
+await q.goto('http://localhost:8765/carddex-album.html');await q.waitForTimeout(2000);
+await q.evaluate(()=>{cvOpen()});await q.waitForTimeout(600);
+const names=await q.evaluate(()=>[...document.querySelectorAll('#cvch .cpc')].map(e=>e.textContent));
+ok(!names.some(x=>/Rocket|Gym|Neo/.test(x)),'set bloccati non visibili: '+names.join());
+ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad)})();

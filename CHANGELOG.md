@@ -1,3 +1,6 @@
+## v619
+- PokéBank e Scambio: pillole dei set (solo quelli sbloccati) per passare da un set all'altro; la selezione resta tra un set e l'altro. Nello Scambio la (x) è diventata (<) a sinistra.
+
 ## v618
 - Frecce (<) a sinistra al posto della (x): Community, Missioni, PokéBank, bustina selezionata e Pop Pack, pagina Scambi e profilo amico. Chat, Posta e Simulatore hanno solo la (<).
 - Restano (x): carta aperta, Bacheche, Album, Preferiti, popup informativi, «Scambio concluso».

@@ -7,6 +7,6 @@ await p.evaluate(()=>{["gB","gJ"].forEach(k=>{st[k].filter(x=>x.id).slice(0,6).f
 const r=await p.evaluate(()=>{const H=[...document.querySelectorAll("#cvs .cvw>.sgt")].map(e=>({t:e.firstChild.textContent,em:e.querySelectorAll("em").length,txt:e.textContent.replace(/\s+/g," ")}));const L=cvList();return {H,n:L.reduce((a,y)=>a+y.sp,0),v:L.reduce((q,y)=>q+y.sp*cvPt(y.c),0)}});
 console.log(JSON.stringify(r));
 ok(r.H[0].t==='Doppie totali'&&r.H[0].em===2&&r.H[0].txt.includes(String(r.n))&&r.H[0].txt.includes('('+r.v),'Titolo totale in cima con numero e valore');
-ok(r.H.length>=3&&r.H.slice(1).every(h=>h.em===0),'Set singoli senza numero né valore');
+ok(r.H.length>=2&&r.H.slice(1).every(h=>h.em===0),'Set mostrato senza numero né valore');
 await p.screenshot({path:'/tmp/cvt.png'});
 ok(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();process.exit(bad)})();
