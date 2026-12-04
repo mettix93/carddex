@@ -1831,7 +1831,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v633";
+const APPV="v634";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3453,11 +3453,11 @@ function cvOpen(){pkAlign();const e=cvBuild();cvSel={};CVC=null;TR.reply=null;tr
 
 let bkT=0;
 function bkBuild(){let e=$("#bks");if(e)return e;e=document.createElement("div");e.id="bks";e.className="ptsw";e.hidden=true;
-  e.innerHTML='<div class="ptc"><button class="cvx" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6L18 18"/></svg></button><small>'+PKDAILY+' nuove bustine ogni giorno</small><b id="bkn">0</b><div class="bk6" id="bk6"><i id="bkf"></i></div><p id="bkt"></p><div id="bkc"></div><p style="margin:10px 0 0;font-size:13px;opacity:.65">Fino a un massimo di '+PKCAP+'</p></div>';
+  e.innerHTML='<div class="ptc"><button class="cvx" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6L18 18"/></svg></button><small>'+PKDAILY+' nuove bustine ogni giorno<br>Fino a un massimo di '+PKCAP+'</small><b id="bkn">0</b><div class="bk6" id="bk6"><i id="bkf"></i></div><p id="bkt"></p><div id="bkc"></div></div>';
   document.body.appendChild(e);const cl=()=>{e.hidden=true;clearInterval(bkT)};e.querySelector(".cvx").onclick=cl;e.onclick=ev=>{if(ev.target===e)cl()};return e}
 function bkDraw(){const n=PKTEST?"∞":pkAvail(),d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),ms=m-d;$("#bkn").innerHTML=PKTEST?n:n+'<span class="sl"></span>'+PKCAP;$("#bkf").style.width=(PKTEST?100:Math.min(100,n/PKCAP*100))+"%";
   $("#bkt").textContent=PKTEST?"Puoi aprire bustine illimitate (prova)":n===1?"Puoi aprire 1 bustina":"Puoi aprire "+n+" bustine";
-  const t=Math.floor(ms/1000),p=x=>String(x).padStart(2,"0");$("#bkc").textContent=!PKTEST&&n>=PKCAP?"Limite raggiunto":"Nuove bustine tra "+p(Math.floor(t/3600))+":"+p(Math.floor(t%3600/60))+":"+p(t%60)}
+  const t=Math.floor(ms/1000),p=x=>String(x).padStart(2,"0");$("#bkc").textContent=!PKTEST&&n>=PKCAP?"Limite raggiunto":"Prossime bustine tra "+p(Math.floor(t/3600))+":"+p(Math.floor(t%3600/60))+":"+p(t%60)}
 function bkOpen(){const e=bkBuild();bkDraw();e.hidden=false;clearInterval(bkT);bkT=setInterval(bkDraw,1000)}
 function ptBuild(){let e=$("#pts");if(e)return e;e=document.createElement("div");e.id="pts";e.hidden=true;
   e.innerHTML='<div class="ptc"><button class="cvx" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6L18 18"/></svg></button><small>I tuoi Pokédollari</small><b id="ptn">0</b><div class="ptb"><i id="ptf"></i></div><p id="ptt"></p><button id="ptx"><span class="pxn">'+PKCOST+'</span>'+COINL+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M20 12L14 6M20 12L14 18"/></svg><span class="pxn">+1</span>'+PKI+'</button></div>';

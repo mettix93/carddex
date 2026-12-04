@@ -1,3 +1,6 @@
+## v634
+- Pop-up bustine: "Prossime bustine tra…"; "Fino a un massimo di 6" subito sotto "3 nuove bustine ogni giorno".
+
 ## v633
 - Pokédex: le alternative di una carta ora includono anche i Gym (Heroes e Challenge), solo se sbloccati; il nome del Pokémon resta pulito (senza "di Brock").
 
