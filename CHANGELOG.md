@@ -5,6 +5,10 @@
 - Chat: chiudendo una carta esibita non si vede più la pagina dei preferiti; schermo di copertura dello stesso colore della chat, e fascia in alto che segue il cambio.
 - Profilo degli altri: tolte le Carte doppie; ora Bustine aperte, Carte ottenute, Carte scoperte (x/y) e Set completati (x/y), con lo stesso stile delle statistiche personali (pubblicate insieme alla collezione; fino al loro prossimo aggiornamento mostrano un trattino).
 
+## v612
+- Carta esibita dalla chat: in entrata il fondo è chiaro in modalità chiara e nero in modalità scura, come in uscita.
+- Trascinando una carta diversa dalla prima, la tasca della prima si spegne anche quando la tasca della carta trascinata è su un'altra pagina.
+
 ## v611
 - Nuove carte da inserire: la tasca della prima carta della lista pulsa sempre (anche senza trascinare); trascinando un'altra carta pulsa la sua tasca e, se la lasci, torna a pulsare quella della prima. Le carte successive alla prima sono sbiadite con un velo bianco.
 
