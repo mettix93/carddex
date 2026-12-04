@@ -13,7 +13,7 @@ await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTim
 c=await plus();await p.mouse.click(...c);await p.waitForTimeout(500);
 ok(await p.evaluate(()=>{const s=document.getElementById('sh');return !s.hidden&&s.querySelectorAll('.sb button').length===3&&/Allega una carta/.test(s.textContent)}),'con tastiera: stesso foglio "Allega una carta" con 3 voci');
 ok(await p.evaluate(()=>document.activeElement.id==='chin'),'il campo resta a fuoco');
-ok(await p.evaluate(()=>{const c=document.querySelector('#sh .sbc').getBoundingClientRect(),v=window.visualViewport,d=document.querySelector('#frm .chdk').getBoundingClientRect(),kb=innerHeight-v.height-v.offsetTop;return Math.abs((innerHeight-kb-8)-c.bottom)<=2&&c.bottom>d.top-1}),'il foglio arriva fino alla tastiera e copre la barra di scrittura');
+ok(await p.evaluate(()=>{const s=document.getElementById('sh').getBoundingClientRect(),c=document.querySelector('#sh .sbc').getBoundingClientRect(),v=window.visualViewport,kb=innerHeight-v.height-v.offsetTop;return s.bottom>=innerHeight-1&&Math.abs((innerHeight-kb-8)-c.bottom)<=2}),'sfondo grigio fino in fondo, Annulla sopra la tastiera');
 await p.mouse.click(200,100);await p.waitForTimeout(500);
 ok(await p.evaluate(()=>document.getElementById('sh').hidden),'tocco fuori: il foglio si chiude');
 await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);c=await plus();await p.mouse.click(...c);await p.waitForTimeout(600);

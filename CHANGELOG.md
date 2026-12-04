@@ -1,3 +1,6 @@
+## v623
+- Chat: il foglio del + con la tastiera aperta ha lo sfondo grigio fino in fondo allo schermo, anche dietro la tastiera.
+
 ## v622
 - Chat: il foglio del + con la tastiera aperta arriva fino alla tastiera, con «Annulla» sopra la barra di scrittura che resta nascosta.
 
