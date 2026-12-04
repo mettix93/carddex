@@ -1,0 +1,22 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++};
+(async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev')});await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2000);
+await p.evaluate(()=>{FRS.setup();FR.md="a";FR.v="home";frEl().hidden=false;chSeed();chOpen()});await p.waitForTimeout(900);
+await p.evaluate(()=>{chBack("B58")});await p.waitForTimeout(1200);
+const plus=()=>p.evaluate(()=>{const r=document.querySelector('#frm .chp').getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]});
+// senza tastiera: foglio in basso
+let c=await plus();await p.mouse.click(...c);await p.waitForTimeout(700);
+ok(await p.evaluate(()=>getComputedStyle(document.getElementById('sh')).display!=='none'&&!document.querySelector('.chpop')),'senza tastiera: foglio in basso');
+await p.evaluate(()=>{document.getElementById('sh').hidden=true});await p.waitForTimeout(900);
+// con tastiera: menu dentro la chat, campo ancora a fuoco
+await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);
+c=await plus();await p.mouse.click(...c);await p.waitForTimeout(500);
+ok(await p.evaluate(()=>document.querySelectorAll('.chpop button').length===3),'con tastiera: menu con 3 voci nella chat');
+ok(await p.evaluate(()=>document.activeElement.id==='chin'),'il campo resta a fuoco');
+ok(await p.evaluate(()=>{const r=document.querySelector('.chpop').getBoundingClientRect(),d=document.querySelector('#frm .chdk').getBoundingClientRect();return r.bottom<=d.top+1&&r.top>0}),'il menu sta sopra la barra, visibile');
+await p.mouse.click(200,300);await p.waitForTimeout(300);
+ok(await p.evaluate(()=>!document.querySelector('.chpop')),'tocco fuori: il menu si chiude');
+await p.evaluate(()=>document.getElementById('chin').focus());await p.waitForTimeout(300);c=await plus();await p.mouse.click(...c);await p.waitForTimeout(400);
+await p.evaluate(()=>document.querySelectorAll('.chpop button')[0].click());await p.waitForTimeout(500);
+ok(await p.evaluate(()=>FR.v==='cp'&&!document.querySelector('.chpop')),'voce scelta: si apre il selettore carte');
+ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad?1:0)})();
