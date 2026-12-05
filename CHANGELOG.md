@@ -1,3 +1,11 @@
+## v644
+- Spin Roller (nome con le maiuscole ovunque): durata 12 ore; descrizione sotto il titolo con (i) che spiega il gioco; simboli di rarità e holo nella scelta della carta e nell'elenco.
+- Le carte degli altri restano segrete fino all'estrazione (anche lato database). Si può cambiare carta o uscire finché il tempo non scade; il + con un gioco in corso apre quello attivo.
+- Bolla "Spin Roller" in chat (timer, partecipa/cambia carta, avvia estrazione, risultato con le carte e il vincitore) e banner più sottile in cima.
+- Ruota: un spicchio per ogni unità di rarità (stessi colori dei set dell'album, spicchi vicini), pioli tra gli spicchi e bacchetta che scatta; più lenta (9 s) e con suoni; non parte da sola ma con "Avvia l'estrazione"; schermata bloccata, non si trascina.
+- A ruota ferma popup con tutte le carte in palio e il vincitore, poi "Continua" al riepilogo stile scambi. A fine gioco "Esci" e "Nuovo" fissi in basso.
+- SQL 13 (12 ore, carte segrete, spin_players/leave, tipo bolla in chat) da eseguire su Supabase.
+
 ## v643
 - Spin roller: a fine estrazione il riepilogo è quello degli scambi (animazione, carte ricevute/date, nuove in album e Pokédex).
 
