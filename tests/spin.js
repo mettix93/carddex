@@ -16,6 +16,13 @@ const pick=async(p,c)=>{await p.evaluate(async c=>{await spEntry();FR.cpk.sel=[c
 await pick(A,ids[0]);
 ok(await A.evaluate(()=>FR.sp.g&&FR.sp.g.status==='open'&&FR.sp.e.length===1&&FR.v==='ch'),'A avvia: gioco aperto, torna in chat');
 ok(await A.evaluate(c=>frResv()[c]>=1,ids[0]),'la carta di A è riservata');
+await A.evaluate(()=>spMenu());await A.waitForTimeout(400);
+ok(await A.evaluate(()=>{const e=document.getElementById('trm');return !!e&&!e.hidden&&/già in corso/.test(e.textContent)&&/Vedi/.test(e.textContent)&&/Annulla/.test(e.textContent)}),'dal + con gioco attivo: popup «già in corso» con Vedi e Annulla');
+await A.evaluate(()=>[...document.querySelectorAll('#trm .trbtn')].find(x=>x.textContent==='Annulla').click());await A.waitForTimeout(200);
+ok(await A.evaluate(()=>document.getElementById('trm').hidden&&FR.v==='ch'),'Annulla chiude il popup e resta in chat');
+await A.evaluate(()=>spMenu());await A.waitForTimeout(300);await A.evaluate(()=>[...document.querySelectorAll('#trm .trbtn')].find(x=>x.textContent==='Vedi').click());await A.waitForTimeout(500);
+ok(await A.evaluate(()=>FR.v==='cp'&&FR.cpk&&FR.cpk.spin),'Vedi apre la scelta carta del gioco attivo');
+await A.evaluate(()=>{FR.v='ch';frDraw()});await A.waitForTimeout(300);
 ok(DB.chat.some(m=>m.kind==='s'&&m.card==='1'),'in chat è comparsa la bolla Spin Roller');
 await pick(B,ids[1]);await pick(C,ids[2]);
 ok(await C.evaluate(()=>FR.sp.pl.length===3&&FR.sp.e.length===1),'C vede 3 partecipanti ma solo la propria carta (carte segrete)');
@@ -30,7 +37,8 @@ ok(await A.evaluate(()=>!!document.querySelector('#frm .spbub')&&/Sei dentro/.te
 await A.screenshot({path:'/tmp/sp_chat.png'});
 await A.evaluate(()=>document.querySelector('#frm [data-a=chp]').click());await A.waitForTimeout(900);
 ok(await A.evaluate(()=>/Spin Roller/.test(document.querySelector('#sh').innerText)),'voce "Spin Roller" nel menu +');
-await A.evaluate(()=>{[...document.querySelectorAll('#sh button,#sh .row')].find(x=>/Spin Roller/.test(x.innerText)).click()});await A.waitForTimeout(900);
+await A.evaluate(()=>{[...document.querySelectorAll('#sh button,#sh .row')].find(x=>/Spin Roller/.test(x.innerText)).click()});await A.waitForTimeout(700);
+await A.evaluate(()=>[...document.querySelectorAll('#trm .trbtn')].find(x=>x.textContent==='Vedi').click());await A.waitForTimeout(700);
 ok(await A.evaluate(()=>FR.v==='cp'&&FR.cpk.spin&&FR.cpk.sel.length===1),'+ con gioco in corso: apre quello attivo con la mia carta scelta');
 await A.screenshot({path:'/tmp/sp_pick.png'});
 ok(await A.evaluate(()=>!!document.querySelector('#frm .cvds button[data-a=spinfo]')&&/Una doppia a testa/.test(document.querySelector('#frm .cvds').innerText)),'descrizione con (i)');

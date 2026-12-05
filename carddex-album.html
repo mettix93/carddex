@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v663";
+const APPV="v664";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4478,7 +4478,7 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
   document.addEventListener("touchmove",ev=>{if(!(document.activeElement&&document.activeElement.id==="chin"))return;const f=ev.target.closest&&ev.target.closest(".frch");if(!f){const y0=ev.touches[0]?ev.touches[0].clientY:ty;if(y0-ty>46&&ev.target.closest&&ev.target.closest(".chdk")){const i=document.getElementById("chin");if(i)i.blur();return}if(!(ev.target.closest&&ev.target.closest("#chin")))ev.preventDefault();return}
     const y=ev.touches[0]?ev.touches[0].clientY:ty,d=y-ty;if(d>46){const i=document.getElementById("chin");if(i)i.blur();return}if((f.scrollTop<=0&&d>0)||(f.scrollTop+f.clientHeight>=f.scrollHeight-1&&d<0))ev.preventDefault()},{passive:false});
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
-function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const items=[["Cerca una carta",()=>chPickAlbum(1)],["Offri una carta",pk("o")],["Esibisci una carta",()=>chPickAlbum()],["Spin Roller!",()=>spEntry()]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
+function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const items=[["Cerca una carta",()=>chPickAlbum(1)],["Offri una carta",pk("o")],["Esibisci una carta",()=>chPickAlbum()],["Spin Roller!",()=>spMenu()]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
 function chPickAlbum(cerco){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
   try{bcPick(cerco===1?{o:"g",sz:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
@@ -4546,6 +4546,8 @@ function spBanSync(){const e=document.getElementById("spb");if(e){const h=spBanH
 async function spPost(gid){const row={body:"Spin Roller!",card:String(gid),kind:"s"};try{if(FRS.on){FRS.chat=FRS.chat||[];FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row})}catch(x){}}
 /* scelta della carta */
 function spPick(){FR.cpk={k:"o",q:"",ci:null,spin:1,sel:[]};const m=spMine(),g=FR.sp&&FR.sp.g;if(m&&g&&g.status==="open"){FR.cpk.sel=[m.card];try{const S=cpGroups().find(x=>x.ids.includes(m.card));if(S)FR.cpk.ci=S.ci}catch(x){}}FR.v="cp";frDraw()}
+async function spMenu(){await spFetch();const s=spState();if(s!=="open"&&s!=="ready"){spEntry();return}
+  const e=trSheet({t:"Spin Roller! già in corso",n:"C’è già uno Spin Roller! attivo: ne può esserci uno alla volta.",b:[{t:"Vedi",p:1,f:()=>spEntry()},{t:"Annulla"}]});if(e)e.style.zIndex="95"}
 async function spEntry(rv){await spFetch();const s=spState();
   if(s==="open"){spPick();return}
   if(s==="ready"||(rv&&s==="seen")){FR.v="sp";frDraw();return}
