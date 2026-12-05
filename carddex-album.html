@@ -1834,7 +1834,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v639";
+const APPV="v640";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3889,7 +3889,7 @@ function drawAsl(){broOff();if(FCO)return drawAslFr();const e=$("#set");e.style.
 let ALAST=null;
 function aslGo(m){goTab(m,2)}
 function drawAslFr(){const e=$("#set"),f=FCO;e.style.removeProperty("top");e.style.removeProperty("padding-top");e.onscroll=null;
-  e.innerHTML='<div class="bchd"><h2>Collezione di '+esc(f.n)+'</h2><div class="bcbs"><button class="bcb bcx" data-a="back" aria-label="Chiudi">'+XI+'</button></div></div><div class="aslw"><button class="asc" data-m="f"><span class="aic">'+PFIC+'</span><div><b>Preferiti</b><span>'+(f.l.length?f.l.length+" carte preferite.":"Nessun preferito ancora.")+'</span></div></button><button class="asc" data-m="b"><span class="aic">'+BCIC+'</span><div><b>Bacheche</b><span>'+(f.b.length?f.b.length+(f.b.length===1?" bacheca in mostra.":" bacheche in mostra."):"Nessuna bacheca ancora.")+'</span></div></button></div>';
+  e.innerHTML='<div class="bchd"><h2>Collezione</h2><div class="bcbs"><button class="bcb bcx" data-a="back" aria-label="Chiudi">'+XI+'</button></div></div><div class="aslw"><button class="asc" data-m="f"><span class="aic">'+PFIC+'</span><div><b>Preferiti</b><span>'+(f.l.length?f.l.length+" carte preferite.":"Nessun preferito ancora.")+'</span></div></button><button class="asc" data-m="b"><span class="aic">'+BCIC+'</span><div><b>Bacheche</b><span>'+(f.b.length?f.b.length+(f.b.length===1?" bacheca in mostra.":" bacheche in mostra."):"Nessuna bacheca ancora.")+'</span></div></button></div>';
   e.onclick=null;e.querySelector(".bcx").onclick=frCollOut;
   e.querySelectorAll(".asc").forEach(b=>b.onclick=()=>{if(b.dataset.m==="b"){if(!f.b.length){toast("Non ha ancora bacheche");return}BRO={s:BCH};BCH=JSON.parse(JSON.stringify(f.b));BCI=0;bcList()}else{if(!f.l.length){toast("Non ha ancora preferiti");return}PFRO={u:f.u,n:f.n,l:f.l,fc:1};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);setTimeout(()=>{if(PFRO&&!PFM)try{pfOn()}catch(x){}},900)}})}
 function frCollOpen(u){const l=(FR.cf[u]||[]).filter(i=>CARDS[i]),b=((FR.cb||{})[u]||[]).filter(x=>x&&x.id&&x.sz>=1&&x.sz<=3&&Array.isArray(x.cards));if(!l.length&&!b.length){toast("Non ha ancora niente in mostra");return}FCO={u,n:frNm(u),l,b};const e=$("#frm");e.hidden=true;const c=$("#cvs");if(c)c.hidden=true;aslOpen()}

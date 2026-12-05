@@ -32,9 +32,9 @@ await p.evaluate(()=>{FRS.rx[51]=FR.rx[51]=["sim-m","sim-g",FR.me.uid];chList()}
 await p.screenshot({path:'/tmp/v600c.png'});
 await p.evaluate(()=>{document.querySelector('#frm .chm[data-mid="51"] .chb').click();document.querySelector('#frm .chm[data-mid="51"] .chb').click()});await p.waitForTimeout(300);
 ok(await p.evaluate(()=>!(FR.rx[51]||[]).includes(FR.me.uid)),'doppio tap di nuovo: reazione tolta');
-// tap singolo su un mio messaggio: conferma cancellazione dopo breve attesa
+// tap singolo su un mio messaggio: NON cancella (si cancella solo tenendo premuto)
 await p.evaluate(()=>document.querySelector('#frm .chm[data-mid="56"] .chb').click());await p.waitForTimeout(500);
-ok(await p.evaluate(()=>!!document.querySelector('#sh.on,#sh:not([hidden])')),'tap singolo mio messaggio: conferma cancellazione');
+ok(await p.evaluate(()=>!document.querySelector('#sh.on,#sh:not([hidden])')),'tap singolo mio messaggio: nessuna conferma di cancellazione');
 await p.evaluate(()=>{const x=document.querySelector('#sh .sb button.no,#sh .sc');});
 // carta esibita: niente pagina rossa
 await p.reload();await p.waitForTimeout(1200);

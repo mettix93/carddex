@@ -1,3 +1,7 @@
+## v640
+- Vedi collezione: titolo "Collezione" (non più troncato).
+- Test: suite completa rivista, test obsoleti aggiornati.
+
 ## v639
 - Pikachu di compleanno: nome digitale "Pikachu di <utente>".
 
