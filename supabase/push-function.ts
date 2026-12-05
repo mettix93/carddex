@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
       n += await send(await members(b.user), { title: "Nuovo membro", body: nm + " è entrato nella community", tag: "nm" + b.user });
     } else if (b.type === "midnight") {
       const h = new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false });
-      if (h === "00" || h === "24") n = await send(await members(), { title: "Nuove bustine!", body: "Hai nuove bustine da aprire", tag: "midnight" });
+      if (h === "12") n = await send(await members(), { title: "Nuove bustine!", body: "Hai nuove bustine da aprire", tag: "noon" });
     }
   } catch (e) { return new Response(String(e), { status: 500 }); }
   return new Response(JSON.stringify({ sent: n }), { headers: { "Content-Type": "application/json" } });

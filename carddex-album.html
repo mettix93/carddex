@@ -1862,7 +1862,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v653";
+const APPV="v654";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2873,7 +2873,7 @@ const PKSET={B:{n:"Set Base",l:"SET<br>BASE",c1:"#d4301d",c2:"#ffb23a",cnt:11,p:
 Object.keys(PKSET).forEach(k=>{if(!relOk(k))delete PKSET[k]});
 let PKCUR="B";try{const q=localStorage.getItem(GK("carddex_pks"));if(q&&PKSET[q])PKCUR=q}catch(e){}
 const pkP=()=>PKSET[PKCUR].p,pkImg=x=>PKIMG[x.k]||x.img;
-const pkDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const PKRH=12,pkDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4-PKRH*36e5)/864e5)},pkNoon=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),PKRH);if(m<=d)m.setDate(m.getDate()+1);return m};
 const pkSt=()=>{let o={};try{o=JSON.parse(localStorage.getItem(GK("carddex_pk"))||"{}")||{}}catch(e){}if(ENV==="dev"&&!((o.pts||0)>=1000))o.pts=1000;return o};
 const pkSv=o=>{try{localStorage.setItem(GK("carddex_pk"),JSON.stringify(o))}catch(e){}try{msSoon()}catch(e){}};
 const PKTEST=false,PKDEV=ENV==="dev",PKDAILY=3;let PKPOP=0;
@@ -3105,7 +3105,7 @@ function dxFillAnim(){if(dxFilling||!PKDQ.length||!document.body.classList.conta
     if(vis())go();else{const top=slot.getBoundingClientRect().top-e.getBoundingClientRect().top+e.scrollTop,h=slot.getBoundingClientRect().height,band=lo-pt;dxScr(e,Math.max(0,top-pt-(band-h)/2));let last=-1,n=0;const w=()=>{if(!alive()){dxFilling=0;return}if(Math.abs(e.scrollTop-last)<.5||++n>60){setTimeout(go,120)}else{last=e.scrollTop;setTimeout(w,80)}};setTimeout(w,150)}};
   setTimeout(()=>run(0),150)}
 function pkAdd(c){for(const co of COLS){const s=st[co.k].find(x=>x.id===c.id)||st[co.k].find(x=>{const g=CARDS[x.id];return g&&g.opts&&g.opts.includes(c.id)});if(s&&!s.o&&CARDS[s.id]&&CARDS[s.id].opts)s.v=c.id;if(s){if(s.o){s.q=(s.q>1?s.q:1)+1;return{nw:0,q:s.q}}s.o=1;s.a=0;s.q=1;return{nw:1,q:1,k:co.k}}}return{nw:1,q:1}}
-function pkLeft(){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.round((m-d)/6e4)),h=Math.floor(s/60);return h+" h "+(s%60)+" min"}
+function pkLeft(){const d=new Date(),m=pkNoon(),s=Math.max(0,Math.round((m-d)/6e4)),h=Math.floor(s/60);return h+" h "+(s%60)+" min"}
 /* copia le regole grafiche della carta aperta (effetto holo) anche per le carte delle bustine */
 let pkCss=0;function pkCloneCss(){if(pkCss)return;pkCss=1;
   const go=(list,ins)=>{const n=list.length;for(let i=0;i<n;i++){const r=list[i];
@@ -3492,7 +3492,7 @@ let bkT=0;
 function bkBuild(){let e=$("#bks");if(e)return e;e=document.createElement("div");e.id="bks";e.className="ptsw";e.hidden=true;
   e.innerHTML='<div class="ptc"><button class="cvx" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6L18 18"/></svg></button><small>'+PKDAILY+' nuove bustine ogni giorno<br>Fino a un massimo di '+PKCAP+'</small><b id="bkn">0</b><div class="bk6" id="bk6"><i id="bkf"></i></div><p id="bkt"></p><div id="bkc"></div></div>';
   document.body.appendChild(e);const cl=()=>{e.hidden=true;clearInterval(bkT)};e.querySelector(".cvx").onclick=cl;e.onclick=ev=>{if(ev.target===e)cl()};return e}
-function bkDraw(){const n=PKTEST?"∞":pkAvail(),d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),ms=m-d;$("#bkn").innerHTML=PKTEST?n:n+'<span class="sl"></span>'+PKCAP;$("#bkf").style.width=(PKTEST?100:Math.min(100,n/PKCAP*100))+"%";
+function bkDraw(){const n=PKTEST?"∞":pkAvail(),d=new Date(),m=pkNoon(),ms=m-d;$("#bkn").innerHTML=PKTEST?n:n+'<span class="sl"></span>'+PKCAP;$("#bkf").style.width=(PKTEST?100:Math.min(100,n/PKCAP*100))+"%";
   $("#bkt").textContent=PKTEST?"Puoi aprire bustine illimitate (prova)":n===1?"Puoi aprire 1 bustina":"Puoi aprire "+n+" bustine";
   const t=Math.floor(ms/1000),p=x=>String(x).padStart(2,"0");$("#bkc").textContent=!PKTEST&&n>=PKCAP?"Limite raggiunto":"Prossime bustine tra "+p(Math.floor(t/3600))+":"+p(Math.floor(t%3600/60))+":"+p(t%60)}
 function bkOpen(){const e=bkBuild();bkDraw();e.hidden=false;clearInterval(bkT);bkT=setInterval(bkDraw,1000)}
@@ -3544,7 +3544,7 @@ function pkStage(i,from){if(PKPOP)setTimeout(ppFit,0);const e=pkBuild(),S=PKSET[
   $("#pkn").textContent=S.n;$("#pkcnt").textContent=PKTEST?"Bustine illimitate (prova)":n>0?PKU(n):(PKPOP?"Nessun Pop Pack disponibile":"Nessuna bustina disponibile");
   const pk0=$("#pk");pk0.classList.remove("holo");pk0.classList.remove("god","lucky","sm","gband");pkForce="";pkDvHide();pk0.style.setProperty("--cc",pkP()[i].c);try{$("#pkw").getAnimations({subtree:true}).forEach(a=>a.cancel())}catch(e){}$("#pks").hidden=false;$("#pkd").hidden=true;$("#pkd").innerHTML="";$("#pksum").hidden=true;$("#pksum").innerHTML="";$("#pkg").classList.remove("on");$("#pkc2").textContent="";
   const w=$("#pkw");w.style.display="";w.style.opacity=n>0?1:.45;w.style.transition="none";w.querySelectorAll(".pkcap,.pkbody,.pkct,.pkcl").forEach(f=>{f.style.opacity="";f.style.display=""});pkApply();w.style.setProperty("--cut",0);w.classList.remove("rl","cutting");
-  $("#pkm").textContent=n>0?"":(PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossime bustine tra "+pkLeft()+" (a mezzanotte)");pk0.classList.remove("chain");pkQ(n);
+  $("#pkm").textContent=n>0?"":(PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossime bustine tra "+pkLeft()+" (a mezzogiorno)");pk0.classList.remove("chain");pkQ(n);
   void w.offsetWidth;w.style.transition="";pkPh="show";pk0.classList.remove("close");pk0.classList.add("studio");pkTheme(STC());
   if(from){const t=$("#pkw").getBoundingClientRect(),k=from.width/t.width,dx=from.left+from.width/2-(t.left+t.width/2),dy=from.top+from.height/2-(t.top+t.height/2);try{$("#pkwr").animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:"none"}],{duration:980,easing:"cubic-bezier(.3,.7,.25,1)"})}catch(e){}return}
   try{$("#pkwr").animate([{transform:"translateY(-110vh) rotate(18deg)",easing:"cubic-bezier(.45,0,.9,.6)"},{transform:"translateY(16px) rotate(-3deg)",offset:.6,easing:"ease-out"},{transform:"translateY(-6px) rotate(1deg)",offset:.8},{transform:"none"}],{duration:1100})}catch(e){}}
@@ -4684,7 +4684,7 @@ async function gtClick(ev){const b=ev.target.closest("button[data-g]");if(!b)ret
 setInterval(()=>{if(!gtOn()||document.hidden||!navigator.onLine||!cuGet())return;if(gtGet()!=="approved")gtCheck()},3000);
 setTimeout(()=>{try{gtDraw()}catch(e){}},300);
 
-/* ===== v471 notifiche push: proposte, scambi accettati, nuovi membri, nuove bustine a mezzanotte ===== */
+/* ===== v471 notifiche push: proposte, scambi accettati, nuovi membri, nuove bustine a mezzogiorno ===== */
 const PNK="BABTYmfkzZUtxkN2DMTZpPh_yO5Ldx-_lNCNq7Jw5IjFwqxQ1R6romCp-m9ythjNRlZRChjY1EjCJ6VAPQg9UYc";
 const pnOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&/^https?:/.test(location.protocol);
 const pnStd=()=>{try{return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}catch(e){return false}};

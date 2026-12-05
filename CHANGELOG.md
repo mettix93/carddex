@@ -1,3 +1,6 @@
+## v654
+- Bustine: le nuove bustine arrivano ogni giorno a mezzogiorno (12:00 ora italiana) invece che a mezzanotte; conto alla rovescia, testi e notifica aggiornati. Da rifare il deploy della funzione push (supabase/push-function.ts).
+
 ## v653
 - Spin Roller!: la bacchetta ora viene spinta dal piolo che arriva, poi scatta indietro con un piccolo rimbalzo a molla (prima oscillava a dente di sega).
 
