@@ -20,7 +20,7 @@ const s3=await S();ok(s3.s===1&&s3.u===st_len(s3),'Base completo: 1 set e '+s3.u
 function st_len(){return s3.u}
 const nb=await p.evaluate(()=>st[GCOLS.find(x=>x.s[0]==="B").k].filter(s=>s.id).length);ok(s3.u===nb,'scoperte = carte di Base ('+nb+')');
 // sblocco: copertura 80% del blocco 1 (Base, Jungle, Fossil) → Rocket si sblocca e le sue carte contano
-await p.evaluate(()=>{["B","J","F"].forEach(k=>{const c=GCOLS.find(x=>x.s[0]===k);st[c.k].forEach(s=>{if(s.id){s.o=1;s.q=1}})});save()});
+await p.evaluate(()=>{UL_AT[1]=0;["B","J","F"].forEach(k=>{const c=GCOLS.find(x=>x.s[0]===k);st[c.k].forEach(s=>{if(s.id){s.o=1;s.q=1}})});save()});
 const s4=await p.evaluate(()=>({lock:!!pkLkS("R"),u:stUniq(),sets:stSets(),sl:stTot().sl}));
 ok(!s4.lock&&s4.sets>=3&&s4.u>=102+64+62+5,'Rocket sbloccato: le sue carte ora contano '+JSON.stringify(s4));
 ok(s4.sl>s0.t.sl,'e anche il totale cresce ('+s0.t.sl+' → '+s4.sl+')');
