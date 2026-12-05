@@ -10,7 +10,7 @@ await p.evaluate(()=>{msDev3();msDev3();msDev3();msClaim('dev3');});
 await p.evaluate(()=>{msBuild();const c=CARDS.XC||CARDS.Q1;window.__cc=c;msReveal(c,true,()=>{try{pkView(c)}catch(e){}})});
 await p.waitForTimeout(2600);
 let st=await p.evaluate(()=>({ov:!!document.querySelector('.msrv'),s:window.__s.slice(),hint:!!document.querySelector('.msrv .mrh'),bg:getComputedStyle(document.querySelector('.msrv')).backgroundImage,anim:document.querySelector('.msrv .mrw').getAnimations().length}));
-ok(st.ov,'overlay presente');ok(!st.s.includes('rare'),'nessun bip (rare) all\'inizio: '+st.s.join(','));ok(st.hint,'scritta "Gira la carta"');ok(!/rgba/.test(st.bg),'sfondo overlay opaco');
+ok(st.ov,'overlay presente');ok(!st.s.includes('rare'),'nessun bip (rare) all\'inizio: '+st.s.join(','));ok(st.hint,'scritta "scopri la carta"');ok(!/rgba/.test(st.bg),'sfondo overlay opaco');
 // tap: non deve chiudere
 await p.touchscreen.tap(200,430);await p.waitForTimeout(500);
 ok(await p.evaluate(()=>!!document.querySelector('.msrv')),'tap non salta la rivelazione');

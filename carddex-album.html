@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v667";
+const APPV="v668";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3282,7 +3282,7 @@ function msReveal(cc,sec,done){let fin=0;const end=()=>{if(fin)return;fin=1;done
     up.onfinish=()=>{if(sk)return;setTimeout(()=>{if(sk)return;
       if(!sec){flip();return}
       const R="rotateY(180deg) ";let ang=180,drag=null,shk=null,tmr=0;
-      const hint=document.createElement("div");hint.className="mrh";hint.textContent="Gira la carta con il dito";o.appendChild(hint);A(hint,[{opacity:0},{opacity:1}],{duration:500,fill:"forwards"});
+      const hint=document.createElement("div");hint.className="mrh";hint.textContent="– scopri la carta –";o.appendChild(hint);A(hint,[{opacity:0},{opacity:1}],{duration:500,fill:"forwards"});
       try{up.cancel()}catch(e){}w.style.transform="rotateY(180deg)";
       const shake=()=>{if(sk||done2||drag)return;
         shk=A(w,[{transform:"translate(0,0) rotate(0) "+R},{transform:"translate(-3px,1px) rotate(-.8deg) "+R,offset:.12},{transform:"translate(4px,-2px) rotate(1deg) "+R,offset:.28},{transform:"translate(-6px,2px) rotate(-1.6deg) "+R,offset:.5},{transform:"translate(7px,-3px) rotate(2deg) "+R,offset:.72},{transform:"translate(-3px,1px) rotate(-.8deg) "+R,offset:.9},{transform:"translate(0,0) rotate(0) "+R}],{duration:1100,easing:"ease-in-out"});
