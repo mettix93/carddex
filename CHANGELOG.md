@@ -1,3 +1,8 @@
+## v638
+- Amici: "Vedi collezione" apre la scelta Preferiti / Bacheche dell'amico (sola lettura, carte apribili). Le bacheche ora si sincronizzano con la community.
+- Pikachu di compleanno: nome (e data) scritti a mano sulla carta e nome digitale col nome utente; in dev c'è il pulsante in Impostazioni > Scene video.
+- Ordine membri: colonna data ingresso creata su Supabase.
+
 ## v637
 - Chat: il messaggio si cancella solo tenendo premuto.
 - Pillole (PokéBank, Offri, Scambio): mai Promo; sempre tutti i set sbloccati, anche vuoti.

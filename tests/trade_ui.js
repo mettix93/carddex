@@ -39,13 +39,13 @@ await p.evaluate(()=>{FR.tab="get";frDraw()});await p.waitForTimeout(150);
 const g2=await p.evaluate(()=>[...document.querySelectorAll('#frm .cvtot .sgt')].map(e=>e.firstChild.textContent));
 ok(g2.some(x=>/Mancanti per te/.test(x))&&g2.some(x=>/Le hai già/.test(x)),'Chiedi: sezioni '+g2.join(' / '));
 // preferiti dell'amico
-await p.evaluate(()=>{FR.u="sim-g";FR.v="fr";frDraw()});await p.click('#frm [data-a=coll]');await p.waitForTimeout(2200);
+await p.evaluate(()=>{FR.u="sim-g";FR.v="fr";frDraw()});await p.click('#frm [data-a=coll]');await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('#set .asc[data-m=f]').click());await p.waitForTimeout(2200);
 const f1=await p.evaluate(()=>({ro:!!PFRO,pfm:PFM,n:document.querySelectorAll('.slot.on').length,hid:['#sty','#so','#sq','#mo'].map(s=>{const e=document.querySelector(s);return !e||getComputedStyle(e).visibility==='hidden'}).concat([getComputedStyle(document.querySelector('#acx')).display!=='none']),ttl:document.querySelector('#ttl').textContent}));
 ok(f1.ro&&f1.pfm&&f1.n>0&&f1.hid.every(Boolean),'preferiti amico: sola lettura, '+f1.n+' carte, comandi nascosti, titolo "'+f1.ttl+'"');
 const mine0=await p.evaluate(()=>JSON.stringify([localStorage.getItem('carddex_gord_d')||localStorage.getItem('carddex_gord'),localStorage.getItem('carddex_gcu_d')||localStorage.getItem('carddex_gcu')]));
 await p.evaluate(()=>{toggle(0);save();menu(0);dgOk()&&0});await p.waitForTimeout(200);
 ok(await p.evaluate(()=>document.querySelector('#sh').hidden&&st.zPF.every(x=>x.o===1)),'nessuna modifica possibile (menu, doppio tocco)');
-await p.click('#acx');await p.waitForTimeout(500);
+await p.click('#acx');await p.waitForTimeout(900);await p.evaluate(()=>document.querySelector('#set [data-a=back]').click());await p.waitForTimeout(600);
 ok(await p.evaluate(()=>!PFRO&&!PFM&&FR.v==="fr"&&!document.querySelector('#frm').hidden),'la X torna alla pagina dell\'amico');
 ok(mine0===await p.evaluate(()=>JSON.stringify([localStorage.getItem('carddex_gord_d')||localStorage.getItem('carddex_gord'),localStorage.getItem('carddex_gcu_d')||localStorage.getItem('carddex_gcu')])),'i miei preferiti non sono cambiati');
 // Vai all'album: primo set (da sinistra) con carte da aggiungere
