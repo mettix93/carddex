@@ -15,10 +15,10 @@ if(!r.dev){ok(r.before===1,'14 gennaio: Rocket/Gym ancora bloccati anche al 100%
 await p.evaluate(()=>{pkCov=()=>0.62;ulLock(1)});await p.waitForTimeout(300);
 const t=await p.evaluate(()=>{const e=document.getElementById("cvi2");return {h:e.hidden,t:e.innerText.replace(/\s+/g," "),ok:e.querySelectorAll("i.ok").length,no:e.querySelectorAll("i.no").length}});
 console.log(JSON.stringify(t));
-ok(!t.h&&/Team Rocket e Gym/.test(t.t)&&/85% di Base, Jungle e Fossil/.test(t.t)&&/62%/.test(t.t)&&/Disponibile dal 15 gennaio/.test(t.t),'testo del foglio');
+ok(!t.h&&/Team Rocket e Gym/.test(t.t)&&/85% di Base, Jungle e Fossil/.test(t.t)&&/62%/.test(t.t)&&/Attendi il 15 gennaio/.test(t.t),'testo del foglio');
 await p.evaluate(()=>{pkCov=()=>0.9;ulLock(1)});
 const t2=await p.evaluate(()=>{const e=document.getElementById("cvi2");return {t:e.innerText.replace(/\s+/g," "),ok:e.querySelectorAll("i.ok").length,no:e.querySelectorAll("i.no").length}});
-ok(/Disponibile dal 15 gennaio/.test(t2.t)&&t2.ok>=1,'testo uguale, cambia la spunta ('+t2.ok+' ok, '+t2.no+' no)');
+ok(/Attendi il 15 gennaio/.test(t2.t)&&/\(fatto\)/.test(t2.t),'primo requisito segnato (fatto) al 90%');
 // Pop Pack: frequenza holo ~1/2
 const f=await p.evaluate(()=>{let h=0,n=3000;for(let i=0;i<n;i++){const c=pkDrawPop("B");if(c[4].h)h++}return h/n});
 ok(Math.abs(f-.5)<.05,'Pop Pack: holo ~1/2 ('+f.toFixed(2)+')');

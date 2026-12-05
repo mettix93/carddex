@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v661";
+const APPV="v662";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4585,12 +4585,14 @@ function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.i
   const ft=document.querySelector("#frm .frft");if(ft)ft.hidden=true;const tt=document.getElementById("spres");if(tt)tt.textContent="Estrazione in corso…";
   const E=FR.sp.e,fin=spFinalRot(g,E),T=E.reduce((a,x)=>a+x.w,0)||1,u=360/T,D=FR.spFast?400:9200,t0=performance.now(),ais=[...w.querySelectorAll(".spai")];let last=-1,lt=0;
   try{sfx("spt")}catch(x){}
-  const R=(w.offsetWidth/2)*.955,L=26,xm=L*Math.sin(.6);let d=0,vel=0,lp=performance.now();
+  const R=(w.offsetWidth/2)*.955,L=26,xm=L*Math.sin(.6);let d=0,vel=0,lp=0,thp=0;
   const fr=now=>{if(FR.spRun!==g.id)return;const p=Math.min(1,(now-t0)/D),th=fin*(1-Math.pow(1-p,4));w.style.transform="rotate("+th+"deg)";ais.forEach(x=>{x.style.transform="rotate("+(-th)+"deg)"});
     const q=th/u,k=Math.floor(q);if(last>=0&&k!==last&&now-lt>45){try{sfx("spt")}catch(x){}lt=now}last=k;
-    /* il piolo appena arrivato spinge la punta della bacchetta; quando la supera, la molla la fa rimbalzare */
-    const dt=Math.min(.033,Math.max(.001,(now-lp)/1e3));lp=now;const sx=R*Math.sin((q-k)*u*Math.PI/180);
-    if(sx>=0&&sx<=xm){const nd=Math.asin(Math.min(1,sx/L));vel=(nd-d)/dt;d=nd}else{vel+=(-5200*d-34*vel)*dt;d+=vel*dt;d=Math.max(-.35,Math.min(.8,d))}
+    /* il piolo appena arrivato spinge la punta della bacchetta; quando la supera, la molla la fa rimbalzare. Passi piccoli e fissi: stabile anche se iOS salta qualche frame */
+    const dtt=lp?Math.min(.05,Math.max(.002,(now-lp)/1e3)):.0167,n=Math.max(1,Math.ceil(dtt/.004)),h=dtt/n;lp=now;
+    for(let i=1;i<=n;i++){const tq=(thp+(th-thp)*i/n)/u,sx=R*Math.sin((tq-Math.floor(tq))*u*Math.PI/180);
+      const nd=sx>=0&&sx<=xm?Math.asin(Math.min(1,sx/L)):-9;if(nd>d){vel=Math.min(18,(nd-d)/h);d=nd}else{vel+=(-5200*d-34*vel)*h;d+=vel*h;d=Math.max(-.35,Math.min(.8,d))}}
+    thp=th;
     if(fl)fl.style.transform="rotate("+(-d*57.3).toFixed(2)+"deg)";
     if(p<1)requestAnimationFrame(fr);else{if(fl)fl.style.transform="";spEnd(g,E)}};
   requestAnimationFrame(fr)}
