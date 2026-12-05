@@ -16,7 +16,7 @@ await p.screenshot({path:'/tmp/ch2.png'});
 // Cerco: apre il selettore
 ok(await p.evaluate(()=>!!document.querySelector('#frm .chp')&&!document.querySelector('#frm .chq')),'un solo pulsante + al posto di Cerco e Offro');
 await p.evaluate(()=>document.querySelector('#frm .chp').click());await p.waitForTimeout(750);
-ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(b=>b.textContent).join('|')==='Cerca una carta|Offri una carta|Esibisci una carta|Spin Roller'),'menu del +: Cerco, Offro, Esibisci, Spin Roller');
+ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(b=>b.textContent).join('|')==='Cerca una carta|Offri una carta|Esibisci una carta|Spin Roller!'),'menu del +: Cerco, Offro, Esibisci, Spin Roller');
 await p.screenshot({path:'/tmp/ch7.png'});
 // Cerco ora apre l'album (vedi cerco_album.js): qui mando un messaggio Cerco già pronto
 await p.evaluate(()=>{FR.chd={card:'B4',k:'c'};chPv()});await p.fill('#chin','Chi ce l\'ha doppia?');
