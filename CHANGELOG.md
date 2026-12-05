@@ -1,3 +1,3 @@
-## v658
-- Pikachu di compleanno: nome e data scritti con il font Caveat (più leggibile); nome un po' più in alto, appoggiato alla riga.
+## v659
+- Pikachu di compleanno: scritte un po' più grandi. Set bloccati: spunta blu e «Disponibile dal 15 gennaio · −41 giorni».
 
