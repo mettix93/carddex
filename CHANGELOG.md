@@ -1,3 +1,6 @@
+## v656
+- Spin Roller!: nuova icona (slash-circle-02 di Untitled UI) con un piccolo pallino nero al centro.
+
 ## v655
 - Schermata d'ingresso: nome e compleanno con etichetta e «obbligatorio», compleanno in due campi grandi come il nome, tasto «Chiedi di entrare» spento finché mancano, nota che non si potranno cambiare.
 
