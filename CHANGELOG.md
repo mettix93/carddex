@@ -1,3 +1,7 @@
+## v642
+- Dev: simulazioni Spin roller (3, 5, 8 giocatori) in Impostazioni > Scene video.
+- Spin roller: avatar sempre dritti mentre la ruota gira.
+
 ## v641
 - Spin roller: mini-gioco nella chat della community. Una doppia a testa, 24 ore, minimo 3 giocatori; ruota con spicchi in base alla rarità, estrazione sul server, il vincitore prende tutte le carte. Voce nel menu + della chat e banner in alto.
 - Swipe indietro dal bordo sinistro sulle pagine community/collezioni.
