@@ -1,3 +1,3 @@
-## v659
-- Pikachu di compleanno: scritte un po' più grandi. Set bloccati: spunta blu e «Disponibile dal 15 gennaio · −41 giorni».
+## v660
+- Set bloccati: requisiti numerati come negli altri pop-up (senza spunte), con tra parentesi in grigio «ora al x%» o «−x giorni». Scritte del Pikachu di compleanno ancora un po' più grandi.
 
