@@ -1,3 +1,7 @@
+## v635
+- Avatar e miniature: niente lampeggi in Account e Scambi (immagini caricate subito, pagina non ridisegnata se identica).
+- Protezione: il cambio modalità Dev/App con doppio tocco su Account solo con tocchi veri (possibile causa del salto all'Account).
+
 ## v634
 - Pop-up bustine: "Prossime bustine tra…"; "Fino a un massimo di 6" subito sotto "3 nuove bustine ogni giorno".
 
