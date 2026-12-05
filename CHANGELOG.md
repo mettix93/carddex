@@ -1,3 +1,3 @@
-## v666
-- Spin Roller!: le opzioni Partecipa / Cambia carta / Annulla ora si vedono davvero (prima restavano nascoste dietro la chat e comparivano solo uscendo; lo stesso valeva per gli altri popup aperti dalla chat). «Ha vinto Marco!» sempre con il punto esclamativo. Il banner in alto si comporta come la bolla in ogni situazione.
+## v667
+- Missioni: riscattando una carta non compare più il messaggio «aggiunta all'album Promo». Chiudendo la carta si apre il solito riepilogo «Carte ottenute» con solo quella carta; «Vai all'album» la manda nell'icona Album (numerino) e, se è un Pokémon nuovo, anche nel Pokédex.
 
