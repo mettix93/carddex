@@ -16,7 +16,7 @@ const pick=async(p,c)=>{await p.evaluate(async c=>{await spEntry();FR.cpk.sel=[c
 await pick(A,ids[0]);
 ok(await A.evaluate(()=>FR.sp.g&&FR.sp.g.status==='open'&&FR.sp.e.length===1&&FR.v==='ch'),'A avvia: gioco aperto, torna in chat');
 ok(await A.evaluate(c=>frResv()[c]>=1,ids[0]),'la carta di A è riservata');
-await A.evaluate(()=>spMenu());await A.waitForTimeout(400);
+await A.evaluate(()=>spMenu());await A.waitForTimeout(400);ok(await A.evaluate(()=>{const b=[...document.querySelectorAll('#trm .trbtn')][0].getBoundingClientRect(),t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return !!t&&!!t.closest('#trm')&&getComputedStyle(document.getElementById('trm')).visibility==='visible'}),'il popup è davvero visibile sopra la chat');
 ok(await A.evaluate(()=>{const e=document.getElementById('trm');return !!e&&!e.hidden&&/Cambia carta/.test(e.textContent)&&/Annulla/.test(e.textContent)&&!/Partecipa/.test(e.textContent)}),'dal + con carta già messa: Cambia carta e Annulla');
 await A.evaluate(()=>[...document.querySelectorAll('#trm .trbtn')].find(x=>x.textContent==='Annulla').click());await A.waitForTimeout(200);
 ok(await A.evaluate(()=>document.getElementById('trm').hidden&&FR.v==='ch'),'Annulla chiude il popup e resta in chat');
@@ -28,7 +28,7 @@ ok(await A.evaluate(()=>FR.v==='cp'&&FR.cpk&&FR.cpk.spin),'Cambia carta apre la 
 await A.evaluate(()=>{FR.v='ch';frDraw()});await A.waitForTimeout(300);
 ok(DB.chat.some(m=>m.kind==='s'&&m.card==='1'),'in chat è comparsa la bolla Spin Roller');
 await B.evaluate(()=>frOpen('a'));await B.waitForTimeout(600);await B.evaluate(()=>spMenu());await B.waitForTimeout(400);
-ok(await B.evaluate(()=>{const e=document.getElementById('trm');return !!e&&!e.hidden&&/Partecipa/.test(e.textContent)&&!/Cambia carta/.test(e.textContent)}),'dal + senza carta: Partecipa e Annulla');
+ok(await B.evaluate(()=>{const e=document.getElementById('trm');const b=[...e.querySelectorAll('.trbtn')][0].getBoundingClientRect(),t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return !e.hidden&&/Partecipa/.test(e.textContent)&&!/Cambia carta/.test(e.textContent)&&!!t&&!!t.closest('#trm')}),'dal + senza carta: Partecipa e Annulla (visibili)');
 ok(await B.evaluate(()=>/Partecipa/.test(spBubIn(FR.sp.g.id,FR.me.uid))&&!/Cambia carta/.test(spBubIn(FR.sp.g.id,FR.me.uid))),'la bolla dice Partecipa');
 await B.evaluate(()=>{document.getElementById('trm').hidden=true});
 await pick(B,ids[1]);await pick(C,ids[2]);
@@ -40,6 +40,9 @@ ok(await C.evaluate(()=>FR.sp.pl.length===3),'3 partecipanti');
 await A.evaluate(()=>chFetch().then(()=>{FR.v='ch';frDraw()}));await A.waitForTimeout(600);
 ok(await A.evaluate(()=>/Spin Roller/.test(spBanH())&&!!document.querySelector('#frm #spb .spbn')),'banner visibile nella chat');
 ok(await A.evaluate(()=>{const h=document.querySelector('#frm #spb .spbn').getBoundingClientRect().height;return h<=40}),'banner sottile (<=40px)');
+await A.evaluate(()=>document.querySelector('#frm .spbn').click());await A.waitForTimeout(500);
+ok(await A.evaluate(()=>{const e=document.getElementById('trm');const b=[...e.querySelectorAll('.trbtn')][0].getBoundingClientRect(),t=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return !e.hidden&&/Cambia carta/.test(e.textContent)&&/Annulla/.test(e.textContent)&&!!t&&!!t.closest('#trm')}),'banner: stesse opzioni della bolla (Cambia carta/Annulla)');
+await A.evaluate(()=>[...document.querySelectorAll('#trm .trbtn')].find(x=>x.textContent==='Annulla').click());await A.waitForTimeout(200);
 ok(await A.evaluate(()=>!!document.querySelector('#frm .spbub')&&/Cambia carta/.test(document.querySelector('#frm .spbub').innerText)),'bolla in chat con scritta "Cambia carta"');
 await A.screenshot({path:'/tmp/sp_chat.png'});
 await A.evaluate(()=>document.querySelector('#frm [data-a=chp]').click());await A.waitForTimeout(900);
@@ -80,7 +83,7 @@ await A.evaluate(()=>{const x=[...document.querySelectorAll('#trm .trbtn')].find
 await A.waitForTimeout(2500);await A.screenshot({path:'/tmp/sp_win.png'});
 ok(await A.evaluate(()=>FR.dn&&FR.dn.get.length===3&&FR.dn.nw.length===2&&FR.v==='done'&&/Hai vinto/.test(FR.dn.sub)),'vincitore: Continua porta al riepilogo carte (2 nuove)');
 await C.evaluate(()=>{FR.v='ch';frDraw()});await C.waitForTimeout(500);
-ok(await C.evaluate(()=>/Ha vinto/.test(document.querySelector('#frm .spbub').innerText)&&document.querySelectorAll('#frm .spbub .spbt .chcf').length===3),'bolla in chat col risultato e le 3 carte');
+ok(await C.evaluate(()=>/Ha vinto [^!]+!/.test(document.querySelector('#frm .spbub').innerText)&&document.querySelectorAll('#frm .spbub .spbt .chcf').length===3),'bolla in chat col risultato e le 3 carte');
 await C.screenshot({path:'/tmp/sp_chat_done.png'});
 await C.evaluate(()=>{FR.v='sp';frDraw()});await C.waitForTimeout(500);await C.screenshot({path:'/tmp/sp_final.png'});
 ok(await C.evaluate(()=>!!document.querySelector('#frm .frft [data-a=spx]')&&!!document.querySelector('#frm .frft [data-a=sppk]')),'a fine gioco: pulsanti Esci e Nuovo');

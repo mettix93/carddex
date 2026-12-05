@@ -1615,7 +1615,7 @@ html body #frm .frft span+.frb2{flex:none}
 /* v589: chat della community */
 body:has(#frm:not([hidden])) #sh,body:has(#frm:not([hidden])) #sh2{z-index:95}
 /* chat aperta: la pagina sotto non deve mai intravedersi (la barra della tastiera di iOS è traslucida) */
-body:has(#frm:not([hidden]) #chin)>*:not(#frm):not(#tst):not([id^="sh"]):not(#chcv){visibility:hidden!important}
+body:has(#frm:not([hidden]) #chin)>*:not(#frm):not(#tst):not([id^="sh"]):not(#chcv):not(#trm):not(#cvi2){visibility:hidden!important}
 html:has(#frm:not([hidden]) #chin){background:#f2f2f7!important}
 html:not(.gml):has(#frm:not([hidden]) #chin){background:#000!important}
 html body #frm .frch{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:0;bottom:0;box-sizing:border-box;padding:calc(var(--chh,64px) + 4px) 16px calc(var(--chd,80px) + 6px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--chh,64px) - 8px),#000 calc(var(--chh,64px) + 12px));mask-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--chh,64px) - 8px),#000 calc(var(--chh,64px) + 12px))}
@@ -1642,7 +1642,7 @@ html:not(.gml) #frm .rx{--rxb:#000}
 #frm .rxh{display:flex;align-items:center;justify-content:center;background:#fff;color:#ff375f}html:not(.gml) #frm .rxh{background:#2c2c2e}
 #frm .rxh svg{width:13px;height:13px;display:block}#frm .rxh svg path{fill:#ff375f;stroke:#ff375f}
 #chcv{position:fixed;inset:-2px;z-index:900;background:#05060a;pointer-events:none}
-body.chcard>*:not(#vw):not(#chcv):not(#tst):not([id^="sh"]){visibility:hidden!important}
+body.chcard>*:not(#vw):not(#chcv):not(#tst):not([id^="sh"]):not(#trm):not(#cvi2){visibility:hidden!important}
 body.chcard #app,body.chcard #app *{visibility:hidden!important}
 html body #bcpb,html.gml body #bcpb{left:16px;right:auto;transform:none!important;width:calc(100% - 32px);max-width:none;height:64px;bottom:max(6px,var(--sab,env(safe-area-inset-bottom,0px)));padding:0 10px 0 18px;box-sizing:border-box;border-radius:32px;background:var(--gbg);border:1px solid var(--gbd);color:var(--gtx);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:none}
 html body #bcpb span{flex:1}html body #bcpb button{padding:11px 18px}html body #bcpb::before{display:none}
@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v665";
+const APPV="v666";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4365,7 +4365,7 @@ function frEl(){let e=$("#frm");
       else if(a==="chv"){chShow(d.i)}
       else if(a==="chx"){FR.chd=null;chPv()}
       else if(a==="chs"){chSend()}
-      else if(a==="spgo"){spEntry()}
+      else if(a==="spgo"){const gg=FR.sp&&FR.sp.g;gg?spBub(gg.id):spEntry()}
       else if(a==="spb"){spBub(+d.g)}
       else if(a==="spgo2"){spRun()}
       else if(a==="spx"){FR.v="ch";frDraw()}
@@ -4538,7 +4538,7 @@ function spBubIn(gid,uid){const sp=FR.sp,g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=
   if(s==="void")return X("Annullato · servivano 3 giocatori","");
   if(s==="open"){const m=spMine(),n=spN();return X(n+(n===1?" partecipante":" partecipanti")+' · <span data-sp="cd">'+spLeft(g)+"</span>",m?"Cambia carta":"Partecipa",'<span class="spba">'+(sp.pl||[]).map(u=>frAv(frNm(u),u)).join("")+"</span>")}
   if(s==="ready")return X("Estrazione pronta","Tocca per avviare");
-  if(s==="seen"){const E=sp.e;return X((g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner)))+" · "+E.length+" carte","Tocca per rivedere",'<span class="spbt">'+E.map(x=>{const c=trCard(x.card);return c?'<span class="chcf"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("")+"</span>")}
+  if(s==="seen"){const E=sp.e;return X((g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner))+"!")+" · "+E.length+" carte","Tocca per rivedere",'<span class="spbt">'+E.map(x=>{const c=trCard(x.card);return c?'<span class="chcf"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("")+"</span>")}
   return X("Concluso","")}
 function spBubB(m){return'<button class="chc spbub" data-a="spb" data-g="'+esc(m.card)+'" data-u="'+m.user_id+'">'+spBubIn(+m.card,m.user_id)+"</button>"}
 function spBanSync(){const e=document.getElementById("spb");if(e){const h=spBanH();if(e.__h!==h){e.__h=h;e.innerHTML=h}}
@@ -4581,7 +4581,7 @@ function spView(HD,IC,W){const sp=FR.sp||{g:null,e:[]},g=sp.g,E=sp.e,me=FR.me&&F
   if(s==="void")return W(T,"ch",'<div class="spmsg"><b>Spin Roller! annullato</b><span>Servivano almeno 3 partecipanti. Nessuna carta è stata scambiata.</span></div>',ft2,"spbody");
   if(s==="ready")return W(T,"ch",'<div class="spmsg"><b id="spres">Estrazione pronta</b><span>Premi Avvia: la ruota decide chi prende tutte le carte.</span></div>'+spWheelH(E,0),'<div class="frft frpk"><button class="frb2 p" data-a="spgo2">Avvia l’estrazione</button></div>',"spbody wv");
   const th=E.map(x=>{const c=trCard(x.card);return c?'<span class="spcm"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("");
-  return W(T,"ch",'<div class="spmsg"><b id="spres">'+(g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner)))+"</b><span>"+E.length+" carte in palio</span></div>"+spWheelH(E,spFinalRot(g,E)%360)+'<div class="spcs">'+th+"</div>",ft2,"spbody wv")}
+  return W(T,"ch",'<div class="spmsg"><b id="spres">'+(g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner))+"!")+"</b><span>"+E.length+" carte in palio</span></div>"+spWheelH(E,spFinalRot(g,E)%360)+'<div class="spcs">'+th+"</div>",ft2,"spbody wv")}
 /* animazione: parte solo quando la si avvia, bacchetta che scatta sui pioli */
 function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.id||FR.v!=="sp")return;const w=document.getElementById("spwh"),fl=document.getElementById("spfl");if(!w)return;FR.spRun=g.id;
   const ft=document.querySelector("#frm .frft");if(ft)ft.hidden=true;const tt=document.getElementById("spres");if(tt)tt.textContent="Estrazione in corso…";
@@ -4600,7 +4600,7 @@ function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.i
   requestAnimationFrame(fr)}
 function spEnd(g,E){FR.spRun=0;spSeenSet(g);const R=spApply(g,E)||FR.spR||null;FR.spR=null;try{hap(1)}catch(x){}try{sfx("spw")}catch(x){}spBanSync();
   if(FR.v!=="sp")return;frDraw();const me=FR.me&&FR.me.uid,cont=!!(R&&R.win&&R.get&&R.get.length);
-  {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner)),n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:cont?"Continua":"Chiudi",p:1,f:()=>{if(cont&&FR.v==="sp"){const mc=E.find(x=>x.user_id===me);FR.dn={who:"",t:"Spin Roller! concluso",sub:"Hai vinto lo Spin Roller!",give:[],get:(mc?[mc.card]:[]).concat(R.get||[]),nw:R.nw||[],dx:R.dx||[]};FR.v="done";FR.dnA=null;frDraw()}}}]});pp.style.zIndex="95"}}
+  {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner))+"!",n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:cont?"Continua":"Chiudi",p:1,f:()=>{if(cont&&FR.v==="sp"){const mc=E.find(x=>x.user_id===me);FR.dn={who:"",t:"Spin Roller! concluso",sub:"Hai vinto lo Spin Roller!",give:[],get:(mc?[mc.card]:[]).concat(R.get||[]),nw:R.nw||[],dx:R.dx||[]};FR.v="done";FR.dnA=null;frDraw()}}}]});pp.style.zIndex="95"}}
 function spTick(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="open")return;const t=spLeft(g);document.querySelectorAll('[data-sp="cd"]').forEach(x=>{x.textContent=t});document.querySelectorAll('[data-sp="st"]').forEach(x=>{x.textContent=spStT(g)});
   if(Date.parse(g.ends_at)<=Date.now()){spFetch().then(()=>{if(FR.v==="cp"&&FR.cpk&&FR.cpk.spin){FR.cpk.spin=0;FR.cpk.sel=[];FR.v="ch";toast("Tempo scaduto");frDraw()}else if(FR.v==="ch"){try{chList()}catch(x){}}})}}
 function spAfter(){if(!FR.spT)FR.spT=setInterval(()=>{const e=$("#frm");if(!e||e.hidden||!["ch","sp","cp"].includes(FR.v)){clearInterval(FR.spT);FR.spT=0;return}spTick()},1000);spBanSync();
