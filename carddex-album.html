@@ -1834,7 +1834,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v638";
+const APPV="v639";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2113,7 +2113,7 @@ let PFM=0,PFGO=0,PFRO=null,FCO=null,BRO=null;function broOff(){if(BRO){BCH=BRO.s
 const save=()=>{if(PFRO)return;try{if(PFM&&st.zPF)pfSync();const o=st.zPF?{...st,zPF:void 0}:st;localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}try{albWatch()}catch(e){}try{msSoon()}catch(e){}};
 function fillSt(){[...PCOLS,...GCOLS].forEach(c=>order(c));(MODE==="g"?GCOLS:COLS).forEach(c=>{if(!st[c.k])st[c.k]=order(c);else{const hx=[];st[c.k]=st[c.k].filter(x=>{if(!x.id)return true;const k=CARDS[x.id];if(!k)return false;if(genOk(k))return true;if(x.o||x.n||x.q>1)hx.push(x);return false});if(hx.length)try{const H=JSON.parse(localStorage.getItem(CK("carddex_hidx"))||"{}");H[SKEY+":"+c.k]=[...(H[SKEY+":"+c.k]||[]),...hx];localStorage.setItem(CK("carddex_hidx"),JSON.stringify(H))}catch(e){}}});{const q=st.gQ,gc=GCOLS.find(c=>c.k==="gQ");if(q&&gc){const want=orderSet(gc),have=new Map(),ids=new Set(want.map(x=>x.id));q.forEach(x=>{if(x&&x.id&&!have.has(x.id))have.set(x.id,x)});st.gQ=[...want.map(w=>have.get(w.id)||w),...q.filter(x=>!(x&&x.id&&ids.has(x.id)))]}}}
 albLoad();fillSt();cur=COLS[0].k;
-if(CARDS.Q24)try{Object.defineProperty(CARDS.Q24,"name",{get(){try{const n=(JSON.parse(localStorage.getItem("carddex_user"))||{}).n;return(n&&n.trim()?n.trim():"_____")+"'s Pikachu"}catch(e){return"_____'s Pikachu"}},set(){},enumerable:true,configurable:true})}catch(e){}
+if(CARDS.Q24)try{Object.defineProperty(CARDS.Q24,"name",{get(){try{const n=(JSON.parse(localStorage.getItem("carddex_user"))||{}).n;return"Pikachu di "+(n&&n.trim()?n.trim():"_____")}catch(e){return"Pikachu di _____"}},set(){},enumerable:true,configurable:true})}catch(e){}
 if(CARDS.J18)CARDS.J18.img="https://assets.tcgdex.net/en/base/base2/2/high.webp";
 Object.values(CARDS).forEach(c=>{if(c.twin)ALT[c.id]=c.twin});
 Object.keys(st).filter(k=>PCOLS.some(a=>a.k===k)).forEach(k=>{const L=st[k].filter(x=>!x.id||CARDS[x.id]);

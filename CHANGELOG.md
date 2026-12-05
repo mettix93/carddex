@@ -1,3 +1,6 @@
+## v639
+- Pikachu di compleanno: nome digitale "Pikachu di <utente>".
+
 ## v638
 - Amici: "Vedi collezione" apre la scelta Preferiti / Bacheche dell'amico (sola lettura, carte apribili). Le bacheche ora si sincronizzano con la community.
 - Pikachu di compleanno: nome (e data) scritti a mano sulla carta e nome digitale col nome utente; in dev c'è il pulsante in Impostazioni > Scene video.
