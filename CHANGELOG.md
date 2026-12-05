@@ -1,3 +1,6 @@
+## v655
+- Schermata d'ingresso: nome e compleanno con etichetta e «obbligatorio», compleanno in due campi grandi come il nome, tasto «Chiedi di entrare» spento finché mancano, nota che non si potranno cambiare.
+
 ## v654
 - Bustine: le nuove bustine arrivano ogni giorno a mezzogiorno (12:00 ora italiana) invece che a mezzanotte; conto alla rovescia, testi e notifica aggiornati. Da rifare il deploy della funzione push (supabase/push-function.ts).
 
