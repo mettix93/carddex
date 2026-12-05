@@ -1,3 +1,8 @@
+## v637
+- Chat: il messaggio si cancella solo tenendo premuto.
+- Pillole (PokéBank, Offri, Scambio): mai Promo; sempre tutti i set sbloccati, anche vuoti.
+- Community: membri in ordine (tu, Admin, poi per data di ingresso). La data richiede SQL 11 (senza, l'ordine resta quello di prima).
+
 ## v635
 - Avatar e miniature: niente lampeggi in Account e Scambi (immagini caricate subito, pagina non ridisegnata se identica).
 - Protezione: il cambio modalità Dev/App con doppio tocco su Account solo con tocchi veri (possibile causa del salto all'Account).
