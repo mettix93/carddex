@@ -1,3 +1,6 @@
+## v645
+- Spin Roller: suono dei pioli "legno" (un tic per ogni piolo che la bacchetta supera, rallenta con la ruota) e arpeggio finale.
+
 ## v644
 - Spin Roller (nome con le maiuscole ovunque): durata 12 ore; descrizione sotto il titolo con (i) che spiega il gioco; simboli di rarità e holo nella scelta della carta e nell'elenco.
 - Le carte degli altri restano segrete fino all'estrazione (anche lato database). Si può cambiare carta o uscire finché il tempo non scade; il + con un gioco in corso apre quello attivo.

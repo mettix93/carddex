@@ -1859,7 +1859,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v644";
+const APPV="v645";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2719,7 +2719,8 @@ const SFX={
  holo:t=>{[784,988,1175,1480,1760,2349].forEach((f,i)=>{sxT(t+i*.075,f,0,.9,"triangle",.2,.01);sxT(t+i*.075,f*2,0,.5,"sine",.07,.01)});sxN(t+.2,.9,6000,9000,.08,"highpass",.4)},
  scan:t=>{const K=0.054,N=[659,784,880,988,1175,1319,1568,1760,1976,2349,2637];N.forEach((f,k)=>{sxP(t+k*.118,f,.14,.2,.006,K);if(k%2==0)sxP(t+k*.118,f/2,.14,.07,.006,K)});sxPA(t,1.4,.12,1500,4200,K);sxPG(t+1.198,2637,.6,.12,K)},
  land:t=>{sxN(t,.46,750,1700,.072,"bandpass",.35,.24);sxN(t+.09,.34,1400,2100,.022,"bandpass",.35,.2);sxN(t+.28,.22,1500,400,.058,"bandpass",.4,.07)},
- spt:t=>{sxN(t,.045,2600,1500,.11,"bandpass",.9,.004);sxT(t,1900,1200,.03,"triangle",.05,.004)},
+ spt:t=>{sxT(t,950,620,.045,"sine",.3,.002);sxN(t,.012,3500,0,.1,"bandpass",1.2,.001)},
+ spw:t=>{[523,659,784,1047,1319].forEach((f,i)=>{sxT(t+i*.09,f,0,.9,"triangle",.17,.01);sxT(t+i*.09,f*2,0,.5,"sine",.06,.01)})},
  tickA:t=>{sxT(t,N5(84),0,.05,"triangle",.2,.008);sxT(t,N5(84)*2,0,.035,"sine",.05,.006)},
  tickB:t=>{const m=[72,74,76,79,81,84][pkTkI%6]+((pkTkI/6|0)%2?12:0);sxT(t,N5(m),0,.07,"triangle",.18,.008);sxT(t,N5(m)*2,0,.045,"sine",.05,.006)},
  tickC:t=>{sxT(t,N5(88),N5(81),.06,"triangle",.18,.008);sxT(t,N5(88)*2,N5(81)*2,.04,"sine",.04,.006)},
@@ -4580,7 +4581,7 @@ function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.i
     const d=q-k>.66?(q-k-.66)/.34:0;if(fl)fl.style.transform="rotate("+(-d*32)+"deg)";
     if(p<1)requestAnimationFrame(fr);else spEnd(g,E)};
   requestAnimationFrame(fr)}
-function spEnd(g,E){FR.spRun=0;spSeenSet(g);const R=spApply(g,E)||FR.spR||null;FR.spR=null;try{hap(1)}catch(x){}try{sfx("rare");sfx("gain",.35)}catch(x){}spBanSync();
+function spEnd(g,E){FR.spRun=0;spSeenSet(g);const R=spApply(g,E)||FR.spR||null;FR.spR=null;try{hap(1)}catch(x){}try{sfx("spw")}catch(x){}spBanSync();
   if(FR.v!=="sp")return;frDraw();const me=FR.me&&FR.me.uid,cont=!!(R&&(R.win&&R.get&&R.get.length||R.part!==0&&R.give&&R.give.length));
   {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner)),n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:cont?"Continua":"Chiudi",p:1,f:()=>{if(cont&&FR.v==="sp"){FR.dn={who:"",t:"Spin Roller concluso",sub:R.win?"Hai vinto lo Spin Roller!":"Ha vinto "+frNm(R.to),give:R.give||[],get:R.get||[],nw:R.nw||[],dx:R.dx||[]};FR.v="anim";FR.dnA=null;frDraw()}}}]});pp.style.zIndex="95"}}
 function spTick(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="open")return;const t=spLeft(g);document.querySelectorAll('[data-sp="cd"]').forEach(x=>{x.textContent=t});document.querySelectorAll('[data-sp="st"]').forEach(x=>{x.textContent=spStT(g)});
