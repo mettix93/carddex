@@ -1859,7 +1859,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v645";
+const APPV="v647";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4485,7 +4485,7 @@ const fin=()=>{if(!T)return;const o=T.o,e=o.e;if(!T.go){T=null;return}const w=in
 document.addEventListener("touchend",fin,{passive:true});document.addEventListener("touchcancel",()=>{if(T&&T.go){const e=T.o.e;e.style.transition="";e.style.transform=""}T=null},{passive:true})})();
 /* ===== Spin Roller: una carta a testa, 12 ore, la ruota decide chi prende tutto (le carte restano segrete fino all'estrazione) ===== */
 const SPW={C:1,U:2,R:3},SPH=432e5,SPDS="Una doppia a testa: la ruota decide chi prende tutto.",SPPAL=["B","G","J","F","I","K","Y","N"],SPIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18" opacity=".55"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>',SPINF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg>';
-const spPc=i=>{const s=PKSET[SPPAL[i%SPPAL.length]];return s&&s.c1||"#3b6fd8"};
+const SPCL=[["#0b2a4a","#1a6aa6"],["#3a2a08","#a8801c"],["#3a0f1c","#9a2a4c"],["#0e2b1f","#2a7a55"],["#23262d","#9aa1ad"],["#b8921c"],["#12306b"],["#17502f"],["#6e1420"]];/* i colori delle pagine dell'album (senza texture) */
 function spW(id){const c=trCard(id);return c?SPW[rr0(c)]||1:1}
 function spSorted(E){return(E||[]).slice().sort((a,b)=>(Date.parse(a.created_at)||0)-(Date.parse(b.created_at)||0)||(a.user_id<b.user_id?-1:1))}
 function spLeft(g){let t=Math.max(0,Math.floor((Date.parse(g.ends_at)-Date.now())/1e3));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return(h?h+" h ":"")+String(m).padStart(h?2:1,"0")+" min "+String(x).padStart(2,"0")+" s"}
@@ -4555,8 +4555,8 @@ function spCpHead(){const g=FR.sp&&FR.sp.g,open=g&&g.status==="open"&&Date.parse
 function spInfoH(X){return'<div class="ptc">'+X+'<small>Come funziona</small><b class="cvit">Spin Roller</b><div class="spiw"><svg viewBox="-100 -100 200 200">'+spSvg([1,2,3,2])+'</svg><i class="spfl spfs"><i></i></i></div><ol class="cvst"><li><i>1</i><span>Metti in gioco una tua <b>doppia</b>. Servono almeno <b>3 giocatori</b>.</span></li><li><i>2</i><span>Più la carta è rara, più <b>spicchi</b> ha sulla ruota. Le carte restano <b>segrete</b> fino all’estrazione.</span></li><li><i>3</i><span>Dopo <b>12 ore</b> la ruota gira: chi vince si prende <b>tutte le carte</b>.</span></li></ol><div class="cvrt"><div><span class="rs">'+RSY.C+"</span><em>Comune</em><b>1 spicchio</b></div><div><span class=\"rs\">"+RSY.U+"</span><em>Non comune</em><b>2 spicchi</b></div><div><span class=\"rs\">"+RSY.R+'</span><em>Rara</em><b>3 spicchi</b></div></div><p class="cvnt">Finché il tempo non scade puoi <b>cambiare carta</b> o <b>uscire</b>.</p></div>'}
 /* ruota: ogni unità di rarità è uno spicchio, i pioli stanno tra uno spicchio e l'altro */
 function spSvg(ws){const T=ws.reduce((a,x)=>a+x,0)||1,u=360/T,P=a=>{const r=a*Math.PI/180;return[Math.sin(r),-Math.cos(r)]},pt=(a,r)=>{const q=P(a);return(r*q[0]).toFixed(2)+" "+(r*q[1]).toFixed(2)};
-  let s='<circle r="99.5" fill="#1b2a49"/>',k=0,peg="";
-  ws.forEach((w,i)=>{for(let j=0;j<w;j++){const a0=k*u,a1=a0+u;s+='<path d="M0 0L'+pt(a0,91)+"A91 91 0 0 1 "+pt(a1,91)+'Z" fill="'+spPc(i)+'" stroke="rgba(255,255,255,.6)" stroke-width="1"/>';k++}});
+  let s='<defs>'+ws.map((w,i)=>{const c=SPCL[i%SPCL.length];return c[1]?'<radialGradient id="spg'+i+'" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="91"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient>':""}).join("")+'</defs><circle r="99.5" fill="#1b2a49"/>',k=0,peg="";
+  ws.forEach((w,i)=>{const c=SPCL[i%SPCL.length],f=c[1]?"url(#spg"+i+")":c[0];for(let j=0;j<w;j++){const a0=k*u,a1=a0+u;s+='<path d="M0 0L'+pt(a0,91)+"A91 91 0 0 1 "+pt(a1,91)+'Z" fill="'+f+'" stroke="rgba(255,255,255,.6)" stroke-width="1"/>';k++}});
   for(let j=0;j<T;j++){const q=P(j*u);peg+='<circle cx="'+(q[0]*95.5).toFixed(2)+'" cy="'+(q[1]*95.5).toFixed(2)+'" r="2.5" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".5"/>'}
   return s+peg+'<circle r="8" fill="#fff" stroke="#1b2a49" stroke-width="2"/>'}
 function spWheelH(E,rot){const ws=E.map(x=>x.w),T=ws.reduce((a,x)=>a+x,0)||1,u=360/T,rd=T<=4?.55:.71;let V="",k=0;
@@ -4582,8 +4582,8 @@ function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.i
     if(p<1)requestAnimationFrame(fr);else spEnd(g,E)};
   requestAnimationFrame(fr)}
 function spEnd(g,E){FR.spRun=0;spSeenSet(g);const R=spApply(g,E)||FR.spR||null;FR.spR=null;try{hap(1)}catch(x){}try{sfx("spw")}catch(x){}spBanSync();
-  if(FR.v!=="sp")return;frDraw();const me=FR.me&&FR.me.uid,cont=!!(R&&(R.win&&R.get&&R.get.length||R.part!==0&&R.give&&R.give.length));
-  {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner)),n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:cont?"Continua":"Chiudi",p:1,f:()=>{if(cont&&FR.v==="sp"){FR.dn={who:"",t:"Spin Roller concluso",sub:R.win?"Hai vinto lo Spin Roller!":"Ha vinto "+frNm(R.to),give:R.give||[],get:R.get||[],nw:R.nw||[],dx:R.dx||[]};FR.v="anim";FR.dnA=null;frDraw()}}}]});pp.style.zIndex="95"}}
+  if(FR.v!=="sp")return;frDraw();const me=FR.me&&FR.me.uid;
+  {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner)),n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:"Chiudi",p:1}]});pp.style.zIndex="95"}}
 function spTick(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="open")return;const t=spLeft(g);document.querySelectorAll('[data-sp="cd"]').forEach(x=>{x.textContent=t});document.querySelectorAll('[data-sp="st"]').forEach(x=>{x.textContent=spStT(g)});
   if(Date.parse(g.ends_at)<=Date.now()){spFetch().then(()=>{if(FR.v==="cp"&&FR.cpk&&FR.cpk.spin){FR.cpk.spin=0;FR.cpk.sel=[];FR.v="ch";toast("Tempo scaduto");frDraw()}else if(FR.v==="ch"){try{chList()}catch(x){}}})}}
 function spAfter(){if(!FR.spT)FR.spT=setInterval(()=>{const e=$("#frm");if(!e||e.hidden||!["ch","sp","cp"].includes(FR.v)){clearInterval(FR.spT);FR.spT=0;return}spTick()},1000);spBanSync();

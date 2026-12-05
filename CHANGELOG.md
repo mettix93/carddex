@@ -1,3 +1,9 @@
+## v647
+- Spin Roller: dopo il popup del vincitore niente animazione stile scambi; le carte vengono comunque aggiunte/tolte dall'album.
+
+## v646
+- Spin Roller: spicchi con i colori delle pagine dell'album (Zaffiro, Oro, Rubino, Smeraldo, Argento, Giallo, Blu, Verde, Rosso; niente texture).
+
 ## v645
 - Spin Roller: suono dei pioli "legno" (un tic per ogni piolo che la bacchetta supera, rallenta con la ruota) e arpeggio finale.
 
