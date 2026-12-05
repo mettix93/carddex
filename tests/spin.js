@@ -61,7 +61,8 @@ ok(a1[0]===2&&a1[1]===1&&a1[2]===1,'il vincitore A riceve le carte di B e C: '+a
 ok(b1===1&&c1===1,'B e C perdono la loro carta: '+b1+','+c1);
 ok(await B.evaluate(()=>!FR.dn&&FR.v==='sp'&&/Chiudi/.test(document.querySelector('#trm .trbtn').innerText)),'perdente: solo Chiudi, nessuna animazione');
 await A.evaluate(()=>{const x=[...document.querySelectorAll('#trm .trbtn')].find(b=>/Continua/.test(b.innerText));x&&x.click()});await A.waitForTimeout(700);
-ok(await A.evaluate(()=>FR.dn&&FR.dn.get.length===2&&FR.dn.nw.length===2&&/Hai vinto/.test(FR.dn.sub)&&FR.v!=='sp'),'vincitore: Continua porta al riepilogo carte (2 nuove)');
+await A.waitForTimeout(2500);await A.screenshot({path:'/tmp/sp_win.png'});
+ok(await A.evaluate(()=>FR.dn&&FR.dn.get.length===3&&FR.dn.nw.length===2&&FR.v==='done'&&/Hai vinto/.test(FR.dn.sub)),'vincitore: Continua porta al riepilogo carte (2 nuove)');
 await C.evaluate(()=>{FR.v='ch';frDraw()});await C.waitForTimeout(500);
 ok(await C.evaluate(()=>/Ha vinto/.test(document.querySelector('#frm .spbub').innerText)&&document.querySelectorAll('#frm .spbub .spbt .chcf').length===3),'bolla in chat col risultato e le 3 carte');
 await C.screenshot({path:'/tmp/sp_chat_done.png'});

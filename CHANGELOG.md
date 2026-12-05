@@ -1,3 +1,6 @@
+## v650
+- Spin Roller: il riepilogo del vincitore salta l'animazione dello scambio e va dritto alla schermata come le bustine; include anche la tua carta messa in palio che ti torna.
+
 ## v649
 - Spin Roller: se vinci tu, dopo il popup "Continua" mostra il riepilogo come le bustine aperte (carte nuove, contatori album/Pokédex). Se perdi, solo "Chiudi".
 
