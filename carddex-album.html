@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v664";
+const APPV="v665";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4536,7 +4536,7 @@ function spBubIn(gid,uid){const sp=FR.sp,g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=
   if(!g)return X("Concluso","");
   const s=spState();
   if(s==="void")return X("Annullato · servivano 3 giocatori","");
-  if(s==="open"){const m=spMine(),n=spN();return X(n+(n===1?" partecipante":" partecipanti")+' · <span data-sp="cd">'+spLeft(g)+"</span>",m?"Sei dentro · cambia carta":"Tocca per partecipare",'<span class="spba">'+(sp.pl||[]).map(u=>frAv(frNm(u),u)).join("")+"</span>")}
+  if(s==="open"){const m=spMine(),n=spN();return X(n+(n===1?" partecipante":" partecipanti")+' · <span data-sp="cd">'+spLeft(g)+"</span>",m?"Cambia carta":"Partecipa",'<span class="spba">'+(sp.pl||[]).map(u=>frAv(frNm(u),u)).join("")+"</span>")}
   if(s==="ready")return X("Estrazione pronta","Tocca per avviare");
   if(s==="seen"){const E=sp.e;return X((g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner)))+" · "+E.length+" carte","Tocca per rivedere",'<span class="spbt">'+E.map(x=>{const c=trCard(x.card);return c?'<span class="chcf"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("")+"</span>")}
   return X("Concluso","")}
@@ -4546,14 +4546,14 @@ function spBanSync(){const e=document.getElementById("spb");if(e){const h=spBanH
 async function spPost(gid){const row={body:"Spin Roller!",card:String(gid),kind:"s"};try{if(FRS.on){FRS.chat=FRS.chat||[];FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row})}catch(x){}}
 /* scelta della carta */
 function spPick(){FR.cpk={k:"o",q:"",ci:null,spin:1,sel:[]};const m=spMine(),g=FR.sp&&FR.sp.g;if(m&&g&&g.status==="open"){FR.cpk.sel=[m.card];try{const S=cpGroups().find(x=>x.ids.includes(m.card));if(S)FR.cpk.ci=S.ci}catch(x){}}FR.v="cp";frDraw()}
-async function spMenu(){await spFetch();const s=spState();if(s!=="open"&&s!=="ready"){spEntry();return}
-  const e=trSheet({t:"Spin Roller! già in corso",n:"C’è già uno Spin Roller! attivo: ne può esserci uno alla volta.",b:[{t:"Vedi",p:1,f:()=>spEntry()},{t:"Annulla"}]});if(e)e.style.zIndex="95"}
+function spOpts(){const m=spMine(),e=trSheet({t:"Spin Roller!",n:m?"Hai già messo una carta in gioco.":"C’è uno Spin Roller! in corso.",b:[{t:m?"Cambia carta":"Partecipa",p:1,f:()=>spPick()},{t:"Annulla"}]});if(e)e.style.zIndex="95"}
+async function spMenu(){await spFetch();if(spState()==="open")spOpts();else spEntry()}
 async function spEntry(rv){await spFetch();const s=spState();
   if(s==="open"){spPick();return}
   if(s==="ready"||(rv&&s==="seen")){FR.v="sp";frDraw();return}
   if(rv){toast(s==="void"?"Spin Roller! annullato":"Spin Roller! concluso");return}
   spPick()}
-async function spBub(gid){await spFetch();const g=FR.sp&&FR.sp.g;if(!g||g.id!==gid){toast("Spin Roller! concluso");return}spEntry(1)}
+async function spBub(gid){await spFetch();const g=FR.sp&&FR.sp.g;if(!g||g.id!==gid){toast("Spin Roller! concluso");return}if(spState()==="open")spOpts();else spEntry(1)}
 async function spPickOk(){const S=FR.cpk.sel||[];if(!S.length||FR.spB)return;const card=S[0];FR.spB=1;
   try{await spFetch();const g=FR.sp&&FR.sp.g,open=g&&g.status==="open"&&Date.parse(g.ends_at)>Date.now(),m=open&&spMine();let msg;
     if(m&&m.card===card)msg="";
