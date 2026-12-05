@@ -39,5 +39,7 @@ const a1=await A.evaluate(ids=>[trSlot(ids[0]).q,trSlot(ids[1]).q,trSlot(ids[2])
 ok(a1[1]===1&&a1[2]===1&&a1[0]===2,'il vincitore A riceve le carte di B e C: '+a1);
 ok(b1===1&&c1===1,'B e C perdono la loro carta: '+b1+','+c1);
 ok(await B.evaluate(()=>FR.spShown===FR.sp.g.id),'animazione conclusa');
+ok(await B.evaluate(()=>FR.dn&&/Spin roller/.test(FR.dn.t)&&FR.dn.give.length===1&&FR.v!=='sp'),'perdente: riepilogo stile scambio (carta data)');
+ok(await A.evaluate(()=>FR.dn&&FR.dn.get.length===2&&FR.dn.nw.length===2&&/Hai vinto/.test(FR.dn.sub)),'vincitore: riepilogo con 2 carte ricevute, nuove in album');
 ok(U.every(p=>p.errs.length===0),'nessun errore JS');
 await b.close();srv.close();process.exit(bad)})();

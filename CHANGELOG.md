@@ -1,3 +1,6 @@
+## v643
+- Spin roller: a fine estrazione il riepilogo è quello degli scambi (animazione, carte ricevute/date, nuove in album e Pokédex).
+
 ## v642
 - Dev: simulazioni Spin roller (3, 5, 8 giocatori) in Impostazioni > Scene video.
 - Spin roller: avatar sempre dritti mentre la ruota gira.
