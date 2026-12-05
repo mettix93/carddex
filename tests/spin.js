@@ -22,8 +22,7 @@ ok(await C.evaluate(()=>FR.sp.pl.length===3&&FR.sp.e.length===1),'C vede 3 parte
 ok(await B.evaluate(async c=>{await spEntry();FR.cpk.sel=[c];await spPickOk();return FR.sp.e.find(x=>x.user_id===FR.me.uid).card===c},ids[3]),'B cambia carta');
 await B.waitForTimeout(300);
 ok(await B.evaluate(([o,n])=>frResv()[n]>=1&&!frResv()[o],[ids[1],ids[3]]),'la vecchia carta di B è libera, la nuova riservata');
-ok(await C.evaluate(async()=>{await spRpc('spin_leave',{p_game:FR.sp.g.id});await spFetch();return FR.sp.pl.length===2&&!spMine()}),'C esce: restano 2');
-ok(await C.evaluate(async c=>{await spEntry();FR.cpk.sel=[c];await spPickOk();return FR.sp.pl.length===3},ids[2]),'C rientra');
+ok(await C.evaluate(()=>FR.sp.pl.length===3),'3 partecipanti');
 await A.evaluate(()=>chFetch().then(()=>{FR.v='ch';frDraw()}));await A.waitForTimeout(600);
 ok(await A.evaluate(()=>/Spin Roller/.test(spBanH())&&!!document.querySelector('#frm #spb .spbn')),'banner visibile nella chat');
 ok(await A.evaluate(()=>{const h=document.querySelector('#frm #spb .spbn').getBoundingClientRect().height;return h<=40}),'banner sottile (<=40px)');
@@ -38,8 +37,10 @@ ok(await A.evaluate(()=>!!document.querySelector('#frm .cvds button[data-a=spinf
 ok(await A.evaluate(()=>!!document.querySelector('#frm .cpt .cvr svg')),'simboli rarità sulle carte della scelta');
 await A.evaluate(()=>document.querySelector('#frm [data-a=spinfo]').click());await A.waitForTimeout(500);await A.screenshot({path:'/tmp/sp_info.png'});
 ok(await A.evaluate(()=>!document.querySelector('#cvi2').hidden&&/12 ore/.test(document.querySelector('#cvi2').innerText)),'popup info');
+ok(await A.evaluate(()=>{const b=document.querySelector('#bcpb');return b.style.display==='none'}),'info aperto: barra nascosta');
 await A.evaluate(()=>document.querySelector('#cvi2').hidden=true);
-ok(await A.evaluate(()=>/Esci/.test(document.querySelector('#bcpb .no').innerText)),'barra scelta: "Esci" se partecipo');
+await A.waitForTimeout(200);ok(await A.evaluate(()=>document.querySelector('#bcpb').style.display===''),'info chiuso: barra di nuovo visibile');
+ok(await A.evaluate(()=>/Annulla/.test(document.querySelector('#bcpb .no').innerText)&&!/Esci/.test(document.querySelector('#bcpb').innerText)),'barra scelta: niente uscita se partecipo');
 await A.evaluate(()=>{FR.cpk.spin=0;FR.v='ch';frDraw()});
 DB.spin.games[0].ends_at=new Date(Date.now()-1000).toISOString();DB.spin.rnd=0;
 const before=[];for(const p of U)before.push(await p.evaluate(ids=>ids.map(i=>trSlot(i).q).join(','),ids));

@@ -1,3 +1,7 @@
+## v652
+- Spin Roller! (con il punto esclamativo ovunque). Non si può più uscire dal gioco, solo cambiare carta. Banner in chat solo se il gioco è attivo o l'estrazione non è ancora vista; lo storico resta nella bolla. Il popup info nasconde la barra di scelta.
+- SQL 14 (rimuove spin_leave).
+
 ## v651
 - Spin Roller: bacchetta azzurra e più in alto sui pioli; la ruota non si sposta più a fine estrazione; avatar dei partecipanti nella bolla; tempo compatto (−11:59:55) in bolla, banner e scelta carta.
 
