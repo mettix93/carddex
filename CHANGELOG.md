@@ -1,3 +1,6 @@
+## v653
+- Spin Roller!: la bacchetta ora viene spinta dal piolo che arriva, poi scatta indietro con un piccolo rimbalzo a molla (prima oscillava a dente di sega).
+
 ## v652
 - Spin Roller! (con il punto esclamativo ovunque). Non si può più uscire dal gioco, solo cambiare carta. Banner in chat solo se il gioco è attivo o l'estrazione non è ancora vista; lo storico resta nella bolla. Il popup info nasconde la barra di scelta.
 - SQL 14 (rimuove spin_leave).
