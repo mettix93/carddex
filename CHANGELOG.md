@@ -1,3 +1,6 @@
+## v648
+- Spin Roller: nuova icona (banner e bolla in chat).
+
 ## v647
 - Spin Roller: dopo il popup del vincitore niente animazione stile scambi; le carte vengono comunque aggiunte/tolte dall'album.
 
