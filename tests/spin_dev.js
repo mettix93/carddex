@@ -12,9 +12,11 @@ for(const [a,n] of [['sps3',3],['sps5',5],['sps8',8]]){
   const st=await p.evaluate(()=>({n:FR.sp.e.length,s:FR.sp.g.status,w:!!FR.sp.g.winner,sl:document.querySelectorAll('#frm .spav').length,v:FR.v,st:spState(),run:FR.spRun,pegs:document.querySelectorAll('#frm .spwh circle[r="2.5"]').length}));
   ok(st.n===n&&st.s==='done'&&st.w&&st.sl===n&&st.v==='sp'&&st.st==='ready'&&!st.run,a+': pronta, non parte da sola '+JSON.stringify(st));
   await p.screenshot({path:'/tmp/spd_'+n+'_ready.png'});
+  const y0=await p.evaluate(()=>document.querySelector('#frm .spw').getBoundingClientRect().top);
   await p.evaluate(()=>{spRun()});await p.waitForTimeout(3000);await p.screenshot({path:'/tmp/spd_'+n+'_mid.png'});
   await p.waitForTimeout(7000);
   ok(await p.evaluate(()=>spState()==='seen'&&!!document.querySelector('#trm')&&!document.querySelector('#trm').hidden),a+': animazione conclusa, popup con il vincitore');
+  const y1=await p.evaluate(()=>document.querySelector('#frm .spw').getBoundingClientRect().top);console.log('y',y0,y1);ok(Math.abs(y1-y0)<1,a+': la ruota non si sposta a fine estrazione');
   await p.screenshot({path:'/tmp/spd_'+n+'.png'});
   await p.evaluate(()=>{const t=document.querySelector('#trm');if(t)t.hidden=true});
 }

@@ -1,3 +1,6 @@
+## v651
+- Spin Roller: bacchetta azzurra e più in alto sui pioli; la ruota non si sposta più a fine estrazione; avatar dei partecipanti nella bolla; tempo compatto (−11:59:55) in bolla, banner e scelta carta.
+
 ## v650
 - Spin Roller: il riepilogo del vincitore salta l'animazione dello scambio e va dritto alla schermata come le bustine; include anche la tua carta messa in palio che ti torna.
 

@@ -164,6 +164,9 @@ html body #cvs .cvhd .cvpl .fdt,html body #pkbar #ppc .fdt{top:4px;right:4px}
 .spiw{position:relative;width:min(52vw,190px);aspect-ratio:1;margin:14px auto 10px}.spiw svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 3px #fff}.spiw .spfl{top:-12px;transform:none}
 .spcs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 14px;max-width:340px}.spcm{width:42px}.spcm .cvf{position:relative;aspect-ratio:63/88;border-radius:3px;overflow:hidden}
 .spst{margin-top:-6px}
+#frm .spba{flex:0 0 100%;display:flex;margin:2px 0 0 0}#frm .spba .fra{width:22px;height:22px;font-size:11px;line-height:22px;margin-right:-5px;box-shadow:0 0 0 2px var(--rxb,#f2f2f7)}
+.spfl{top:-30px!important;height:36px!important;transform-origin:50% 10px!important}.spfl i{background:#0a84ff!important}.spiw .spfl{top:-22px!important;height:30px!important}
+.spbody .spmsg{height:78px;flex:none;justify-content:flex-start;margin-bottom:0}.spbody .spw{margin-top:34px}
 </style><style>
 header{padding:8px 14px 2px}
 .tabs{margin-top:6px}
@@ -1859,7 +1862,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v650";
+const APPV="v651";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4488,10 +4491,10 @@ const SPW={C:1,U:2,R:3},SPH=432e5,SPDS="Una doppia a testa: la ruota decide chi 
 const SPCL=[["#0b2a4a","#1a6aa6"],["#3a2a08","#a8801c"],["#3a0f1c","#9a2a4c"],["#0e2b1f","#2a7a55"],["#23262d","#9aa1ad"],["#b8921c"],["#12306b"],["#17502f"],["#6e1420"]];/* i colori delle pagine dell'album (senza texture) */
 function spW(id){const c=trCard(id);return c?SPW[rr0(c)]||1:1}
 function spSorted(E){return(E||[]).slice().sort((a,b)=>(Date.parse(a.created_at)||0)-(Date.parse(b.created_at)||0)||(a.user_id<b.user_id?-1:1))}
-function spLeft(g){let t=Math.max(0,Math.floor((Date.parse(g.ends_at)-Date.now())/1e3));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return(h?h+" h ":"")+String(m).padStart(h?2:1,"0")+" min "+String(x).padStart(2,"0")+" s"}
+function spLeft(g){const t=Math.max(0,Math.floor((Date.parse(g.ends_at)-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,z=v=>String(v).padStart(2,"0");return"−"+h+":"+z(m)+":"+z(x)}
 function spMine(){const sp=FR.sp;return sp&&sp.g&&FR.me?(sp.e||[]).find(x=>x.user_id===FR.me.uid):null}
 const spSeen=g=>frapGet().includes("sps"+g.id),spSeenSet=g=>{if(!spSeen(g))frapAdd("sps"+g.id)},spN=()=>{const sp=FR.sp;return sp?(sp.pl||[]).length:0};
-const spStT=(g)=>{const n=spN();return n+(n===1?" partecipante":" partecipanti")+" · scade tra "+spLeft(g)};
+const spStT=(g)=>{const n=spN();return n+(n===1?" partecipante":" partecipanti")+" · "+spLeft(g)};
 /* none | open | ready (estrazione da avviare) | seen (animazione già vista) | auto (applicato in silenzio) | void */
 function spState(){const g=FR.sp&&FR.sp.g;if(!g)return"none";if(g.status==="void")return"void";const end=Date.parse(g.ends_at)<=Date.now();if(g.status==="open")return end?"ready":"open";if(spSeen(g))return"seen";return Date.now()-Date.parse(g.ends_at)>=SPH?"auto":"ready"}
 async function spRpc(n,b){if(FRS.on){const S=FRS.sp=FRS.sp||{g:null,e:[]},me=FR.me.uid,now=()=>new Date().toISOString();
@@ -4527,7 +4530,7 @@ function spBubIn(gid,uid){const sp=FR.sp,g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=
   if(!g)return X("Concluso","");
   const s=spState();
   if(s==="void")return X("Annullato · servivano 3 giocatori","");
-  if(s==="open"){const m=spMine();return X(spStT(g).replace(/scade tra (.*)$/,'scade tra <span data-sp="cd">$1</span>'),m?"Sei dentro · tocca per cambiare":"Tocca per partecipare")}
+  if(s==="open"){const m=spMine(),n=spN();return X(n+(n===1?" partecipante":" partecipanti")+' · <span data-sp="cd">'+spLeft(g)+"</span>",m?"Sei dentro · cambia carta":"Tocca per partecipare",'<span class="spba">'+(sp.pl||[]).map(u=>frAv(frNm(u),u)).join("")+"</span>")}
   if(s==="ready")return X("Estrazione pronta","Tocca per avviare");
   if(s==="seen"){const E=sp.e;return X((g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner)))+" · "+E.length+" carte","Tocca per rivedere",'<span class="spbt">'+E.map(x=>{const c=trCard(x.card);return c?'<span class="chcf"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("")+"</span>")}
   return X("Concluso","")}
