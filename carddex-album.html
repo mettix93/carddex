@@ -139,6 +139,14 @@ html body #cvs .cvhd .cvpl .fdt,html body #pkbar #ppc .fdt{top:4px;right:4px}
 .q24o{position:absolute;inset:0;pointer-events:none;container-type:size;z-index:2}
 .q24o b{position:absolute;display:flex;align-items:flex-end;justify-content:center;font:400 4.4cqw/1 "Homemade Apple","Segoe Script","Bradley Hand",cursive;color:#1c2a6e;white-space:nowrap;transform:rotate(-2deg);text-shadow:0 0 .3px #1c2a6e;overflow:visible}
 .q24n{left:11%;width:33%;top:6.4%;height:5.2%}.q24d{left:32%;width:39%;top:88.8%;height:3.8%}
+.spb{position:sticky;top:0;z-index:4}.spb:empty{display:none}
+.spbn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px;padding:11px 14px;border:0;border-radius:16px;background:var(--gbg,rgba(120,120,128,.18));box-shadow:inset 0 0 0 1px var(--gbd,rgba(255,255,255,.12));color:inherit;font:inherit;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.spbn b{display:block;font-size:15px}.spbn small{display:block;font-size:12.5px;opacity:.65;margin-top:1px}.spbi{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.18);color:#0a84ff}.spbi svg{width:22px;height:22px}
+.spbody{padding-bottom:110px}.spmsg{text-align:center;padding:10px 18px}.spmsg b{display:block;font-size:19px;margin-bottom:4px}.spmsg span{font-size:13.5px;opacity:.65;line-height:1.35}
+.spw{position:relative;width:min(80vw,310px);aspect-ratio:1;margin:14px auto 12px}.spwh{position:absolute;inset:0;border-radius:50%;box-shadow:0 8px 30px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.85)}.spwh svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.spav{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}.spav .fra{width:100%;height:100%;font-size:14px;box-shadow:0 0 0 2px #fff}.spav.me .fra{box-shadow:0 0 0 3px #ffd60a}
+.sppt{position:absolute;left:50%;top:-9px;width:0;height:0;margin-left:-11px;border:11px solid transparent;border-top:22px solid #ff453a;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));z-index:2}
+.spl{display:flex;flex-direction:column;gap:8px;margin:6px 4px}.spr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--gbg,rgba(120,120,128,.14))}.spr .fra{width:34px;height:34px;flex:none}.spr b{flex:1;font-size:15px}.sprw{font-size:9px;letter-spacing:1px;opacity:.5}.sprc{position:relative;width:38px;aspect-ratio:63/88;flex:none}.sprc .cvf{position:absolute;inset:0;width:100%;height:100%}
 </style><style>
 header{padding:8px 14px 2px}
 .tabs{margin-top:6px}
@@ -1834,7 +1842,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v640";
+const APPV="v641";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4142,7 +4150,7 @@ const frCode=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(6)
 const frExp=t=>Date.parse(t.expires_at)<=Date.now();
 const frNm=u=>(FR.pr[u]&&FR.pr[u].name)||"Un amico";
 function frColl(){const o={};if(FRS.on)Object.assign(o,FRS.my);try{const raw=dxRaw("g");GCOLS.forEach(c=>(raw[c.k]||[]).forEach(x=>{if(x&&x.o&&x.id&&x.id!=="XT"&&x.id!=="XV"&&x.id!=="XC"&&CARDS[x.id])o[x.id]=(o[x.id]||0)+Math.max(1,x.q||1)}))}catch(e){}return o}
-function frResv(){const n={};if(!FR.me)return n;FR.tr.forEach(t=>{if(t.from_user===FR.me.uid&&t.status==="pending"&&!frExp(t))t.give.forEach(i=>n[i]=(n[i]||0)+1)});return n}
+function frResv(){const n={};if(!FR.me)return n;try{const m=spMine();if(m&&FR.sp.g.status==="open")n[m.card]=(n[m.card]||0)+1}catch(e){}FR.tr.forEach(t=>{if(t.from_user===FR.me.uid&&t.status==="pending"&&!frExp(t))t.give.forEach(i=>n[i]=(n[i]||0)+1)});return n}
 function frSpareOf(co,rv){const o={};Object.keys(co||{}).forEach(i=>{const k=(co[i]||0)-1-((rv||{})[i]||0);if(k>0&&CARDS[i])o[i]=k});return o}
 function trRk(i){const c=trCard(i);if(!c)return 9;if(c.kd==='e')return 5;if(c.kd==='t')return 4;if(trHolo(c))return 0;const k=trK(c);return k==='R'?1:k==='U'?2:3}
 function trSrt(ids){const o=frOrd();return ids.slice().sort((a,b)=>trRk(a)-trRk(b)||(o[a]==null?1e9:o[a])-(o[b]==null?1e9:o[b])||(a<b?-1:a>b?1:0))}
@@ -4293,6 +4301,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
   if(v==="sim")return frSimView(W,IC);
   if(v==="ch")return chView(HD,IC);
   if(v==="cp")return cpView(HD,IC);
+  if(v==="sp")return spView(HD,IC);
   if(v==="mail"){let h=frTrSec(me,FR.tr);
     if(!h)h='<div class="frem2">'+ENV+'<b>Nessuna proposta</b><span>Le proposte di scambio ricevute e inviate compaiono qui.</span></div>';
         return W("Posta","home",h)}
@@ -4300,7 +4309,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
 function frDraw(){const e=$("#frm");try{cpBarSync();setTimeout(cpBarSync,0)}catch(x){}if(!e||e.hidden)return;if(FR.v==="anim"&&e.querySelector(".anst"))return;{const ci=e.querySelector("#chin");if(ci)FR.chv=ci.value}const b=e.querySelector(".frbody"),y=b?b.scrollTop:0,sc=e.querySelector(".frscr"),y2=sc?sc.scrollTop:0,i=e.querySelector("#frin"),iv=i?i.value:"";
   const an=FR.v==="anim";{const h=frView();if(an||e.__fh!==h||!e.firstChild)e.innerHTML=h;e.__fh=an?null:h}e.classList.toggle("anm",an);if(an&&FR.anV!==FR.dn){FR.anV=FR.dn;setTimeout(frStage,40)}try{topRefresh()}catch(x){}const vch=FR.lvv!==FR.v;FR.lvv=FR.v;const b2=e.querySelector(".frbody");if(b2&&!(vch&&FR.v==="cp"))b2.scrollTop=y;const s2=e.querySelector(".frscr");if(s2)s2.scrollTop=y2;const i2=e.querySelector("#frin");if(i2&&iv)i2.value=iv;
   if(FR.v==="done"&&FR.dn&&FR.dn!==FR.dnA){FR.dnA=FR.dn;setTimeout(frAnim,60)}
-  if(FR.v==="ch")chAfter();else if(e.style.height)chKbOff()}
+  if(FR.v==="ch")chAfter();else if(e.style.height)chKbOff();if(FR.v==="sp"||FR.v==="ch")try{spAfter()}catch(x){}}
 function frEl(){let e=$("#frm");
   if(!e){e=document.createElement("div");e.id="frm";e.hidden=true;document.body.appendChild(e);
     e.onclick=async ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=b.dataset;
@@ -4327,14 +4336,19 @@ function frEl(){let e=$("#frm");
       else if(a==="chv"){chShow(d.i)}
       else if(a==="chx"){FR.chd=null;chPv()}
       else if(a==="chs"){chSend()}
+      else if(a==="spgo"){spEntry2()}
+      else if(a==="sppk"){spPick()}
+      else if(a==="spdev"){(async()=>{const g=FRS.sp&&FRS.sp.g;if(g)g.ends_at=new Date(Date.now()-1000).toISOString();await spRpc("spin_finish",{p_game:g&&g.id});await spFetch();frDraw()})()}
+      else if(a==="spbot"){const S=FRS.sp;if(S&&S.g&&S.g.status==="open"){const u=["sim-g","sim-h","sim-i","sim-j"].find(x=>!S.e.some(y=>y.user_id===x));if(u){const c=["B1","B2","B3","J4"][S.e.length%4];S.e.push({user_id:u,card:c,w:spW(c),created_at:new Date().toISOString()});spFetch().then(()=>frDraw())}}}
       else if(a==="chdel"){/* si cancella solo tenendo premuto (vedi chLp) */}
       else if(a==="cps"){FR.cpk.ci=+d.ci;cpGrid()}else if(a==="tci"){FR.tci=+d.ci;frDraw();const q=e.querySelector(".frscr");if(q)q.scrollTop=0}
+      else if(a==="cpick"&&FR.cpk.spin){FR.cpk.sel=(FR.cpk.sel||[])[0]===d.i?[]:[d.i];document.querySelectorAll("#frm .cpt").forEach(t=>t.classList.toggle("sel",(FR.cpk.sel||[]).includes(t.dataset.i)));cpBarSync()}
       else if(a==="cpick"){const S=FR.cpk.sel=FR.cpk.sel||[],k=S.indexOf(d.i);if(k>=0)S.splice(k,1);else if(S.length>=10){toast("Puoi offrire al massimo 10 carte");return}else S.push(d.i);const t=ev.target.closest(".cpt");if(t)t.classList.toggle("sel",S.includes(d.i));cpBarSync()}
       else if(a==="cpso"){FR.cpk.so=1;const z=document.getElementById("cpsb");if(z)z.outerHTML=fsH(1,FR.cpk.q,"cpso","cpsx","cpq");const q=document.getElementById("cpq");if(q)q.focus()}
       else if(a==="cpsx"){const had=(FR.cpk.q||"").trim();FR.cpk.so=0;FR.cpk.q="";const z=document.getElementById("cpsb");if(z)z.outerHTML=fsH(0,"","cpso","cpsx","cpq");if(had)cpGrid()}
       else if(a==="frso"){FR.sqo=1;frDraw();const q=document.getElementById("frsq");if(q)q.focus()}
       else if(a==="frsx"){FR.sqo=0;const had=(FR.sq||"").trim();FR.sq="";if(had)frDraw();else{const z=document.getElementById("cpsb");if(z)z.outerHTML=fsH(0,"","frso","frsx","frsq")}}
-      else if(a==="cpok"){const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}
+      else if(a==="cpok"){if(FR.cpk.spin){spPickOk();return}const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}
       else if(a==="chtr"){const ids=chIds(d.ids);FR.u=d.u;FR.ex=new Set();FR.v="fr";frDraw();await frCo(d.u);const my=frSpareOf(frColl(),frResv()),fs=frSpareOf(FR.co[d.u]||{});FR.gv={};FR.gt={};ids.forEach(i=>{if(d.k==="c"){if(my[i])FR.gv[i]=1}else if(fs[i])FR.gt[i]=1});FR.tab=d.k==="c"?"give":"take";FR.sq="";FR.sqo=0;FR.v="pr";frDraw()}
       else if(a==="alb"){frAlb()}else if(a==="dn"){if(FRS.on){FR.dn=null;FR.v="sim";frDraw()}else if(FR.dq.length){FR.dn=FR.dq[0];FR.v="ann";FR.dnA=null;frDraw()}else{FR.dn=null;e.hidden=true;FR.v="home";frLoad()}}
       else if(a==="send"){const tl=o=>{const r=[];Object.keys(o).forEach(i=>{for(let k=0;k<o[i];k++)r.push(i)});return r};b.disabled=true;try{await frSend(FR.u,tl(FR.gv),tl(FR.gt));toast("Proposta inviata: vale 24 ore");FR.v="mail"}catch(x){toast(x.message||"Errore")}frDraw()}
@@ -4381,7 +4395,7 @@ async function chPoll(force){if(!FR.me)return;try{let n=0;
   if(FRS.on){if(!FRS.chat)chSeed();n=FRS.chat.filter(m=>m.id>chSeen()&&m.user_id!==FR.me.uid).length}
   else{const r=await sbReq("/rest/v1/chat_msgs?select=id&id=gt."+chSeen()+"&user_id=neq."+FR.me.uid+"&limit=50");n=(r||[]).length}
   const e=$("#frm"),open=e&&!e.hidden&&FR.v==="ch";
-  if(open){if(n>0||force){await chFetch();chMark();chList()}}
+  if(open){if(n>0||force){await chFetch();chMark();chList()}try{await spFetch()}catch(x){}}
   else{const was=FR.cn||0;FR.cn=n;try{frDots(FR.n||0)}catch(x){}if(n!==was&&e&&!e.hidden&&FR.v==="home"&&FR.md==="a"){try{if(!FR.ch.length||n>0)await chFetch()}catch(x){}frDraw()}}
   }catch(e){}}
 function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(String(m.body||"").trim()||(m.card?"ha allegato una carta":""))):"Scrivi ai membri della community";
@@ -4410,7 +4424,7 @@ function chPvH(){const d=FR.chd,ids=d?chIds(d.card).filter(i=>trCard(i)):[],c=id
 function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();chBtn();chLay()}
 function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
 function chView(HD,IC){const v=esc(FR.chv||"");
-  return HD("Chat","home")+'<div class="frbody frch"><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
+  return HD("Chat","home")+'<div class="frbody frch"><div id="spb" class="spb">'+spBanH()+'</div><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
 function chLay(){const e=$("#frm");if(e&&!e.classList.contains("chkb")&&!e.style.top&&!e.hidden)FR.kbBase=e.getBoundingClientRect().top;const b=e&&e.querySelector(".frch"),h=e&&e.querySelector(".cvhd"),d=e&&e.querySelector(".chdk");if(!b||!h||!d)return;const er=e.getBoundingClientRect(),hh=Math.round(h.getBoundingClientRect().bottom-er.top),dd=Math.round(er.bottom-d.getBoundingClientRect().top);e.style.setProperty("--chh",hh+"px");e.style.setProperty("--chd",dd+"px");if(!d._ro&&window.ResizeObserver){d._ro=new ResizeObserver(()=>{const x=$("#frm");if(x&&x.querySelector(".chdk")===d)chLay()});d._ro.observe(d)}}
 function chAfter(){chTapInit();chLay();const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scrollTop=b.scrollHeight;chBtn();chKb()}
 /* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
@@ -4431,10 +4445,75 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
   document.addEventListener("touchmove",ev=>{if(!(document.activeElement&&document.activeElement.id==="chin"))return;const f=ev.target.closest&&ev.target.closest(".frch");if(!f){const y0=ev.touches[0]?ev.touches[0].clientY:ty;if(y0-ty>46&&ev.target.closest&&ev.target.closest(".chdk")){const i=document.getElementById("chin");if(i)i.blur();return}if(!(ev.target.closest&&ev.target.closest("#chin")))ev.preventDefault();return}
     const y=ev.touches[0]?ev.touches[0].clientY:ty,d=y-ty;if(d>46){const i=document.getElementById("chin");if(i)i.blur();return}if((f.scrollTop<=0&&d>0)||(f.scrollTop+f.clientHeight>=f.scrollHeight-1&&d<0))ev.preventDefault()},{passive:false});
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";chKbOff();setTimeout(chKbOff,300)}})}
-function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const items=[["Cerca una carta",()=>chPickAlbum(1)],["Offri una carta",pk("o")],["Esibisci una carta",()=>chPickAlbum()]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
+function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const items=[["Cerca una carta",()=>chPickAlbum(1)],["Offri una carta",pk("o")],["Esibisci una carta",()=>chPickAlbum()],["Spin roller",()=>spEntry()]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
 function chPickAlbum(cerco){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
   try{bcPick(cerco===1?{o:"g",sz:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
+
+/* swipe indietro dal bordo sinistro (stile iOS) sulle pagine con (<) di community e collezioni */
+(function(){let T=null;const EDGE=24,pick=()=>{for(const id of["#cvs","#frm"]){const e=document.querySelector(id);if(e&&!e.hidden&&e.offsetParent!==null||e&&!e.hidden&&getComputedStyle(e).position==="fixed"){const b=e.querySelector(".cvbk");if(b)return{e,b}}}return null};
+document.addEventListener("touchstart",ev=>{T=null;if(ev.touches.length!==1)return;const t=ev.touches[0];if(t.clientX>EDGE)return;const sh=document.querySelector("#sh");if(sh&&!sh.hidden&&sh.classList.contains("on"))return;if(/INPUT|TEXTAREA/.test((ev.target.tagName||"")))return;const o=pick();if(!o)return;T={x:t.clientX,y:t.clientY,t:Date.now(),o,go:0,dx:0}},{passive:true});
+document.addEventListener("touchmove",ev=>{if(!T)return;const t=ev.touches[0],dx=t.clientX-T.x,dy=t.clientY-T.y;if(!T.go){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){T=null;return}if(dx>10&&dx>Math.abs(dy)*1.5){T.go=1;T.o.e.style.transition="none"}else return}
+ T.dx=Math.max(0,dx);T.o.e.style.transform="translateX("+T.dx+"px)";if(ev.cancelable)ev.preventDefault()},{passive:false});
+const fin=()=>{if(!T)return;const o=T.o,e=o.e;if(!T.go){T=null;return}const w=innerWidth,fast=T.dx/Math.max(1,Date.now()-T.t)>.5,ok=T.dx>w*.3||fast&&T.dx>50;T=null;
+ if(!ok){e.style.transition="transform .2s ease-out";e.style.transform="translateX(0)";setTimeout(()=>{e.style.transition="";e.style.transform=""},230);return}
+ e.style.transition="transform .16s ease-in";e.style.transform="translateX("+w+"px)";
+ setTimeout(()=>{try{o.b.click()}catch(x){}e.style.transition="none";e.style.transform="translateX(-22%)";void e.offsetWidth;e.style.transition="transform .2s ease-out";e.style.transform="translateX(0)";setTimeout(()=>{e.style.transition="";e.style.transform=""},230)},170)};
+document.addEventListener("touchend",fin,{passive:true});document.addEventListener("touchcancel",()=>{if(T&&T.go){const e=T.o.e;e.style.transition="";e.style.transform=""}T=null},{passive:true})})();
+/* ===== Spin roller: una carta a testa, 24 ore, la ruota decide chi prende tutto ===== */
+const SPW={C:1,U:2,R:3},SPIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18" opacity=".55"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>';
+function spW(id){const c=trCard(id);return c?SPW[rr0(c)]||1:1}
+function spSorted(E){return(E||[]).slice().sort((a,b)=>(Date.parse(a.created_at)||0)-(Date.parse(b.created_at)||0)||(a.user_id<b.user_id?-1:1))}
+function spLeft(g){let t=Math.max(0,Math.floor((Date.parse(g.ends_at)-Date.now())/1e3));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return(h?h+" h ":"")+String(m).padStart(h?2:1,"0")+" min "+String(x).padStart(2,"0")+" s"}
+function spMine(){const sp=FR.sp;return sp&&sp.g&&FR.me?(sp.e||[]).find(x=>x.user_id===FR.me.uid):null}
+async function spRpc(n,b){if(FRS.on){const S=FRS.sp=FRS.sp||{g:null,e:[]},me=FR.me.uid;if(n==="spin_start"){S.g={id:(S.g?S.g.id:0)+1,creator:me,ends_at:new Date(Date.now()+864e5).toISOString(),status:"open"};S.e=[{user_id:me,card:b.p_card,w:b.p_w,created_at:new Date().toISOString()}]}else if(n==="spin_join"){S.e.push({user_id:me,card:b.p_card,w:b.p_w,created_at:new Date().toISOString()})}else if(n==="spin_finish"){const g=S.g;if(g&&g.status==="open"){if(S.e.length<3)g.status="void";else{const E=spSorted(S.e),T=E.reduce((a,x)=>a+x.w,0);let r=Math.random()*T,acc=0;for(const x of E){if(r<acc+x.w){g.winner=x.user_id;g.frac=(r-acc)/x.w;break}acc+=x.w}g.status="done"}}}return null}return sbReq("/rest/v1/rpc/"+n,{m:"POST",b})}
+async function spFetch(){if(!FR.me)return;try{let G=null,E=[];
+  if(FRS.on){const S=FRS.sp=FRS.sp||{g:null,e:[]};G=S.g;E=S.e}
+  else{const g=await sbReq("/rest/v1/spin_games?select=*&order=id.desc&limit=1");G=(g||[])[0]||null;
+    if(G&&G.status==="open"&&Date.parse(G.ends_at)<=Date.now()){try{await spRpc("spin_finish",{p_game:G.id});const g2=await sbReq("/rest/v1/spin_games?select=*&id=eq."+G.id);G=(g2||[])[0]||G}catch(x){}}
+    if(G)E=(await sbReq("/rest/v1/spin_entries?select=user_id,card,w,created_at&game_id=eq."+G.id+"&order=created_at.asc"))||[];
+    try{await avLoad([...new Set(E.map(x=>x.user_id).concat(G&&G.winner?[G.winner]:[]))])}catch(x){}}
+  FR.sp={g:G,e:spSorted(E)};
+  if(G&&G.status==="done"&&Date.now()-Date.parse(G.ends_at)>432e5&&FR.v!=="sp"){const R=spApply(G,FR.sp.e);if(R)FR.spR=R}
+  }catch(x){}spBanSync()}
+function spApply(G,E){const k="sp"+G.id;if(frapGet().includes(k))return null;if(!FR.me)return null;frapAdd(k);const me=FR.me.uid,mine=E.find(x=>x.user_id===me);if(!mine)return{part:0};
+  const ap=(g,t)=>FRS.on?FRS.apply(g,t):trApply(g,t);
+  if(G.winner===me){const get=E.filter(x=>x.user_id!==me).map(x=>x.card);ap([],get);return{win:1,get}}
+  const s=trSlot(mine.card),lost=!!(s&&s.q>=2);if(lost)ap([mine.card],[]);return{win:0,give:lost?[mine.card]:[],to:G.winner}}
+function spBanH(){const sp=FR.sp,g=sp&&sp.g;if(!g)return"";const n=sp.e.length;
+  if(g.status==="open")return'<button class="spbn" data-a="spgo"><span class="spbi">'+SPIC+'</span><span><b>Spin roller in corso</b><small id="spcd2">'+n+(n===1?" partecipante":" partecipanti")+" · scade tra "+spLeft(g)+"</small></span></button>";
+  if(g.status==="done"&&Date.now()-Date.parse(g.ends_at)<864e5){const seen=frapGet().includes("sp"+g.id)&&FR.spShown===g.id;return'<button class="spbn" data-a="spgo"><span class="spbi">'+SPIC+'</span><span><b>Spin roller terminato</b><small>'+(seen?"Ha vinto "+esc(frNm(g.winner)):"Guarda l’estrazione")+"</small></span></button>"}
+  return""}
+function spBanSync(){const e=document.getElementById("spb");if(e){const h=spBanH();if(e.__h!==h){e.__h=h;e.innerHTML=h}}}
+function spPick(){FR.cpk={k:"o",q:"",ci:null,spin:1,sel:[]};FR.v="cp";frDraw()}
+async function spEntry2(){await spFetch();FR.v="sp";frDraw()}
+async function spEntry(){await spFetch();const g=FR.sp&&FR.sp.g;if(g&&g.status==="open"){if(spMine()){FR.v="sp";frDraw()}else spPick()}else spPick()}
+async function spPickOk(){const S=FR.cpk.sel||[];if(!S.length||FR.spB)return;const card=S[0],g=FR.sp&&FR.sp.g,join=g&&g.status==="open"&&Date.parse(g.ends_at)>Date.now();FR.spB=1;
+  try{if(join)await spRpc("spin_join",{p_game:g.id,p_card:card,p_w:spW(card)});else{await spRpc("spin_start",{p_card:card,p_w:spW(card)});try{const row={body:"Ho avviato uno Spin roller! Mettete una vostra doppia: chi vince prende tutto.",card:null,kind:null};if(FRS.on){FRS.chat=FRS.chat||[];FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row})}catch(x){}}
+    FR.cpk.spin=0;FR.cpk.sel=[];await spFetch();try{hap(1)}catch(x){}toast(join?"Sei dentro!":"Spin roller avviato");FR.v="sp";frDraw()}
+  catch(x){toast(x.message||"Errore")}finally{FR.spB=0}}
+function spCols(i,n){return"hsl("+Math.round(i*360/Math.max(n,1)+8)+",62%,"+(i%2?"42%":"50%")+")"}
+function spWheelH(E,rot){const T=E.reduce((a,x)=>a+x.w,0)||1,n=E.length;let a0=0,P="",V="";
+  E.forEach((x,i)=>{const a1=a0+x.w/T*360,r=96,pt=a=>(r*Math.sin(a*Math.PI/180)).toFixed(2)+" "+(-r*Math.cos(a*Math.PI/180)).toFixed(2);
+    P+=n===1?'<circle r="96" fill="'+spCols(0,1)+'"/>':'<path d="M0 0L'+pt(a0)+"A96 96 0 "+(a1-a0>180?1:0)+" 1 "+pt(a1)+'Z" fill="'+spCols(i,n)+'" stroke="rgba(255,255,255,.55)" stroke-width="1"/>';
+    const m=(a0+a1)/2*Math.PI/180,rd=n===1?0:(n<=3?.5:.64);V+='<div class="spav'+(FR.me&&x.user_id===FR.me.uid?" me":"")+'" style="left:'+(50+Math.sin(m)*rd*50).toFixed(2)+"%;top:"+(50-Math.cos(m)*rd*50).toFixed(2)+'%">'+frAv(frNm(x.user_id),x.user_id)+"</div>";a0=a1});
+  return'<div class="spw"><div class="spwh" id="spwh" style="transform:rotate('+rot+'deg)"><svg viewBox="-100 -100 200 200">'+P+"</svg>"+V+'</div><i class="sppt"></i></div>'}
+function spFinalRot(g,E){const T=E.reduce((a,x)=>a+x.w,0)||1;let a0=0,th=0;for(const x of E){const w=x.w/T*360;if(x.user_id===g.winner){th=a0+Math.min(.92,Math.max(.08,g.frac||.5))*w;break}a0+=w}return 360*7-th}
+function spView(HD,IC){const sp=FR.sp||{g:null,e:[]},g=sp.g,E=sp.e,me=FR.me&&FR.me.uid;let h="";
+  const part=E.map(x=>{const c=trCard(x.card);return'<div class="spr">'+frAv(frNm(x.user_id),x.user_id)+"<b>"+esc(x.user_id===me?"Tu":frNm(x.user_id))+'</b><span class="sprw">'+"●".repeat(x.w)+'</span><div class="sprc">'+(c?'<div class="cvf">'+face(c,0)+"</div>":"")+"</div></div>"}).join("");
+  if(!g){return HD("Spin roller","ch")+'<div class="frbody spbody"><div class="spmsg"><b>Nessuno Spin roller in corso</b><span>Ognuno mette una sua doppia: allo scadere delle 24 ore la ruota sceglie chi si prende tutte le carte.</span></div><div class="frft frpk"><button class="frb2 p" data-a="sppk">Avvia uno Spin roller</button></div></div>'}
+  const open=g.status==="open"&&Date.parse(g.ends_at)>Date.now();
+  if(g.status==="void"){h='<div class="spmsg"><b>Spin roller annullato</b><span>Servivano almeno 3 partecipanti. Nessuna carta è stata scambiata.</span></div>'+(part?'<div class="spl">'+part+"</div>":"")+'<div class="frft frpk"><button class="frb2 p" data-a="sppk">Avvia uno Spin roller</button></div>'}
+  else if(open){h='<div class="spmsg"><b>Scade tra <span id="spcd">'+spLeft(g)+"</span></b><span>Minimo 3 partecipanti. Le carte più rare hanno uno spicchio più grande (● comune, ●● non comune, ●●● rara). Vince uno solo e prende tutto.</span></div>"+(E.length?spWheelH(E,0):"")+'<div class="spl">'+part+"</div>"+(spMine()?'<div class="spmsg"><span>Sei dentro: la tua carta è riservata fino alla fine.</span></div>':'<div class="frft frpk"><button class="frb2 p" data-a="sppk">Partecipa con una doppia</button></div>')+(PKDEV&&FRS.on?'<div class="frft frpk"><button class="frb2" data-a="spdev">Dev: chiudi ora</button><button class="frb2" data-a="spbot">Dev: +1 giocatore</button></div>':"")}
+  else{const spun=FR.spShown===g.id;
+    h='<div class="spmsg"><b id="spres">'+(spun?"Ha vinto "+esc(me===g.winner?"Tu":frNm(g.winner)):"Estrazione…")+"</b></div>"+spWheelH(E,spun?spFinalRot(g,E)%360:0)+'<div class="spl">'+part+"</div>"+'<div class="frft frpk"><button class="frb2 p" data-a="sppk"'+(spun?"":" hidden")+'>Avvia un nuovo Spin roller</button></div>'}
+  return HD("Spin roller","ch")+'<div class="frbody spbody">'+h+"</div>"}
+function spAfter(){const g=FR.sp&&FR.sp.g;
+  clearInterval(FR.spT);FR.spT=setInterval(()=>{const a=document.getElementById("spcd"),b=document.getElementById("spcd2");if(!a&&!b&&FR.v!=="sp"&&FR.v!=="ch"){clearInterval(FR.spT);return}if(g&&g.status==="open"){const t=spLeft(g);if(a)a.textContent=t;if(b){const n=(FR.sp.e||[]).length;b.textContent=n+(n===1?" partecipante":" partecipanti")+" · scade tra "+t}if(Date.parse(g.ends_at)<=Date.now()){clearInterval(FR.spT);spFetch().then(()=>{if(FR.v==="sp"||FR.v==="ch")frDraw()})}}},1000);
+  if(FR.v==="sp"&&g&&g.status==="done"&&FR.spShown!==g.id&&FR.spAn!==g.id){FR.spAn=g.id;const w=document.getElementById("spwh");if(!w)return;const E=FR.sp.e,fin=spFinalRot(g,E);w.style.transition="none";w.style.transform="rotate(0deg)";void w.offsetWidth;w.style.transition="transform "+(FR.spFast?.3:6.2)+"s cubic-bezier(.12,.62,.08,1)";w.style.transform="rotate("+fin+"deg)";
+    setTimeout(()=>{FR.spShown=g.id;const R=spApply(g,E)||FR.spR||null;FR.spR=null;if(FR.v!=="sp")return;frDraw();try{hap(1)}catch(x){}
+      if(R&&R.win)trSheet({t:"Hai vinto lo Spin roller!",n:"Ricevi "+R.get.length+(R.get.length===1?" carta":" carte")+".",h:trFaces(R.get),b:[{t:"Fatto"}]});
+      else if(R&&R.part!==0&&R.give)trSheet({t:"Ha vinto "+frNm(R.to),n:R.give.length?"La tua carta va al vincitore.":"Questa volta non è toccato a te.",h:R.give.length?trFaces(R.give):"",b:[{t:"Fatto"}]})},FR.spFast?400:6400)}}
 function chDelAsk(id){confirmSheet("Cancellare questo messaggio?",async()=>{try{if(FRS.on)FRS.chat=(FRS.chat||[]).filter(m=>String(m.id)!==String(id));else await sbReq("/rest/v1/chat_msgs?id=eq."+id,{m:"DELETE",h:{Prefer:"return=minimal"}});await chFetch();chList()}catch(x){toast(x.message||"Errore")}})}
 (function(){let T=0,x0=0,y0=0;const off=()=>{clearTimeout(T);T=0};
   document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("#frm [data-a=chdel]");if(!t)return;x0=e.clientX;y0=e.clientY;off();T=setTimeout(()=>{T=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(z){}chDelAsk(t.dataset.id)},520)},true);
@@ -4475,12 +4554,12 @@ function cpGridH(G){const q=(FR.cpk.q||"").trim().toLowerCase();let L;
   const my=frColl(),ow=FR.cpk.k==="o";return'<div class="frg frg3">'+L.map(i=>{const c=trCard(i);return c?'<button class="frt cpt'+(ow?"":" g")+((FR.cpk.sel||[]).includes(i)?" sel":"")+'" data-a="cpick" data-i="'+i+'" aria-label="'+esc(c.name||"")+'"><div class="cvf">'+face(c,0)+"</div>"+(c.h?HOLO:"")+(ow&&my[i]>1?'<span class="cp">'+my[i]+"x</span>":"")+"</button>":""}).join("")+"</div>"}
 function cpGrid(){const G=cpGroups(),g=document.getElementById("cpg");if(!g)return;g.innerHTML=cpGridH(G);document.querySelectorAll("#frm .cpc").forEach(b=>b.classList.toggle("on",!(FR.cpk.q||"").trim()&&+b.dataset.ci===(FR.cpk.ci==null?G[0]&&G[0].ci:FR.cpk.ci)))}
 function cpView(HD,IC){const G=cpGroups();if(FR.cpk.ci==null&&G[0])FR.cpk.ci=(G.find(x=>x.ids.length)||G[0]).ci;const so=!!FR.cpk.so,qq=(FR.cpk.q||"").trim();
-  return HD("Offri","ch")+'<div class="frbody cpbody"><div class="cpch">'+G.map(S=>pillH(GCOLS[S.ci],S.ci===FR.cpk.ci&&!qq,'data-a="cps" data-ci="'+S.ci+'"')).join("")+'</div><div id="cpg">'+cpGridH(G)+'</div></div>'+fsH(so,FR.cpk.q,"cpso","cpsx","cpq")}
+  return HD(FR.cpk.spin?"Spin roller":"Offri","ch")+'<div class="frbody cpbody"><div class="cpch">'+G.map(S=>pillH(GCOLS[S.ci],S.ci===FR.cpk.ci&&!qq,'data-a="cps" data-ci="'+S.ci+'"')).join("")+'</div><div id="cpg">'+cpGridH(G)+'</div></div>'+fsH(so,FR.cpk.q,"cpso","cpsx","cpq")}
 function cpBarSync(){let o=$("#bcpb");const e=$("#frm"),on=FR.v==="cp"&&e&&!e.hidden;if(!on){if(o&&!BCK)o.remove();return}
   if(BCK)return;if(!o){o=document.createElement("div");o.id="bcpb";document.body.appendChild(o)}
-  const n=(FR.cpk.sel||[]).length;o.innerHTML="<span>"+(n?"Scegli le carte "+n+"/10":"Scegli le carte")+'</span><button class="no">Annulla</button><button class="ok"'+(n?"":" disabled")+">Conferma</button>";
+  const n=(FR.cpk.sel||[]).length;o.innerHTML="<span>"+(FR.cpk.spin?(n?"Carta scelta":"Scegli una carta"):n?"Scegli le carte "+n+"/10":"Scegli le carte")+'</span><button class="no">Annulla</button><button class="ok"'+(n?"":" disabled")+">Conferma</button>";
   o.style.cssText="bottom:var(--fbb,20px);left:16px;right:16px;width:auto;max-width:none;transform:none;justify-content:flex-end;height:64px;padding:0 7px 0 22px";
-  o.querySelector(".no").onclick=()=>{FR.cpk.sel=[];FR.v="ch";frDraw()};o.querySelector(".ok").onclick=()=>{const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}}
+  o.querySelector(".no").onclick=()=>{FR.cpk.sel=[];FR.v="ch";frDraw()};o.querySelector(".ok").onclick=()=>{if(FR.cpk.spin){spPickOk();return}const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}}
 function cpKb(){const v=window.visualViewport;if(!v||FR.v!=="cp")return;FR.cpkb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));const e=$("#frm");if(e)e.style.setProperty("--cpkb",FR.cpkb+"px");cpBarSync()}
 if(window.visualViewport){visualViewport.addEventListener("resize",cpKb);visualViewport.addEventListener("scroll",cpKb)}
 

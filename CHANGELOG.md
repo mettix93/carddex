@@ -1,3 +1,8 @@
+## v641
+- Spin roller: mini-gioco nella chat della community. Una doppia a testa, 24 ore, minimo 3 giocatori; ruota con spicchi in base alla rarità, estrazione sul server, il vincitore prende tutte le carte. Voce nel menu + della chat e banner in alto.
+- Swipe indietro dal bordo sinistro sulle pagine community/collezioni.
+- SQL 12 (spin_games, spin_entries, spin_start/join/finish) eseguito su Supabase.
+
 ## v640
 - Vedi collezione: titolo "Collezione" (non più troncato).
 - Test: suite completa rivista, test obsoleti aggiornati.

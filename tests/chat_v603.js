@@ -5,7 +5,7 @@ await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev')});await p.g
 await p.evaluate(()=>{FRS.setup();FR.md="a";FR.v="home";frEl().hidden=false;chSeed();for(let i=0;i<8;i++)FRS.chat.push({id:100+i,user_id:i%2?"sim-g":FR.me.uid,name:i%2?"Giulia":FR.me.name,body:"Messaggio numero "+i+" abbastanza lungo da occupare spazio",created_at:new Date().toISOString()});chPoll();frDraw();chOpen()});await p.waitForTimeout(900);
 await p.click('#frm .chp');await p.waitForTimeout(700);
 ok(await p.evaluate(()=>{const b=document.querySelector('#sh .sb button');const r=b.getBoundingClientRect();const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return getComputedStyle(document.getElementById('sh')).visibility==='visible'&&b.contains(e)||e===b}),'+ apre il menu visibile sopra la chat');
-ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(x=>x.textContent).join('|')==='Cerca una carta|Offri una carta|Esibisci una carta'),'voci all\'imperativo');
+ok(await p.evaluate(()=>[...document.querySelectorAll('#sh .sb button')].map(x=>x.textContent).join('|')==='Cerca una carta|Offri una carta|Esibisci una carta|Spin roller'),'voci all\'imperativo');
 await p.screenshot({path:'/tmp/v603a.png'});
 // Offri
 await p.evaluate(()=>document.querySelectorAll('#sh .sb button')[1].click());await p.waitForTimeout(600);
