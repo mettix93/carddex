@@ -1,3 +1,6 @@
+## v649
+- Spin Roller: se vinci tu, dopo il popup "Continua" mostra il riepilogo come le bustine aperte (carte nuove, contatori album/Pokédex). Se perdi, solo "Chiudi".
+
 ## v648
 - Spin Roller: nuova icona (banner e bolla in chat).
 

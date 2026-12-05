@@ -1859,7 +1859,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v648";
+const APPV="v649";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4582,8 +4582,8 @@ function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.i
     if(p<1)requestAnimationFrame(fr);else spEnd(g,E)};
   requestAnimationFrame(fr)}
 function spEnd(g,E){FR.spRun=0;spSeenSet(g);const R=spApply(g,E)||FR.spR||null;FR.spR=null;try{hap(1)}catch(x){}try{sfx("spw")}catch(x){}spBanSync();
-  if(FR.v!=="sp")return;frDraw();const me=FR.me&&FR.me.uid;
-  {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner)),n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:"Chiudi",p:1}]});pp.style.zIndex="95"}}
+  if(FR.v!=="sp")return;frDraw();const me=FR.me&&FR.me.uid,cont=!!(R&&R.win&&R.get&&R.get.length);
+  {const pp=trSheet({t:g.winner===me?"Hai vinto!":"Ha vinto "+esc(frNm(g.winner)),n:"Tutte le carte in palio ("+E.length+")",h:trFaces(E.map(x=>x.card)),b:[{t:cont?"Continua":"Chiudi",p:1,f:()=>{if(cont&&FR.v==="sp"){FR.dn={who:"",t:"Spin Roller concluso",sub:"Hai vinto lo Spin Roller!",give:[],get:R.get||[],nw:R.nw||[],dx:R.dx||[]};FR.v="anim";FR.dnA=null;frDraw()}}}]});pp.style.zIndex="95"}}
 function spTick(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="open")return;const t=spLeft(g);document.querySelectorAll('[data-sp="cd"]').forEach(x=>{x.textContent=t});document.querySelectorAll('[data-sp="st"]').forEach(x=>{x.textContent=spStT(g)});
   if(Date.parse(g.ends_at)<=Date.now()){spFetch().then(()=>{if(FR.v==="cp"&&FR.cpk&&FR.cpk.spin){FR.cpk.spin=0;FR.cpk.sel=[];FR.v="ch";toast("Tempo scaduto");frDraw()}else if(FR.v==="ch"){try{chList()}catch(x){}}})}}
 function spAfter(){if(!FR.spT)FR.spT=setInterval(()=>{const e=$("#frm");if(!e||e.hidden||!["ch","sp","cp"].includes(FR.v)){clearInterval(FR.spT);FR.spT=0;return}spTick()},1000);spBanSync();
