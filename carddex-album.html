@@ -563,6 +563,7 @@ body.gm #app #stat::before,body.gm #app .tab::before{display:none}
 #pkp .pkpt,#pkp #pkbar{transition:opacity .22s ease-in}
 #pkp.go .pkpt,#pkp.go #pkbar{opacity:0;pointer-events:none}
 #pkp{padding-bottom:calc(80px + var(--sab,env(safe-area-inset-bottom,0px)))}
+#chbn{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:100001;max-width:calc(100% - 32px);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(20,26,46,.97);color:#fff;font:700 14.5px/1.25 -apple-system,"SF Pro Text",system-ui,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.4);transform:translateX(-50%) translateY(-26px) scale(.94);opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.2,.9,.3,1.2),opacity .25s;-webkit-tap-highlight-color:transparent}#chbn.on{transform:translateX(-50%);opacity:1;pointer-events:auto}#chbn .chbi{width:30px;height:30px;border-radius:50%;background:#0a84ff;display:grid;place-items:center;flex:none}#chbn .chbi svg{width:17px;height:17px;color:#fff}#chbn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:700}
 #tst{z-index:100000!important;left:50%!important;right:auto!important;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;bottom:calc(var(--fbb,10px) + 52px + 16px)!important;padding:13px 22px 13px 14px!important;border-radius:999px!important;background:rgba(20,26,46,.97)!important;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.45);-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:transform,opacity;color:#fff;font:700 15px/1.25 -apple-system,"SF Pro Text",system-ui,sans-serif!important;display:flex;align-items:center;gap:10px;transform:translateX(-50%) translateY(14px) scale(.94);transition:opacity .22s,transform .38s cubic-bezier(.2,1.4,.4,1)!important}
 #tst::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:#0a84ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/16px no-repeat}
 .dgs{opacity:.3!important}body.dgm{-webkit-user-select:none;user-select:none}#tst.dgu{pointer-events:auto;cursor:pointer}
@@ -1871,7 +1872,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v699";
+const APPV="v700";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4437,14 +4438,18 @@ function chTapInit(){const e=$("#frm");if(!e||e._tap)return;e._tap=1;e.addEventL
   if(chTap.id===id&&now-chTap.t<360){ev.stopPropagation();ev.preventDefault();clearTimeout(chTap.tm);chTap.id="";chTap.t=0;chReact(id);return}
   chTap.id=id;chTap.t=now;const el=ev.target.closest("[data-a]");
   if(el&&mm.contains(el)){ev.stopPropagation();ev.preventDefault();clearTimeout(chTap.tm);chTap.tm=setTimeout(()=>{chTap.pass=1;try{el.click()}catch(x){}chTap.pass=0},280)}},true)}
-function chMark(){const m=FR.ch.length?FR.ch[FR.ch.length-1].id:0;if(m>chSeen())chSeenSet(m);FR.cn=0;try{frDots(FR.n||0)}catch(e){}}
-async function chPoll(force){if(!FR.me)return;try{let n=0;
-  if(FRS.on){if(!FRS.chat)chSeed();n=FRS.chat.filter(m=>m.id>chSeen()&&m.user_id!==FR.me.uid).length}
-  else{const r=await sbReq("/rest/v1/chat_msgs?select=id&id=gt."+chSeen()+"&user_id=neq."+FR.me.uid+"&limit=50");n=(r||[]).length}
+function chMark(){const m=FR.ch.length?FR.ch[FR.ch.length-1].id:0;if(m>chSeen())chSeenSet(m);FR.cn=0;try{const bb=document.getElementById("chbn");if(bb)bb.classList.remove("on")}catch(e){}try{frDots(FR.n||0)}catch(e){}}
+async function chPoll(force){if(!FR.me)return;try{let n=0,unr=[];
+  if(FRS.on){if(!FRS.chat)chSeed();unr=FRS.chat.filter(m=>m.id>chSeen()&&m.user_id!==FR.me.uid);n=unr.length}
+  else{const r=await sbReq("/rest/v1/chat_msgs?select=id,name,body,card&id=gt."+chSeen()+"&user_id=neq."+FR.me.uid+"&order=id.asc&limit=50");unr=r||[];n=unr.length}
   const e=$("#frm"),open=e&&!e.hidden&&FR.v==="ch";
   if(open){if(n>0||force){await chFetch();chMark();chList()}try{await spFetch()}catch(x){}}
-  else{const was=FR.cn||0;FR.cn=n;try{frDots(FR.n||0)}catch(x){}if(n!==was&&e&&!e.hidden&&FR.v==="home"&&FR.md==="a"){try{if(!FR.ch.length||n>0)await chFetch()}catch(x){}frDraw()}}
+  else{const was=FR.cn||0;FR.cn=n;try{frDots(FR.n||0)}catch(x){}try{chBn(unr)}catch(x){}if(n!==was&&e&&!e.hidden&&FR.v==="home"&&FR.md==="a"){try{if(!FR.ch.length||n>0)await chFetch()}catch(x){}frDraw()}}
   }catch(e){}}
+function chBn(L){if(!L.length||!chSeen())return;const m=L[L.length-1];if(m.id<=(FR.bnId||0)||msBusy())return;FR.bnId=m.id;
+  let e=document.getElementById("chbn");if(!e){e=document.createElement("button");e.id="chbn";e.type="button";document.body.appendChild(e);e.addEventListener("click",()=>{e.classList.remove("on");const f=frEl();if(f&&!f.hidden&&FR.md==="a")chOpen();else frOpen("a").then(()=>chOpen())})}
+  const t=L.length>1?L.length+" nuovi messaggi in chat":esc((m.name||"?")+": "+(String(m.body||"").trim()||(m.card?"ha allegato una carta":"nuovo messaggio")));
+  e.innerHTML='<span class="chbi">'+CHSV+"</span><b>"+t+"</b>";clearTimeout(e._t);void e.offsetWidth;e.classList.add("on");e._t=setTimeout(()=>e.classList.remove("on"),7000)}
 function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(String(m.body||"").trim()||(m.card?"ha allegato una carta":""))):"Scrivi ai membri della community";
   return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span><span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};

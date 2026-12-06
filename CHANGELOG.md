@@ -109,3 +109,6 @@
 
 ## v699
 - Avatar con carta Allenatore o Energia: ritaglio dedicato (prima veniva tagliata l illustrazione).
+
+## v700
+- Chat: banner in alto "N nuovi messaggi in chat" (o "Nome: testo" se e uno solo) quando ci sono messaggi non letti fuori dalla chat; tocco = apre la chat. Non appare durante apertura bustine/missioni, ne al primo accesso.
