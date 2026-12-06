@@ -1,3 +1,6 @@
+## v685
+- Testo codice di accesso: "copialo e salvalo!".
+
 ## v684
 - Nome utente unico: se il nome è già usato l'app lo dice prima di creare l'account (richiede SQL 15).
 - Notifica a tutti i membri quando parte una partita di Spin Roller (SQL 15 + funzione push).
