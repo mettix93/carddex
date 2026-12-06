@@ -1,3 +1,7 @@
+## v674
+- Avvio: la schermata Bustine non lampeggia più prima della porta d'ingresso (l'app resta nascosta finché la porta non è pronta; sblocco di sicurezza dopo 2,5 s).
+- Tema predefinito: Classica (chiaro) invece di Auto. Chi aveva già scelto un tema non cambia.
+
 ## v673
 - Missione 9: «Perfezionista» rinominata «Completista».
 
