@@ -1,3 +1,6 @@
+## v683
+- Compleanno: giorno e mese si scelgono da una griglia (tutti i mesi visibili, nessuno scroll) al posto dell'elenco a tendina.
+
 ## v682
 - Messaggio notifiche non consentite: "smartphone" al posto di "iPhone".
 
