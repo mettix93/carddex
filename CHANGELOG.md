@@ -97,3 +97,6 @@
 ## v667
 - Missioni: riscattando una carta non compare più il messaggio «aggiunta all'album Promo». Chiudendo la carta si apre il solito riepilogo «Carte ottenute» con solo quella carta; «Vai all'album» la manda nell'icona Album (numerino) e, se è un Pokémon nuovo, anche nel Pokédex.
 
+
+## v696
+- Account: "Info" → "Informazioni"; "Informazioni e crediti" → "Copyright e crediti".
