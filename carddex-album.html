@@ -1870,7 +1870,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v692";
+const APPV="v693";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4721,12 +4721,12 @@ const pnKey=k=>{const p="=".repeat((4-k.length%4)%4),b=atob((k+p).replace(/-/g,"
 async function pnSync(sub){const u=await cuTok(),j=sub.toJSON();await sbReq("/rest/v1/push_subs?on_conflict=endpoint",{m:"POST",h:{Prefer:"resolution=merge-duplicates,return=minimal"},b:{endpoint:j.endpoint,user_id:u.uid,p256dh:j.keys.p256dh,auth:j.keys.auth}})}
 async function pnRefresh(){let st="na";try{if(pnOk()){st="off";if(Notification.permission==="granted"){const r=await navigator.serviceWorker.ready,sub=await r.pushManager.getSubscription();if(!sub&&cuGet()&&pnStd()&&localStorage.getItem("carddex_pnoff")!=="1"){try{sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(PNK)});await pnSync(sub)}catch(e){sub=null}}if(sub){st="on";pnSync(sub).catch(()=>{})}}}}catch(e){}if(st!==PNS){PNS=st;try{cuUi()}catch(e){}try{drawSet()}catch(e){}}}
 function pnAsk(){try{if(pnOk()&&pnStd()&&Notification.permission==="default")return Notification.requestPermission().catch(()=>"")}catch(e){}return Promise.resolve("")}
-async function pnAuto(pp){try{const r=await pp;if(r==="granted"||(typeof Notification!=="undefined"&&Notification.permission==="granted")){const sw=await navigator.serviceWorker.ready;if(!(await sw.pushManager.getSubscription()))await pnToggle();await pnRefresh()}}catch(e){}try{cuUi()}catch(e){}try{drawSet()}catch(e){}}
+async function pnAuto(pp){try{const r=await pp;if(typeof Notification!=="undefined"&&Notification.permission==="granted"){const sw=await navigator.serviceWorker.ready;if(!(await sw.pushManager.getSubscription()))await pnToggle();await pnRefresh()}}catch(e){}try{cuUi()}catch(e){}try{drawSet()}catch(e){}}
 async function pnToggle(){if(!pnOk()){toast("Questo dispositivo non supporta le notifiche");return}
   const r=await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();
   if(PNS==="on"&&sub){try{const j=sub.toJSON();await sub.unsubscribe();await sbReq("/rest/v1/push_subs?endpoint=eq."+encodeURIComponent(j.endpoint),{m:"DELETE",h:{Prefer:"return=minimal"}})}catch(e){}PNS="off";try{localStorage.setItem("carddex_pnoff","1")}catch(e){}toast("Notifiche disattivate");return}
   if(!pnStd()){toast("Per le notifiche aggiungi prima PullTime alla schermata Home (Condividi › Aggiungi alla schermata Home)",1);return}
-  const perm=await Notification.requestPermission();if(perm!=="granted"){toast("Notifiche non consentite: puoi cambiarlo dalle impostazioni dello smartphone");return}
+  const perm=Notification.permission==="granted"?"granted":await Notification.requestPermission();if(perm!=="granted"){toast("Notifiche non consentite: puoi cambiarlo dalle impostazioni dello smartphone");return}
   sub=sub||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnKey(PNK)});await pnSync(sub);PNS="on";try{localStorage.removeItem("carddex_pnoff")}catch(e){}toast("Notifiche attive")}
 setTimeout(()=>{if(cuGet())pnRefresh()},4500);
 setTimeout(()=>{if(cuGet()){frPub();frLoad()}},3500);

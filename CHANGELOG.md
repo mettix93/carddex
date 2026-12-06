@@ -1,3 +1,6 @@
+## v693
+- Notifiche: dopo aver accettato il permesso non compare più "Notifiche non consentite" (il permesso non viene richiesto una seconda volta).
+
 ## v692
 - Account > Dati: nuova voce "Info" con la presentazione di PullTime.
 
