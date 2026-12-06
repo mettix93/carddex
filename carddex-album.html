@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v676";
+const APPV="v677";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3529,7 +3529,7 @@ function ptOpen(d){const e=ptBuild();if(d!==1)ptDone=0;ptDraw();e.hidden=false}
 function pkArt(i){pkSel=i;const w=$("#pkw"),u=`url(${pkImg(pkP()[i])})`,v=`url(${PKIMG.bk})`;w.querySelectorAll(".pkr.f").forEach(l=>{l.style.backgroundImage=u;l.firstChild.style.webkitMaskImage=u;l.firstChild.style.maskImage=u});w.querySelectorAll(".pkr.b").forEach(l=>{l.style.backgroundImage=v;l.firstChild.style.webkitMaskImage=v;l.firstChild.style.maskImage=v})}
 function pkX(){if(!$("#pks").hidden&&$("#pkd").hidden&&$("#pksum").hidden&&!pkBusy){pkChoose();return}if(!$("#pkd").hidden&&$("#pksum").hidden&&pkCards.length){pkCur=null;pkSummary()}else if(!$("#pksum").hidden){if(!pkFlyB)pkDexOut()}else pkClose()}
 function topC(c){return c==="#ffffff"?"#f2f2f7":c}
-let TCL="",TCT=[];function setTC(c){try{c=topC(c);const put=(rep)=>{const o=document.querySelector("meta[name=theme-color]");if(o&&!rep){if(o.content!==c)o.content=c;return}const m=document.createElement("meta");m.name="theme-color";m.content=c;if(o)o.replaceWith(m);else document.head.appendChild(m)};put(0);if(c===TCL)return;TCL=c;TCT.forEach(clearTimeout);TCT=[60,250,700,1500,3000].map(t=>setTimeout(()=>{if(TCL===c)put(1)},t))}catch(e){}}
+let TCL="",TCT=[];function setTC(c){try{if(document.getElementById("gate"))c="#0b1226";c=topC(c);const put=(rep)=>{const o=document.querySelector("meta[name=theme-color]");if(o&&!rep){if(o.content!==c)o.content=c;return}const m=document.createElement("meta");m.name="theme-color";m.content=c;if(o)o.replaceWith(m);else document.head.appendChild(m)};put(0);if(c===TCL)return;TCL=c;TCT.forEach(clearTimeout);TCT=[60,250,700,1500,3000].map(t=>setTimeout(()=>{if(TCL===c)put(1)},t))}catch(e){}}
 function pkTheme(c){try{c=topC(c);setTC(c);document.documentElement.style.setProperty("background",c,"important");document.documentElement.style.setProperty("--ttc",c);const g=document.getElementById("bgl");if(g){g.style.setProperty("background",c,"important");void g.offsetHeight}}catch(e){}}
 let TCX=null;const topTint=el=>{try{const v=(el.style.getPropertyValue("--cc")||"").trim();if(!v)return"#05060a";TCX=TCX||document.createElement("canvas").getContext("2d");TCX.fillStyle="#000000";TCX.fillStyle=v;const h=TCX.fillStyle;if(h[0]!=="#")return"#05060a";const n=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),b=[5,6,10];return"#"+n.map((x,i)=>Math.round(x*.88+b[i]*.12).toString(16).padStart(2,"0")).join("")}catch(e){return"#05060a"}};
 let TFS=null;function tcsPulse(c,ms,from){try{const o=document.getElementById("tcs");if(o)o.remove();const vw=document.getElementById("vw"),pk=document.getElementById("pk"),st=document.getElementById("set");let h=null,z="2147483000",hh=5;if(vw&&!vw.hidden){}else if(pk&&!pk.hidden){h=pk;z="-1";hh=14}else if(st&&document.body.classList.contains("sett")){h=st;z="-1";hh=14}
@@ -4679,11 +4679,12 @@ function gtGet(){const c=cuGet();if(!c)return"none";try{const o=JSON.parse(local
 function gtSet(st){const c=cuGet();if(!c||!st)return;try{localStorage.setItem("cd_cst",JSON.stringify({k:c.code,s:st}))}catch(e){}gtDraw()}
 let gtV="",gtBz=0;
 const gtEsc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const GTC="#0b1226";function gtTc(on){try{const R=document.documentElement,m=document.querySelector("meta[name=theme-color]");if(on){if(m&&m.content!==GTC){gtTc.o=m.content;m.content=GTC}R.style.setProperty("background",GTC,"important")}else{R.style.removeProperty("background");if(m&&m.content===GTC)m.content=gtTc.o||(isL()?"#ffffff":"#000000");try{setTC(STC())}catch(x){}}}catch(x){}}
 function gtDraw(){if(!gtOn())return;const st=gtGet();let e=document.querySelector("#gate");
   if(st==="approved")document.documentElement.classList.remove("gtw");
-  if(st==="approved"){if(e){e.remove();toast("Benvenuto nella community!")}return}
+  if(st==="approved"){if(e){e.remove();gtTc(0);toast("Benvenuto nella community!")}return}
   if(st==="unknown"&&cuGet()){gtCheck();if(!e)return}
-  if(!e){e=document.createElement("div");e.id="gate";document.body.appendChild(e);e.onclick=gtClick}document.documentElement.classList.remove("gtw");
+  if(!e){e=document.createElement("div");e.id="gate";document.body.appendChild(e);e.onclick=gtClick}document.documentElement.classList.remove("gtw");gtTc(1);
   const c=cuGet(),u=usrGet(),n=(u.n||"").trim();let h='<div class="gtc"><div class="gtl">PullTime</div>';
   if(!c&&gtV==="login"){h+='<h2>Accedi con il tuo codice</h2><p>Inserisci il codice di accesso che hai ricevuto quando ti sei iscritto.</p><div class="gtf"><label for="gtc">Codice di accesso</label><input id="gtc" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></div><button class="gtb p" data-g="go">Accedi</button><button class="gtb" data-g="lg">Sono un nuovo utente</button>'}
   else if(!c){h+='<h2>Community privata</h2><p>Per giocare devi far parte della community. Scegli il tuo nome e chiedi di entrare: l’admin deve approvarti.</p><div class="gtf"><label for="gtn">Nome <i>obbligatorio</i></label><input id="gtn" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Il tuo nome" value="'+gtEsc(n)+'"></div>'+(u.bd?'':gtBd())+'<button class="gtb p" data-g="cr">Chiedi di entrare</button><small class="gth">Nome e compleanno non si potranno cambiare</small><button class="gtb" data-g="lg">Ho già un codice</button>'}

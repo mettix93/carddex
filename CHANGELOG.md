@@ -1,3 +1,6 @@
+## v677
+- Porta d'ingresso: la fascia in alto (barra di stato) ha lo stesso blu scuro dello sfondo, non più bianca col tema Classica.
+
 ## v676
 - Account: l'opzione Notifiche compare anche per chi ha creato l'account dopo aver aperto l'app (prima restava nascosta).
 - Sala d'attesa: tasto «Avvisami quando sono dentro» per attivare le notifiche prima dell'approvazione (arriva il push «Sei dentro!»).
