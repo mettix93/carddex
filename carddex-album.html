@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v677";
+const APPV="v678";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4679,7 +4679,7 @@ function gtGet(){const c=cuGet();if(!c)return"none";try{const o=JSON.parse(local
 function gtSet(st){const c=cuGet();if(!c||!st)return;try{localStorage.setItem("cd_cst",JSON.stringify({k:c.code,s:st}))}catch(e){}gtDraw()}
 let gtV="",gtBz=0;
 const gtEsc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const GTC="#0b1226";function gtTc(on){try{const R=document.documentElement,m=document.querySelector("meta[name=theme-color]");if(on){if(m&&m.content!==GTC){gtTc.o=m.content;m.content=GTC}R.style.setProperty("background",GTC,"important")}else{R.style.removeProperty("background");if(m&&m.content===GTC)m.content=gtTc.o||(isL()?"#ffffff":"#000000");try{setTC(STC())}catch(x){}}}catch(x){}}
+const GTC="#0b1226";function gtTc(on){try{const R=document.documentElement,m=document.querySelector("meta[name=theme-color]");if(on){if(m&&m.content!==GTC){gtTc.o=m.content;m.content=GTC}R.style.setProperty("background",GTC,"important");R.style.setProperty("color-scheme","dark","important");document.body.style.setProperty("background",GTC,"important")}else{R.style.removeProperty("background");R.style.removeProperty("color-scheme");document.body.style.removeProperty("background");if(m&&m.content===GTC)m.content=gtTc.o||(isL()?"#ffffff":"#000000");try{setTC(STC())}catch(x){}}}catch(x){}}
 function gtDraw(){if(!gtOn())return;const st=gtGet();let e=document.querySelector("#gate");
   if(st==="approved")document.documentElement.classList.remove("gtw");
   if(st==="approved"){if(e){e.remove();gtTc(0);toast("Benvenuto nella community!")}return}

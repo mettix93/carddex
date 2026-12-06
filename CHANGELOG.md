@@ -1,3 +1,6 @@
+## v678
+- Porta d'ingresso: anche sfondo del body e color-scheme scuro mentre la porta è aperta (la sfumatura bianca in alto di iOS seguiva il tema chiaro).
+
 ## v677
 - Porta d'ingresso: la fascia in alto (barra di stato) ha lo stesso blu scuro dello sfondo, non più bianca col tema Classica.
 
