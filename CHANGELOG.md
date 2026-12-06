@@ -1,3 +1,6 @@
+## v681
+- Notifiche: alla creazione dell'account (e al login con codice) l'app chiede subito il permesso e attiva le notifiche, se PullTime è sulla Home.
+
 ## v680
 - Account non resta più bloccato su Pokédex/Album: la pagina Account veniva saltata perché sembrava già disegnata.
 
