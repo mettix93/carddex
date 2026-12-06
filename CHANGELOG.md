@@ -1,3 +1,6 @@
+## v691
+- Informazioni e crediti: testo più formale (solo Nintendo, The Pokémon Company, Game Freak) e grafica come le altre schede info.
+
 ## v690
 - Le info (i) si aprono da sole la prima volta che si entra in ogni pagina: Converti doppie, Scambio (in PokéBank e nella pagina amici) e Spin Roller.
 
