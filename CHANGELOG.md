@@ -1,3 +1,6 @@
+## v692
+- Account > Dati: nuova voce "Info" con la presentazione di PullTime.
+
 ## v691 (server)
 - Tolta la notifica push "Nuovo membro": resta solo in app.
 
