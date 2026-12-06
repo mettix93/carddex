@@ -115,3 +115,6 @@
 
 ## v701
 - Banner chat: si chiude con la x o scorrendolo verso l alto (senza aprire la chat).
+
+## v702
+- Account: piccola matita sull angolo dell avatar finche hai solo l iniziale (mai scelto una carta); sparisce appena scegli un avatar.
