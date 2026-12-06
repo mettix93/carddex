@@ -9,7 +9,12 @@ const swipe=()=>p.evaluate(async()=>{const fire=(t,x)=>{const o={identifier:1,ta
 // Missioni
 await p.evaluate(()=>{if(MODE!=="g")setMode("g");const e=pkBuild();e.hidden=false;msBuild();document.getElementById('msp').hidden=false});
 ok(await p.evaluate(()=>!document.getElementById('msp').hidden),'missioni aperte');
-await swipe();ok(await p.evaluate(()=>document.getElementById('msp').hidden),'swipe chiude Missioni');
+await swipe();ok(await p.evaluate(()=>document.getElementById('msp').hidden),'swipe chiude Missioni');ok(await p.evaluate(()=>!document.getElementById('swbd')),'nessun fondo rimasto dopo la chiusura');
+// fondo uniforme durante il gesto, rimosso dopo
+{const m=await p.evaluate(async()=>{const msp=document.getElementById('msp');msp.hidden=false;const fire=(t,x)=>{const o={identifier:1,target:document.body,clientX:x,clientY:400,pageX:x,pageY:400};document.body.dispatchEvent(new TouchEvent(t,{touches:t==="touchend"?[]:[new Touch(o)],changedTouches:[new Touch(o)],bubbles:true,cancelable:true}))};
+ fire("touchstart",5);for(let x=20;x<=120;x+=20){fire("touchmove",x);await new Promise(r=>setTimeout(r,120))}const mid=!!document.getElementById('swbd');fire("touchend",120);await new Promise(r=>setTimeout(r,700));return {mid,after:!!document.getElementById('swbd'),hid:msp.hidden}});
+ ok(m.mid,'fondo uniforme presente durante il gesto');ok(!m.after,'fondo rimosso dopo il gesto annullato');ok(!m.hid,'gesto corto: Missioni resta aperta')}
+await p.evaluate(()=>{document.getElementById('msp').hidden=false});
 // PokéBank
 await p.evaluate(()=>{cvOpen()});await p.waitForTimeout(400);
 ok(await p.evaluate(()=>{const c=document.getElementById('cvs');return c&&!c.hidden}),'PokéBank aperta');

@@ -1,3 +1,6 @@
+## v672
+- Swipe indietro: sotto la pagina che scorre c'è un fondo uniforme (niente più pagina sbagliata o bianco a intermittenza), con una leggera ombra sul bordo.
+
 ## v671
 - Pokédex: non si ridisegna più dentro Account se si cambia pagina durante l'animazione (schermata Pokédex in Account).
 - Scorrimento indietro dal bordo anche in PokéBank e Missioni.
