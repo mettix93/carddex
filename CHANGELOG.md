@@ -1,3 +1,6 @@
+## v689
+- Notifica approvazione: "Richiesta accettata" / "Benvenuto!". Crediti con nome completo.
+
 ## v688
 - Account > Dati: "Informazioni e crediti" (progetto personale non ufficiale, marchi dei proprietari, diritti riservati, contatto per rimozioni).
 
