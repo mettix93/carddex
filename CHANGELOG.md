@@ -1,3 +1,6 @@
+## v673
+- Missione 9: «Perfezionista» rinominata «Completista».
+
 ## v672
 - Swipe indietro: sotto la pagina che scorre c'è un fondo uniforme (niente più pagina sbagliata o bianco a intermittenza), con una leggera ombra sul bordo.
 
