@@ -1,3 +1,6 @@
+## v680
+- Account non resta più bloccato su Pokédex/Album: la pagina Account veniva saltata perché sembrava già disegnata.
+
 ## v679
 - Account non si trasforma più in Pokédex/Album: il ridisegno in ritardo (notifiche) ora si ferma se sei su un'altra pagina.
 - Compleanno scelto non si azzera più se la pagina si aggiorna da sola.
