@@ -1,3 +1,6 @@
+## v688
+- Account > Dati: "Informazioni e crediti" (progetto personale non ufficiale, marchi dei proprietari, diritti riservati, contatto per rimozioni).
+
 ## v687
 - Aspetto: ordine Classica, Notte, Auto.
 
