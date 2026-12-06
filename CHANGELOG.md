@@ -1,3 +1,6 @@
+## v687
+- Aspetto: ordine Classica, Notte, Auto.
+
 ## v686
 - Notifiche: se il permesso è dato ma l'iscrizione risulta persa, l'app la ripristina da sola (a meno che tu non l'abbia spenta); lo stato si rilegge ogni volta che apri Account.
 
