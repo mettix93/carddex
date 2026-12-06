@@ -1,3 +1,6 @@
+## v690
+- Le info (i) si aprono da sole la prima volta che si entra in ogni pagina: Converti doppie, Scambio (in PokéBank e nella pagina amici) e Spin Roller.
+
 ## v689
 - Notifica approvazione: "Richiesta accettata" / "Benvenuto!". Crediti con nome completo.
 

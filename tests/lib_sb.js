@@ -7,7 +7,7 @@ function filt(rows,u,skip){for(const [k,v] of u.searchParams){if(skip.includes(k
   if(m=v.match(/^eq\.(.*)$/))rows=rows.filter(r=>String(r[k])===m[1]);
   else if(m=v.match(/^in\.\((.*)\)$/)){const s=m[1].split(",");rows=rows.filter(r=>s.includes(String(r[k])))}}
   return rows}
-function mock(p,opt){opt=opt||{};return p.route(/supabase\.co/,async r=>{const q=r.request(),u=new URL(q.url()),m=q.method(),b=q.postData()?JSON.parse(q.postData()):null,H=q.headers();
+function mock(p,opt){opt=opt||{};if(!DB.freshInfo)p.addInitScript(()=>{try{['cv','tt','fr','sp'].forEach(k=>localStorage.setItem('carddex_info_'+k+'_a','1'))}catch(e){}});return p.route(/supabase\.co/,async r=>{const q=r.request(),u=new URL(q.url()),m=q.method(),b=q.postData()?JSON.parse(q.postData()):null,H=q.headers();
   const J=(o,s=200)=>r.fulfill({status:s,contentType:"application/json",headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"},body:JSON.stringify(o)});
   if(m==="OPTIONS")return r.fulfill({status:204,headers:{"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"}});
   if(opt.offline)return r.abort();
