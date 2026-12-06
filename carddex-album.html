@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v670";
+const APPV="v671";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4489,7 +4489,7 @@ function chPickAlbum(cerco){const e=$("#frm");const i=document.getElementById("c
   try{bcPick(cerco===1?{o:"g",sz:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
 
 /* swipe indietro dal bordo sinistro (stile iOS) sulle pagine con (<) di community e collezioni */
-(function(){let T=null;const EDGE=24,pick=()=>{for(const id of["#cvs","#frm"]){const e=document.querySelector(id);if(e&&!e.hidden&&e.offsetParent!==null||e&&!e.hidden&&getComputedStyle(e).position==="fixed"){const b=e.querySelector(".cvbk");if(b)return{e,b}}}return null};
+(function(){let T=null;const EDGE=24,pick=()=>{for(const id of["#cvs","#frm","#msp"]){const e=document.querySelector(id);if(e&&!e.hidden&&e.offsetParent!==null||e&&!e.hidden&&getComputedStyle(e).position==="fixed"){const b=e.querySelector(".cvbk")||e.querySelector(".cvx")||e.querySelector("#msx");if(b)return{e,b}}}return null};
 document.addEventListener("touchstart",ev=>{T=null;if(ev.touches.length!==1)return;const t=ev.touches[0];if(t.clientX>EDGE)return;const sh=document.querySelector("#sh");if(sh&&!sh.hidden&&sh.classList.contains("on"))return;if(/INPUT|TEXTAREA/.test((ev.target.tagName||"")))return;const o=pick();if(!o)return;T={x:t.clientX,y:t.clientY,t:Date.now(),o,go:0,dx:0}},{passive:true});
 document.addEventListener("touchmove",ev=>{if(!T)return;const t=ev.touches[0],dx=t.clientX-T.x,dy=t.clientY-T.y;if(!T.go){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){T=null;return}if(dx>10&&dx>Math.abs(dy)*1.5){T.go=1;T.o.e.style.transition="none"}else return}
  T.dx=Math.max(0,dx);T.o.e.style.transform="translateX("+T.dx+"px)";if(ev.cancelable)ev.preventDefault()},{passive:false});
@@ -4762,7 +4762,7 @@ function dxPatch(e,html){try{const t=document.createElement("template");t.innerH
   if(!old.length||nw.length!==old.length||sk(t.content)!==sk(e)||nw.some((x,i)=>x.dataset.d!==old[i].dataset.d))return false;
   nw.forEach((x,i)=>{const o=old[i],a=x.querySelector("small"),b=o.querySelector("small"),c=x.querySelector(".dxc"),d=o.querySelector(".dxc");if(!a||!b||!c||!d)return;if(a.innerHTML!==b.innerHTML)b.innerHTML=a.innerHTML;if(c.className===d.className&&!/\bon\b/.test(c.className))return;if(c.className!==d.className||N(c.innerHTML)!==N(d.innerHTML)){d.className=c.className;d.innerHTML=c.innerHTML}});
   const hn=[...t.content.querySelectorAll(".dxw>.sgt")],ho=[...e.querySelectorAll(".dxw>.sgt")];hn.forEach((x,i)=>{if(ho[i]&&ho[i].innerHTML!==x.innerHTML)ho[i].innerHTML=x.innerHTML});return true}catch(x){return false}}
-function drawDex(keep){const e=$("#set"),y=keep?e.scrollTop:0,D=dxData(),G=DXR;let n=0;DXE=[];try{DXGD=sdDexCalc(D)}catch(x){}dxTabs();dxPos();try{sdSoon()}catch(x){}
+function drawDex(keep){if(!(document.body.classList.contains("dex")&&document.body.classList.contains("sett")))return;const e=$("#set"),y=keep?e.scrollTop:0,D=dxData(),G=DXR;let n=0;DXE=[];try{DXGD=sdDexCalc(D)}catch(x){}dxTabs();dxPos();try{sdSoon()}catch(x){}
   const gs=DXQ?DXQ.split(/\s+(?:o|or|oppure)\s+/).map(srGroup).filter(g=>g.toks.length||g.ph.length):null;
   const secs=G.map(([t,a,b],gi)=>{let h="",all=0;
     let tot=0;for(let d=a;d<=b;d++){const {o,cand}=dxScope(D,d),has=o.length>0&&!PKDQ.includes(d);tot++;if(has){all++;n++}

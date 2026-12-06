@@ -1,3 +1,7 @@
+## v671
+- Pokédex: non si ridisegna più dentro Account se si cambia pagina durante l'animazione (schermata Pokédex in Account).
+- Scorrimento indietro dal bordo anche in PokéBank e Missioni.
+
 ## v670
 - Pikachu compleanno: data abbassata (~0,85% dell'altezza carta) per avere lo stesso stacco dalla linea che ha il nome in alto.
 
