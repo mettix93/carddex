@@ -1,3 +1,7 @@
+## v694
+- Bustine: "3 nuove bustine ogni giorno a mezzogiorno".
+- Il nome utente non si può più cambiare da Account una volta creato l'account.
+
 ## v693
 - Notifiche: dopo aver accettato il permesso non compare più "Notifiche non consentite" (il permesso non viene richiesto una seconda volta).
 

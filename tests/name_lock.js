@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');const {DB,mock}=require('./lib_sb.js');DB.comm=true;let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
+await p.route(/^https?:\/\/(?!localhost|.*supabase)/,r=>r.abort());await mock(p);
+await p.addInitScript(()=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env','app');localStorage.setItem('cd_gate','off')});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>{document.querySelectorAll('#pk').forEach(x=>x.hidden=true);setOpen(1)});await p.waitForTimeout(400);
+ok(await p.evaluate(()=>!document.querySelector('#unm').readOnly),'prima dell\'account il nome si può scrivere');
+await p.fill('#unm','Anna');await p.dispatchEvent('#unm','change');await p.selectOption('#ubdd','15');await p.selectOption('#ubdm','6');await p.click('#set button[data-u=cr]');await p.waitForTimeout(2500);
+ok(await p.evaluate(()=>document.querySelector('#unm').readOnly&&document.querySelector('#unm').value==='Anna'),'dopo la creazione il nome è bloccato');
+await p.evaluate(()=>{const u=document.querySelector('#unm');u.readOnly=false;u.value='Zeta';u.dispatchEvent(new Event('change'))});await p.waitForTimeout(300);
+ok(await p.evaluate(()=>JSON.parse(localStorage.carddex_user).n==='Anna'&&document.querySelector('#unm').value==='Anna'),'anche forzando, il nome non cambia');
+ok(!p.errs.length,'nessun errore JS '+p.errs.join('|'));console.log(bad?bad+' FALLITI':'TUTTO OK');await b.close();process.exit(bad)})();
