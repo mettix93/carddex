@@ -106,3 +106,6 @@
 
 ## v698
 - Fix chat: con pochi messaggi la lista si restringeva e restava al centro; ora occupa tutta la larghezza e le tue bolle stanno a destra.
+
+## v699
+- Avatar con carta Allenatore o Energia: ritaglio dedicato (prima veniva tagliata l illustrazione).
