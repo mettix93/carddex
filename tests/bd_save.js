@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');const {DB,mock}=require('./lib_sb.js');DB.comm=true;let ok=0,bad=0;const T=(n,c)=>{console.log((c?'OK ':'FAIL ')+n);c?ok++:bad++};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'}),p=await c.newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route(/^https?:\/\/(?!localhost|.*supabase)/,r=>r.abort());await mock(p);
+await p.addInitScript(()=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env','app');localStorage.setItem('cd_gate','on');localStorage.setItem('carddex_user',JSON.stringify({n:'Mettix93'}));localStorage.setItem('carddex_cloud',JSON.stringify({code:'ABCD1234EFGH5678',uid:'u1'}))});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2000);
+await p.evaluate(()=>{try{pkHide()}catch(e){}document.querySelectorAll('#pk').forEach(x=>x.hidden=true);setOpen(1)});await p.waitForTimeout(400);
+await p.selectOption('#ubdd','28');await p.selectOption('#ubdm','6');
+await p.evaluate(()=>{PNS="x";cuUi();drawSet()});
+T('selezione mantenuta dopo ridisegno',await p.evaluate(()=>ubdd.value==='28'&&ubdm.value==='6'));
+await p.click('#set button[data-u=bd]');await p.waitForTimeout(400);
+await p.click('#sh >> text=Sì, conferma');await p.waitForTimeout(500);
+T('compleanno salvato 28 giugno',await p.evaluate(()=>JSON.parse(localStorage.carddex_user).bd==='06-28'));
+await p.evaluate(()=>{document.body.classList.add('dex');document.querySelector('#set').innerHTML='';drawSet()});
+T('drawSet non sovrascrive Pokédex',await p.evaluate(()=>!document.querySelector('#set').innerHTML.includes('ucw')));
+console.log('ok',ok,'bad',bad);await b.close()})().catch(e=>{console.log('EXC',e.message.slice(0,300));process.exit(1)});
