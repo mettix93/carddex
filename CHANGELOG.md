@@ -1,3 +1,7 @@
+## v695
+- Primo accesso dal browser: pagina "Prima di iniziare" con istruzioni per installare l'app (iPhone e Android) e pulsante Fatto che porta alla registrazione.
+- Pagina Info: elenco con pallini blu.
+
 ## v694
 - Bustine: "3 nuove bustine ogni giorno a mezzogiorno".
 - Il nome utente non si può più cambiare da Account una volta creato l'account.
