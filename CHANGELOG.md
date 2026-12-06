@@ -1,3 +1,7 @@
+## v676
+- Account: l'opzione Notifiche compare anche per chi ha creato l'account dopo aver aperto l'app (prima restava nascosta).
+- Sala d'attesa: tasto «Avvisami quando sono dentro» per attivare le notifiche prima dell'approvazione (arriva il push «Sei dentro!»).
+
 ## v675
 - Porta d'ingresso: «Ho già un codice» apre una schermata dedicata (solo codice + Accedi, in alto, sopra la tastiera) e «Sono un nuovo utente» riporta al modulo nome/compleanno.
 - I messaggi (es. «Codice non valido», «Il nome è obbligatorio») ora si vedono sopra la porta d'ingresso: prima restavano nascosti.
