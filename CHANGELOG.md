@@ -100,3 +100,6 @@
 
 ## v696
 - Account: "Info" → "Informazioni"; "Informazioni e crediti" → "Copyright e crediti".
+
+## v697
+- Fix: gli avatar degli amici (carta scelta come foto profilo) ora si caricano anche nella lista membri, non solo in chat/Spin.
