@@ -1,3 +1,7 @@
+## v675
+- Porta d'ingresso: «Ho già un codice» apre una schermata dedicata (solo codice + Accedi, in alto, sopra la tastiera) e «Sono un nuovo utente» riporta al modulo nome/compleanno.
+- I messaggi (es. «Codice non valido», «Il nome è obbligatorio») ora si vedono sopra la porta d'ingresso: prima restavano nascosti.
+
 ## v674
 - Avvio: la schermata Bustine non lampeggia più prima della porta d'ingresso (l'app resta nascosta finché la porta non è pronta; sblocco di sicurezza dopo 2,5 s).
 - Tema predefinito: Classica (chiaro) invece di Auto. Chi aveva già scelto un tema non cambia.
