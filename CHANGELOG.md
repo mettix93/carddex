@@ -112,3 +112,6 @@
 
 ## v700
 - Chat: banner in alto "N nuovi messaggi in chat" (o "Nome: testo" se e uno solo) quando ci sono messaggi non letti fuori dalla chat; tocco = apre la chat. Non appare durante apertura bustine/missioni, ne al primo accesso.
+
+## v701
+- Banner chat: si chiude con la x o scorrendolo verso l alto (senza aprire la chat).

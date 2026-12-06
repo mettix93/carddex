@@ -21,4 +21,13 @@ ok(await p.evaluate(()=>/Giulia: Ciao numero 1/.test(document.getElementById('ch
 // nessun non letto: niente banner
 await mk(0);await p.evaluate(()=>{document.getElementById('chbn')&&document.getElementById('chbn').classList.remove('on');FR.v="home";frDraw();return chPoll()});await p.waitForTimeout(300);
 ok(await p.evaluate(()=>!document.getElementById('chbn')||!document.getElementById('chbn').classList.contains('on')),'0 non letti: nessun banner');
+// chiudi con la x
+await mk(2);await p.evaluate(()=>{FR.v="home";frDraw();return chPoll()});await p.waitForTimeout(500);
+await p.click('#chbn .chbx');await p.waitForTimeout(400);
+ok(await p.evaluate(()=>!document.getElementById('chbn').classList.contains('on')&&FR.v!=="ch"),'x: chiude senza aprire la chat');
+// chiudi scorrendo verso l'alto
+await mk(2);await p.evaluate(()=>{FR.v="home";frDraw();return chPoll()});await p.waitForTimeout(500);
+const r=await p.evaluate(()=>{const q=document.getElementById('chbn').getBoundingClientRect();return {x:q.left+q.width/2-30,y:q.top+q.height/2}});
+await p.mouse.move(r.x,r.y);await p.mouse.down();await p.mouse.move(r.x,r.y-20,{steps:4});await p.mouse.move(r.x,r.y-60,{steps:4});await p.mouse.up();await p.waitForTimeout(500);
+ok(await p.evaluate(()=>!document.getElementById('chbn').classList.contains('on')&&FR.v!=="ch"),'swipe su: chiude senza aprire la chat');
 await b.close();process.exit(bad)})();
