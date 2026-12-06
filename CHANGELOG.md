@@ -1,3 +1,7 @@
+## v669
+- Carte promo (Pikachu compleanno e le altre dei set S/Q): riscattando la missione il Pokémon nuovo ora segna anche il Pokédex (numerino sull'icona e animazione all'apertura).
+- Pikachu compleanno: scritte non più inclinate (salivano verso destra).
+
 ## v668
 - Missioni segrete: la scritta sotto la carta da girare è «– scopri la carta –».
 
