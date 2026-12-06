@@ -50,6 +50,8 @@ Deno.serve(async (req) => {
       const nm = await name(b.user);
       n = await send([b.user], { title: "Sei dentro!", body: "Benvenuto nella community di PullTime", tag: "ap" + b.user });
       n += await send(await members(b.user), { title: "Nuovo membro", body: nm + " è entrato nella community", tag: "nm" + b.user });
+    } else if (b.type === "spin_new") {
+      n = await send(await members(b.user), { title: "Spin Roller!", body: (await name(b.user)) + " ha avviato una partita: entra subito!", tag: "sp" + b.id });
     } else if (b.type === "midnight") {
       const h = new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false });
       if (h === "12") n = await send(await members(), { title: "Nuove bustine!", body: "Hai nuove bustine da aprire", tag: "noon" });
