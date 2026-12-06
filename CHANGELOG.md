@@ -1,3 +1,6 @@
+## v670
+- Pikachu compleanno: data abbassata (~0,85% dell'altezza carta) per avere lo stesso stacco dalla linea che ha il nome in alto.
+
 ## v669
 - Carte promo (Pikachu compleanno e le altre dei set S/Q): riscattando la missione il Pokémon nuovo ora segna anche il Pokédex (numerino sull'icona e animazione all'apertura).
 - Pikachu compleanno: scritte non più inclinate (salivano verso destra).

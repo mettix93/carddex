@@ -138,7 +138,7 @@ html body #cvs .cvhd .cvpl .fdt,html body #pkbar #ppc .fdt{top:4px;right:4px}
 .cvn2:empty{display:none}html:not(.gml) .cvn2{background:#0a84ff;box-shadow:0 0 0 1.5px rgba(30,32,44,.9)}
 .q24o{position:absolute;inset:0;pointer-events:none;container-type:size;z-index:2}
 .q24o b{position:absolute;display:flex;align-items:flex-end;justify-content:center;font:600 5.6cqw/1 "Caveat","Bradley Hand","Segoe Script",cursive;color:#1c2a6e;white-space:nowrap;overflow:visible}
-.q24n{left:11%;width:33%;top:4.9%;height:5.2%}.q24d{left:32%;width:39%;top:88.8%;height:3.8%}
+.q24n{left:11%;width:33%;top:4.9%;height:5.2%}.q24d{left:32%;width:39%;top:89.65%;height:3.8%}
 .spb{position:sticky;top:0;z-index:4}.spb:empty{display:none}
 .spbn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px;padding:11px 14px;border:0;border-radius:16px;background:var(--gbg,rgba(120,120,128,.18));box-shadow:inset 0 0 0 1px var(--gbd,rgba(255,255,255,.12));color:inherit;font:inherit;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .spbn b{display:block;font-size:15px}.spbn small{display:block;font-size:12.5px;opacity:.65;margin-top:1px}.spbi{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(10,132,255,.18);color:#0a84ff}.spbi svg{width:22px;height:22px}
@@ -1869,7 +1869,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v669";
+const APPV="v670";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
