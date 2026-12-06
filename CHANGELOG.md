@@ -103,3 +103,6 @@
 
 ## v697
 - Fix: gli avatar degli amici (carta scelta come foto profilo) ora si caricano anche nella lista membri, non solo in chat/Spin.
+
+## v698
+- Fix chat: con pochi messaggi la lista si restringeva e restava al centro; ora occupa tutta la larghezza e le tue bolle stanno a destra.
