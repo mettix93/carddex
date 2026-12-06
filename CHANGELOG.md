@@ -1,3 +1,6 @@
+## v682
+- Messaggio notifiche non consentite: "smartphone" al posto di "iPhone".
+
 ## v681
 - Notifiche: alla creazione dell'account (e al login con codice) l'app chiede subito il permesso e attiva le notifiche, se PullTime è sulla Home.
 
