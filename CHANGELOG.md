@@ -1,3 +1,6 @@
+## v691 (server)
+- Tolta la notifica push "Nuovo membro": resta solo in app.
+
 ## v691
 - Informazioni e crediti: testo più formale (solo Nintendo, The Pokémon Company, Game Freak) e grafica come le altre schede info.
 

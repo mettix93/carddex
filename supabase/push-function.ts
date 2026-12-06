@@ -47,9 +47,7 @@ Deno.serve(async (req) => {
       const { data: a } = await sb.from("profiles").select("user_id").eq("is_admin", true).eq("status", "approved");
       n = await send((a || []).map((x) => x.user_id), { title: "Nuova richiesta", body: (await name(b.user)) + " vuole entrare nella community", tag: "jr" + b.user });
     } else if (b.type === "approved") {
-      const nm = await name(b.user);
       n = await send([b.user], { title: "Richiesta accettata", body: "Benvenuto!", tag: "ap" + b.user });
-      n += await send(await members(b.user), { title: "Nuovo membro", body: nm + " è entrato nella community", tag: "nm" + b.user });
     } else if (b.type === "spin_new") {
       n = await send(await members(b.user), { title: "Spin Roller!", body: (await name(b.user)) + " ha avviato una partita: entra subito!", tag: "sp" + b.id });
     } else if (b.type === "midnight") {
