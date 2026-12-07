@@ -139,3 +139,6 @@
 
 ## v708
 - Pokedex: tasto Vista senza cerchio grigio quando si e a 5 colonne; icona con i puntini pieni (spariva il forellino bianco al centro).
+
+## v709
+- Chat, bolla Spin Roller: gli avatar dei partecipanti non sono piu sovrapposti (distanziati, vanno a capo se tanti) e hanno il contorno blu al posto del bianco.

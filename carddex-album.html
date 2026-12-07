@@ -164,7 +164,7 @@ html body #cvs .cvhd .cvpl .fdt,html body #pkbar #ppc .fdt{top:4px;right:4px}
 .spiw{position:relative;width:min(52vw,190px);aspect-ratio:1;margin:28px auto 12px}.spiw svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 3px #fff}.spiw .spfl{top:-12px;transform:none}
 .spcs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 14px;max-width:340px}.spcm{width:42px}.spcm .cvf{position:relative;aspect-ratio:63/88;border-radius:3px;overflow:hidden}
 .spst{margin-top:-6px}
-#frm .spba{flex:0 0 100%;display:flex;margin:2px 0 0 0}#frm .spba .fra{width:22px;height:22px;font-size:11px;line-height:22px;margin-right:-5px;box-shadow:0 0 0 2px var(--rxb,#f2f2f7)}
+#frm .spba{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px 7px;margin:5px 0 3px 2px}#frm .spba .fra{width:22px;height:22px;font-size:11px;line-height:22px;margin:0;box-shadow:0 0 0 2px #0a84ff}
 .spfl{top:-30px!important;height:36px!important;transform-origin:50% 10px!important}.spfl i{background:#0a84ff!important}.spiw .spfl{top:-22px!important;height:30px!important}
 .spbody .spmsg{height:78px;flex:none;justify-content:flex-start;margin-bottom:0}.spbody .spw{margin-top:34px}
 </style><style>
@@ -1874,7 +1874,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v708";
+const APPV="v709";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
