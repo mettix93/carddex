@@ -130,3 +130,6 @@
 
 ## v705
 - Pokedex: nuovo tasto Vista (icona a 9 puntini) prima del filtro; menu come il filtro con 3 o 5 colonne. A 5 colonne restano immagine e numero (#025), il nome si vede aprendo la carta. La scelta resta salvata.
+
+## v706
+- Pokedex 5 colonne: tessere allineate (la 4a e 5a della prima riga non scendono piu) e spazio tra le righe molto ridotto.
