@@ -136,3 +136,6 @@
 
 ## v707
 - Pokedex 5 colonne: margini destro e sinistro uguali alla vista a 3.
+
+## v708
+- Pokedex: tasto Vista senza cerchio grigio quando si e a 5 colonne; icona con i puntini pieni (spariva il forellino bianco al centro).

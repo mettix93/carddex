@@ -19,7 +19,7 @@ await p.screenshot({path:'/tmp/dv_menu.png'});
 await p.evaluate(()=>{const t=[...document.querySelectorAll('button,.row,div')].filter(x=>x.children.length===0&&/^5 colonne$/.test(x.textContent.trim()));t[t.length-1].click()});await p.waitForTimeout(600);
 ok(await cols()===5,'5 colonne');
 ok(await p.evaluate(()=>getComputedStyle(document.querySelector('#set .dxn')).display==='none'),'a 5 colonne il nome è nascosto, resta il numero');
-ok(await p.evaluate(()=>localStorage.getItem('carddex_dxv')==='5'&&document.getElementById('vg').classList.contains('on')),'scelta salvata, tasto evidenziato');
+ok(await p.evaluate(()=>localStorage.getItem('carddex_dxv')==='5'&&!document.getElementById('vg').classList.contains('on')),'scelta salvata, tasto senza cerchio grigio');
 ok(await p.evaluate(()=>{const g=document.querySelector('#set .dxg'),c=g.querySelector('.dxi'),l=c.getBoundingClientRect().left-g.getBoundingClientRect().left;return l<=1}),'5 colonne: stessi margini laterali della vista a 3');
 await p.screenshot({path:'/tmp/dv5.png'});
 ok(await p.evaluate(()=>{const t=[...document.querySelectorAll('#set .dxw:first-of-type .dxi')].slice(0,10).map(x=>Math.round(x.getBoundingClientRect().top));return t.slice(0,5).every(v=>v===t[0])&&t.slice(5,10).every(v=>v===t[5])}),'5 colonne: tessere della stessa riga allineate');
