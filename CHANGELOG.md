@@ -133,3 +133,6 @@
 
 ## v706
 - Pokedex 5 colonne: tessere allineate (la 4a e 5a della prima riga non scendono piu) e spazio tra le righe molto ridotto.
+
+## v707
+- Pokedex 5 colonne: margini destro e sinistro uguali alla vista a 3.
