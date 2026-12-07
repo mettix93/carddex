@@ -118,3 +118,8 @@
 
 ## v702
 - Account: piccola matita sull angolo dell avatar finche hai solo l iniziale (mai scelto una carta); sparisce appena scegli un avatar.
+
+## v703
+- Chat: la bolla con testo + carta allegata non occupa piu tutta la larghezza (massimo come le altre bolle).
+- Chat: banner Spin Roller largo sempre uguale (non cambia piu col contenuto), cifre del conto alla rovescia a larghezza fissa.
+- Account: il codice di accesso compare subito sotto la riga "Codice di accesso", non piu sotto il compleanno.
