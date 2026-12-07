@@ -127,3 +127,6 @@
 ## v704
 - Informazioni: pulsante "Guarda il video" in fondo; apre il trailer (trailer.mp4, 75 s, ~9 MB) a schermo intero dentro l app, si chiude con la x.
 - Service worker: i file .mp4 non passano dalla cache (serve per la riproduzione su iPhone).
+
+## v705
+- Pokedex: nuovo tasto Vista (icona a 9 puntini) prima del filtro; menu come il filtro con 3 o 5 colonne. A 5 colonne restano immagine e numero (#025), il nome si vede aprendo la carta. La scelta resta salvata.
