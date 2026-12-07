@@ -123,3 +123,7 @@
 - Chat: la bolla con testo + carta allegata non occupa piu tutta la larghezza (massimo come le altre bolle).
 - Chat: banner Spin Roller largo sempre uguale (non cambia piu col contenuto), cifre del conto alla rovescia a larghezza fissa.
 - Account: il codice di accesso compare subito sotto la riga "Codice di accesso", non piu sotto il compleanno.
+
+## v704
+- Informazioni: pulsante "Guarda il video" in fondo; apre il trailer (trailer.mp4, 75 s, ~9 MB) a schermo intero dentro l app, si chiude con la x.
+- Service worker: i file .mp4 non passano dalla cache (serve per la riproduzione su iPhone).
