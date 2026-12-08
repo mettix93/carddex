@@ -24,6 +24,6 @@ self.addEventListener("message",e=>{if(!e.data||e.data.t!=="warm")return;e.waitU
 
 /* v471: notifiche push (PullTime) */
 self.addEventListener("push",e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){}
-  e.waitUntil(self.registration.showNotification(d.title||"PullTime",{body:d.body||"",icon:"icon-192.png",badge:"icon-192.png",tag:d.tag||undefined,data:{url:d.url||"carddex-album.html"}}))});
+  e.waitUntil(self.registration.showNotification(d.title||"PullTime",{body:d.body||"",icon:"icon-192.png",badge:"icon-192.png",tag:d.tag||undefined,data:{url:d.url||"carddex-album.html",go:d.go||""}}))});
 self.addEventListener("notificationclick",e=>{e.notification.close();const u=new URL((e.notification.data&&e.notification.data.url)||"carddex-album.html",self.registration.scope).href;
-  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.startsWith(u.split("#")[0]))||cs[0];if(c&&c.focus)return c.focus();return self.clients.openWindow(u)}))});
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{const go=(e.notification.data&&e.notification.data.go)||"",c=cs.find(x=>x.url.startsWith(u.split("#")[0]))||cs[0];if(c&&c.focus){if(go){try{c.postMessage({go})}catch(_){}}return c.focus()}return self.clients.openWindow(go?u.split("#")[0]+"#go="+encodeURIComponent(go):u)}))});

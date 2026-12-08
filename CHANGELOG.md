@@ -142,3 +142,12 @@
 
 ## v709
 - Chat, bolla Spin Roller: gli avatar dei partecipanti non sono piu sovrapposti (distanziati, vanno a capo se tanti) e hanno il contorno blu al posto del bianco.
+
+## v710
+- Pokedex: contatore totale e di regione salgono di 1 dopo ogni carta registrata (insieme al badge blu).
+- Pokedex 5 colonne: alla scoperta di un nuovo Pokemon il nome non compare.
+- Spin Roller: in chat un banner per ogni partita (nuova + risultato precedente non ancora visto); tocco apre quella partita.
+- Toast e banner chat toccabili: scambi, richieste, Spin Roller portano alla sezione. Anche le notifiche push aprono la sezione giusta.
+- Notifiche push: nuova "Spin Roller concluso/annullato" (serve SQL 16 + funzione push aggiornata); le partite scadute si chiudono da sole ogni minuto.
+- Scambi: quando uno scambio viene accettato, gli altri in attesa con le stesse carte si annullano in automatico (SQL 16).
+- Scambi: avatar aggiornato dell amico nelle righe di scambio (prima restava l iniziale).
