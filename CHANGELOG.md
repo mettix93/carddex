@@ -151,3 +151,6 @@
 - Notifiche push: nuova "Spin Roller concluso/annullato" (serve SQL 16 + funzione push aggiornata); le partite scadute si chiudono da sole ogni minuto.
 - Scambi: quando uno scambio viene accettato, gli altri in attesa con le stesse carte si annullano in automatico (SQL 16).
 - Scambi: avatar aggiornato dell amico nelle righe di scambio (prima restava l iniziale).
+
+## v711
+- Spin Roller: quando la ruota e pronta, sotto la ruota compaiono (con animazione di entrata) le carte in palio, poi si preme Avvia; l estrazione dura 12 s invece di 9.
