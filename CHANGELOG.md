@@ -158,3 +158,6 @@
 ## v712
 - Chat: la bolla dello Spin Roller non mostra più "Concluso" prima del caricamento (ora "Caricamento…" poi lo stato giusto); le bolle di partite precedenti usano i propri dati.
 - Account: toccando di nuovo l'icona Account si torna in cima con scroll morbido.
+
+## v713
+- Missioni completate: toccando la miniatura della carta si apre la carta.
