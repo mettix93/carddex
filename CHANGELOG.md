@@ -154,3 +154,7 @@
 
 ## v711
 - Spin Roller: quando la ruota e pronta, sotto la ruota compaiono (con animazione di entrata) le carte in palio, poi si preme Avvia; l estrazione dura 12 s invece di 9.
+
+## v712
+- Chat: la bolla dello Spin Roller non mostra più "Concluso" prima del caricamento (ora "Caricamento…" poi lo stato giusto); le bolle di partite precedenti usano i propri dati.
+- Account: toccando di nuovo l'icona Account si torna in cima con scroll morbido.

@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v711";
+const APPV="v712";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4556,7 +4556,7 @@ async function spFetch(){if(!FR.me)return;try{let G=null,E=[],PL=null,OL=[];
   if(!FRS.on){const A=[{g:G,e:FR.sp.e,pl:FR.sp.pl}];for(const o of OL){try{const eo=spSorted((await sbReq("/rest/v1/spin_entries?select=user_id,card,w,created_at&game_id=eq."+o.id+"&order=created_at.asc"))||[]);A.push({g:o,e:eo,pl:eo.map(x=>x.user_id)});try{await avLoad([...new Set(eo.map(x=>x.user_id).concat(o.winner?[o.winner]:[]))])}catch(x){}}catch(x){}}
     FR.spAll=A.filter(x=>x.g);const f=FR.spF&&FR.spAll.find(x=>x.g.id===FR.spF);if(f)FR.sp={g:f.g,e:f.e,pl:f.pl}}
   if(G&&G.status==="done"&&Date.now()-Date.parse(G.ends_at)>SPH&&!spSeen(G)&&FR.v!=="sp"){const R=spApply(G,FR.sp.e);if(R)FR.spR=R}
-  }catch(x){}spBanSync()}
+  }catch(x){}FR.spOk=1;spBanSync()}
 function spApply(G,E){const k="sp"+G.id;if(frapGet().includes(k))return null;if(!FR.me)return null;frapAdd(k);const me=FR.me.uid,mine=E.find(x=>x.user_id===me);if(!mine)return{part:0};
   const ap=(g,t)=>FRS.on?FRS.apply(g,t):trApply(g,t);
   if(G.winner===me){const get=E.filter(x=>x.user_id!==me).map(x=>x.card),r=ap([],get)||{};return{win:1,get,nw:r.nw||[],dx:r.dx||[]}}
@@ -4569,9 +4569,9 @@ function spBanH(){const ic='<span class="spbi">'+SPIC+"</span>",b=(sub,at,gid)=>
     else if(s==="ready"&&Date.now()-Date.parse(g.ends_at)<SPH)h+=b("Estrazione pronta · tocca per avviare","",g.id)});
   return h}
 /* bolla in chat */
-function spBubIn(gid,uid){const sp=FR.sp,g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=FR.me&&FR.me.uid,ic='<span class="spbi">'+SPIC+"</span>",X=(sub,em,th)=>ic+'<span class="chct"><b>Spin Roller!</b><small>'+sub+"</small>"+(em?"<em>"+em+"</em>":"")+"</span>"+(th||"");
-  if(!g)return X("Concluso","");
-  const s=spState();
+function spBubIn(gid,uid){let sp=FR.sp;if(sp&&!(sp.g&&sp.g.id===gid)){const o=(FR.spAll||[]).find(x=>x.g.id===gid);if(o)sp=o}const g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=FR.me&&FR.me.uid,ic='<span class="spbi">'+SPIC+"</span>",X=(sub,em,th)=>ic+'<span class="chct"><b>Spin Roller!</b><small>'+sub+"</small>"+(em?"<em>"+em+"</em>":"")+"</span>"+(th||"");
+  if(!g)return FR.spOk?X("Concluso",""):X("Caricamento…","");
+  const s=spState(g);
   if(s==="void")return X("Annullato · servivano 3 giocatori","");
   if(s==="open"){const m=spMine(),n=spN();return X(n+(n===1?" partecipante":" partecipanti")+' · <span data-sp="cd">'+spLeft(g)+"</span>",m?"Cambia carta":"Partecipa",'<span class="spba">'+(sp.pl||[]).map(u=>frAv(frNm(u),u)).join("")+"</span>")}
   if(s==="ready")return X("Estrazione pronta","Tocca per avviare");
@@ -4903,7 +4903,7 @@ function fastTop(){const e=$("#set");if(!e||e.scrollTop<2)return;const y0=e.scro
 function pkReset(){const p=$("#pkp");if(!p||p.classList.contains("go"))return;const T=$("#pkst");try{T&&T.scrollTo({left:0,behavior:"smooth"})}catch(e){}if(PKCUR!=="B"){const b=T&&T.querySelector('.tab[data-s="B"]');if(b)b.click()}else pkCarGo(0,null,0,1)}
 function goTab(t,direct){try{const L=window.NAVLOG=window.NAVLOG||[];L.push(((performance.now()/1000)|0)+"s tab "+t+" "+(window.event?(event.isTrusted?"dito ":"codice ")+event.type:"avvio"));if(L.length>8)L.shift()}catch(e){}try{if(PFM&&!(PFGO&&direct===2))pfOff()}catch(e){}const p=$("#pk"),op=p&&!p.hidden,B=document.body,sett=B.classList.contains("sett"),dex=B.classList.contains("dex"),asl=B.classList.contains("asl"),stg=sett&&!dex&&!asl;
   if(t==="m"||t==="a")t=t==="a"?MODE:"b";
-  if(t==="s"){{const now=Date.now();if(DEVOK&&window.event&&event.isTrusted&&event.type==="click"&&now-(goTab.ls||0)<450){goTab.ls=0;const nv=ENV==="dev"?"app":"dev";try{localStorage.setItem("carddex_env",nv)}catch(x){}try{sessionStorage.setItem("cdx_set","1")}catch(x){}toast(nv==="dev"?"Modalità Dev":"Modalità App");fadeTo(()=>location.reload());return}goTab.ls=now}if(stg&&!op)return;navSet($("#nvp"),"s",1);vt(()=>{NAVB=0;if(op)pkHide();B.classList.remove("dex");B.classList.remove("asl");setOpen(1);navSync()});return}
+  if(t==="s"){{const now=Date.now();if(DEVOK&&window.event&&event.isTrusted&&event.type==="click"&&now-(goTab.ls||0)<450){goTab.ls=0;const nv=ENV==="dev"?"app":"dev";try{localStorage.setItem("carddex_env",nv)}catch(x){}try{sessionStorage.setItem("cdx_set","1")}catch(x){}toast(nv==="dev"?"Modalità Dev":"Modalità App");fadeTo(()=>location.reload());return}goTab.ls=now}if(stg&&!op){fastTop();return}navSet($("#nvp"),"s",1);vt(()=>{NAVB=0;if(op)pkHide();B.classList.remove("dex");B.classList.remove("asl");setOpen(1);navSync()});return}
   if(t==="d"){if(sett&&dex&&!op){fastTop();return}navSet($("#nvp"),"d",1);vt(()=>{NAVB=0;if(op)pkHide();B.classList.remove("asl");B.classList.add("dex");setOpen(1);{const q=$("#set");if(q)q.scrollTop=0}navSync();requestAnimationFrame(()=>{const q=$("#set");if(q&&PKDQ.length)q.scrollTop=0});setTimeout(dxFillAnim,480)});return}
   if(t==="b"){if(op&&!sett){pkReset();return}navSet($("#nvp"),"b",1);vt(()=>{NAVB=1;B.classList.add("pkNv");if(sett)setOpen(0);setMode("g");pkScreen();navSync();requestAnimationFrame(()=>{try{pkAlign()}catch(e){}});setTimeout(()=>{try{pkAlign()}catch(e){}},350)});return}
   if(t==="c"&&!direct){if(asl&&!op){if(!$("#set .aslw")){try{bcPkEnd()}catch(e){}drawAsl()}return}if(!sett&&!op){aslOpen();return}if(ALAST==="g"||ALAST==="c")t=ALAST;else{aslOpen();return}}
