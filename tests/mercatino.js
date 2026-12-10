@@ -46,9 +46,9 @@ await p.evaluate(()=>{window.__cries.length=0});
 await p.click('#trm .trbtn.p');
 await p.waitForTimeout(500);const a1=await p.evaluate(()=>({busy:$("#vw").classList.contains("mkbusy"),pl:document.querySelectorAll("#card .mkpl1,#card .mkpl2").length,cries:window.__cries.length}));
 await p.screenshot({path:'/tmp/mk5.png'});
-await p.waitForTimeout(3100);const a2=await p.evaluate(()=>({pl:document.querySelectorAll("#card .mkpl1,#card .mkpl2").length,cc:$("#vw").style.getPropertyValue("--cc"),cries:window.__cries.length,rev:MKV&&MKV.rev}));
+await p.waitForTimeout(3800);const a2=await p.evaluate(()=>({pl:document.querySelectorAll("#card .mkpl1,#card .mkpl2").length,cc:$("#vw").style.getPropertyValue("--cc"),cries:window.__cries.length,rev:MKV&&MKV.rev}));
 await p.screenshot({path:'/tmp/mk6.png'});
-await p.waitForTimeout(3500);const a3=await p.evaluate(()=>({cries:window.__cries.length,busy:$("#vw").classList.contains("mkbusy"),sf:window.__sf.join(),bdg:$("#mkbdg").textContent}));
+await p.waitForTimeout(4500);const a3=await p.evaluate(()=>({cries:window.__cries.length,busy:$("#vw").classList.contains("mkbusy"),sf:window.__sf.join(),bdg:$("#mkbdg").textContent}));
 console.log(JSON.stringify([a1,a2,a3]));
 ok(a1.busy&&a1.cries===0,"animazione in corso, nessun verso");ok(a2.pl===0,"custodia rimossa");ok(!/2c66c9/i.test(a2.cc),"sfondo prende il colore della carta ("+a2.cc+")");
 ok(a3.cries<=1,"verso solo a fine giro");ok(!a3.busy,"animazione conclusa");ok(/NUOV|x/.test(a3.bdg),"badge nuova/duplicato: "+a3.bdg);
@@ -75,14 +75,14 @@ await p.evaluate(()=>{mkDs({f:1,s:7});window.msRecap=window.__realRecap||window.
 await p.reload();await p.waitForTimeout(2000);
 await p.evaluate(()=>{mkDs({f:1,s:7});$("#pk").hidden=false;mkBuild()});
 await p.click('#mkp .mkit[data-b="0"][data-i="2"]');await p.waitForTimeout(800);await p.click('#mkbuy');await p.waitForTimeout(400);await p.click('#trm .trbtn.p');await p.waitForTimeout(8500);
-await p.click('#vx');await p.waitForTimeout(2200);
+await p.click('#vx');await p.waitForTimeout(40);ok(await p.evaluate(()=>$('#mkp').hidden),'niente pagina mercatino tra carta e riepilogo');await p.screenshot({path:'/tmp/mk13.png'});await p.waitForTimeout(2200);
 const rc=await p.evaluate(()=>({sum:!$("#pksum").hidden,btn:[...document.querySelectorAll("#pksum .pkbt button")].map(b=>b.textContent),mk:$("#mkp").hidden}));
 console.log(JSON.stringify(rc));await p.screenshot({path:'/tmp/mk8.png'});
 ok(rc.sum&&rc.btn.join()==="Vai all’album,Torna al mercatino","riepilogo: Vai all'album / Torna al mercatino");
 await p.click('#pks2');await p.waitForTimeout(3500);
 const bk=await p.evaluate(()=>({mk:!$("#mkp").hidden,sm:$("#pk").classList.contains("sm"),pk:!$("#pk").hidden,k:PKMK,items:document.querySelectorAll("#mkp .mkit").length,got:document.querySelectorAll("#mkp .mkit.got").length}));
 console.log(JSON.stringify(bk));await p.screenshot({path:'/tmp/mk9.png'});
-ok(await p.evaluate(()=>/Banco chiuso/.test(document.querySelector('#mkp .mkcls').textContent)&&document.querySelectorAll('#mkp .mkrow:first-of-type .mkng').length===1),'Banco chiuso al posto dei tag');ok(bk.mk&&bk.pk&&!bk.sm&&!bk.k&&bk.items===18&&bk.got===1,"torna al mercatino con la carta venduta");
+ok(await p.evaluate(()=>/Banco chiuso/.test(document.querySelector('#mkp .mkcls').textContent)&&document.querySelectorAll('#mkp .mkrow:first-of-type .mkng').length===1),'Banco chiuso al posto dei tag');const hh=await p.evaluate(()=>{const a=document.querySelector('#mkp .mkcls .pkn').getBoundingClientRect().height,b=document.querySelector('#mkp .mkit .pkn.nw').getBoundingClientRect().height;return[a,b]});ok(Math.abs(hh[0]-hh[1])<.5,'Banco chiuso alto come NUOVA! '+hh);ok(bk.mk&&bk.pk&&!bk.sm&&!bk.k&&bk.items===18&&bk.got===1,"torna al mercatino con la carta venduta");
 
 // pillola -> PokéBank, sticker su custodia, riga holo
 await p.evaluate(()=>{$("#mkp").hidden=false;mkBuild();window.__cv=0;const o=window.cvOpen;window.cvOpen=function(){window.__cv++}});

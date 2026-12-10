@@ -201,3 +201,6 @@
 
 ## v723
 - Mercatino: cartellini prezzo con spazi equilibrati, spaziatura holo/rarità, pillola Pokédollari alta 44px, Compra/Annulla uguali, toploader 3D con bordo (visto di lato è una custodia vera), cartellino sulla custodia aperta in scala con la miniatura, simboli sempre prima del testo, banchi chiusi: "Banco chiuso" al posto dei tag e cartellini non scuriti, animazione di tocco anche sulle carte inattive, linee dei titoli a capo vicine al testo, VENDUTA con il colore del prezzo.
+
+## v724
+- Mercatino: carte chiuse grigie come i mancanti dell'album (toploader invariato), toploader 3D più sottile con angoli stondati e senza righina, uscita fluida a velocità costante e più lenta con fruscio lento dedicato, nessuna pagina mercatino tra carta e riepilogo, nessun suono all'apertura della pagina, Compra/Annulla nella barra solita (pkbt), prezzo più vicino alla moneta e centrato.
