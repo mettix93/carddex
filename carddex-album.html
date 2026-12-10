@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v716";
+const APPV="v717";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3325,7 +3325,7 @@ function msBuild0(){const e=$("#pk");let m=$("#msp");if(!m){m=document.createEle
 
 /* ===== v714 (solo DEV): Mercatino del sabato ===== */
 const MKB='<button id="pkmk" class="pkms" aria-label="Mercatino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-4h4v4"/></svg><span>Mercatino</span><i class="mkdt" hidden></i></button>';
-const MKP={H:100,R:50,U:20},MKN={H:"Rara holo",R:"Rara",U:"Non comune"};
+const MKP={H:120,R:60,U:20},MKN={H:"Rara holo",R:"Rara",U:"Non comune"};
 const mkD=()=>{try{return JSON.parse(localStorage.getItem(GK("carddex_mkd"))||"{}")||{}}catch(e){return{}}},mkDs=o=>{try{localStorage.setItem(GK("carddex_mkd"),JSON.stringify(o))}catch(e){}};
 function mkRome(){const o={};try{new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(p=>{o[p.type]=p.value})}catch(e){}
   const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);return{wd:wd<0?0:wd,d:(o.year||"0")+"-"+(o.month||"0")+"-"+(o.day||"0"),h:(+o.hour||0)%24,m:+o.minute||0}}

@@ -173,3 +173,6 @@
 
 ## v716 (solo DEV)
 - Mercatino: vetrina per banco = rara holo (100), rara (50), non comune (20) Pokédollari; tolta la comune.
+
+## v717 (solo DEV)
+- Mercatino: prezzi 120 (holo) / 60 (rara) / 20 (non comune).
