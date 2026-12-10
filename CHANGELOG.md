@@ -182,3 +182,9 @@
 
 ## v719 (solo DEV)
 - Mercatino: suoni (fruscio all'apertura, tac sul tocco di una carta, tonfo se la carta e' ritirata/gia' acquistata, monete + gain all'acquisto).
+
+## v720
+- Mercatino v2 (solo DEV): banchi su sfondo blu, fascetta di carta coi set (Caveat), carte laterali inclinate verso l'interno, adesivo prezzo con Pokédollari sul toploader, nome+simbolo rarità sotto la carta, tag "Nuova!" sopra, "VENDUTA" sulla carta acquistata (le altre ingrigite senza cartellino).
+- Tap su una carta: vista "carta aperta" con toploader e sfondo blu, Compra/Annulla, swipe tra le 3 carte del banco, niente schermo intero, nessun verso finché è nella custodia; conferma "una sola carta per banco".
+- Acquisto: il toploader scivola via, giro completo, sfondo del colore della carta, effetti/verso/Nuova con i tempi dell'apertura bustina, poi riepilogo.
+- Luce da movimento sulle carte del banco (solo se Luce attiva). Intestazione: sottotitolo Aperto/Chiuso + pillola Pokédollari.
