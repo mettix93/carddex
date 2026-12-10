@@ -213,3 +213,6 @@
 
 ## v727
 - Mercatino: il pallino blu resta solo se ci sono ancora banchi da cui comprare; a banchi esauriti il pulsante resta attivo, senza pallino.
+
+## v728
+- Mercatino: il pallino blu resta finché non si entra la prima volta nella giornata di apertura (poi sparisce, il pulsante resta attivo).
