@@ -198,3 +198,6 @@
 
 ## v722
 - Mercatino: simbolo holo delle carte, testo info (per famiglia di set / tutta la community), spaziature banchi, prezzo centrato, linee dei titoli ovunque (anche a capo), cartellino prezzo anche sul toploader della carta aperta, "Aperto fino a mezzanotte", (i) fissa (cifre tabulari), pillola Pokédollari → PokéBank, carta centrale allineata al punto più alto delle laterali.
+
+## v723
+- Mercatino: cartellini prezzo con spazi equilibrati, spaziatura holo/rarità, pillola Pokédollari alta 44px, Compra/Annulla uguali, toploader 3D con bordo (visto di lato è una custodia vera), cartellino sulla custodia aperta in scala con la miniatura, simboli sempre prima del testo, banchi chiusi: "Banco chiuso" al posto dei tag e cartellini non scuriti, animazione di tocco anche sulle carte inattive, linee dei titoli a capo vicine al testo, VENDUTA con il colore del prezzo.
