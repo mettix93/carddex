@@ -1,0 +1,21 @@
+// v718: tap sull'avatar di una bolla in chat -> schermata utente; indietro -> chat
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++};
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('carddex_env','app');sessionStorage.setItem('cdmode','g')});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
+await p.evaluate(async()=>{cuSet({code:"ABCD1234EFGH5678",ack:1});FR.me={uid:"me",name:"Io",st:"approved"};FR.pr={me:{name:"Io"},u1:{name:"Luca"}};FR.fs=[{id:"f1",status:"accepted",user_id:"me",friend_id:"u1"}];
+ window.sbReq=async()=>[];await frOpen("a");await chOpen();FR.ch=[{id:"m1",user_id:"u1",name:"Luca",body:"Ciao",created_at:new Date().toISOString()},{id:"m2",user_id:"me",name:"Io",body:"Hey",created_at:new Date().toISOString()}];FR.v="ch";frDraw();});
+await p.waitForSelector("#frm .chav",{timeout:4000});
+const n=await p.evaluate(()=>({av:document.querySelectorAll("#frm .chav").length,mine:document.querySelectorAll("#frm .chm.me .chav").length}));
+ok(n.av===1&&n.mine===0,"avatar solo sulle bolle degli altri "+JSON.stringify(n));
+await p.click("#frm .chav");await p.waitForTimeout(700);
+const a=await p.evaluate(()=>({v:FR.v,u:FR.u,title:(document.querySelector("#frm .frhd b")||{}).textContent,fb:FR.fb}));
+ok(a.v==="fr"&&a.u==="u1"&&/Luca/.test(a.title||""),"si apre la schermata di Luca "+JSON.stringify(a));
+await p.click("#frm .cvbk");await p.waitForTimeout(500);
+const c=await p.evaluate(()=>({v:FR.v,fb:FR.fb,chat:!!document.querySelector("#frm #chl")}));
+ok(c.v==="ch"&&c.chat,"indietro torna alla chat "+JSON.stringify(c));
+ok(!c.fb,"il ritorno non resta agganciato alla chat");
+await p.evaluate(()=>{FR.fb="";FR.u="u1";FR.v="fr";frDraw()});await p.click("#frm .cvbk");await p.waitForTimeout(300);
+ok(await p.evaluate(()=>FR.v)==="home","dagli altri percorsi indietro va ancora alla home");
+ok(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();process.exit(bad?1:0)})();

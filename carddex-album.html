@@ -1633,7 +1633,7 @@ html body #frm .frch{overscroll-behavior:contain}
 #frm .chm.f{margin-top:13px}
 #frm .chm.me{align-self:flex-end;align-items:flex-end;margin-left:auto}#frm .chm.th{align-self:flex-start;align-items:flex-start;margin-right:auto}
 #frm .chm.th{position:relative;padding-left:38px}
-#frm .chav{position:absolute;left:0;bottom:0}#frm .chav .fra{width:30px;height:30px;font-size:14px}
+#frm .chav{position:absolute;left:0;bottom:0;cursor:pointer}#frm .chav .fra{width:30px;height:30px;font-size:14px}
 .fra.avc,.uav.avc{position:relative;overflow:hidden;background:#222}.avc img{position:absolute;display:block;width:184.6%;height:auto;left:-44.5%;top:-29.2%;max-width:none;pointer-events:none}.avx img{width:193.2%;left:-46.6%;top:-27.3%}.avt img{width:223.2%;left:-59.4%;top:-71.2%}.avn img{width:150%;left:-25%;top:-66%}
 #frm .chn{display:block;margin:0 0 2px;font:700 14px/1.25 -apple-system,system-ui,sans-serif;color:#0a84ff}
 html:not(.gml) #frm .chn{color:#4da3ff}
@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v717";
+const APPV="v718";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4375,7 +4375,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
     const S=(FR.ss||{})[u];let h=S&&typeof S.p==="number"?stHtml(S.p,S.c,S.u,S.sl,S.s,S.st):stHtml("–","–",tot,0,"–",0);
     h+='<div class="frst frst2"><div><span>Doppie di '+nm+' che mancano a te</span><b>'+need+'</b></div><div><span>Tue doppie che mancano a '+nm+'</span><b>'+gv+'</b></div></div>';
     if(!can)h+='<p class="trn frem">Per scambiare servono doppie da entrambe le parti.</p>';else if(frPairLeft(u)<=0)h+='<p class="trn frem">Limite di oggi raggiunto con '+nm+' ('+FRMAXC+' carte al giorno): riprova domani.</p>';h+=frTrSec(me,FR.tr.filter(t=>t.from_user===u||t.to_user===u));if(me.ad)h+=frSecH(u);if(me.ad)h+='<button class="frb2 frdn frlk" data-a="rm" data-u="'+u+'">Rimuovi dalla community</button>';
-    return W(nm,"home",h,'<div class="frft frpk"><button class="frb2" data-a="coll">Vedi collezione</button><button class="frb2 p" data-a="prop"'+(can&&frPairLeft(u)>0?"":" disabled")+'>'+(frPairLeft(u)<=0?"Limite raggiunto "+FRMAXC+"/"+FRMAXC:'Proponi uno scambio <small class="frq">'+(FRMAXC-frPairLeft(u))+"/"+FRMAXC+"</small>")+'</button></div>').replace(frX,frX.replace('data-a="x"','data-a="bk" data-v="home"'))}
+    return W(nm,FR.fb||"home",h,'<div class="frft frpk"><button class="frb2" data-a="coll">Vedi collezione</button><button class="frb2 p" data-a="prop"'+(can&&frPairLeft(u)>0?"":" disabled")+'>'+(frPairLeft(u)<=0?"Limite raggiunto "+FRMAXC+"/"+FRMAXC:'Proponi uno scambio <small class="frq">'+(FRMAXC-frPairLeft(u))+"/"+FRMAXC+"</small>")+'</button></div>').replace(frX,frX.replace('data-a="x"','data-a="bk" data-v="home"'))}
   if(v==="co"){const f=(FR.cf[u]||[]).filter(i=>CARDS[i]),my=frColl(),nm=esc(frNm(u));
     return W("Preferiti di "+nm,"fr",f.length?'<p class="frlg"><i class="frnw s"></i>nuova per te</p><div class="frg frg3">'+f.map(i=>{const cd=trCard(i);return cd?'<div class="frt"><div class="cvf">'+face(cd,0)+"</div>"+(my[i]?"":'<i class="frnw"></i>')+"</div>":""}).join("")+"</div>":'<p class="trn frem">'+nm+" non ha ancora carte preferite.</p>")}
   if(v==="cs"){const co=FR.co[u]||{},c=GCOLS.find(x=>x.k===FR.sk),ids=c?(st[c.k]||[]).map(s=>s.id).filter(Boolean):[];
@@ -4415,13 +4415,14 @@ function frEl(){let e=$("#frm");
     e.onclick=async ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=b.dataset;
       try{if(a==="sim"&&PKDEV){if(FRS.on)FR.v="sim";else FRS.setup();frDraw();return}if(a==="sx"&&PKDEV){FRS.act(d.k);return}
       if(a==="x"){e.hidden=true;if(FR.v==="ann")FR.hold=1;if(FR.v==="anim"){frSkip(1)}}
-      else if(a==="bk"){FR.v=d.v;frDraw()}
+      else if(a==="bk"){FR.v=d.v;if(d.v==="ch")FR.fb="";frDraw()}
+      else if(a==="chu"){FR.fb="ch";FR.u=d.u;FR.ex=new Set();if(!FR.pr[d.u])FR.pr[d.u]={name:d.n||"?"};FR.v="fr";frDraw();await frCo(d.u);if(FR.v==="fr"&&FR.u===d.u)frDraw()}
       else if(a==="gs"){e.hidden=true;const c=$("#cvs");if(c)c.hidden=true;try{pkBarUpd()}catch(x){}goTab("s")}
       else if(a==="set"){FR.sk=d.k;FR.v="cs";frDraw()}
       else if(a==="cc"){try{await navigator.clipboard.writeText(FR.me.code);toast("Codice amico copiato")}catch(x){toast("Il tuo codice: "+FR.me.code)}}
       else if(a==="add"){const v=(e.querySelector("#frin").value||"").trim();if(!v){toast("Scrivi il codice del tuo amico");return}b.disabled=true;try{const r=await frAskFriend(v);toast(r.state==="sent"?"Richiesta inviata a "+r.name:r.state==="accepted"?"Ora sei amico di "+r.name:r.state==="already"?"Siete già amici":"Richiesta già inviata");e.querySelector("#frin").value=""}catch(x){toast(x.message||"Errore")}b.disabled=false;await frLoad();frDraw()}
       else if(a==="cok"||a==="cno"){b.disabled=true;try{await sbReq("/rest/v1/rpc/community_decide",{m:"POST",b:{p_user:d.u,p_ok:a==="cok"}});toast(a==="cok"?"Nuovo membro accettato":"Richiesta rifiutata")}catch(x){toast(x.message||"Errore")}await frLoad();frDraw()}
-      else if(a==="op"){FR.u=d.u;FR.ex=new Set();FR.v="fr";frDraw();await frCo(d.u);frDraw()}
+      else if(a==="op"){FR.fb="";FR.u=d.u;FR.ex=new Set();FR.v="fr";frDraw();await frCo(d.u);frDraw()}
       else if(a==="coll"){frCollOpen(FR.u)}
       else if(a==="rm"){confirmSheet("Rimuovere "+frNm(d.u)+" dalla community? Non potrà più giocare né scambiare.",async()=>{try{await sbReq("/rest/v1/rpc/community_decide",{m:"POST",b:{p_user:d.u,p_ok:false}});FR.v="home";await frLoad();frDraw()}catch(x){toast(x.message||"Errore")}})}
       else if(a==="prop"){FR.gv={};FR.gt={};FR.tab="give";FR.sq="";FR.sqo=0;FR.v="pr";frDraw()}
@@ -4531,7 +4532,7 @@ function chListH(){const L=FR.ch||[],me=FR.me&&FR.me.uid;if(!L.length)return'<p 
     if(pd!==dk)h+='<div class="chdy">'+chDay(m.created_at)+"</div>";pd=dk;pu=m.user_id;
     const tm=d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
     const nm=!mine&&first?esc(m.name||"?"):"",hb=String(m.body||"").trim(),hc=chIds(m.card).some(i=>trCard(i));
-    const rx=rxH(m,nmap);h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+(last?" l":"")+(hc||m.kind==="s"?" k":"")+(rx?" x":"")+'" data-mid="'+m.id+'">'+(!mine&&last?'<span class="chav">'+frAv(m.name,m.user_id)+"</span>":"")+
+    const rx=rxH(m,nmap);h+='<div class="chm '+(mine?"me":"th")+(first?" f":"")+(last?" l":"")+(hc||m.kind==="s"?" k":"")+(rx?" x":"")+'" data-mid="'+m.id+'">'+(!mine&&last?'<span class="chav" data-a="chu" data-u="'+esc(m.user_id)+'" data-n="'+esc(m.name||"")+'">'+frAv(m.name,m.user_id)+"</span>":"")+
       (m.kind==="s"?spBubB(m):(hb?(mine?'<div class="chb" role="button" data-a="chdel" data-id="'+m.id+'">':'<div class="chb">')+(nm?'<span class="chn">'+nm+"</span>":"")+esc(m.body)+(hc?"":"<time>"+tm+"</time>")+"</div>":"")+chCardH(m,mine,tm,hb?"":nm?(m.name||"?"):""))+rx+"</div>"});
   return h}
 function chList(){const b=document.querySelector("#frm .frch"),l=document.getElementById("chl");if(!l)return;const near=!b||b.scrollHeight-b.scrollTop-b.clientHeight<140;l.innerHTML=chListH();if(b&&near)b.scrollTop=b.scrollHeight}

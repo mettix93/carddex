@@ -176,3 +176,6 @@
 
 ## v717 (solo DEV)
 - Mercatino: prezzi 120 (holo) / 60 (rara) / 20 (non comune).
+
+## v718
+- Chat: toccando l'avatar di chi ha scritto una bolla si apre la sua schermata utente; indietro torna alla chat.
