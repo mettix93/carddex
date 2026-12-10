@@ -207,3 +207,6 @@
 
 ## v725
 - Mercatino: bordo 3D del toploader continuo con angoli arrotondati (segmenti come per la carta), giro partito prima dopo l'uscita del toploader, banco chiuso: titoli dei set e "Banco chiuso" in grigio come le rarità.
+
+## v726
+- Mercatino chiuso: icona grigia; al tocco compare un popup "Il mercatino è chiuso" con conteggio (giorni/ore o ore/minuti) alla riapertura, senza entrare nella pagina (in DEV c'è "Apri ora (prova)").

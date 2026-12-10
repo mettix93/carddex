@@ -93,4 +93,9 @@ await p.click('#mkp .mkit[data-b="1"][data-i="0"]');await p.waitForTimeout(900);
 ok(await p.evaluate(()=>/120/.test(document.querySelector("#card .mkpl1 .mkpr").textContent)),"cartellino prezzo sulla custodia aperta");await p.screenshot({path:'/tmp/mk10.png'});await p.evaluate(()=>{card.style.transition='none';ry=68;rx=-8;ap()});await p.waitForTimeout(300);await p.screenshot({path:'/tmp/mk12.png'});await p.evaluate(()=>{ry=0;rx=0;ap()});
 await p.click('#mkno');await p.waitForTimeout(500);
 await p.click('#mkp .cvds button');ok(await p.evaluate(()=>/per famiglia di set/.test($("#cvi2").textContent)),"popup info aggiornato");await p.screenshot({path:'/tmp/mk11.png'});
+// chiuso: icona grigia e popup, niente accesso
+await p.evaluate(()=>{mkDs({f:0,s:0});$("#mkp").hidden=true;$("#trm")&&($("#trm").hidden=true);mkBadge()});
+const cl=await p.evaluate(()=>({real:mkRome().wd===6,cls:$("#pkmk").classList.contains("cl")}));
+if(!cl.real){ok(cl.cls,"icona grigia da chiuso");await p.evaluate(()=>$("#pkmk").click());await p.waitForTimeout(300);
+const pp=await p.evaluate(()=>({sheet:!$("#trm").hidden,txt:$("#trm").textContent,mk:!$("#mkp").hidden}));console.log(JSON.stringify(pp));ok(pp.sheet&&/Riapre tra \d+ (giorn|or|minut)/.test(pp.txt)&&!pp.mk,"popup chiuso con conteggio, senza entrare");await p.screenshot({path:'/tmp/mk14.png'})}
 ok(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();process.exit(bad?1:0)})();
