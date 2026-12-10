@@ -170,3 +170,6 @@
 
 ## v715
 - Chat con tastiera: la chat segue la tastiera anche quando il campo perde il fuoco (passaggio alla tastiera emoji) e lo sfondo copre lo spazio sotto la barra della tastiera (prima si vedeva l'album dietro).
+
+## v716 (solo DEV)
+- Mercatino: vetrina per banco = rara holo (100), rara (50), non comune (20) Pokédollari; tolta la comune.

@@ -16,7 +16,7 @@ const r=await p.evaluate(async()=>{const o={dev:PKDEV};
   return o});
 console.log(JSON.stringify(r));
 ok(r.dev,"modalità DEV");ok(r.open,"apertura forzata");ok(r.same,"offerta stabile nella stessa settimana");ok(r.diff,"cambia con la nuova settimana");
-ok(r.rows>=3&&r.items===r.rows*3,"righe per famiglia, 3 carte ciascuna ("+r.rows+" famiglie)");ok(r.price==="60,30,15","prezzi R/U/C "+r.price);
+ok(r.rows>=3&&r.items===r.rows*3,"righe per famiglia, 3 carte ciascuna ("+r.rows+" famiglie)");ok(r.price==="100,50,20","prezzi H/R/U "+r.price);
 await p.screenshot({path:'/tmp/mk1.png'});
 // acquisto: carte ora, poi dopo
 const q=await p.evaluate(async()=>{const el=document.querySelector('#mkp .mkit[data-b="0"][data-i="2"]');const b=0,i=2;const f=mkFam().find(x=>x.b===0),c=f.L[2];

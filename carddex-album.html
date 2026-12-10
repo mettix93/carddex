@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v715";
+const APPV="v716";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3325,7 +3325,7 @@ function msBuild0(){const e=$("#pk");let m=$("#msp");if(!m){m=document.createEle
 
 /* ===== v714 (solo DEV): Mercatino del sabato ===== */
 const MKB='<button id="pkmk" class="pkms" aria-label="Mercatino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-4h4v4"/></svg><span>Mercatino</span><i class="mkdt" hidden></i></button>';
-const MKP={C:15,U:30,R:60},MKN={C:"Comune",U:"Non comune",R:"Rara"};
+const MKP={H:100,R:50,U:20},MKN={H:"Rara holo",R:"Rara",U:"Non comune"};
 const mkD=()=>{try{return JSON.parse(localStorage.getItem(GK("carddex_mkd"))||"{}")||{}}catch(e){return{}}},mkDs=o=>{try{localStorage.setItem(GK("carddex_mkd"),JSON.stringify(o))}catch(e){}};
 function mkRome(){const o={};try{new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(p=>{o[p.type]=p.value})}catch(e){}
   const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);return{wd:wd<0?0:wd,d:(o.year||"0")+"-"+(o.month||"0")+"-"+(o.day||"0"),h:(+o.hour||0)%24,m:+o.minute||0}}
@@ -3336,9 +3336,9 @@ function mkSt(){let o={};try{o=JSON.parse(localStorage.getItem(GK("carddex_mkt")
 function mkSv(o){try{localStorage.setItem(GK("carddex_mkt"),JSON.stringify(o))}catch(e){}}
 function mkFam(){const out=[];try{PKBLK.forEach((F,b)=>{if(!(PKDEV||b===0||ulGet()[b])||!F.some(relOk))return;
   const P=Object.values(CARDS).filter(c=>F.includes(c.sid)&&!c.go&&!c.opts&&c.kd!=="e").sort((x,y)=>(x.sid<y.sid?-1:x.sid>y.sid?1:0)||(x.num||0)-(y.num||0)||(String(x.id)<String(y.id)?-1:1));
-  const by={R:[],U:[],C:[]};P.forEach(c=>{const d=rdOf(c);if(d&&by[d.r])by[d.r].push(c)});if(!by.R.length||!by.U.length||!by.C.length)return;
-  const rn=mkRng(mkWeek()+":"+b);out.push({b:b,n:PKBN[b]||"Altri set",L:["R","U","C"].map(r=>by[r][Math.floor(rn()*by[r].length)])})})}catch(e){}return out}
-const mkRar=c=>{const d=rdOf(c);return d&&MKP[d.r]?d.r:"C"};
+  const by={H:[],R:[],U:[]};P.forEach(c=>{const d=rdOf(c);if(!d)return;if(d.r==="R")by[c.h?"H":"R"].push(c);else if(d.r==="U")by.U.push(c)});if(!by.H.length||!by.R.length||!by.U.length)return;
+  const rn=mkRng(mkWeek()+":"+b);out.push({b:b,n:PKBN[b]||"Altri set",L:["H","R","U"].map(r=>by[r][Math.floor(rn()*by[r].length)])})})}catch(e){}return out}
+const mkRar=c=>{const d=rdOf(c);return d&&d.r==="R"?(c.h?"H":"R"):"U"};
 function mkBadge(){try{const d=document.querySelector("#pkmk .mkdt");if(d)d.hidden=!mkOpenNow()}catch(e){}}
 function mkLeft(){const r=mkRome(),s=24*60-(r.h*60+r.m);return Math.floor(s/60)+" h "+(s%60)+" min"}
 function mkReopen(){const r=mkRome(),n=(6-r.wd+7)%7;return n===1?"domani":"tra "+n+" giorni"}
@@ -3352,7 +3352,7 @@ function mkBuild(){const e=$("#pk");let m=$("#mkp");if(!m){m=document.createElem
   if(open){const F=mkFam();if(!F.length)h+='<p class="mkcl">Il banco non è ancora pronto: riprova tra un attimo.</p>';
     F.forEach(f=>{const got=S.b[f.b];h+='<section class="mkrow"><h3><i></i><span>'+esc(f.n)+'</span><i></i></h3><div class="mkshelf">'+f.L.map((c,i)=>{const r=mkRar(c),mine=got===c.id,off=got!=null&&!mine,s=trSlot(c.id),ow=!!(s&&s.o);
       return'<button class="mkit'+(mine?" got":"")+(off?" off":"")+'" data-b="'+f.b+'" data-i="'+i+'" style="--r:'+[-2.2,.8,2.4][i]+'deg"><div class="mkt"><div class="mkc"><div class="cvf">'+face(c,0)+"</div></div>"+(mine?'<s class="mkgo ok">Acquistata</s>':off?'<s class="mkgo">Ritirata</s>':"")+'</div><div class="mkpr">'+COINL+"<b>"+MKP[r]+"</b></div><small>"+MKN[r]+(ow&&!mine?" · ce l’hai":"")+"</small></button>"}).join("")+"</div></section>"})}
-  else h+='<div class="mkcl"><b>Il mercatino è chiuso</b><span>Apre ogni sabato, dalle 00:00 alle 23:59. Ogni banco ha una carta rara, una non comune e una comune: puoi sceglierne una sola.</span></div>';
+  else h+='<div class="mkcl"><b>Il mercatino è chiuso</b><span>Apre ogni sabato, dalle 00:00 alle 23:59. Ogni banco ha una rara holo, una rara e una non comune: puoi sceglierne una sola.</span></div>';
   if(PKDEV)h+='<div class="mkdv"><button data-k="f">'+(mkD().f?"Chiudi prova (torna al calendario)":"Apri ora (prova)")+'</button><button data-k="n">Nuova settimana (prova)</button></div>';
   h+="</div></div>";m.innerHTML=h;m.hidden=false;const w=m.querySelector(".msw2");if(w)w.scrollTop=sy;try{mkBadge()}catch(x){}}
 function mkSheet(b,i){const f=mkFam().find(x=>x.b===b),c=f&&f.L[i];if(!c||!mkOpenNow())return;const r=mkRar(c),P=MKP[r],pts=pkSt().pts||0,ok=pts>=P;
