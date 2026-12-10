@@ -210,3 +210,6 @@
 
 ## v726
 - Mercatino chiuso: icona grigia; al tocco compare un popup "Il mercatino è chiuso" con conteggio (giorni/ore o ore/minuti) alla riapertura, senza entrare nella pagina (in DEV c'è "Apri ora (prova)").
+
+## v727
+- Mercatino: il pallino blu resta solo se ci sono ancora banchi da cui comprare; a banchi esauriti il pulsante resta attivo, senza pallino.

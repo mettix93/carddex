@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v726";
+const APPV="v727";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3341,7 +3341,7 @@ function mkFam(){const out=[];try{PKBLK.forEach((F,b)=>{if(!(PKDEV||b===0||ulGet
   const by={H:[],R:[],U:[]};P.forEach(c=>{const d=rdOf(c);if(!d)return;if(d.r==="R")by[c.h?"H":"R"].push(c);else if(d.r==="U")by.U.push(c)});if(!by.H.length||!by.R.length||!by.U.length)return;
   const rn=mkRng(mkWeek()+":"+b);out.push({b:b,n:PKBN[b]||"Altri set",L:["H","R","U"].map(r=>by[r][Math.floor(rn()*by[r].length)])})})}catch(e){}return out}
 const mkRar=c=>{const d=rdOf(c);return d&&d.r==="R"?(c.h?"H":"R"):"U"};
-function mkBadge(){try{const d=document.querySelector("#pkmk .mkdt"),o=mkOpenNow();if(d)d.hidden=!o;const b=$("#pkmk");if(b)b.classList.toggle("cl",!o)}catch(e){}}
+function mkBadge(){try{const d=document.querySelector("#pkmk .mkdt"),o=mkOpenNow();if(d){let any=false;if(o){const S=mkSt();any=mkFam().some(f=>S.b[f.b]==null)}d.hidden=!any}const b=$("#pkmk");if(b)b.classList.toggle("cl",!o)}catch(e){}}
 function mkClosed(){const r=mkRome(),n=(6-r.wd+7)%7||7,mn=Math.max(1,n*1440-(r.h*60+r.m)),d=Math.floor(mn/1440),hr=Math.floor(mn%1440/60),m=mn%60,pl=(v,a,b)=>v+" "+(v===1?a:b);
   const tx=d>0?pl(d,"giorno","giorni")+(hr?" e "+pl(hr,"ora","ore"):""):hr>0?pl(hr,"ora","ore")+(m?" e "+pl(m,"minuto","minuti"):""):pl(m,"minuto","minuti");
   const b=[{t:"Ok",p:1}];if(PKDEV)b.push({t:"Apri ora (prova)",f:()=>{const D=mkD();D.f=1;mkDs(D);mkBadge();mkBuild()}});
