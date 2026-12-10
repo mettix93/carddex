@@ -195,3 +195,6 @@
 - Vista carta: Compra senza fondino, swipe circolare, suono swipe all'apertura/scorrimento, conferma più leggera col prezzo nel tasto.
 - Acquisto: coin al click, pausa, toploader lento-poi-veloce con un solo fruscio, giro silenzioso, badge NUOVA CARTA/NUOVO POKÉMON in alto, verso precaricato e suoni con i tempi della bustina.
 - Riepilogo: "Vai all'album" / "Torna al mercatino"; indietro riporta al mercatino.
+
+## v722
+- Mercatino: simbolo holo delle carte, testo info (per famiglia di set / tutta la community), spaziature banchi, prezzo centrato, linee dei titoli ovunque (anche a capo), cartellino prezzo anche sul toploader della carta aperta, "Aperto fino a mezzanotte", (i) fissa (cifre tabulari), pillola Pokédollari → PokéBank, carta centrale allineata al punto più alto delle laterali.

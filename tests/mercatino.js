@@ -83,4 +83,13 @@ await p.click('#pks2');await p.waitForTimeout(3500);
 const bk=await p.evaluate(()=>({mk:!$("#mkp").hidden,sm:$("#pk").classList.contains("sm"),pk:!$("#pk").hidden,k:PKMK,items:document.querySelectorAll("#mkp .mkit").length,got:document.querySelectorAll("#mkp .mkit.got").length}));
 console.log(JSON.stringify(bk));await p.screenshot({path:'/tmp/mk9.png'});
 ok(bk.mk&&bk.pk&&!bk.sm&&!bk.k&&bk.items===18&&bk.got===1,"torna al mercatino con la carta venduta");
+
+// pillola -> PokéBank, sticker su custodia, riga holo
+await p.evaluate(()=>{$("#mkp").hidden=false;mkBuild();window.__cv=0;const o=window.cvOpen;window.cvOpen=function(){window.__cv++}});
+await p.click('#mkp .mkbal');ok(await p.evaluate(()=>window.__cv)===1,"pillola Pokédollari apre PokéBank");
+ok(await p.evaluate(()=>!!document.querySelector('#mkp .mkit small .mkh')),"simbolo holo (quello delle carte) sulla rara holo");
+const mid=await p.evaluate(()=>getComputedStyle(document.querySelector('#mkp .mkit.mid .mkt')).transform);ok(mid&&mid!=="none","carta centrale alzata");
+await p.click('#mkp .mkit[data-b="1"][data-i="0"]');await p.waitForTimeout(900);
+ok(await p.evaluate(()=>/120/.test(document.querySelector("#card .mkpl1 .mkpr").textContent)),"cartellino prezzo sulla custodia aperta");await p.screenshot({path:'/tmp/mk10.png'});await p.click('#mkno');await p.waitForTimeout(500);
+await p.click('#mkp .cvds button');ok(await p.evaluate(()=>/per famiglia di set/.test($("#cvi2").textContent)),"popup info aggiornato");await p.screenshot({path:'/tmp/mk11.png'});
 ok(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();process.exit(bad?1:0)})();
