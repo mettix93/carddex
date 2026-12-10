@@ -167,3 +167,6 @@
 - Pulsante "Mercatino" nelle Bustine (solo DEV) con puntino quando aperto; pulsanti di prova: apri ora / nuova settimana.
 - Conversione Pokédollari -> Pop Pack manuale in DEV (il saldo si accumula).
 - push-function.ts: ramo "market" pronto ma NON pubblicato (da attivare al lancio).
+
+## v715
+- Chat con tastiera: la chat segue la tastiera anche quando il campo perde il fuoco (passaggio alla tastiera emoji) e lo sfondo copre lo spazio sotto la barra della tastiera (prima si vedeva l'album dietro).
