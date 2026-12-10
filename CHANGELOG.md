@@ -204,3 +204,6 @@
 
 ## v724
 - Mercatino: carte chiuse grigie come i mancanti dell'album (toploader invariato), toploader 3D più sottile con angoli stondati e senza righina, uscita fluida a velocità costante e più lenta con fruscio lento dedicato, nessuna pagina mercatino tra carta e riepilogo, nessun suono all'apertura della pagina, Compra/Annulla nella barra solita (pkbt), prezzo più vicino alla moneta e centrato.
+
+## v725
+- Mercatino: bordo 3D del toploader continuo con angoli arrotondati (segmenti come per la carta), giro partito prima dopo l'uscita del toploader, banco chiuso: titoli dei set e "Banco chiuso" in grigio come le rarità.

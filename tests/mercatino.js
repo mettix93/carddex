@@ -46,7 +46,7 @@ await p.evaluate(()=>{window.__cries.length=0});
 await p.click('#trm .trbtn.p');
 await p.waitForTimeout(500);const a1=await p.evaluate(()=>({busy:$("#vw").classList.contains("mkbusy"),pl:document.querySelectorAll("#card .mkpl1,#card .mkpl2").length,cries:window.__cries.length}));
 await p.screenshot({path:'/tmp/mk5.png'});
-await p.waitForTimeout(3800);const a2=await p.evaluate(()=>({pl:document.querySelectorAll("#card .mkpl1,#card .mkpl2").length,cc:$("#vw").style.getPropertyValue("--cc"),cries:window.__cries.length,rev:MKV&&MKV.rev}));
+await p.waitForTimeout(2900);const a2=await p.evaluate(()=>({pl:document.querySelectorAll("#card .mkpl1,#card .mkpl2").length,cc:$("#vw").style.getPropertyValue("--cc"),cries:window.__cries.length,rev:MKV&&MKV.rev}));
 await p.screenshot({path:'/tmp/mk6.png'});
 await p.waitForTimeout(4500);const a3=await p.evaluate(()=>({cries:window.__cries.length,busy:$("#vw").classList.contains("mkbusy"),sf:window.__sf.join(),bdg:$("#mkbdg").textContent}));
 console.log(JSON.stringify([a1,a2,a3]));
