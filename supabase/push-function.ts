@@ -56,6 +56,10 @@ Deno.serve(async (req) => {
       n = await send(ids, b.status === "void"
         ? { title: "Spin Roller!", body: "Partita annullata: servivano almeno 3 giocatori", tag: "se" + b.id, go: "sp:" + b.id }
         : { title: "Spin Roller! concluso", body: "La ruota ha deciso: apri l'app per scoprire chi ha vinto", tag: "se" + b.id, go: "sp:" + b.id });
+    } else if (b.type === "market") {
+      /* NON ancora attivo: da pubblicare insieme al lancio del mercatino (cron: ogni ora; invia solo sabato alle 9 ora italiana) */
+      const w = new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", hour12: false });
+      if (w.startsWith("Sat") && w.endsWith("09")) n = await send(await members(), { title: "Mercatino aperto!", body: "Oggi è sabato: passa al mercatino per le carte della settimana", tag: "mkt", go: "mk" });
     } else if (b.type === "midnight") {
       const h = new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false });
       if (h === "12") n = await send(await members(), { title: "Nuove bustine!", body: "Hai nuove bustine da aprire", tag: "noon" });

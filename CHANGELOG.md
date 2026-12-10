@@ -161,3 +161,9 @@
 
 ## v713
 - Missioni completate: toccando la miniatura della carta si apre la carta.
+
+## v714 (solo DEV)
+- Mercatino del sabato: banco per famiglia di set (Base/Jungle/Fossil, Rocket/Gym, Neo...), 3 carte (rara 60, non comune 30, comune 15 Pokédollari), una sola carta per banco a settimana, offerta uguale per tutti (seme = data), aperto sabato 00:00-23:59 ora italiana. Custodie rigide su tavolo, acquisto con animazione e riepilogo.
+- Pulsante "Mercatino" nelle Bustine (solo DEV) con puntino quando aperto; pulsanti di prova: apri ora / nuova settimana.
+- Conversione Pokédollari -> Pop Pack manuale in DEV (il saldo si accumula).
+- push-function.ts: ramo "market" pronto ma NON pubblicato (da attivare al lancio).
