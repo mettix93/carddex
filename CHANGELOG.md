@@ -188,3 +188,10 @@
 - Tap su una carta: vista "carta aperta" con toploader e sfondo blu, Compra/Annulla, swipe tra le 3 carte del banco, niente schermo intero, nessun verso finché è nella custodia; conferma "una sola carta per banco".
 - Acquisto: il toploader scivola via, giro completo, sfondo del colore della carta, effetti/verso/Nuova con i tempi dell'apertura bustina, poi riepilogo.
 - Luce da movimento sulle carte del banco (solo se Luce attiva). Intestazione: sottotitolo Aperto/Chiuso + pillola Pokédollari.
+
+## v721
+- Mercatino: grafica dei banchi come prima (titoli set maiuscoletto con simboli, rarità con simbolo sotto la carta), carte esterne inclinate verso l'esterno (±1,5°), adesivo prezzo più piccolo e squadrato dentro l'angolo del toploader, tag NUOVA!/Nx sopra le miniature, carta venduta grigia con VENDUTA.
+- Sottotitolo con timer h:mm:ss come Spin Roller + (i) con spiegazione (si apre da sola la prima volta).
+- Vista carta: Compra senza fondino, swipe circolare, suono swipe all'apertura/scorrimento, conferma più leggera col prezzo nel tasto.
+- Acquisto: coin al click, pausa, toploader lento-poi-veloce con un solo fruscio, giro silenzioso, badge NUOVA CARTA/NUOVO POKÉMON in alto, verso precaricato e suoni con i tempi della bustina.
+- Riepilogo: "Vai all'album" / "Torna al mercatino"; indietro riporta al mercatino.
