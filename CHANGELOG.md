@@ -179,3 +179,6 @@
 
 ## v718
 - Chat: toccando l'avatar di chi ha scritto una bolla si apre la sua schermata utente; indietro torna alla chat.
+
+## v719 (solo DEV)
+- Mercatino: suoni (fruscio all'apertura, tac sul tocco di una carta, tonfo se la carta e' ritirata/gia' acquistata, monete + gain all'acquisto).

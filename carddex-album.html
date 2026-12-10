@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v718";
+const APPV="v719";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2744,6 +2744,8 @@ const SFX={
  own:t=>{sxT(t,420,780,.11,"sine",.16);sxT(t+.06,1170,0,.12,"sine",.05)},
  fav:t=>{sxT(t,740,1110,.1,"sine",.14);sxT(t+.07,1480,0,.18,"sine",.06)},
  unfav:t=>{sxT(t,700,430,.12,"sine",.12)},
+ mkt:t=>{sxN(t,.04,2200,1200,.05,"bandpass",.7);sxT(t,200,120,.07,"sine",.12,.002)},
+ mkn:t=>{sxT(t,150,110,.14,"sine",.14,.004)},
  coin:t=>{const K=0.054;sxP(t,1318,.13,.2,.008,K);sxPG(t+.08,1760,.55,.2,K)},
  lkc:t=>{[1568,2093,2637,3136].forEach((f,i)=>sxT(t+i*.07,f,0,.7,"triangle",.14,.01));sxN(t,.9,5000,9000,.07,"highpass",.5)},
  gdc:t=>{[523,659,784,1047,1319,1568,2093,2637].forEach((f,i)=>{sxT(t+i*.09,f,0,1.1,"triangle",.17,.01);sxT(t+i*.09,f*2,0,.7,"sine",.06,.01)});sxN(t,1.6,4000,9500,.1,"highpass",.5);sxN(t+.5,1.2,6000,9500,.07,"highpass",.4)},
@@ -3345,7 +3347,7 @@ function mkReopen(){const r=mkRome(),n=(6-r.wd+7)%7;return n===1?"domani":"tra "
 function mkBuild(){const e=$("#pk");let m=$("#mkp");if(!m){m=document.createElement("div");m.id="mkp";m.hidden=true;e.appendChild(m);
   m.addEventListener("click",ev=>{if(ev.target.closest("#mkx")||ev.target===m){m.hidden=true;return}
     const d=ev.target.closest(".mkdv button");if(d){const D=mkD();if(d.dataset.k==="f"){D.f=D.f?0:1}else{D.s=(D.s||0)+1;D.f=1}mkDs(D);mkBuild();mkBadge();return}
-    const it=ev.target.closest(".mkit");if(it){const b=+it.dataset.b,i=+it.dataset.i;if(it.classList.contains("off")){toast("Per questo banco hai già scelto");return}if(it.classList.contains("got")){toast("L’hai già acquistata");return}mkSheet(b,i)}})}
+    const it=ev.target.closest(".mkit");if(it){const b=+it.dataset.b,i=+it.dataset.i;if(it.classList.contains("off")){try{sfx("mkn")}catch(x){}toast("Per questo banco hai già scelto");return}if(it.classList.contains("got")){try{sfx("mkn")}catch(x){}toast("L’hai già acquistata");return}try{sfx("mkt")}catch(x){}mkSheet(b,i)}})}
   const sy=(()=>{const w=m.querySelector(".msw2");return w?w.scrollTop:0})();
   const open=mkOpenNow(),S=mkSt(),pts=(pkSt().pts||0);let h='<i class="mhd"></i><button class="pkx" id="mkx" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5L8 12L15 19"/></svg></button><h2>Mercatino</h2><div class="msw2"><div class="mkin">';
   h+='<div class="mkst"><span class="mko'+(open?" on":"")+'">'+(open?"Aperto":"Chiuso")+"</span><span class=\"mkw\">"+(open?"chiude a mezzanotte · "+mkLeft():"riapre sabato, "+mkReopen())+'</span><b>'+COINL+pts+"</b></div>";
@@ -3358,11 +3360,11 @@ function mkBuild(){const e=$("#pk");let m=$("#mkp");if(!m){m=document.createElem
 function mkSheet(b,i){const f=mkFam().find(x=>x.b===b),c=f&&f.L[i];if(!c||!mkOpenNow())return;const r=mkRar(c),P=MKP[r],pts=pkSt().pts||0,ok=pts>=P;
   const e=trSheet({t:esc(c.name||"Carta"),n:MKN[r]+" · "+esc(f.n),h:trFaces([c.id])+'<div class="mkpl">'+COINL+" "+P+" Pokédollari"+(ok?"":" · te ne mancano "+(P-pts))+"</div>",b:ok?[{t:"Compra",p:1,f:()=>mkBuy(b,i)},{t:"Annulla"}]:[{t:"Annulla"}]});if(e)e.style.zIndex="95"}
 function mkBuy(b,i){const f=mkFam().find(x=>x.b===b),c=f&&f.L[i],S=mkSt();if(!c||!mkOpenNow()||S.b[b]!=null)return;const P=MKP[mkRar(c)],o=pkSt();if((o.pts||0)<P){toast("Pokédollari insufficienti");return}
-  o.pts-=P;pkSv(o);S.b[b]=c.id;mkSv(S);let R={nw:[],dx:[]};try{R=trApply([],[c.id])}catch(x){try{errRep(x,"mercatino")}catch(y){}}try{cvPb();pkBarUpd()}catch(x){}try{sfx("coin")}catch(x){}
+  o.pts-=P;pkSv(o);S.b[b]=c.id;mkSv(S);let R={nw:[],dx:[]};try{R=trApply([],[c.id])}catch(x){try{errRep(x,"mercatino")}catch(y){}}try{cvPb();pkBarUpd()}catch(x){}try{sfx("coin");sfx("gain",.45)}catch(x){}
   const dx=R.dx.length?1:0,co=COLS.find(q=>st[q.k].some(y=>y.id===c.id)),sl=trSlot(c.id),k=co&&co.k,nw=R.nw.length?1:0,q=sl&&sl.q>1?sl.q:1;
   const rc=()=>{const mp=$("#mkp");if(mp)mp.hidden=true;msRecap(c,dx,k,nw,q)};
   try{msReveal(c,false,()=>{try{pkView(c)}catch(x){}const vw=$("#vw");if(!vw||vw.hidden){rc();return}const mo=new MutationObserver(()=>{if(vw.hidden){mo.disconnect();setTimeout(rc,140)}});mo.observe(vw,{attributes:true,attributeFilter:["hidden"]})})}catch(x){rc()}}
-document.addEventListener("click",e=>{const t=e.target.closest&&e.target;if(!t)return;if(t.closest("#pkmk"))mkBuild();else if(t.closest("#pknv button[data-t],#nvp button[data-t]")){const m=$("#mkp");if(m)m.hidden=true}},true);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target;if(!t)return;if(t.closest("#pkmk")){mkBuild();try{sfx("page")}catch(x){}}else if(t.closest("#pknv button[data-t],#nvp button[data-t]")){const m=$("#mkp");if(m)m.hidden=true}},true);
 (function(){const c=document.createElement("style");c.textContent="#pkmk{position:absolute;left:16px;bottom:calc(var(--pkb,max(10px,calc(var(--sab,env(safe-area-inset-bottom,0px)) - 20px))) + 76px);z-index:3;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);color:rgba(235,235,245,.85);font:600 15px -apple-system,system-ui,sans-serif;transition:opacity .22s}#pkmk svg{width:22px;height:22px;flex:none}#pkp.go #pkmk{opacity:0;pointer-events:none}#pk.pop #pkmk{display:none!important}html.gml #pkmk{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.75);color:#1b2a49}#pkmk .mkdt{position:absolute;right:-1px;top:-1px;width:12px;height:12px;border-radius:50%;background:#0a84ff;box-shadow:0 0 0 2px var(--fdb,#fff)}#pkmk .mkdt[hidden]{display:none}"
 +"#mkp{position:absolute;inset:0;z-index:12;overflow:hidden;padding:0;background:#0a0c17;color:#fff}html.gml #mkp{background:#f2f2f7;color:#1b2a49}#mkp #mkx{left:var(--hbr,16px);right:auto;z-index:2}#mkp h2{position:absolute;left:calc(var(--hbr,16px) + 54px);top:var(--hbt,14px);margin:0;font:700 32px/44px -apple-system,'SF Pro Display',system-ui,sans-serif;letter-spacing:-.01em;z-index:2}#mkp .mhd{position:absolute;left:0;right:0;top:0;height:calc(var(--hbt,14px) + 62px);z-index:1;pointer-events:none;background:linear-gradient(#0a0c17 78%,rgba(10,12,23,0))}html.gml #mkp .mhd{background:linear-gradient(#f2f2f7 78%,rgba(242,242,247,0))}#mkp .msw2{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--hbt,14px) + 56px) 16px 130px}"
 +".mkst{display:flex;align-items:center;gap:8px;margin:0 2px 14px;font:600 14px/1.2 -apple-system,system-ui,sans-serif}.mkst .mko{padding:4px 10px;border-radius:999px;background:rgba(255,69,58,.18);color:#ff6b61;font-weight:700}.mkst .mko.on{background:rgba(48,209,88,.18);color:#30d158}.mkst .mkw{flex:1;opacity:.7;min-width:0}.mkst b{display:flex;align-items:center;gap:5px;font-weight:700}.mkst b svg{width:18px;height:18px}"
