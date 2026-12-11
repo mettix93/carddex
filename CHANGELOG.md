@@ -228,3 +228,6 @@
 
 ## v732
 - Bustine: Mercatino e Missioni bianchi come le pillole in alto; mercatino chiuso grigio spento.
+
+## v733
+- Spin Roller!: dopo le 12 ore l'estrazione resta guardabile da chi ha partecipato (le carte si applicano comunque da sole); chi ha già visto l'animazione può rivedere il risultato anche dai messaggi più vecchi (ultime 4 partite). Test: tests/spin_late.js.

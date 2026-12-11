@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++};
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev')});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1800);
+const r=await p.evaluate(()=>{FR.me={uid:"me",name:"Io"};const old=new Date(Date.now()-20*36e5).toISOString(),g={id:777,status:"done",winner:"b",ends_at:old,creator:"b"};
+ const E=u=>u.map(x=>({user_id:x,card:"x",w:1,created_at:old}));
+ const o={};
+ FR.sp={g,e:E(["me","b","c"]),pl:["me","b","c"]};FR.spAll=[FR.sp];o.part=spState();o.ban=/Spin Roller/.test(spBanH());o.bub=/Tocca per avviare/.test(spBubIn(777,"b"));
+ FR.sp={g,e:E(["a","b","c"]),pl:["a","b","c"]};FR.spAll=[FR.sp];o.non=spState();o.nban=spBanH()==="";
+ FR.sp={g,e:E(["me","b","c"]),pl:["me","b","c"]};FR.spAll=[FR.sp];frapAdd("sps777");o.seen=spState();o.bub2=/Tocca per rivedere/.test(spBubIn(777,"b"));
+ return o});
+console.log(JSON.stringify(r));
+ok(r.part==="ready","partecipante dopo 12 ore: estrazione ancora disponibile");
+ok(r.ban&&r.bub,"banner e messaggio chat 'tocca per avviare'");
+ok(r.non==="auto"&&r.nban,"non partecipante: concluso, nessun banner");
+ok(r.seen==="seen"&&r.bub2,"dopo la visione: rivedi il risultato");
+ok(!errs.length,"nessun errore JS "+errs.join("|"));
+await b.close();process.exit(bad?1:0)})()
