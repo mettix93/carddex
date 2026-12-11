@@ -216,3 +216,6 @@
 
 ## v728
 - Mercatino: il pallino blu resta finché non si entra la prima volta nella giornata di apertura (poi sparisce, il pulsante resta attivo).
+
+## v729
+- Pulsanti Mercatino e Missioni della stessa larghezza (DEV).
