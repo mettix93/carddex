@@ -239,3 +239,7 @@
 
 ## v735 (solo DEV)
 - Barra in basso senza lineette divisorie verticali.
+
+## v736 (solo DEV)
+- Community in barra: la bolla di selezione scorre dalla voce precedente a Community (animazione solita).
+- Nella lista Community, toccando il proprio utente si va all'Account.
