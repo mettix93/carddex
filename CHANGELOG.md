@@ -225,3 +225,6 @@
 
 ## v731
 - DEV: pressione lunga sul pulsante Mercatino alterna mercatino aperto/chiuso (prova).
+
+## v732
+- Bustine: Mercatino e Missioni bianchi come le pillole in alto; mercatino chiuso grigio spento.
