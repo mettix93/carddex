@@ -246,3 +246,6 @@
 
 ## v738 (solo DEV)
 - Community in barra: la bolla di selezione scorre ogni volta (prima solo le prime aperture: la barra della pagina Community veniva riusata già posizionata); anche in uscita parte da Community.
+
+## v739
+- Missioni/Mercatino in modalità scura: stesso vetro delle pillole in alto (prima sfondo bianco con testo chiaro, illeggibile). Vale per App e DEV.
