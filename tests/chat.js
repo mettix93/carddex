@@ -76,7 +76,7 @@ ok(await p.evaluate(()=>!!document.querySelector('.sheet,#sheet,[class*=sheet]')
 await p.evaluate(()=>{FRS.on=0;FR.md="t";document.querySelector('#frm').hidden=true;FR.cn=0;frDots(0);goTab("s")});await p.waitForTimeout(900);
 ok(await p.evaluate(()=>!document.querySelector('.nvp button[data-t=s] .fdt')&&!document.querySelector('.ufr .fdt')),'senza messaggi nuovi: nessun pallino');
 await p.evaluate(()=>{FR.cn=2;frDots(0)});
-ok(await p.evaluate(()=>!!document.querySelector('.nvp button[data-t=s] .fdt')),'messaggi nuovi: pallino sull\'icona Account');
+ok(await p.evaluate(()=>!!document.querySelector((typeof PKDEV!=='undefined'&&PKDEV)?'.nvp button[data-t=u] .fdt':'.nvp button[data-t=s] .fdt')),'messaggi nuovi: pallino sulla barra (DEV: Community, app: Account)');
 ok(await p.evaluate(()=>{const u=document.querySelector('.ufr');return !u||!!u.querySelector('.fdt')}),'messaggi nuovi: pallino sull\'icona Community');
 await p.screenshot({path:'/tmp/ch6.png'});
 await b.close();process.exit(bad)})();

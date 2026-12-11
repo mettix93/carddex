@@ -231,3 +231,8 @@
 
 ## v733
 - Spin Roller!: dopo le 12 ore l'estrazione resta guardabile da chi ha partecipato (le carte si applicano comunque da sole); chi ha già visto l'animazione può rivedere il risultato anche dai messaggi più vecchi (ultime 4 partite). Test: tests/spin_late.js.
+
+## v734 (solo DEV)
+- Barra in basso: Album · Pokédex · Bustine · Community · Account. Community è una voce vera con il pallino novità (chat, scambi, richieste); l'Account non ha più il tasto Community né il pallino.
+- Pagina Community: riga info sotto il titolo (con (i)), membri con indicatori scambi e storico come in Scambi, in cima chi ha novità.
+- Bustine: in alto pillola con il tasto bustine e pillola Mercatino + PokéBank (Scambi tolto); Mercatino non è più sotto le bustine; Missioni piccolo e centrato.
