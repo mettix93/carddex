@@ -243,3 +243,6 @@
 ## v736 (solo DEV)
 - Community in barra: la bolla di selezione scorre dalla voce precedente a Community (animazione solita).
 - Nella lista Community, toccando il proprio utente si va all'Account.
+
+## v738 (solo DEV)
+- Community in barra: la bolla di selezione scorre ogni volta (prima solo le prime aperture: la barra della pagina Community veniva riusata già posizionata); anche in uscita parte da Community.
