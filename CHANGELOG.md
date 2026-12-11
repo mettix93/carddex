@@ -222,3 +222,6 @@
 
 ## v730
 - Mercatino chiuso: popup senza pulsanti (solo X) con i giorni della settimana in cerchietti (oggi evidenziato, sabato pieno blu); "Riapre tra N giorni" finché manca almeno un giorno, poi ore e minuti. In DEV: pressione lunga sul pulsante grigio apre il mercatino in prova.
+
+## v731
+- DEV: pressione lunga sul pulsante Mercatino alterna mercatino aperto/chiuso (prova).
