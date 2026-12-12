@@ -270,3 +270,6 @@
 
 ## v745 (DEV)
 - Pagina Community (DEV): in cima compaiono "Proposte rimaste oggi: N su 10" e il bottone "Simulatore scambi" (prima era in fondo alla lista Scambi e non si trovava).
+
+## v746
+- Fix (App e DEV): i bottoni di Community/Scambi (Invia proposta, Accetta, Rifiuta, Annulla…) restavano spenti dopo un errore (es. "Non hai più quelle doppie", rete assente) perché la schermata non veniva ridisegnata se il contenuto era identico; ora tornano attivi. Test: tests/btn_stuck.js.
