@@ -263,3 +263,7 @@
 
 ## v743 (DEV)
 - Barra menu con Community: entrata/uscita di Community con la stessa dissolvenza delle altre schede (niente più sovrapposizione/“fantasma” di Community sulla pagina successiva); Community resta visibile finché l'overlay non copre, poi si nasconde. Tocchi rapidi gestiti (apertura in sospeso completata prima del cambio scheda). Test: tests/nav_rapid.js.
+
+## v744 (DEV)
+- Scambi: massimo 10 proposte inviate al giorno in totale (giorno di calendario, ora italiana; contano anche rifiutate/annullate/scadute, nessun rimborso; chi riceve non ha limiti; limite per coppia invariato). Contatore "Proposte rimaste oggi" nella pagina amico, bottone disabilitato a 0, messaggio all'invio.
+- DEV: nel Simulatore scambi sezione "Limite proposte (DEV)" con "Usa 1 proposta", "Quasi finite" e "Azzera". Test: tests/prop_limit.js.
