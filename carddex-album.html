@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v740";
+const APPV="v741";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4749,7 +4749,7 @@ async function spPickOk(){const S=FR.cpk.sel||[];if(!S.length||FR.spB)return;con
   try{await spFetch();const g=FR.sp&&FR.sp.g,open=g&&g.status==="open"&&Date.parse(g.ends_at)>Date.now(),m=open&&spMine();let msg;
     if(m&&m.card===card)msg="";
     else if(open){await spRpc("spin_join",{p_game:g.id,p_card:card,p_w:spW(card)});msg=m?"Carta cambiata":"Sei dentro!"}
-    else{const gid=await spRpc("spin_start",{p_card:card,p_w:spW(card)});await spFetch();await spPost(gid||(FR.sp.g&&FR.sp.g.id));msg="Spin Roller! avviato"}
+    else{if(!FRS.on){const L=(await sbReq("/rest/v1/spin_games?select=created_at,status&order=id.desc&limit=6"))||[],rd=t=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"}).format(new Date(t))}catch(e){return""}},td=rd(Date.now());if(L.some(x=>x.status!=="void"&&rd(x.created_at)===td))throw new Error("Oggi è già stato lanciato uno Spin Roller: riprova domani")}const gid=await spRpc("spin_start",{p_card:card,p_w:spW(card)});await spFetch();await spPost(gid||(FR.sp.g&&FR.sp.g.id));msg="Spin Roller! avviato"}
     FR.cpk.spin=0;FR.cpk.sel=[];await spFetch();try{await chFetch()}catch(x){}try{hap(1)}catch(x){}if(msg)toast(msg);FR.v="ch";frDraw()}
   catch(x){toast(x.message||"Errore")}finally{FR.spB=0}}
 function spCpHead(){const g=FR.sp&&FR.sp.g,open=g&&g.status==="open"&&Date.parse(g.ends_at)>Date.now();return'<p class="cvds"><span>'+SPDS+'</span><button data-a="spinfo" aria-label="Informazioni">'+SPINF+"</button></p>"+(open?'<p class="cvds spst"><span><span data-sp="st">'+spStT(g)+"</span>"+(spMine()?" · puoi cambiare carta":"")+"</span></p>":"")}

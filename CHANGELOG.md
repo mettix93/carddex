@@ -254,3 +254,6 @@
 - Barra in basso (DEV): la bolla è una sola, sempre la stessa barra: Community la solleva sopra la pagina, così l'animazione funziona qualunque sia il tocco prima/dopo e con o senza pallino. Test: tests/nav_bubble.js (68 tocchi in sequenze miste).
 - Community: toccando il proprio utente si va all'Account anche in modalità App (con freccina).
 - Visore carte: la holo viene ridisegnata a ogni cambio carta (il ritaglio delle carte evolute poteva restare sulla carta successiva, es. Zapdos Fossil dopo Raichu).
+
+## v741
+- Spin Roller: un solo lancio per giorno di calendario (Europe/Rome) per tutta la community; i giochi annullati non contano. Controllo nell'app + `carddex-supabase-17.sql` (da eseguire su Supabase per il controllo lato server).
