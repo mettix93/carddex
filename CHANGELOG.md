@@ -260,3 +260,6 @@
 
 ## v742
 - Scambi: nella scelta carte i set non sbloccati (per te o per l'amico) restano come pillole grigie (non selezionabili); al tocco compare "Non hai ancora sbloccato questo set" / "[nome] non ha ancora sbloccato questo set". Test: tests/trade_lkpill.js.
+
+## v743 (DEV)
+- Barra menu con Community: entrata/uscita di Community con la stessa dissolvenza delle altre schede (niente più sovrapposizione/“fantasma” di Community sulla pagina successiva); Community resta visibile finché l'overlay non copre, poi si nasconde. Tocchi rapidi gestiti (apertura in sospeso completata prima del cambio scheda). Test: tests/nav_rapid.js.
