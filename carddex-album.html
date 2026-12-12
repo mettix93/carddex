@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v746";
+const APPV="v747";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4476,7 +4476,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
     const S=(FR.ss||{})[u];let h=S&&typeof S.p==="number"?stHtml(S.p,S.c,S.u,S.sl,S.s,S.st):stHtml("–","–",tot,0,"–",0);
     h+='<div class="frst frst2"><div><span>Doppie di '+nm+' che mancano a te</span><b>'+need+'</b></div><div><span>Tue doppie che mancano a '+nm+'</span><b>'+gv+'</b></div></div>';
     if(!can)h+='<p class="trn frem">Per scambiare servono doppie da entrambe le parti.</p>';else if(frPairLeft(u)<=0)h+='<p class="trn frem">Limite di oggi raggiunto con '+nm+' ('+FRMAXC+' carte al giorno): riprova domani.</p>';if(PKDEV)h+='<p class="trn frem">'+(frPropLeft()>0?"Proposte rimaste oggi: "+frPropLeft()+" su "+FRMAXP:"Hai finito le "+FRMAXP+" proposte di oggi: riprova domani.")+"</p>";h+=frTrSec(me,FR.tr.filter(t=>t.from_user===u||t.to_user===u));if(me.ad)h+=frSecH(u);if(me.ad)h+='<button class="frb2 frdn frlk" data-a="rm" data-u="'+u+'">Rimuovi dalla community</button>';
-    return W(nm,FR.fb||"home",h,'<div class="frft frpk"><button class="frb2" data-a="coll">Vedi collezione</button><button class="frb2 p" data-a="prop"'+(can&&frPairLeft(u)>0&&(!PKDEV||frPropLeft()>0)?"":" disabled")+'>'+(PKDEV&&frPropLeft()<=0?"Proposte finite oggi "+FRMAXP+"/"+FRMAXP:frPairLeft(u)<=0?"Limite raggiunto "+FRMAXC+"/"+FRMAXC:'Proponi uno scambio <small class="frq">'+(FRMAXC-frPairLeft(u))+"/"+FRMAXC+"</small>")+'</button></div>').replace(frX,frX.replace('data-a="x"','data-a="bk" data-v="home"'))}
+    return W(nm,FR.fb||"home",h,'<div class="frft frpk"><button class="frb2" data-a="coll">Vedi collezione</button><button class="frb2 p" data-a="prop"'+(can&&frPairLeft(u)>0&&(!PKDEV||frPropLeft()>0)?"":' data-off="'+(!can?"Per scambiare servono doppie da entrambe le parti":PKDEV&&frPropLeft()<=0?"Hai finito le "+FRMAXP+" proposte di oggi: riprova domani":"Limite di oggi raggiunto con questo amico")+'" style="opacity:.4"')+'>'+(PKDEV&&frPropLeft()<=0?"Proposte finite oggi "+FRMAXP+"/"+FRMAXP:frPairLeft(u)<=0?"Limite raggiunto "+FRMAXC+"/"+FRMAXC:'Proponi uno scambio <small class="frq">'+(FRMAXC-frPairLeft(u))+"/"+FRMAXC+"</small>")+'</button></div>').replace(frX,frX.replace('data-a="x"','data-a="bk" data-v="home"'))}
   if(v==="co"){const f=(FR.cf[u]||[]).filter(i=>CARDS[i]),my=frColl(),nm=esc(frNm(u));
     return W("Preferiti di "+nm,"fr",f.length?'<p class="frlg"><i class="frnw s"></i>nuova per te</p><div class="frg frg3">'+f.map(i=>{const cd=trCard(i);return cd?'<div class="frt"><div class="cvf">'+face(cd,0)+"</div>"+(my[i]?"":'<i class="frnw"></i>')+"</div>":""}).join("")+"</div>":'<p class="trn frem">'+nm+" non ha ancora carte preferite.</p>")}
   if(v==="cs"){const co=FR.co[u]||{},c=GCOLS.find(x=>x.k===FR.sk),ids=c?(st[c.k]||[]).map(s=>s.id).filter(Boolean):[];
@@ -4526,7 +4526,7 @@ function frEl(){let e=$("#frm");
       else if(a==="op"){FR.fb="";FR.u=d.u;FR.ex=new Set();FR.v="fr";frDraw();await frCo(d.u);frDraw()}
       else if(a==="coll"){frCollOpen(FR.u)}
       else if(a==="rm"){confirmSheet("Rimuovere "+frNm(d.u)+" dalla community? Non potrà più giocare né scambiare.",async()=>{try{await sbReq("/rest/v1/rpc/community_decide",{m:"POST",b:{p_user:d.u,p_ok:false}});FR.v="home";await frLoad();frDraw()}catch(x){toast(x.message||"Errore")}})}
-      else if(a==="prop"){FR.gv={};FR.gt={};FR.tab="give";FR.sq="";FR.sqo=0;FR.v="pr";frDraw()}
+      else if(a==="prop"){if(d.off){toast(d.off);return}FR.gv={};FR.gt={};FR.tab="give";FR.sq="";FR.sqo=0;FR.v="pr";frDraw()}
       else if(a==="tab"){FR.tab=d.t;frDraw()}
       else if(a==="tg"){const m=ev.target.closest(".cvm");if(!m)return;const o=FR.tab==="give"?FR.gv:FR.gt,id=d.i,k0=o[id]||0,dir=m.dataset.d==="-1"?-1:1;let k=k0+dir;
         if(dir>0&&frLkd(id,FR.tab==="give")){toast(FR.tab==="give"?frNm(FR.u)+" non ha ancora sbloccato questo set":"Non hai ancora sbloccato questo set");return}

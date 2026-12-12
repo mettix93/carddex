@@ -273,3 +273,6 @@
 
 ## v746
 - Fix (App e DEV): i bottoni di Community/Scambi (Invia proposta, Accetta, Rifiuta, Annulla…) restavano spenti dopo un errore (es. "Non hai più quelle doppie", rete assente) perché la schermata non veniva ridisegnata se il contenuto era identico; ora tornano attivi. Test: tests/btn_stuck.js.
+
+## v747
+- Scambi (App e DEV): il tasto "Proponi uno scambio" non si "spegne" più muto: resta attenuato e, se lo tocchi, spiega il motivo (servono doppie da entrambe le parti — anche quando sono tutte prenotate in proposte in attesa —, limite con l'amico raggiunto, proposte finite in DEV). Test: tests/prop_off.js.
