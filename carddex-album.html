@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v748";
+const APPV="v749";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4685,7 +4685,7 @@ const SPW={C:1,U:2,R:3},SPH=432e5,SPDS="Una doppia a testa: la ruota decide chi 
 const SPCL=[["#0b2a4a","#1a6aa6"],["#3a2a08","#a8801c"],["#3a0f1c","#9a2a4c"],["#0e2b1f","#2a7a55"],["#23262d","#9aa1ad"],["#b8921c"],["#12306b"],["#17502f"],["#6e1420"]];/* i colori delle pagine dell'album (senza texture) */
 function spW(id){const c=trCard(id);return c?SPW[rr0(c)]||1:1}
 function spSorted(E){return(E||[]).slice().sort((a,b)=>(Date.parse(a.created_at)||0)-(Date.parse(b.created_at)||0)||(a.user_id<b.user_id?-1:1))}
-/* orario di avvio (ora italiana) mostrato nella bolla in chat */ function spAtT(g){try{const d=new Date(g.created_at||Date.parse(g.ends_at)-SPH),z={timeZone:"Europe/Rome"},t=new Intl.DateTimeFormat("it-IT",{...z,hour:"2-digit",minute:"2-digit"}).format(d),k=x=>new Intl.DateTimeFormat("en-CA",z).format(x),tod=k(new Date()),dd=k(d);return" · avviato "+(dd===tod?"alle "+t:new Intl.DateTimeFormat("it-IT",{...z,day:"2-digit",month:"2-digit"}).format(d)+" "+t)}catch(e){return""}} function spLeft(g){const t=Math.max(0,Math.floor((Date.parse(g.ends_at)-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,z=v=>String(v).padStart(2,"0");return"−"+h+":"+z(m)+":"+z(x)}
+function spLeft(g){const t=Math.max(0,Math.floor((Date.parse(g.ends_at)-Date.now())/1e3)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,z=v=>String(v).padStart(2,"0");return"−"+h+":"+z(m)+":"+z(x)}
 function spMine(){const sp=FR.sp;return sp&&sp.g&&FR.me?(sp.e||[]).find(x=>x.user_id===FR.me.uid):null}
 const spSeen=g=>frapGet().includes("sps"+g.id),spSeenSet=g=>{if(!spSeen(g))frapAdd("sps"+g.id)},spN=()=>{const sp=FR.sp;return sp?(sp.pl||[]).length:0};
 const spStT=(g)=>{const n=spN();return n+(n===1?" partecipante":" partecipanti")+" · "+spLeft(g)};
@@ -4724,7 +4724,7 @@ function spBanH(){const ic='<span class="spbi">'+SPIC+"</span>",b=(sub,at,gid)=>
     else if(s==="ready")h+=b("Estrazione pronta · tocca per avviare","",g.id)});
   return h}
 /* bolla in chat */
-function spBubIn(gid,uid){let sp=FR.sp;if(sp&&!(sp.g&&sp.g.id===gid)){const o=(FR.spAll||[]).find(x=>x.g.id===gid);if(o)sp=o}const g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=FR.me&&FR.me.uid,ic='<span class="spbi">'+SPIC+"</span>",AT=g?spAtT(g):"",X=(sub,em,th)=>ic+'<span class="chct"><b>Spin Roller!</b><small>'+sub+AT+"</small>"+(em?"<em>"+em+"</em>":"")+"</span>"+(th||"");
+function spBubIn(gid,uid,tm){let sp=FR.sp;if(sp&&!(sp.g&&sp.g.id===gid)){const o=(FR.spAll||[]).find(x=>x.g.id===gid);if(o)sp=o}const g=sp&&sp.g&&sp.g.id===gid?sp.g:null,me=FR.me&&FR.me.uid,ic='<span class="spbi">'+SPIC+"</span>",X=(sub,em,th)=>ic+'<span class="chct"><b>Spin Roller!</b><small>'+sub+"</small>"+(em?"<em>"+em+"</em>":"")+"</span>"+(th||"")+(tm?"<time>"+tm+"</time>":"");
   if(!g)return FR.spOk?X("Concluso",""):X("Caricamento…","");
   const s=spState(g);
   if(s==="void")return X("Annullato · servivano 3 giocatori","");
@@ -4732,9 +4732,9 @@ function spBubIn(gid,uid){let sp=FR.sp;if(sp&&!(sp.g&&sp.g.id===gid)){const o=(F
   if(s==="ready")return X("Estrazione pronta","Tocca per avviare");
   if(s==="seen"){const E=sp.e;return X((g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner))+"!")+" · "+E.length+" carte","Tocca per rivedere",'<span class="spbt">'+E.map(x=>{const c=trCard(x.card);return c?'<span class="chcf"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("")+"</span>")}
   return X("Concluso","")}
-function spBubB(m){return'<button class="chc spbub" data-a="spb" data-g="'+esc(m.card)+'" data-u="'+m.user_id+'">'+spBubIn(+m.card,m.user_id)+"</button>"}
+function spBubB(m){const tm=new Date(m.created_at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});return'<button class="chc spbub" data-a="spb" data-g="'+esc(m.card)+'" data-u="'+m.user_id+'" data-t="'+tm+'">'+spBubIn(+m.card,m.user_id,tm)+"</button>"}
 function spBanSync(){const e=document.getElementById("spb");if(e){const h=spBanH();if(e.__h!==h){e.__h=h;e.innerHTML=h}}
-  document.querySelectorAll("#frm .spbub").forEach(b=>{const h=spBubIn(+b.dataset.g,b.dataset.u),k=h.replace(/(data-sp="cd">)[^<]*/,"$1");if(b.__k!==k){b.__k=k;b.innerHTML=h}})}
+  document.querySelectorAll("#frm .spbub").forEach(b=>{const h=spBubIn(+b.dataset.g,b.dataset.u,b.dataset.t),k=h.replace(/(data-sp="cd">)[^<]*/,"$1");if(b.__k!==k){b.__k=k;b.innerHTML=h}})}
 async function spPost(gid){const row={body:"Spin Roller!",card:String(gid),kind:"s"};try{if(FRS.on){FRS.chat=FRS.chat||[];FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row})}catch(x){}}
 /* scelta della carta */
 function spPick(){FR.cpk={k:"o",q:"",ci:null,spin:1,sel:[]};const m=spMine(),g=FR.sp&&FR.sp.g;if(m&&g&&g.status==="open"){FR.cpk.sel=[m.card];try{const S=cpGroups().find(x=>x.ids.includes(m.card));if(S)FR.cpk.ci=S.ci}catch(x){}}FR.v="cp";frDraw()}

@@ -279,3 +279,6 @@
 
 ## v748
 - Spin Roller (App e DEV): nella bolla in chat compare l'orario di avvio ("· avviato alle 18:32", oppure data e ora se non è di oggi), ora italiana. Test: tests/spin_at.js.
+
+## v749
+- Spin Roller (App e DEV): l'orario di avvio nella bolla è ora l'ora in basso a destra, come nelle altre bolle della chat (sostituisce la dicitura "avviato alle…" della v748).
