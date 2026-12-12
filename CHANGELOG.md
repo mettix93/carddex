@@ -267,3 +267,6 @@
 ## v744 (DEV)
 - Scambi: massimo 10 proposte inviate al giorno in totale (giorno di calendario, ora italiana; contano anche rifiutate/annullate/scadute, nessun rimborso; chi riceve non ha limiti; limite per coppia invariato). Contatore "Proposte rimaste oggi" nella pagina amico, bottone disabilitato a 0, messaggio all'invio.
 - DEV: nel Simulatore scambi sezione "Limite proposte (DEV)" con "Usa 1 proposta", "Quasi finite" e "Azzera". Test: tests/prop_limit.js.
+
+## v745 (DEV)
+- Pagina Community (DEV): in cima compaiono "Proposte rimaste oggi: N su 10" e il bottone "Simulatore scambi" (prima era in fondo alla lista Scambi e non si trovava).
