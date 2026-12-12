@@ -257,3 +257,6 @@
 
 ## v741
 - Spin Roller: un solo lancio per giorno di calendario (Europe/Rome) per tutta la community; i giochi annullati non contano. Controllo nell'app + `carddex-supabase-17.sql` (da eseguire su Supabase per il controllo lato server).
+
+## v742
+- Scambi: nella scelta carte i set non sbloccati (per te o per l'amico) restano come pillole grigie (non selezionabili); al tocco compare "Non hai ancora sbloccato questo set" / "[nome] non ha ancora sbloccato questo set". Test: tests/trade_lkpill.js.
