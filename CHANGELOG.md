@@ -314,3 +314,6 @@
 ## v756 (solo DEV)
 - Limiti scambi più chiari: nella pagina amico due righe con 5 pallini ("Proposte oggi", "Con Giulia oggi", rosse quando piene) e una (i) con popup che spiega le regole; in Community solo "Proposte oggi"
 - Tasto "Proponi uno scambio" senza contatore; nella scelta carte "Puoi scegliere ancora N carte"
+
+## v757 (solo DEV)
+- Pallini dei limiti scambi: restano blu anche quando sono tutti pieni
