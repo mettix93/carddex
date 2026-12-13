@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v763";
+const APPV="v764";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5150,16 +5150,18 @@ if(PKDEV&&/[?&]dbg/.test(location.search))setTimeout(show,500)})();
   /* pressione lunga: niente menu "scarica immagine" / selezione sulle carte */
   document.addEventListener("contextmenu",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,[contenteditable]"))return;e.preventDefault()},true);
   /* indietro: chiude lo strato in primo piano, poi torna alle Bustine, poi non succede nulla (l'app non si chiude) */
+  /* Chrome Android salta le voci di cronologia create senza un tocco dell'utente: quindi non ne creiamo di nuove a ogni "indietro", torniamo avanti sulla voce guardia creata all'avvio (history.forward) */
   let last=0;const push=()=>{try{history.pushState({cd:1},"")}catch(e){}};
+  const back=()=>{try{history.forward()}catch(e){}setTimeout(()=>{try{if(!history.state||history.state.cd!==1)push()}catch(e){}},350)};
   try{history.replaceState({cd:0},"");push()}catch(e){}
   const topClose=()=>{const L=[...document.querySelectorAll('[aria-label="Chiudi"],#vx,.cvx,.pkx')].filter(e=>{try{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return false;const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!t&&(t===e||e.contains(t))}catch(x){return false}});return L.length?L[L.length-1]:null};
   window.addEventListener("popstate",ev=>{try{
     if(ev.state&&ev.state.cd===1)return;
-    if(document.querySelector(".msrv")||(typeof pkBusy!=="undefined"&&pkBusy)){push();return}
-    const cl=topClose();if(cl){push();cl.click();return}
+    if(document.querySelector(".msrv")||(typeof pkBusy!=="undefined"&&pkBusy)){back();return}
+    const cl=topClose();if(cl){back();cl.click();return}
     const on=document.querySelector("footer button.on,#nvp button.on,.nvp button.on"),t=on&&on.dataset.t;
-    if(t&&t!=="b"&&typeof goTab==="function"){push();goTab("b");return}
-    push()
+    if(t&&t!=="b"&&typeof goTab==="function"){back();goTab("b");return}
+    back()
   }catch(e){}});
   /* barra di stato: segue il colore della striscia in alto (su iPhone lo fa già la pagina) */
   let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}

@@ -5,8 +5,16 @@ p.on('pageerror',e=>errs.push(String(e)));await p.route(/^https?:\/\/(?!localhos
 await p.goto('http://localhost:8765/robots-none.html').catch(()=>{});
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2000);
 ok(await p.evaluate(()=>document.documentElement.classList.contains('andr')),'modalita Android attiva');
-for(let i=0;i<5;i++){await p.goBack().catch(()=>{});await p.waitForTimeout(500)}
-ok(/carddex-album/.test(p.url()),'dopo 5 indietro di fila siamo ancora nell\'app: '+p.url());
-ok(await p.evaluate(()=>!!document.querySelector('footer,#nvp,.nvp')),'interfaccia ancora presente');
+const L0=await p.evaluate(()=>history.length);
+const tab=()=>p.evaluate(()=>{const o=document.querySelector("footer button.on,#nvp button.on,.nvp button.on");return o&&o.dataset.t});
+await p.evaluate(()=>goTab("c"));await p.waitForTimeout(700);
+ok(await tab()==="c",'sono su una schermata non Bustine ('+await tab()+')');
+await p.goBack();await p.waitForTimeout(900);
+ok(/carddex-album/.test(p.url())&&await tab()==="b",'primo indietro: vado alle Bustine, app aperta ('+await tab()+')');
+for(let i=0;i<6;i++){await p.goBack().catch(()=>{});await p.waitForTimeout(700);
+ const st=await p.evaluate(()=>({u:location.pathname,s:history.state&&history.state.cd,n:history.length}));
+ ok(/carddex-album/.test(st.u)&&st.s===1&&st.n===L0,'indietro '+(i+2)+' dalle Bustine: resto nell\'app, guardia presente '+JSON.stringify(st));}
+await p.evaluate(()=>goTab("c"));await p.waitForTimeout(500);await p.goBack();await p.waitForTimeout(900);await p.goBack();await p.waitForTimeout(900);
+ok(/carddex-album/.test(p.url())&&await tab()==="b",'altro giro: Collezione -> Bustine -> indietro, ancora nell\'app');
 ok(!errs.length,'nessun errore '+errs);
 console.log(bad?'FAIL':'OK');process.exitCode=bad?1:0;await b.close()})();

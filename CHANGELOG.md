@@ -336,3 +336,6 @@
 
 ## v763 (solo DEV)
 - Riga "Limiti di oggi": diventa azzurrino solo il numero arrivato a 5/5, l'altro resta blu
+
+## v764 (App + DEV, solo Android)
+- Indietro dalle Bustine non chiude più l'app: invece di creare una nuova voce di cronologia a ogni "indietro" (Chrome Android le salta se create senza un tocco), si torna avanti sulla voce guardia creata all'avvio
