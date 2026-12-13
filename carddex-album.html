@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v759";
+const APPV="v760";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4440,7 +4440,7 @@ function frBlk(u){return PKDEV&&frQLeft()<=0?1:frPairLeft(u)<=0?2:0}
 const frPN=u=>esc(frNm(u));
 function frWhy(u,k){const q=frQLeft(),pl=frPairLeft(u),nm=frPN(u);if(q<=0)return"Hai già proposto "+FRMAXU+" carte oggi\nriprova domani";if(pl<=0)return"Con "+nm+" hai già scambiato "+FRMAXC+" carte oggi\nriprova domani";const m=Math.min(q,pl),pre=q<=pl?"Oggi puoi proporre al massimo ":"Con "+nm+" oggi puoi scambiare al massimo ";return pre+m+(m===1?" carta":" carte")}
 function frWhyAcc(u){const pl=frPairLeft(u),nm=frPN(u);return pl<=0?"Con "+nm+" hai già scambiato "+FRMAXC+" carte oggi\nriprova domani":"Questo scambio supera le carte che restano oggi con "+nm}
-const frLimBox=u=>{const m=Math.min(frQLeft(),frPairLeft(u),FRMAXU);return'<div class="frst frst2 frlm"><div><span>'+(m>0?"Puoi proporre ancora "+m+(m===1?" carta":" carte"):"Limite di oggi raggiunto")+' <button class="frli" data-a="li" aria-label="Come funzionano i limiti">i</button></span><b class="frn5'+(m>0?"":" full")+'">'+(FRMAXU-m)+"/"+FRMAXU+"</b></div></div>"};
+const frLimBox=u=>{const m=Math.min(frQLeft(),frPairLeft(u),FRMAXU);return'<div class="frst frst2 frlm"><div><span>'+"Limite di oggi"+' <button class="frli" data-a="li" aria-label="Come funzionano i limiti">i</button></span><b class="frn5'+(m>0?"":" full")+'">'+(FRMAXU-m)+"/"+FRMAXU+"</b></div></div>"};
 function frLimInfo(){cvInfo("t");const e=$("#cvi2"),X=e.querySelector(".cvx").outerHTML;e.innerHTML='<div class="ptc">'+X+'<small>Scambi</small><b class="cvit">Limiti di oggi</b><ol class="cvst"><li><i>1</i><span>Puoi <b>proporre</b> fino a '+FRMAXU+' carte al giorno in tutto, a qualsiasi amico</span></li><li><i>2</i><span>Con ogni amico puoi <b>scambiarne</b> fino a '+FRMAXC+' carte al giorno</span></li></ol><p class="trn frem">'+(FR.u&&FR.pr[FR.u]?"Oggi: proposte "+frQUsed()+"/"+FRMAXU+" · con "+frPN(FR.u)+" "+(FRMAXC-frPairLeft(FR.u))+"/"+FRMAXC+"<br>":"")+'Si azzera a mezzanotte</p></div>';e.style.zIndex="100";e.hidden=false}
 function frCap(u,sel){const m=Math.min(frQLeft(),frPairLeft(u),FRMAXC);return(sel?"Massimo ":"Puoi scegliere ancora ")+m+(m===1?" carta":" carte")}
 function frCtx(){const u=FR.u,co=FR.co[u]||{},my=frSpareOf(frColl(),frResv()),fs=frSpareOf(co),G=FR.gv,T=FR.gt;

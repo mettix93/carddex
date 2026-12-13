@@ -323,3 +323,6 @@
 
 ## v759 (solo DEV)
 - Limiti scambi: al posto dei pallini il numero "3/5" in blu; a 5/5 diventa azzurrino come il tasto bloccato
+
+## v760 (solo DEV)
+- Limiti scambi: l'etichetta della riga diventa "Limite di oggi" (con il numero n/5)
