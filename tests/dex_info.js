@@ -16,8 +16,9 @@ await open('B44');let s=await st();
 if(env==='app'){ok(!s.pki&&s.box,'APP: nessun tasto info (solo DEV)');await c.close();continue}
 ok(s.pki==='1'&&s.box,'DEV: tasto presente, info spente di default');
 await p.click('#vsh');await p.waitForTimeout(600);s=await st();
-ok(!s.box&&/Pokémon Seme/.test(s.t)&&/Tipo: Erba\/Veleno/.test(s.t)&&/Altezza: 0,7 m/.test(s.t)&&/Peso: 6,9 kg/.test(s.t),'Bulbasaur: appellativo, tipo, altezza, peso');
+ok(!s.box&&/Pokémon Seme/.test(s.t)&&/Pokémon Seme · Altezza: 0,7 m/.test(s.t)&&/Peso: 6,9 kg/.test(s.t),'Bulbasaur: appellativo, tipo, altezza, peso');
 ok(/Lo strano seme piantato/.test(s.t),'testo ufficiale italiano della carta Base');
+ok(await p.evaluate(()=>document.getElementById('vs').innerText.trim()==='Tipo: Erba/Veleno'&&!document.getElementById('vd').innerText),'sotto il nome solo Tipo: Erba/Veleno');
 ok(s.n===3,'Bulbasaur: 3 nello schema evolutivo');
 const g=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),t=r('#pkt'),k=r('#card'),e=r('#pke'),h=r('.vt');return{a:t.bottom<=k.top+1,b:e.top>=k.bottom-1,c:t.top>=h.bottom-2,d:e.bottom<=innerHeight,k:Math.round(k.height)}});
 ok(await p.evaluate(()=>{const t=document.querySelector('#pkt').getBoundingClientRect(),k=document.querySelector('#card').getBoundingClientRect(),h=document.querySelector('.vt').getBoundingClientRect();return Math.abs((t.top-h.bottom)-(k.top-t.bottom))<8}),'descrizione centrata tra tasti e carta');
