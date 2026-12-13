@@ -330,3 +330,6 @@
 ## v761 (solo DEV)
 - Limiti scambi: titoletto "Limiti di oggi (i)" e sotto una riga "Proposte totali x/5 · Scambi con Giulia x/5"; se uno dei due è pieno entrambi i numeri diventano azzurrini
 - Il tasto resta sempre "Proponi uno scambio" anche a limite raggiunto (spento, con il pop-up che spiega il motivo)
+
+## v762 (solo DEV)
+- Popup (i) dei limiti: tolto il riepilogo di oggi, frase 2 corretta ("scambiare")
