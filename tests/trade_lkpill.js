@@ -4,7 +4,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++};
 p.on('pageerror',e=>errs.push(String(e)));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1800);
 for(const env of ["app","dev"]){
-await p.evaluate(e=>{localStorage.setItem('carddex_env',e)},env);await p.reload();await p.waitForTimeout(1800);
+await p.evaluate(e=>{localStorage.setItem('carddex_env',e)},env);await p.reload();await p.waitForTimeout(1800);await p.evaluate(()=>{const R=Date.now.bind(Date);Date.now=()=>R()+60*864e5});
 await p.evaluate(()=>{frOpen("t");FRS.setup();FR.u="sim-g";FR.cl["sim-g"]=["J"];FR.gv={};FR.gt={};FR.tab="give";FR.v="pr";frDraw()});await p.waitForTimeout(300);
 const r=await p.evaluate(()=>{const P=[...document.querySelectorAll("#frm .frchp .cpc")];return{n:P.length,lk:P.filter(x=>x.classList.contains("lk")).map(x=>x.textContent+":"+x.dataset.lk),on:P.filter(x=>x.classList.contains("on")).map(x=>x.textContent),dev:PKDEV}});
 console.log(env,JSON.stringify(r));

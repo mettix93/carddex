@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad++};
+(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'}),p=await c.newPage();const errs=[];
+p.on('pageerror',e=>errs.push(String(e)));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1800);
+const run=async(env,shift)=>{await p.evaluate(e=>{localStorage.setItem('carddex_env',e)},env);await p.reload();await p.waitForTimeout(1800);
+ await p.evaluate(s=>{if(s){const R=Date.now.bind(Date);Date.now=()=>R()+s*864e5}},shift);
+ await p.evaluate(()=>{frOpen("t");FRS.setup();FR.u="sim-g";FR.cl["sim-g"]=[];FR.gv={};FR.gt={};FR.tab="give";FR.v="pr";frDraw()});await p.waitForTimeout(300);
+ return p.evaluate(()=>{const P=[...document.querySelectorAll("#frm .frchp .cpc")];return{n:P.length,lk:P.filter(x=>x.classList.contains("lk")).length,t:P.map(x=>x.textContent.trim())}})};
+const a=await run("app",0),b2=await run("app",60),d=await run("dev",0);
+console.log(JSON.stringify([a,b2,d]));
+ok(a.lk===0,'app prima del 15/1: nessuna pillola grigia ('+a.lk+')');
+ok(b2.lk>0,'app dopo il 15/1: pillole grigie per set non sbloccati ('+b2.lk+')');
+ok(b2.n>a.n,'dopo il 15/1 ci sono piu pillole di prima ('+a.n+' -> '+b2.n+')');
+ok(d.n>=a.n,'dev invariato ('+d.n+')');
+ok(!errs.length,'nessun errore '+errs);
+console.log(bad?'FAIL':'OK');process.exitCode=bad?1:0;await b.close()})();
