@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v768";
+const APPV="v769";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5193,7 +5193,7 @@ function tree(d,D,own,sz){const k=PKI.d[d].n.filter(x=>x<=151||x===sz.cur);let h
 function lay(){const c=cur();if(!c||!ON)return;
   const t=document.getElementById("pkt"),e=document.getElementById("pke"),H=document.querySelector(".vt"),top0=H?H.offsetTop+H.offsetHeight:70,
   ch=cardEl.offsetHeight,c0=stage.offsetTop+(stage.offsetHeight-ch)/2,th=t.offsetHeight;
-  t.style.top=Math.round(Math.max(top0,c0-th-8))+"px";const eb=Math.round(c0+ch);e.style.top=eb+"px";e.style.height=Math.max(0,vw.clientHeight-eb)+"px"}
+  const bx=document.getElementById("vx"),rt=bx?bx.offsetTop+bx.offsetHeight:top0;t.style.top=Math.round(Math.max(rt,rt+(c0-rt-th)/2))+"px";const eb=Math.round(c0+ch);e.style.top=eb+"px";e.style.height=Math.max(0,vw.clientHeight-eb)+"px"}
 function up(){const c=cur();
   if(c){if(!heart)heart=btn.innerHTML;btn.innerHTML=DXI;btn.style.display="";btn.classList.toggle("fv",ON);btn.setAttribute("aria-label",ON?"Nascondi info Pokémon":"Mostra info Pokémon");btn.dataset.pki="1"}
   else if(btn.dataset.pki){delete btn.dataset.pki;if(heart)btn.innerHTML=heart;try{favUpd()}catch(e){}}

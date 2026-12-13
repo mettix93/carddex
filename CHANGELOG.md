@@ -355,3 +355,6 @@
 
 ## v768 (solo DEV)
 - Pokédex info: "???" sotto gli sconosciuti (senza numero); icona attiva = pokeball piena; descrizione giustificata e senza riquadro scuro; tolta la scritta "Non si evolve"; titolo sempre col nome del Pokémon (non della carta)
+
+## v769 (solo DEV)
+- Pokédex info: testo descrizione centrato tra il fondo dei tasti in alto e l'inizio della carta

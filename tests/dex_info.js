@@ -20,6 +20,8 @@ ok(!s.box&&/Pokémon Seme/.test(s.t)&&/Tipo: Erba\/Veleno/.test(s.t)&&/Altezza: 
 ok(/Lo strano seme piantato/.test(s.t),'testo ufficiale italiano della carta Base');
 ok(s.n===3,'Bulbasaur: 3 nello schema evolutivo');
 const g=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),t=r('#pkt'),k=r('#card'),e=r('#pke'),h=r('.vt');return{a:t.bottom<=k.top+1,b:e.top>=k.bottom-1,c:t.top>=h.bottom-2,d:e.bottom<=innerHeight,k:Math.round(k.height)}});
+ok(await p.evaluate(()=>{const t=document.querySelector('#pkt').getBoundingClientRect(),k=document.querySelector('#card').getBoundingClientRect(),h=document.querySelector('.vt').getBoundingClientRect();return Math.abs((t.top-h.bottom)-(k.top-t.bottom))<8}),'descrizione centrata tra tasti e carta');
+const cz=await p.evaluate(()=>{const t=document.querySelector('#pkt').getBoundingClientRect(),k=document.querySelector('#card').getBoundingClientRect(),x=document.querySelector('#vx').getBoundingClientRect();return Math.abs((t.top-x.bottom)-(k.top-t.bottom))<10});ok(cz,'testo centrato tra tasti e carta');
 ok(g.a&&g.b&&g.c&&g.d,'blocchi sopra/sotto la carta e dentro lo schermo '+JSON.stringify(g));
 ok(await p.evaluate(()=>document.querySelectorAll('#pke .evn.no').length>=2&&/\?\?\?/.test(document.getElementById('pke').innerText)&&!/#0/.test(document.getElementById('pke').innerText)),'non registrati: silhouette e ??? senza numeri');
 await open('B58');s=await st();ok(!s.box&&s.ls==='1','cambiando carta resta attivo');
