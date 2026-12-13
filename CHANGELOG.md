@@ -339,3 +339,8 @@
 
 ## v764 (App + DEV, solo Android)
 - Indietro dalle Bustine non chiude più l'app: invece di creare una nuova voce di cronologia a ogni "indietro" (Chrome Android le salta se create senza un tocco), si torna avanti sulla voce guardia creata all'avvio
+
+## v765 (solo DEV)
+- Pokédex, carta aperta: nuovo tasto info (icona Pokédex, dove nelle altre viste c'è il cuoricino), si accende/spegne e resta attivo tra carte e riavvii
+- Sopra la carta: appellativo, tipo della carta + altezza + peso, descrizione (testo ufficiale italiano della carta per Base e Jungle, altrimenti Pokédex italiano); sotto: schema evolutivo a colori se registrato, silhouette se no ("#n ???")
+- Dati in `tools/genera_info_pokedex.py` (PokeAPI + TCGdex)
