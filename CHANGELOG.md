@@ -282,3 +282,6 @@
 
 ## v749
 - Spin Roller (App e DEV): l'orario di avvio nella bolla è ora l'ora in basso a destra, come nelle altre bolle della chat (sostituisce la dicitura "avviato alle…" della v748).
+
+## v750
+- Community e Scambi (App e DEV): pallino blu sull'avatar del membro con richieste di scambio da vedere e sull'icona della Chat con messaggi non letti (si aggiunge ai numeretti già presenti).
