@@ -310,3 +310,7 @@
 - Tasto: "Proponi uno scambio n/5", "Limite raggiunto 5/5" (tetto proposte), "Limite raggiunto con Giulia" (tetto tra due utenti); pop-up con "riprova domani" a capo
 - Simulatore DEV: sezioni "Carte proposte oggi" e "Scambiate tra due utenti oggi"
 - La funzione Supabase trade_cards_today (SQL 18) non serve più, resta inutilizzata
+
+## v756 (solo DEV)
+- Limiti scambi più chiari: nella pagina amico due righe con 5 pallini ("Proposte oggi", "Con Giulia oggi", rosse quando piene) e una (i) con popup che spiega le regole; in Community solo "Proposte oggi"
+- Tasto "Proponi uno scambio" senza contatore; nella scelta carte "Puoi scegliere ancora N carte"
