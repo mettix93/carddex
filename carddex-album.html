@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v751";
+const APPV="v752";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5137,7 +5137,7 @@ if(PKDEV&&/[?&]dbg/.test(location.search))setTimeout(show,500)})();
   const c=document.createElement("style");c.textContent="html.andr,html.andr body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}html.andr body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.andr input,html.andr textarea,html.andr [contenteditable]{-webkit-user-select:text;user-select:text}html.andr img{-webkit-user-drag:none}";document.head.appendChild(c);
   /* pressione lunga: niente menu "scarica immagine" / selezione sulle carte */
   document.addEventListener("contextmenu",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,[contenteditable]"))return;e.preventDefault()},true);
-  /* indietro: chiude lo strato in primo piano, poi torna alle Bustine, poi "premi ancora per uscire" */
+  /* indietro: chiude lo strato in primo piano, poi torna alle Bustine, poi non succede nulla (l'app non si chiude) */
   let last=0;const push=()=>{try{history.pushState({cd:1},"")}catch(e){}};
   try{history.replaceState({cd:0},"");push()}catch(e){}
   const topClose=()=>{const L=[...document.querySelectorAll('[aria-label="Chiudi"],#vx,.cvx,.pkx')].filter(e=>{try{const r=e.getBoundingClientRect();if(!r.width||!r.height)return false;const cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return false;const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!t&&(t===e||e.contains(t))}catch(x){return false}});return L.length?L[L.length-1]:null};
@@ -5147,9 +5147,7 @@ if(PKDEV&&/[?&]dbg/.test(location.search))setTimeout(show,500)})();
     const cl=topClose();if(cl){push();cl.click();return}
     const on=document.querySelector("footer button.on,#nvp button.on,.nvp button.on"),t=on&&on.dataset.t;
     if(t&&t!=="b"&&typeof goTab==="function"){push();goTab("b");return}
-    const now=Date.now();
-    if(now-last<2200){last=0;history.back();return}
-    last=now;push();try{toast("Premi ancora indietro per uscire")}catch(x){}
+    push()
   }catch(e){}});
   /* barra di stato: segue il colore della striscia in alto (su iPhone lo fa già la pagina) */
   let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}

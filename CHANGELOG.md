@@ -289,3 +289,6 @@
 ## v751 (App + DEV)
 - Scambi: prima del 15 gennaio i set non ancora pubblicati non compaiono tra le pillole; dopo, restano grigi per chi non ha sbloccato l'85% (resto invariato)
 - Tolti i pallini blu sugli avatar; numerino blu delle richieste anche in Community (App), identico a Scambi
+
+## v752 (App + DEV)
+- Android: tasto/gesto indietro dalle schermate principali non chiude più l'app (non succede nulla); prima serviva un secondo indietro per uscire
