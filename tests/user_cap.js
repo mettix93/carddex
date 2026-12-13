@@ -27,7 +27,7 @@ else{
  await p.evaluate(()=>{FR.u="sim-m";FR.v="fr";frDraw()});await p.waitForTimeout(150);
  r=await p.evaluate(()=>({off:document.querySelector('#frm [data-a=prop]').dataset.off||"",l:frPairLeft("sim-m")}));ok(!r.off&&r.l===5,'dev: Marco non influenzato ('+r.l+')');
  await act("g0");await act("g3");await redraw();r=await st();
- const cap=await p.evaluate(()=>(document.body.innerText.match(/Con Giulia oggi\s*3\/5/)||[""])[0]);ok(r.pl===2&&cap!=="",'dev: riga "Con Giulia oggi 3/5" ('+JSON.stringify(cap)+')');
+ const cap=await p.evaluate(()=>(document.body.innerText.match(/Puoi proporre ancora \d+ cart[ae]/)||[""])[0]);ok(r.pl===2&&cap==="Puoi proporre ancora 2 carte",'dev: riga unica -> '+JSON.stringify(cap));
  a=await p.evaluate(()=>{const x=document.querySelector('#frm [data-a=acc]');return{off:x.dataset.off||""}});ok(!a.off,'dev: proposta da 2 con 2 rimaste: Accetta attivo');
  // la proposta da 2 entra ancora (2<=2): accetto e conta
  await p.evaluate(()=>{FR.tr=FR.tr.filter(t=>t.status!=="pending");const q=FRS.mk("sim-g","sim-me",3,"pending");FR.ex.add(q.id)});await redraw();
