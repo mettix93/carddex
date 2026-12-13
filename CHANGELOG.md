@@ -364,3 +364,6 @@
 
 ## v771 (solo DEV)
 - Pokédex: sotto il nome solo "Tipo: X/Y" (via set/numero/note della carta); nel blocco info: appellativo · Altezza · Peso + descrizione; icona attiva con linea e anello trasparenti (vuoto)
+
+## v772 (solo DEV)
+- Pokédex info: testo descrizione dello stesso grigio del "Tipo" sotto il nome
