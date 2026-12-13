@@ -352,3 +352,6 @@
 
 ## v767 (solo DEV)
 - Pokédex info: a schermo intero niente icona né info; icona accesa (bianca) quando attivo; tra le evoluzioni solo prima generazione; schema centrato tra fondo carta e fondo schermo; sotto gli sconosciuti niente numeri, nomi con lo stile del testo descrizione
+
+## v768 (solo DEV)
+- Pokédex info: "???" sotto gli sconosciuti (senza numero); icona attiva = pokeball piena; descrizione giustificata e senza riquadro scuro; tolta la scritta "Non si evolve"; titolo sempre col nome del Pokémon (non della carta)
