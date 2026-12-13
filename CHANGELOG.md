@@ -320,3 +320,6 @@
 
 ## v758 (solo DEV)
 - Limiti scambi con un numero solo: nella pagina amico una riga "Puoi proporre ancora N carte" con 5 pallini (il più basso tra i due limiti); il dettaglio dei due limiti sta nel popup (i); tolta la riga in Community
+
+## v759 (solo DEV)
+- Limiti scambi: al posto dei pallini il numero "3/5" in blu; a 5/5 diventa azzurrino come il tasto bloccato
