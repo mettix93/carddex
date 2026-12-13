@@ -333,3 +333,6 @@
 
 ## v762 (solo DEV)
 - Popup (i) dei limiti: tolto il riepilogo di oggi, frase 2 corretta ("scambiare")
+
+## v763 (solo DEV)
+- Riga "Limiti di oggi": diventa azzurrino solo il numero arrivato a 5/5, l'altro resta blu
