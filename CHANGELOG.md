@@ -292,3 +292,10 @@
 
 ## v752 (App + DEV)
 - Android: tasto/gesto indietro dalle schermate principali non chiude più l'app (non succede nulla); prima serviva un secondo indietro per uscire
+
+## v753 (solo DEV)
+- Scambi: nuovo limite di 5 carte al giorno per giocatore (giorno italiano, solo scambi accettati, vale per chi invia e per chi riceve); in DEV sostituisce il limite di 10 con lo stesso amico e quello di 10 proposte
+- Controlli all'invio (tasto "Proponi" spento con motivo, picker limitato) e all'accettazione (con dati aggiornati dell'altro)
+- Contatore "n/5" sul tasto e "Oggi hai scambiato n carte su 5" in Community; "Giulia oggi può scambiare ancora N carte"
+- Simulatore DEV: sezione "Limite 5 carte al giorno" per provare tutti i casi
+- carddex-supabase-18.sql (eseguito): funzione di sola lettura trade_cards_today, serve a sapere quante carte ha scambiato oggi un altro utente; non cambia nessuna regola

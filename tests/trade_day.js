@@ -1,7 +1,7 @@
 // v576: limite 10 carte al giorno per coppia di amici (giorno solare ora italiana)
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
 (async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>{console.log('ERR',e.message);bad=1});await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
-await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev')});await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
+await p.addInitScript(()=>{localStorage.setItem('carddex_env','app')});await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
 await p.evaluate(()=>{frOpen("t")});await p.waitForTimeout(300);
 const setup=()=>p.evaluate(()=>{FRS.on||FRS.setup();FR.u="sim-g";FR.v="fr";frDraw();FR.gv={};FR.gt={};FR.tab="give";FR.v="pr";frDraw()});
 await setup();
@@ -22,5 +22,5 @@ const acc=await p.evaluate(()=>{const t={id:'p1',from_user:'sim-g',to_user:'sim-
 // limite zero
 await p.evaluate(()=>{FR.tr=[{id:'z',from_user:'sim-me',to_user:'sim-g',give:Array(10).fill('a'),get:Array(10).fill('b'),status:'accepted',created_at:new Date().toISOString(),done_at:new Date().toISOString()}];FR.v="pr";frDraw()});
 const l3=await lab();ok(/Limite di oggi raggiunto/.test(l3),'a zero: messaggio ('+l3+')');ok(await p.evaluate(()=>document.querySelector('#frm [data-a=send]').disabled),'a zero: Invia disattivato');
-await p.evaluate(()=>{FR.v="fr";frDraw()});ok(await p.evaluate(()=>document.querySelector('#frm [data-a=prop]').disabled),'a zero: "Proponi uno scambio" disattivato');
+await p.evaluate(()=>{FR.v="fr";frDraw()});ok(await p.evaluate(()=>!!document.querySelector('#frm [data-a=prop]').dataset.off),'a zero: "Proponi uno scambio" disattivato');
 await b.close();process.exit(bad)})();
