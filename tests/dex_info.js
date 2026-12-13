@@ -21,10 +21,13 @@ ok(/Lo strano seme piantato/.test(s.t),'testo ufficiale italiano della carta Bas
 ok(s.n===3,'Bulbasaur: 3 nello schema evolutivo');
 const g=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),t=r('#pkt'),k=r('#card'),e=r('#pke'),h=r('.vt');return{a:t.bottom<=k.top+1,b:e.top>=k.bottom-1,c:t.top>=h.bottom-2,d:e.bottom<=innerHeight,k:Math.round(k.height)}});
 ok(g.a&&g.b&&g.c&&g.d,'blocchi sopra/sotto la carta e dentro lo schermo '+JSON.stringify(g));
-ok(await p.evaluate(()=>[...document.querySelectorAll('#pke .evn.no small')].length>=2&&/#002 \?\?\?/.test(document.getElementById('pke').innerText)),'non registrati: silhouette e #n ???');
+ok(await p.evaluate(()=>document.querySelectorAll('#pke .evn.no').length>=2&&!/\?|#0/.test(document.getElementById('pke').innerText)),'non registrati: solo silhouette, senza numeri');
 await open('B58');s=await st();ok(!s.box&&s.ls==='1','cambiando carta resta attivo');
-await open('J51');s=await st();ok(s.n===6,'Eevee: 6 nodi ('+s.n+')');
+await open('J51');s=await st();ok(s.n===4,'Eevee: solo prima generazione, 4 nodi ('+s.n+')');
 const g2=await p.evaluate(()=>{const k=document.querySelector('#card').getBoundingClientRect(),e=document.querySelector('#pke').getBoundingClientRect();return e.bottom<=innerHeight&&e.top>=k.bottom-1});ok(g2,'Eevee: schema dentro lo schermo');
+ok(await p.evaluate(()=>{const k=document.querySelector('#card').getBoundingClientRect(),e=document.querySelector('#pke .ev').getBoundingClientRect(),m=(k.bottom+innerHeight)/2;return Math.abs((e.top+e.bottom)/2-m)<14}),'evoluzioni centrate tra carta e fondo');
+await p.evaluate(()=>setFs(true));await p.waitForTimeout(500);ok(await p.evaluate(()=>getComputedStyle(document.getElementById('vsh')).display==='none'&&getComputedStyle(document.getElementById('pki')).display==='none'),'schermo intero: niente icona né info');await p.evaluate(()=>setFs(false));await p.waitForTimeout(400);
+ok(await p.evaluate(()=>document.getElementById('vsh').classList.contains('fv')),'icona accesa quando attivo');
 await p.screenshot({path:'/tmp/dex_info_eevee.png'});
 await open('J5');s=await st();ok(/Non si evolve/.test(await p.evaluate(()=>document.getElementById('pke').innerText)),'Kangaskhan: non si evolve');
 await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>goTab('d'));await p.waitForTimeout(800);await open('B44');s=await st();ok(!s.box,'dopo riavvio resta attivo');

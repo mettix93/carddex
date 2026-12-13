@@ -349,3 +349,6 @@
 - Pokédex info: appellativo con lo stesso stile degli altri testi; righe "Tipo: … · Altezza: … · Peso: …"; tipo del Pokémon (es. Acciaio/Volante), non della carta
 - Testi mancanti in italiano (Fossil, Rocket, Neo, promo) tradotti dall'inglese delle carte (`tools/testi_carte_it.txt`)
 - Evoluzioni senza sfondo, immagini più grandi; la carta non si sposta più quando si accende l'info
+
+## v767 (solo DEV)
+- Pokédex info: a schermo intero niente icona né info; icona accesa (bianca) quando attivo; tra le evoluzioni solo prima generazione; schema centrato tra fondo carta e fondo schermo; sotto gli sconosciuti niente numeri, nomi con lo stile del testo descrizione
