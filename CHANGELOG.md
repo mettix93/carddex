@@ -303,3 +303,10 @@
 ## v754 (solo DEV)
 - Limite 5 carte: tasto "Limite raggiunto 5/5"; messaggi con "riprova domani" a capo
 - "Accetta" spento (con lo stesso messaggio) se tu o l'amico avete finito le carte di oggi
+
+## v755 (solo DEV)
+- Scambi, due limiti (sostituiscono la regola v753/v754 delle 5 carte per giocatore): 1) massimo 5 carte PROPOSTE al giorno per giocatore (contano tutte le proposte, nessun rimborso); 2) massimo 5 carte scambiate al giorno tra due utenti (scambi accettati)
+- Accettare non è limitato dal tuo tetto di proposte; "Accetta" si spegne solo se il limite con quell'amico non basta
+- Tasto: "Proponi uno scambio n/5", "Limite raggiunto 5/5" (tetto proposte), "Limite raggiunto con Giulia" (tetto tra due utenti); pop-up con "riprova domani" a capo
+- Simulatore DEV: sezioni "Carte proposte oggi" e "Scambiate tra due utenti oggi"
+- La funzione Supabase trade_cards_today (SQL 18) non serve più, resta inutilizzata
