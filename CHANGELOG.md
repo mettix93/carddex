@@ -299,3 +299,7 @@
 - Contatore "n/5" sul tasto e "Oggi hai scambiato n carte su 5" in Community; "Giulia oggi può scambiare ancora N carte"
 - Simulatore DEV: sezione "Limite 5 carte al giorno" per provare tutti i casi
 - carddex-supabase-18.sql (eseguito): funzione di sola lettura trade_cards_today, serve a sapere quante carte ha scambiato oggi un altro utente; non cambia nessuna regola
+
+## v754 (solo DEV)
+- Limite 5 carte: tasto "Limite raggiunto 5/5"; messaggi con "riprova domani" a capo
+- "Accetta" spento (con lo stesso messaggio) se tu o l'amico avete finito le carte di oggi
