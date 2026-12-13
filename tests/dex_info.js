@@ -5,7 +5,7 @@ const {chromium,devices}=require('playwright');
 let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
 (async()=>{const b=await chromium.launch();
 for(const env of ['dev','app']){
-const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:700},serviceWorkers:'block'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:780},serviceWorkers:'block'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
 await p.route(/^https?:\/\/(?!localhost)/,r=>r.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64')}));
 await c.addInitScript(e=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env',e)},env);
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
@@ -16,7 +16,7 @@ await open('B44');let s=await st();
 if(env==='app'){ok(!s.pki&&s.box,'APP: nessun tasto info (solo DEV)');await c.close();continue}
 ok(s.pki==='1'&&s.box,'DEV: tasto presente, info spente di default');
 await p.click('#vsh');await p.waitForTimeout(600);s=await st();
-ok(!s.box&&/Pokémon Seme/.test(s.t)&&/Erba/.test(s.t)&&/0,7 m/.test(s.t)&&/6,9 kg/.test(s.t),'Bulbasaur: appellativo, tipo, altezza, peso');
+ok(!s.box&&/Pokémon Seme/.test(s.t)&&/Tipo: Erba\/Veleno/.test(s.t)&&/Altezza: 0,7 m/.test(s.t)&&/Peso: 6,9 kg/.test(s.t),'Bulbasaur: appellativo, tipo, altezza, peso');
 ok(/Lo strano seme piantato/.test(s.t),'testo ufficiale italiano della carta Base');
 ok(s.n===3,'Bulbasaur: 3 nello schema evolutivo');
 const g=await p.evaluate(()=>{const r=e=>document.querySelector(e).getBoundingClientRect(),t=r('#pkt'),k=r('#card'),e=r('#pke'),h=r('.vt');return{a:t.bottom<=k.top+1,b:e.top>=k.bottom-1,c:t.top>=h.bottom-2,d:e.bottom<=innerHeight,k:Math.round(k.height)}});

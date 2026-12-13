@@ -344,3 +344,8 @@
 - Pokédex, carta aperta: nuovo tasto info (icona Pokédex, dove nelle altre viste c'è il cuoricino), si accende/spegne e resta attivo tra carte e riavvii
 - Sopra la carta: appellativo, tipo della carta + altezza + peso, descrizione (testo ufficiale italiano della carta per Base e Jungle, altrimenti Pokédex italiano); sotto: schema evolutivo a colori se registrato, silhouette se no ("#n ???")
 - Dati in `tools/genera_info_pokedex.py` (PokeAPI + TCGdex)
+
+## v766 (solo DEV)
+- Pokédex info: appellativo con lo stesso stile degli altri testi; righe "Tipo: … · Altezza: … · Peso: …"; tipo del Pokémon (es. Acciaio/Volante), non della carta
+- Testi mancanti in italiano (Fossil, Rocket, Neo, promo) tradotti dall'inglese delle carte (`tools/testi_carte_it.txt`)
+- Evoluzioni senza sfondo, immagini più grandi; la carta non si sposta più quando si accende l'info
