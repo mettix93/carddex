@@ -40,5 +40,15 @@ for sid,folder in SETS.items():
         m=re.search(r"\n\tdescription: \{(.*?)\n\t\}",t,re.S)
         e=m and re.search(r'\n\t\ten: "((?:[^"\\]|\\.)*)"',"\n"+m.group(1))
         if e and e.group(1).replace('\\"','"') in TR:out["c"][sid+fn[:-3]]=TR[e.group(1).replace('\\"','"')]
+# correzioni a refusi presenti nelle fonti (verificati a mano)
+FIX=[("Tartaghina","Tartarughina"),("Bivalve","Bivalvo"),("giganteschene","gigantesche"),("preferisce nuotare inceve di","preferisce nuotare invece di"),("Le chela più grande","La chela più grande"),("Una estate","Un'estate")]
+def fx(t):
+    for a,b in FIX:t=t.replace(a,b)
+    return re.sub(r"\s{2,}"," ",t).strip()
+# appellativi ufficiali (Bulbapedia, "List of categories in other languages") dove PokeAPI differisce
+GEN={63:"Psi",88:"Lodo",89:"Lodo",122:"Danza",184:"Acquaniglio",276:"Minirondel",369:"Longevo"}
+for n,o in out["d"].items():o["g"]=fx(o["g"]);o["t"]=fx(o["t"])
+for n,g in GEN.items():out["d"][n]["g"]="Pokémon "+g
+for k in out["c"]:out["c"][k]=fx(out["c"][k])
 json.dump(out,open(OUT,"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
 print(len(out["d"]),len(out["c"]),os.path.getsize(OUT))

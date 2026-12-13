@@ -367,3 +367,6 @@
 
 ## v772 (solo DEV)
 - Pokédex info: testo descrizione dello stesso grigio del "Tipo" sotto il nome
+
+## v773 (solo DEV)
+- Pokédex info: corretti refusi nei testi (Tartarughina, Bivalvo, "gigantesche", "invece", ecc.) e appellativi diversi dall'elenco ufficiale (Psi, Lodo, Danza, Acquaniglio, Minirondel, Longevo)
