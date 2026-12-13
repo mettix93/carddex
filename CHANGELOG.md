@@ -358,3 +358,6 @@
 
 ## v769 (solo DEV)
 - Pokédex info: testo descrizione centrato tra il fondo dei tasti in alto e l'inizio della carta
+
+## v770 (solo DEV)
+- Pokédex info: descrizione allineata a sinistra, a capo normale (niente giustificazione né sillabazione)
