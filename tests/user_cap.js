@@ -14,20 +14,20 @@ else{
  await act("u4");r=await st();ok(r.q===1&&r.mx===1&&!r.off&&r.t==="Proponi uno scambio",'dev: ne resta 1 carta proposta ('+r.q+') '+r.t);
  let e=await p.evaluate(async()=>{try{await frSend("sim-g",["a","b"],["c","d"]);return"ok"}catch(x){return x.message}});
  ok(/Oggi puoi proporre al massimo 1 carta/.test(e),'dev: invio di 2 con 1 rimasta rifiutato: '+e);
- await act("u1");r=await st();ok(/^Limite raggiunto 5\/5$/.test(r.t)&&r.off==="Hai già proposto 5 carte oggi\nriprova domani",'dev: tetto proposte -> "'+r.t+'" | '+JSON.stringify(r.off));
+ await act("u1");r=await st();ok(r.t==="Proponi uno scambio"&&r.off==="Hai già proposto 5 carte oggi\nriprova domani",'dev: tetto proposte -> "'+r.t+'" | '+JSON.stringify(r.off));
  let m=await p.evaluate(()=>{let m="";toast=x=>{m=x};document.querySelector('#frm [data-a=prop]').click();return m});ok(m==="Hai già proposto 5 carte oggi\nriprova domani",'dev: tocco -> toast uguale');
  // accettare non e limitato dal mio tetto proposte
  await p.evaluate(()=>{FR.tr=FR.tr.filter(t=>t.status!=="pending");const q=FRS.mk("sim-g","sim-me",2,"pending");FR.ex.add(q.id)});await redraw();
  let a=await p.evaluate(()=>{const x=document.querySelector('#frm [data-a=acc]');return{off:x.dataset.off||""}});ok(!a.off,'dev: tetto proposte finito ma Accetta resta attivo');
  await act("u0");
- await act("g5");r=await st();ok(r.t==="Limite raggiunto con Giulia"&&r.off==="Con Giulia hai già scambiato 5 carte oggi\nriprova domani",'dev: tetto con Giulia -> "'+r.t+'" | '+JSON.stringify(r.off));
+ await act("g5");r=await st();ok(r.t==="Proponi uno scambio"&&r.off==="Con Giulia hai già scambiato 5 carte oggi\nriprova domani",'dev: tetto con Giulia -> "'+r.t+'" | '+JSON.stringify(r.off));
  a=await p.evaluate(()=>{const x=document.querySelector('#frm [data-a=acc]');let m="";toast=y=>{m=y};x.click();return{off:x.dataset.off||"",op:x.style.opacity,m,st:FR.tr.find(y=>y.to_user==="sim-me").status}});
  ok(a.off===a.m&&/Con Giulia hai già scambiato 5 carte oggi\nriprova domani/.test(a.off)&&a.op==="0.4"&&a.st==="pending",'dev: Accetta spento con Giulia piena, stesso toast: '+JSON.stringify(a.off));
  await redraw();
  await p.evaluate(()=>{FR.u="sim-m";FR.v="fr";frDraw()});await p.waitForTimeout(150);
  r=await p.evaluate(()=>({off:document.querySelector('#frm [data-a=prop]').dataset.off||"",l:frPairLeft("sim-m")}));ok(!r.off&&r.l===5,'dev: Marco non influenzato ('+r.l+')');
  await act("g0");await act("g3");await redraw();r=await st();
- const cap=await p.evaluate(()=>(document.querySelector('#frm .frlm')||{}).innerText||"");ok(r.pl===2&&/Limite di oggi\s*i?\s*3\/5/.test(cap.replace(/\n/g," ")),'dev: riga "Limite di oggi 3/5" -> '+JSON.stringify(cap));
+ const cap=await p.evaluate(()=>[...document.querySelectorAll('#frm .frlm b')].map(x=>x.textContent+(x.classList.contains("full")?"*":"")).join(" "));ok(r.pl===2&&cap==="0/5 3/5",'dev: riga Proposte totali / Scambi con Giulia -> '+cap);
  a=await p.evaluate(()=>{const x=document.querySelector('#frm [data-a=acc]');return{off:x.dataset.off||""}});ok(!a.off,'dev: proposta da 2 con 2 rimaste: Accetta attivo');
  // la proposta da 2 entra ancora (2<=2): accetto e conta
  await p.evaluate(()=>{FR.tr=FR.tr.filter(t=>t.status!=="pending");const q=FRS.mk("sim-g","sim-me",3,"pending");FR.ex.add(q.id)});await redraw();

@@ -326,3 +326,7 @@
 
 ## v760 (solo DEV)
 - Limiti scambi: l'etichetta della riga diventa "Limite di oggi" (con il numero n/5)
+
+## v761 (solo DEV)
+- Limiti scambi: titoletto "Limiti di oggi (i)" e sotto una riga "Proposte totali x/5 · Scambi con Giulia x/5"; se uno dei due è pieno entrambi i numeri diventano azzurrini
+- Il tasto resta sempre "Proponi uno scambio" anche a limite raggiunto (spento, con il pop-up che spiega il motivo)
