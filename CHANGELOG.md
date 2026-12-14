@@ -479,3 +479,7 @@
 
 ## v812 (DEV)
 - Bustine: ampiezza del dondolio legata alla velocità della scorsa, da ~2° (scorsa lenta/una bustina) a ~3,7° (scorsa molto veloce); forma e tempi invariati
+
+## v813 (DEV)
+- Pop Pack: fascetta riposizionata più in alto possibile (top 76,5%, stessa altezza 15%) senza lasciare scoperta la scritta delle bustine più basse (controllate tutte le 37 immagini nella geometria reale)
+- Bustine: il dondolio è sincronizzato col suono dell'ultimo swipe (suoni invariati): nelle scorse multiple il picco cade al suono; per una bustina il dondolio parte subito e picca appena dopo; la bustina inizia a inclinarsi poco prima dell'arrivo

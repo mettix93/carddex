@@ -118,7 +118,7 @@ html body #pkbar #ppx{box-sizing:border-box;width:44px!important;height:44px!imp
 html body #pkbar #ppx svg{width:18px;height:18px}
 #ppp{position:relative;display:flex;align-items:center;justify-content:center;flex:none}
 html body #pkbar #ppp{width:40px;height:40px;color:var(--gtx)}
-.pkpopb{display:none;position:absolute;left:-1.2%;right:-1.2%;top:78.5%;height:15%;container-type:inline-size;align-items:center;justify-content:center;background:var(--pkpp,linear-gradient(#0000,#0000)),linear-gradient(90deg,rgba(176,170,156,.96) 0,rgba(247,244,236,.95) 5%,rgba(250,248,242,.93) 50%,rgba(247,244,236,.95) 95%,rgba(176,170,156,.96) 100%);border-radius:1px;box-shadow:0 5px 7px -1px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 2px rgba(110,100,80,.35);color:#0a84ff;font-style:normal;pointer-events:none;z-index:3;text-align:center}
+.pkpopb{display:none;position:absolute;left:-1.2%;right:-1.2%;top:76.5%;height:15%;container-type:inline-size;align-items:center;justify-content:center;background:var(--pkpp,linear-gradient(#0000,#0000)),linear-gradient(90deg,rgba(176,170,156,.96) 0,rgba(247,244,236,.95) 5%,rgba(250,248,242,.93) 50%,rgba(247,244,236,.95) 95%,rgba(176,170,156,.96) 100%);border-radius:1px;box-shadow:0 5px 7px -1px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 2px rgba(110,100,80,.35);color:#0a84ff;font-style:normal;pointer-events:none;z-index:3;text-align:center}
 .pkpopb::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(0,0,0,.07));pointer-events:none}
 .pkpopb b{font:700 calc(100cqw*var(--pkr,.15))/1 "Stardos Stencil","Rockwell","Georgia",serif;letter-spacing:.04em;white-space:nowrap;position:relative;z-index:1;-webkit-mask-image:var(--pkgr);mask-image:var(--pkgr);-webkit-mask-size:96px 48px;mask-size:96px 48px}
 .pkpopb u{position:absolute;left:var(--pkfx,5%);right:var(--pkfx,5%);transform:translateX(var(--pkfs,0));top:12%;bottom:12%;border:max(1.3px,1.1cqw) solid #0a84ff;border-radius:2px;-webkit-mask-image:var(--pkgr);mask-image:var(--pkgr);-webkit-mask-size:96px 48px;mask-size:96px 48px;text-decoration:none;pointer-events:none}
@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v812";
+const APPV="v813";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5271,10 +5271,10 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
  const sp=e.querySelector(".frdock .frft span");if(sp){let m=0;try{m=Math.max(0,Math.min(frQLeft(),frPairLeft(FR.u),FRMAXC)-frCtx().ga.length)}catch(x){}sp.innerHTML='Puoi scambiare <b class="rqn2">'+m+"</b> "+(m===1?"carta":"carte")+",<br>della stessa rarità"}}}catch(x){}return r};
 }catch(e){try{console.error(e)}catch(x){}}})();
 
-/* v809 DEV: bustine ferme mentre girano; mentre rallentano per fermarsi su un'altra bustina fanno un piccolo dondolio di due sole oscillazioni (avanti nella direzione di marcia, indietro un po' meno, poi ferme in asse). Perno in alto al centro, nome fermo */
+/* v813 DEV: bustine ferme finché non si avvicina l'ultimo "swipe" (il suono resta com'è): il dondolio è calcolato in modo che la massima angolazione cada al suono dell'ultimo scatto; due oscillazioni (avanti nella direzione di marcia, indietro un po' meno, poi in asse); ampiezza legata alla velocità. Perno in alto al centro, nome fermo */
 (function(){try{if(!PKDEV)return;
  const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
- let th=0,ts=0,raf=0,rest=null,tg=0,dr=0,fired=1,lpos=null,lpt=0,vm=0,am=1;const T=.8,A=.056,K=2.77,SV=85;
+ let th=0,ts=0,raf=0,rest=null,tg=0,dr=0,fired=1,am=1,go0=0,dl=0;const T=.8,A=.056,K=2.77,TP=.16;
  const els=()=>document.querySelectorAll("#pkcar .pkci");
  function apply(){const go=document.getElementById("pkp")&&document.getElementById("pkp").classList.contains("go"),a=(go||RM())?0:th;
   els().forEach(el=>{const im=el.querySelector("img");if(!im)return;const w=el.offsetWidth,ih=im.offsetHeight,px=w/2,py=ih*.05;
@@ -5282,9 +5282,12 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
  function tick(t){raf=0;const u=(t-ts)/1000;if(u>=T){th=0;apply();return}
   const x=u/T,win=x<.7?1:(1-(()=>{const y=(x-.7)/.3;return y*y*(3-2*y)})());th=dr*A*am*Math.sin(2*Math.PI*u/T)*Math.exp(-K*u)*win;apply();raf=requestAnimationFrame(tick)}
  function stop(){cancelAnimationFrame(raf);raf=0;if(th){th=0;apply()}}
- function fire(){if(fired)return;fired=1;if(Math.round(tg)===rest)return;rest=Math.round(tg);if(RM())return;am=Math.max(1,Math.min(1.9,vm/2000));ts=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
- const op=pkCarPos;pkCarPos=function(pos){if(rest===null)rest=Math.round(pkCPos);if(!pkCMov)stop();const now=performance.now();let sp=1e9;if(lpos!==null&&now>lpt)sp=Math.abs(pos-lpos)/((now-lpt)/1000)*pkCarStep();lpos=pos;lpt=now;if(pkCMov&&sp<1e8&&sp>vm)vm=sp;const r=op.apply(this,arguments);try{if(pkCMov&&!fired&&sp<SV)fire()}catch(e){}return r};
- const og=pkCarGo;pkCarGo=function(t,fn,fl,q){try{stop();tg=t;dr=Math.sign(t-pkCPos)||1;fired=q?1:0;lpos=null;vm=0;if(rest===null)rest=Math.round(pkCPos)}catch(e){}return og.call(this,t,function(){try{fire()}catch(e){}if(fn)fn()},fl,q)};
+ function fire(){if(fired)return;fired=1;if(RM())return;ts=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
+ const op=pkCarPos;pkCarPos=function(pos){if(rest===null)rest=Math.round(pkCPos);if(!pkCMov)stop();const r=op.apply(this,arguments);try{if(pkCMov&&!fired&&performance.now()-go0>=dl)fire()}catch(e){}return r};
+ const og=pkCarGo;pkCarGo=function(t,fn,fl,q){let on=0;try{stop();tg=t;const a=pkCPos,d=t-a;dr=Math.sign(d)||1;fired=1;if(rest===null)rest=Math.round(a);
+   if(!q&&Math.round(t)!==rest){rest=Math.round(t);on=1;const D=fl?Math.min(1900,420+Math.abs(d)*130):Math.min(380,160+Math.abs(d)*120),P=fl?4:3,tp=t-dr*.5,fr=(tp-a)/d,tt=(fr>0&&fr<1)?D*(1-Math.pow(1-fr,1/P))/1000:0;
+    dl=Math.max(0,tt-TP)*1000;go0=performance.now();am=Math.max(1,Math.min(1.9,Math.abs(d)*P/(D/1000)*pkCarStep()/2000));fired=0}}catch(e){}
+  return og.call(this,t,function(){try{if(on)fire()}catch(e){}if(fn)fn()},fl,q)};
 }catch(e){try{console.error(e)}catch(x){}}})();
 </script>
 </body></html>
