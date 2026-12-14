@@ -21,4 +21,11 @@ if(env==='dev'&&rm==='no-preference'){
   if(fl)ok(Math.abs(r.dPeakSound)<90,'picco allineato al suono ('+r.dPeakSound+' ms)');else ok(r.dPeakSound>=0&&r.dPeakSound<200,'una bustina: picco subito dopo il suono ('+r.dPeakSound+' ms)')}}
 else ok(r.pk===0,env+' '+rm+': nessuna rotazione');
 ok(!er.length,env+': nessun errore '+er.join('|'));await c.close()}
+{const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:780},serviceWorkers:'block'});const p=await c.newPage();
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await c.addInitScript(()=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env','dev')});
+await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1800);
+const r=await p.evaluate(async()=>{const rot=()=>Math.max(...[...document.querySelectorAll('#pkcar .pkci img')].map(e=>{const m=/rotate\((-?[\d.]+)rad\)/.exec(e.style.transform);return m?Math.abs(+m[1]):0}));
+ const go=async t=>{let pk=0;await new Promise(res=>{const t0=performance.now();pkCarGo(t);(function f(){pk=Math.max(pk,rot());if(performance.now()-t0>1400)return res();requestAnimationFrame(f)})()});return pk};
+ await go(2);const a=await go(2+0);pkCarBuild();await new Promise(r=>setTimeout(r,200));const b=await go(2);return{b}});
+ok(r.b>.02,'dopo cambio set il primo dondolio parte ('+r.b.toFixed(3)+')');await c.close()}
 await b.close();srv.close();process.exit(bad)})()

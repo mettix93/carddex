@@ -483,3 +483,9 @@
 ## v813 (DEV)
 - Pop Pack: fascetta riposizionata più in alto possibile (top 76,5%, stessa altezza 15%) senza lasciare scoperta la scritta delle bustine più basse (controllate tutte le 37 immagini nella geometria reale)
 - Bustine: il dondolio è sincronizzato col suono dell'ultimo swipe (suoni invariati): nelle scorse multiple il picco cade al suono; per una bustina il dondolio parte subito e picca appena dopo; la bustina inizia a inclinarsi poco prima dell'arrivo
+
+## v814 (DEV)
+- Pop Pack: popup a zero con testo "Non hai Pop Pack da aprire / Ottienili convertendo i Pokédollari"; "Vai alla PokéBank" apre subito la PokéBank (niente lampo della schermata bustine)
+- Riepilogo Pop Pack: se non ce ne sono altri compare "Chiudi" (torna alla schermata Pop Pack); se ce ne sono resta "Apri un'altra (n)"
+- Bustine: dopo il cambio set il primo dondolio parte sempre (stato resettato alla ricostruzione del carosello)
+- Fascia in alto sotto i popup: il colore viene rimesso ogni 200 ms finché il popup è aperto (nel caso altro codice lo ripristini)

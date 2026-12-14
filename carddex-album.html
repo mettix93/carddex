@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v813";
+const APPV="v814";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3679,7 +3679,7 @@ function ptBuild(){let e=$("#pts");if(e)return e;e=document.createElement("div")
   $("#ptx").onclick=()=>{if(ptDone){ppGo();return}if(!ppGive(1))return;ptDone=1;ptDraw();cvPb();pkBarUpd();sfx("coin");sfx("gain",.45)};
   return e}
 function ppGive(n){const o=pkSt();if(!n||(o.pts||0)<n*PKCOST)return 0;o.pts-=n*PKCOST;o.pp=(o.pp||0)+n;pkSv(o);const M=msSt();M.conv=(M.conv||0)+n;msSv(M);return n}
-function ppEmpty(){const e=trSheet({t:"Nessun Pop Pack",n:"Non hai Pop Pack da aprire",h:'<div class="mkrt">Ottienili convertendo i Pokédollari in PokéBank</div>',b:[{t:"Vai alla PokéBank",p:1,f:()=>{ppBack();setTimeout(()=>{try{cvOpen()}catch(x){}},400)}},{t:"Chiudi"}]});if(e)e.style.zIndex="95"}
+function ppEmpty(){const e=trSheet({t:"Non hai Pop Pack da aprire",n:"Ottienili convertendo i Pokédollari",h:"",b:[{t:"Vai alla PokéBank",p:1,f:()=>{try{cvOpen()}catch(x){}PKPOP=0;try{pkChoose()}catch(x){}}},{t:"Chiudi"}]});if(e)e.style.zIndex="95"}
 function ppGo(){const t=$("#pts");if(t)t.hidden=true;const c=$("#cvs");if(c)c.hidden=true;ptDone=0;PKPOP=1;pkScreen();pkBarUpd()}
 function cvPb(){const o=pkSt();try{cvNum($("#cvh"),o.pts||0)}catch(e){}const b=$("#cvcv"),n=$("#cvpp .cvn2");if(b){let d=b.querySelector(":scope>.fdt");if((o.pts||0)>=PKCOST){if(!d){d=document.createElement("span");d.className="fdt";b.appendChild(d)}}else if(d)d.remove()}if(n){n.textContent=o.pp||"";n.hidden=!(o.pp||0)}}
 let ptDone=0;const PTX0=()=>'<span class="pxn">'+PKCOST+'</span>'+COINL+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M20 12L14 6M20 12L14 18"/></svg><span class="pxn">+1</span>'+PKI+'<span class="pxn">POP</span>';
@@ -3905,7 +3905,7 @@ function pkNext(dy,off){if(pkLock||!pkCur)return;pkLock=1;sfx("swipe");hap(1);do
     pkAp();pkShow();pkLock=0};
   if(a)a.onfinish=fin;else fin()}
 function pkSumBuild(){const s=$("#pksum"),n=pkAvail();
-  s.innerHTML=`<h2>Carte ottenute</h2><div class="pkgd">${pkAll().map((x,j)=>`<div data-j="${j}" class="${x.c.h?"ho":""}">${face(x.c,1)}${x.c.h?HOLO:""}${pkBadgeH(x,0)}</div>`).join("")}</div><div class="pkbt"><button id="pks1">Vai all’album</button>${PKMK?`<button class="p" id="pks2">Torna al mercatino</button>`:""}${n>0&&!PKMS?`<button class="p" id="pks2">Apri un’altra${PKTEST?"":" ("+n+")"}</button>`:""}</div>`;
+  s.innerHTML=`<h2>Carte ottenute</h2><div class="pkgd">${pkAll().map((x,j)=>`<div data-j="${j}" class="${x.c.h?"ho":""}">${face(x.c,1)}${x.c.h?HOLO:""}${pkBadgeH(x,0)}</div>`).join("")}</div><div class="pkbt"><button id="pks1">Vai all’album</button>${PKMK?`<button class="p" id="pks2">Torna al mercatino</button>`:""}${n>0&&!PKMS?`<button class="p" id="pks2">Apri un’altra${PKTEST?"":" ("+n+")"}</button>`:""}${PKDEV&&PKPOP&&n<1&&!PKMS&&!PKMK?`<button class="p" id="pks2">Chiudi</button>`:""}</div>`;
   s.hidden=true;$("#pks1").onclick=()=>{if(pkFlyB)return;pkDexOut(pkToAlbum)};const b=$("#pks2");if(b)b.onclick=()=>{if(pkFlyB)return;pkDexOut()};s.querySelectorAll(".pkgd>div").forEach(d=>d.onclick=()=>pkView(pkAll()[+d.dataset.j].c))}
 /* iOS: a fine sbusto la barra in basso può restare più in basso finché non si tocca un altro tasto: forza scroll a 0, nuovo calcolo del viewport e riallineamento, ripetuti */
 function pkKick(){const R=document.documentElement,f=()=>{try{if(window.scrollY||R.scrollTop||document.body.scrollTop){window.scrollTo(0,0);R.scrollTop=0;document.body.scrollTop=0}pkAlign()}catch(e){}};
@@ -5221,14 +5221,15 @@ window.pkiUp=up;
 }catch(e){try{errRep(e,"info pokedex")}catch(x){console.error(e)}}})();
 /* v777 (DEV): sotto i popup a tendina anche la fascia in alto (colore tema) si scurisce come il resto */
 (function(){try{if(!PKDEV)return;
-const SEL=["#trm","#bks","#alw","#cvi2"];let on=0,sv=null;
+const SEL=["#trm","#bks","#alw","#cvi2"];let on=0,sv=null,bandO=null;
 const rgba=v=>{const m=(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:null};
 const hex=a=>"#"+a.slice(0,3).map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,"0")).join("");
 function chk(){try{let ov=null,al=0,cl=null;for(const s of SEL){const e=document.querySelector(s);if(e&&!e.hidden&&getComputedStyle(e).display!=="none"){const c=rgba(getComputedStyle(e).backgroundColor);if(c&&c[3]>0){ov=e;cl=c;al=c[3];break}}}
  const H=document.documentElement;
  if(ov&&!on){on=1;const m=document.querySelector("meta[name=theme-color]");sv={m:m?m.content:"",v:H.style.getPropertyValue("background"),p:H.style.getPropertyPriority("background")};const b=rgba(getComputedStyle(H).backgroundColor);if(!b){on=0;return}
-  const a=Math.min(al,.85),o=hex([0,1,2].map(i=>b[i]*(1-a)+cl[i]*a));H.style.setProperty("background",o,"important");setTC(o)}
- else if(!ov&&on){on=0;if(sv){if(sv.v)H.style.setProperty("background",sv.v,sv.p);else H.style.removeProperty("background");if(sv.m)setTC(sv.m)}sv=null}}catch(e){}}
+  const a=Math.min(al,.85),o=hex([0,1,2].map(i=>b[i]*(1-a)+cl[i]*a));H.style.setProperty("background",o,"important");setTC(o);bandO=o}
+ else if(!ov&&on){on=0;bandO=null;if(sv){if(sv.v)H.style.setProperty("background",sv.v,sv.p);else H.style.removeProperty("background");if(sv.m)setTC(sv.m)}sv=null}}catch(e){}}
+setInterval(()=>{try{if(on&&bandO){const H=document.documentElement;if(H.style.getPropertyValue("background")!==bandO){H.style.setProperty("background",bandO,"important");setTC(bandO)}}}catch(e){}},200);
 new MutationObserver(chk).observe(document.body,{attributes:true,subtree:true,childList:true,attributeFilter:["hidden","class","style"]});
 }catch(e){}})();
 
@@ -5284,6 +5285,7 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
  function stop(){cancelAnimationFrame(raf);raf=0;if(th){th=0;apply()}}
  function fire(){if(fired)return;fired=1;if(RM())return;ts=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
  const op=pkCarPos;pkCarPos=function(pos){if(rest===null)rest=Math.round(pkCPos);if(!pkCMov)stop();const r=op.apply(this,arguments);try{if(pkCMov&&!fired&&performance.now()-go0>=dl)fire()}catch(e){}return r};
+ const ob=pkCarBuild;pkCarBuild=function(){const r=ob.apply(this,arguments);try{stop();fired=1;rest=Math.round(pkCPos)}catch(e){}return r};
  const og=pkCarGo;pkCarGo=function(t,fn,fl,q){let on=0;try{stop();tg=t;const a=pkCPos,d=t-a;dr=Math.sign(d)||1;fired=1;if(rest===null)rest=Math.round(a);
    if(!q&&Math.round(t)!==rest){rest=Math.round(t);on=1;const D=fl?Math.min(1900,420+Math.abs(d)*130):Math.min(380,160+Math.abs(d)*120),P=fl?4:3,tp=t-dr*.5,fr=(tp-a)/d,tt=(fr>0&&fr<1)?D*(1-Math.pow(1-fr,1/P))/1000:0;
     dl=Math.max(0,tt-TP)*1000;go0=performance.now();am=Math.max(1,Math.min(1.9,Math.abs(d)*P/(D/1000)*pkCarStep()/2000));fired=0}}catch(e){}
