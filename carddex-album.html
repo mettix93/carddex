@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v806";
+const APPV="v807";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5270,22 +5270,21 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
  const sp=e.querySelector(".frdock .frft span");if(sp){let m=0;try{m=Math.max(0,Math.min(frQLeft(),frPairLeft(FR.u),FRMAXC)-frCtx().ga.length)}catch(x){}sp.innerHTML='Puoi scambiare <b class="rqn2">'+m+"</b> "+(m===1?"carta":"carte")+",<br>della stessa rarità"}}}catch(x){}return r};
 }catch(e){try{console.error(e)}catch(x){}}})();
 
-/* v805 DEV: bustine ferme mentre girano; appena si fermano fanno un piccolo dondolio smorzato (perno in alto al centro). Il nome resta fermo */
+/* v807 DEV: bustine ferme mentre girano; nell'istante in cui il carosello arriva su un'altra bustina fanno un piccolo dondolio smorzato (perno in alto al centro). Il nome resta fermo */
 (function(){try{if(!PKDEV)return;
  const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
- let th=0,om=0,vx=0,lp=null,lt=0,raf=0,mv=0,dir=0,p0=0;const W0=38,CD=3.4,AMP=.055;
+ let th=0,om=0,lt=0,raf=0,rest=null;const W0=38,CD=3.4,AMP=.055;
  const els=()=>document.querySelectorAll("#pkcar .pkci");
  function apply(){const go=document.getElementById("pkp")&&document.getElementById("pkp").classList.contains("go"),a=(go||RM())?0:th;
   els().forEach(el=>{const im=el.querySelector("img");if(!im)return;const w=el.offsetWidth,ih=im.offsetHeight,px=w/2,py=ih*.05;
    el.querySelectorAll("img,.pkpopb").forEach(c=>{c.style.transformOrigin=(px-c.offsetLeft).toFixed(1)+"px "+(py-c.offsetTop).toFixed(1)+"px";c.style.transform=a?"rotate("+a.toFixed(4)+"rad)":""})})}
  function tick(t){raf=0;const dt=Math.min(.033,Math.max(.001,(t-lt)/1000));lt=t;
-  const x=-pkCPos*pkCarStep(),raw=lp===null?0:(x-lp)/dt;lp=x;vx=vx*.5+raw*.5;
-  if(Math.abs(vx)>40){if(!mv){th=0;om=0}mv=1;dir=vx>0?1:-1;th=0;om=0}
-  else if(mv&&Math.abs(vx)<14){mv=0;if(!RM()&&Math.abs(pkCPos-p0)>=.9)om=-dir*AMP*Math.sqrt(W0)}
-  if(!mv&&!RM()){const n=Math.max(1,Math.round(dt/.008)),h=dt/n;for(let k=0;k<n;k++){om+=(-W0*th-CD*om)*h;th+=om*h}}else{th=0;om=0}
+  const n=Math.max(1,Math.round(dt/.008)),h=dt/n;for(let k=0;k<n;k++){om+=(-W0*th-CD*om)*h;th+=om*h}
   apply();
-  if(mv||Math.abs(th)>.0015||Math.abs(om)>.015){raf=requestAnimationFrame(tick)}else{th=0;om=0;vx=0;lp=null;apply()}}
- const od=pkCarPos;pkCarPos=function(pos){let pv=0;try{pv=pkCPos}catch(e){}const r=od.apply(this,arguments);try{if(!raf){lt=performance.now()-16;lp=-pv*pkCarStep();vx=0;if(!mv)p0=pv;raf=requestAnimationFrame(tick)}}catch(e){}return r};
+  if(Math.abs(th)>.0015||Math.abs(om)>.015)raf=requestAnimationFrame(tick);else{th=0;om=0;apply()}}
+ const op=pkCarPos;pkCarPos=function(pos){if(rest===null)rest=Math.round(pkCPos);if(th||om||raf){cancelAnimationFrame(raf);raf=0;th=0;om=0;apply()}return op.apply(this,arguments)};
+ const og=pkCarGo;pkCarGo=function(t,fn,fl,q){return og.call(this,t,function(){try{if(rest===null)rest=Math.round(t);if(Math.round(t)!==rest){rest=Math.round(t);if(!RM()&&!q){const d=Math.sign(pkCDir||1);th=0;om=d*AMP*Math.sqrt(W0);lt=performance.now()-16;if(!raf)raf=requestAnimationFrame(tick)}}}catch(e){}if(fn)fn()},fl,q)};
+ let pkCDir=0;const o2=pkCarGo;pkCarGo=function(t){try{pkCDir=Math.sign(t-pkCPos)}catch(e){}return o2.apply(this,arguments)};
 }catch(e){try{console.error(e)}catch(x){}}})();
 </script>
 </body></html>

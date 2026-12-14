@@ -461,3 +461,6 @@
 
 ## v806 (DEV)
 - Bustine: il dondolio scatta solo se il carosello ha percorso almeno una bustina
+
+## v807 (DEV)
+- Bustine: il dondolio parte nell'istante in cui il carosello arriva sulla nuova bustina (agganciato alla fine dell'animazione, non più dedotto dalla velocità)
