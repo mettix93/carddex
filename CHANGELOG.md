@@ -498,3 +498,6 @@
 - PokéBank e schermata Pop Pack: pillola Pokédollari (max "999+", tap = popup acquisto Pop Pack) + pillola icona Pop Pack (stessa pos/dimensione dell'icona bustine; contatore a una cifra, da 10 "9+").
 - PokéBank: tap icona Pop Pack = schermata Pop Pack. Schermata Pop Pack: tap icona = popup "Hai N Pop Pack" (o "Non hai Pop Pack da aprire" se 0).
 - Mercatino: Pokédollari max "999+". Titoli ridotti (30px, 26px sotto 380px) per non toccare le pillole. App invariata. Test: tests/layout_icons.js
+
+## v817 (DEV)
+- Barre in alto di Bustine, PokéBank, Pop Pack e Mercatino omogenee all'Album: spazio tra pillole 8 px, celle icona 38 px, icone 21 px, pillola Pokédollari (Mercatino incluso) con stesso vetro, cerchio icona a destra con lo stile della (x) dell'Album anche in tema chiaro.
