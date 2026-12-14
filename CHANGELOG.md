@@ -501,3 +501,6 @@
 
 ## v817 (DEV)
 - Barre in alto di Bustine, PokéBank, Pop Pack e Mercatino omogenee all'Album: spazio tra pillole 8 px, celle icona 38 px, icone 21 px, pillola Pokédollari (Mercatino incluso) con stesso vetro, cerchio icona a destra con lo stile della (x) dell'Album anche in tema chiaro.
+
+## v818 (DEV)
+- Titolo PokéBank di nuovo a 32 px (28 px sotto 380 px di larghezza); cifra Pokédollari del Mercatino con peso 700 come in PokéBank.
