@@ -403,3 +403,6 @@
 
 ## v784 (DEV)
 - Carta aperta fuori dal Pokédex: via il numero Pokédex prima del nome (resta nel Pokédex). Test: tests/no_dexnum.js
+
+## v785 (DEV)
+- Segnaposto carta senza immagine: via il numero Pokédex fuori dal Pokédex

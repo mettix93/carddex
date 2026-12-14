@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v784";
+const APPV="v785";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2202,7 +2202,7 @@ const TRH=c=>c.kd==="t"&&!!c.h&&!c.full&&!c.hz;
 function q24Give(){if(!CARDS.Q24){toast("Carta non trovata");return}let raw={};try{raw=JSON.parse(localStorage.getItem(GK("carddex2g")))||{}}catch(e){}const S=MODE==="g"?st:raw;if(!S.gQ)S.gQ=orderSet(GCOLS.find(c=>c.k==="gQ"));const e=S.gQ.find(x=>x&&x.id==="Q24");if(e){e.o=1;e.a=0}else S.gQ.push({id:"Q24",o:1,n:""});try{if(MODE==="g")save();else localStorage.setItem(GK("carddex2g"),JSON.stringify(raw))}catch(x){}DXL=[{id:"Q24",o:1}];openCard(0)}
 function q24ov(c){if(!c||c.id!=="Q24")return"";const u=usrGet(),n=(u.n||"").trim();if(!n)return"";const d=u.bd?bdTxt(u):"",D=d.replace(/(\d+ )(.)/,(m,a,b)=>a+b.toUpperCase());const f=Math.min(8.2,30/(n.length*.5+.5)),g=Math.min(7.2,38/(Math.max(D.length,1)*.5));
   return '<span class="q24o"><b class="q24n" style="font-size:'+f.toFixed(2)+'cqw">'+esc(n)+'</b>'+(D?'<b class="q24d" style="font-size:'+g.toFixed(2)+'cqw">'+esc(D)+'</b>':'')+'</span>'}
-function face(c,hi){const ph=`<div class="ph k${c.kd}"><b>${c.kd==="p"&&c.dex?"#"+pad(c.dex):""}</b><span>${nmH(c.name)}</span><i>${numTxt(c)}</i></div>`;
+function face(c,hi){const ph=`<div class="ph k${c.kd}"><b>${c.kd==="p"&&c.dex&&(!(()=>{try{return PKDEV}catch(e){return 0}})()||document.body.classList.contains("dex"))?"#"+pad(c.dex):""}</b><span>${nmH(c.name)}</span><i>${numTxt(c)}</i></div>`;
   let u=URLS[c.id]||(c.gid&&URLS[c.gid])||c.img||(c.sid==="S"?toppsU(c,hi):TD[c.sid]?`https://assets.tcgdex.net/en/${SER[c.sid]}/${TD[c.sid]}/${c.num}/${hi||c.sid==="Q"?"high":"low"}.webp`:"");
   if(!u)return ph;
   u=tpu(u);
