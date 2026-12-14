@@ -376,3 +376,6 @@
 
 ## v775 (solo DEV)
 - Mercatino: la pressione lunga sull'icona alterna 3 fasi di prova: aperto → chiuso (non è sabato) → chiuso fino al 15 gennaio → aperto…
+
+## v776 (solo DEV)
+- Popup mercatino prima del 15 gennaio: "Sta arrivando il mercatino! / Dal 15 gennaio, aperto ogni sabato / Tieni da parte qualche Pokedollaro!"

@@ -15,6 +15,6 @@ await lp();s=await st();ok(s.open&&!s.cl&&/aperto/.test(s.t),'1ª pressione: ape
 await lp();s=await st();ok(!s.open&&s.cl&&/non è sabato/.test(s.t),'2ª: chiuso non sabato');await tap();s=await st();
 ok(/Il mercatino è chiuso/.test(s.sheet)&&/Riapre tra/.test(s.sheet)&&!s.mk,'2ª: popup "chiuso, apre sabato"');await close();
 await lp();s=await st();ok(!s.open&&s.cl&&/15 gennaio/.test(s.t),'3ª: chiuso fino al 15 gennaio');await tap();const s3=await st();s.sheet=s3.sheet;s.mk=s3.mk;
-ok(/Il mercatino sta arrivando/.test(s.sheet)&&/monete/.test(s.sheet)&&!s.mk,'3ª: popup "in arrivo"');await close();
+ok(/Sta arrivando il mercatino!/.test(s.sheet)&&/Pokedollaro/.test(s.sheet)&&!s.mk,'3ª: popup "in arrivo"');await close();
 await lp();s=await st();ok(s.open&&!s.cl&&/aperto/.test(s.t),'4ª: di nuovo aperto (ciclo)');
 ok(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();srv.close();process.exit(bad)})()

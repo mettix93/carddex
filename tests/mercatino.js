@@ -102,5 +102,5 @@ await p.evaluate(()=>{$("#mkp").hidden=true});
 await p.evaluate(()=>{mkDs({f:0,s:0});$("#mkp").hidden=true;$("#trm")&&($("#trm").hidden=true);mkBadge()});
 const cl=await p.evaluate(()=>({real:mkRome().wd===6,cls:$("#pkmk").classList.contains("cl")}));
 if(!cl.real){ok(cl.cls,"icona grigia da chiuso");await p.evaluate(()=>$("#pkmk").click());await p.waitForTimeout(300);
-const pp=await p.evaluate(()=>({sheet:!$("#trm").hidden,txt:$("#trm").textContent,mk:!$("#mkp").hidden}));console.log(JSON.stringify(pp));ok(pp.sheet&&(Date.now()<Date.parse("2027-01-15T00:00:00+01:00")?/Il mercatino sta arrivando.*15 gennaio.*monete/.test(pp.txt):/Riapre tra \d+ (giorn|or|minut)/.test(pp.txt))&&!pp.mk,"popup chiuso (prima del 15 gennaio: in arrivo), senza entrare");await p.screenshot({path:'/tmp/mk14.png'})}
+const pp=await p.evaluate(()=>({sheet:!$("#trm").hidden,txt:$("#trm").textContent,mk:!$("#mkp").hidden}));console.log(JSON.stringify(pp));ok(pp.sheet&&(Date.now()<Date.parse("2027-01-15T00:00:00+01:00")?/Sta arrivando il mercatino!.*15 gennaio.*Pokedollaro/.test(pp.txt):/Riapre tra \d+ (giorn|or|minut)/.test(pp.txt))&&!pp.mk,"popup chiuso (prima del 15 gennaio: in arrivo), senza entrare");await p.screenshot({path:'/tmp/mk14.png'})}
 ok(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();process.exit(bad?1:0)})();
