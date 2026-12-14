@@ -439,3 +439,6 @@
 
 ## v799 (DEV)
 - Riepilogo scambio: togliendo/rimettendo una carta le altre non vengono ricreate (niente lampeggio)
+
+## v800 (DEV)
+- Riepilogo: il tasto occupa lo spazio che resta dopo il testo su due righe; il foglio ora è alto quanto il contenuto, ancorato in basso: togliendo carte i tasti restano fermi e il foglio scende dall alto
