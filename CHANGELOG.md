@@ -385,3 +385,6 @@
 
 ## v778
 - Community: toccando il proprio utente si apre la pagina profilo come per gli altri (solo statistiche e "Vedi collezione", senza doppie mancanti, scambi, limiti, rimozione) invece di andare su Account. Test: tests/own_page.js
+
+## v779 (DEV)
+- Info Pokédex: testi come titolo/tipo (appellativo-altezza-peso bianco titolo, descrizione colore tipo, senza ombra); evoluzioni dentro cerchi (bianco se visibile, colore silhouette se sconosciuto); nessun numero doppie nel Pokédex
