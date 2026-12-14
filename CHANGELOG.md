@@ -467,3 +467,6 @@
 
 ## v808 (DEV)
 - Bustine: il dondolio parte un attimo prima dell'arrivo; solo avanti (direzione di marcia) e un indietro più piccolo, poi ferme in asse; ampiezza leggermente ridotta
+
+## v809 (DEV)
+- Bustine: dondolio di sole 2 oscillazioni (avanti, indietro più piccolo, poi fermo in asse, niente terza); parte quando la velocità scende sotto una soglia, quindi anche nelle scorse veloci parte mentre rallentano, e leggermente prima di prima
