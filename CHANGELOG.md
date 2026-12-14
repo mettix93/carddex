@@ -492,3 +492,9 @@
 
 ## v815 (DEV)
 - Riepilogo bustine normali: se non ne restano compare "Chiudi" accanto a "Vai all'album", come nei Pop Pack
+
+## v816 (DEV)
+- Layout icone: Bustine = in alto a destra pillola bustina+contatore (tutta a destra) dopo PokéBank/Mercatino; Missioni in basso a destra, icona 44x44.
+- PokéBank e schermata Pop Pack: pillola Pokédollari (max "999+", tap = popup acquisto Pop Pack) + pillola icona Pop Pack (stessa pos/dimensione dell'icona bustine; contatore a una cifra, da 10 "9+").
+- PokéBank: tap icona Pop Pack = schermata Pop Pack. Schermata Pop Pack: tap icona = popup "Hai N Pop Pack" (o "Non hai Pop Pack da aprire" se 0).
+- Mercatino: Pokédollari max "999+". Titoli ridotti (30px, 26px sotto 380px) per non toccare le pillole. App invariata. Test: tests/layout_icons.js
