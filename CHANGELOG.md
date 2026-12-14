@@ -409,3 +409,6 @@
 
 ## v786 (DEV)
 - Scambi: al posto di "Invia" c è "Riepilogo · N + M" che apre un foglio con le carte offerte/chieste (si possono togliere), Modifica per tornare, Invia proposta per inviare. Test: tests/trade_recap.js
+
+## v787 (DEV)
+- Spin Roller: sotto ogni carta in palio avatar e nome di chi l'ha messa

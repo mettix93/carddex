@@ -1826,6 +1826,9 @@ html body #frm .frr i.frph{visibility:hidden}
 #frm .frdc .pkn{font-size:9px;padding:2px 6px;white-space:nowrap}
 #frm .frdc .pkn.dxc{padding:0}
 #frm .frdr{padding-top:12px}
+
+/* v787 (DEV): chi ha messo la carta */
+#frm .spcs .spcm{display:flex;flex-direction:column;align-items:stretch}#frm .spcs .spcm .cvf{width:100%;flex:none}#frm .spcs .spow{align-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px;max-width:100%}#frm .spcs .spow .fra{width:20px;height:20px;font-size:10px}#frm .spcs .spow i{font:600 10.5px/1.15 -apple-system,system-ui,sans-serif;font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
 </style><style>/* v574: segnalini sulle miniature: misura unica 20px (16px sulle miniature piccole), stile scuro; oro per holo e nuovo Pokémon */
 .slot .hs,.slot .fvb,.slot .nt,.slot>u.sn{box-sizing:border-box;width:20px;height:20px;border-radius:50%;background:#000b;color:#fff;border:1px solid #ffffff55}
 .slot .hs{color:#f2dc9a;border-color:#f2dc9a66}
@@ -1875,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v786";
+const APPV="v787";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4786,9 +4789,9 @@ function spFinalRot(g,E){return 360*8-spPos(g,E)}
 function spView(HD,IC,W){const sp=FR.sp||{g:null,e:[]},g=sp.g,E=sp.e,me=FR.me&&FR.me.uid,s=spState(),T="Spin Roller!",ft2='<div class="frft frpk"><button class="frb2" data-a="spx">Esci</button><button class="frb2 p" data-a="sppk">Nuovo</button></div>';
   if(!g||s==="none"||s==="auto"||s==="open")return W(T,"ch",'<div class="spmsg"><b>'+(s==="open"?"Spin Roller! in corso":"Nessuno Spin Roller! attivo")+"</b><span>"+SPDS+"</span></div>",ft2,"spbody");
   if(s==="void")return W(T,"ch",'<div class="spmsg"><b>Spin Roller! annullato</b><span>Servivano almeno 3 partecipanti. Nessuna carta è stata scambiata.</span></div>',ft2,"spbody");
-  if(s==="ready"){if(FR.spShId!==g.id){FR.spShId=g.id;FR.spShT=Date.now()}const el=Date.now()-FR.spShT,an=el<3200,pz=E.map((x,i)=>{const c=trCard(x.card);return c?'<span class="spcm spin0'+(an?" in":"")+'" style="'+(an?"animation-delay:"+Math.round(250+i*130-el)+'ms':'')+'"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("");
+  if(s==="ready"){if(FR.spShId!==g.id){FR.spShId=g.id;FR.spShT=Date.now()}const el=Date.now()-FR.spShT,an=el<3200,pz=E.map((x,i)=>{const c=trCard(x.card);return c?'<span class="spcm spin0'+(an?" in":"")+'" style="'+(an?"animation-delay:"+Math.round(250+i*130-el)+'ms':'')+'"><div class="cvf">'+face(c,0)+"</div>"+(PKDEV?'<span class="spow">'+frAv(frNm(x.user_id),x.user_id)+'<i>'+esc(frNm(x.user_id))+'</i></span>':"")+"</span>":""}).join("");
     return W(T,"ch",'<div class="spmsg"><b id="spres">Estrazione pronta</b><span>'+E.length+(E.length===1?" carta in palio":" carte in palio")+" · premi Avvia: la ruota decide chi prende tutto.</span></div>"+spWheelH(E,0)+'<div class="spcs spbig"><em class="spin0h">In palio</em>'+pz+"</div>",'<div class="frft frpk"><button class="frb2 p" data-a="spgo2">Avvia l’estrazione</button></div>',"spbody wv")};
-  const th=E.map(x=>{const c=trCard(x.card);return c?'<span class="spcm"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("");
+  const th=E.map(x=>{const c=trCard(x.card);return c?'<span class="spcm"><div class="cvf">'+face(c,0)+"</div>"+(PKDEV?'<span class="spow">'+frAv(frNm(x.user_id),x.user_id)+'<i>'+esc(frNm(x.user_id))+'</i></span>':"")+"</span>":""}).join("");
   return W(T,"ch",'<div class="spmsg"><b id="spres">'+(g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner))+"!")+"</b><span>"+E.length+" carte in palio</span></div>"+spWheelH(E,spFinalRot(g,E)%360)+'<div class="spcs">'+th+"</div>",ft2,"spbody wv")}
 /* animazione: parte solo quando la si avvia, bacchetta che scatta sui pioli */
 function spRun(){const g=FR.sp&&FR.sp.g;if(!g||g.status!=="done"||FR.spRun===g.id||FR.v!=="sp")return;const w=document.getElementById("spwh"),fl=document.getElementById("spfl");if(!w)return;FR.spRun=g.id;
