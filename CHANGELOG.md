@@ -382,3 +382,6 @@
 
 ## v777 (solo DEV)
 - Popup a tendina (mercatino, info, ecc.): la fascia in alto (colore tema/status bar) si scurisce insieme al resto invece di restare bianca; alla chiusura torna identica a prima (tests/popup_band.js)
+
+## v778
+- Community: toccando il proprio utente si apre la pagina profilo come per gli altri (solo statistiche e "Vedi collezione", senza doppie mancanti, scambi, limiti, rimozione) invece di andare su Account. Test: tests/own_page.js
