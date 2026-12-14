@@ -388,3 +388,6 @@
 
 ## v779 (DEV)
 - Info Pokédex: testi come titolo/tipo (appellativo-altezza-peso bianco titolo, descrizione colore tipo, senza ombra); evoluzioni dentro cerchi (bianco se visibile, colore silhouette se sconosciuto); nessun numero doppie nel Pokédex
+
+## v780 (DEV)
+- Evoluzioni Pokédex: solo contorno circolare (bianco se visibile, colore silhouette se sconosciuto)
