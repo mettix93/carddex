@@ -507,3 +507,7 @@
 
 ## v819 (DEV)
 - Spin Roller: attesa 10 ore in DEV (testo "Come funziona" e simulazione). Lato server pronto `carddex-supabase-19.sql` (default ends_at 10 ore) da lanciare solo al passaggio in App (DB condiviso). Test: tests/spin_10h.js
+
+## v820 (DEV)
+- Limiti di oggi (pagina amico): la (i) ora è blu con la stessa icona delle altre.
+- Popup "Sta arrivando il mercatino!": anteprima del banco (Gengar holo, Snorlax rara, Farfetch'd) con custodia, cartellino quadrato col solo simbolo Pokédollaro, sfondo blu, senza scritte. Test: tests/mk_preview.js
