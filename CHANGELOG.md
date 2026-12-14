@@ -517,3 +517,6 @@
 
 ## v822 (DEV)
 - PokéBank: sottotitolo "Converti doppie in Pokédollari: 50 (simbolo) per un Pop Pack!" (12,5 px, su una riga a 390 px). "Doppie totali" già mostra carte e Pokédollari di tutti i set, indipendente dal set scelto (verificato con test). Test: tests/pokebank_sub.js
+
+## v823 (DEV)
+- Da Pop Pack (freccia indietro o "Vai alla PokéBank") a PokéBank: la pagina sotto resta Pop Pack finché la PokéBank è opaca, poi torna a Bustine → niente più scatto delle icone in alto. Test `tests/pop_to_bank.js`.
