@@ -504,3 +504,6 @@
 
 ## v818 (DEV)
 - Titolo PokéBank di nuovo a 32 px (28 px sotto 380 px di larghezza); cifra Pokédollari del Mercatino con peso 700 come in PokéBank.
+
+## v819 (DEV)
+- Spin Roller: attesa 10 ore in DEV (testo "Come funziona" e simulazione). Lato server pronto `carddex-supabase-19.sql` (default ends_at 10 ore) da lanciare solo al passaggio in App (DB condiviso). Test: tests/spin_10h.js
