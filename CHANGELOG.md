@@ -452,3 +452,6 @@
 ## v803 (DEV)
 - Offri (chat): carte ordinate rare/non comuni/comuni con linee di divisione e simbolo rarità (+holo) sulla carta, come nella scelta scambi
 - PokéBank: linee di divisione tra le rarità
+
+## v804 (DEV)
+- Bustine: dondolano come pendoli appesi in alto al centro, in base a velocità/direzione del carosello (sobrio, max ~15°, si smorza da solo, tutte uguali); disattivato con "riduci movimento"
