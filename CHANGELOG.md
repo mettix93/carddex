@@ -442,3 +442,6 @@
 
 ## v800 (DEV)
 - Riepilogo: il tasto occupa lo spazio che resta dopo il testo su due righe; il foglio ora è alto quanto il contenuto, ancorato in basso: togliendo carte i tasti restano fermi e il foglio scende dall alto
+
+## v801 (DEV)
+- Community: sulla riga utente le proposte in attesa inviate da me hanno un numerino con contorno blu (non pieno); il pallino sull'icona Community nel menu resta solo per ciò che richiede una mia risposta
