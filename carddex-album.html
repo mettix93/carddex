@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v789";
+const APPV="v790";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4452,7 +4452,7 @@ function frCtx(){const u=FR.u,co=FR.co[u]||{},my=frSpareOf(frColl(),frResv()),fs
   const tl=o=>{const a=[];Object.keys(o).forEach(i=>{for(let k=0;k<o[i];k++)a.push(i)});return a},ga=tl(G),ta=tl(T),av=q=>{const n={};Object.keys(q).forEach(i=>{const c=trCard(i);if(c){const k=trK(c);n[k]=(n[k]||0)+q[i]}});return n};
   return{u,co,my,fs,G,T,ga,ta,tg:trTally(ga),tt:trTally(ta),am:av(my),af:av(fs),mc:frColl(),same:!!ga.length&&trSame(ga,ta)}}
 function frLkd(id,give){const c=trCard(id);if(!c||!c.sid)return 0;return give?((FR.cl[FR.u]||[]).includes(c.sid)?1:0):(pkLkS(c.sid)?1:0)}
-function frRoom(id,X){X=X||frCtx();const give=FR.tab==="give",c=trCard(id);if(!c)return 0;if(frLkd(id,give))return 0;let r=((give?X.my:X.fs)[id]||0)-((give?X.G:X.T)[id]||0);if(!give){const k=trK(c);r=Math.min(r,(X.tg[k]||0)-(X.tt[k]||0))}return r}
+function frRoom(id,X){X=X||frCtx();const give=FR.tab==="give",c=trCard(id);if(!c)return 0;if(frLkd(id,give))return 0;let r=((give?X.my:X.fs)[id]||0)-((give?X.G:X.T)[id]||0);if(!give&&!PKDEV){const k=trK(c);r=Math.min(r,(X.tg[k]||0)-(X.tt[k]||0))}return r}
 function frAllSets(G,lkf){const m={};G.forEach(S=>m[S.ci]=S);const pr=co=>co.s.every(x=>x==="Q"||x==="X");if(lkf)return GCOLS.map((co,ci)=>({co,ci})).filter(o=>!pr(o.co)&&o.co.set!==0&&!(!PKDEV&&Date.now()<UL_AT[1]&&o.co.s.every(pkLkS))).map(o=>{const S=m[o.ci]||{ci:o.ci,ids:[]},l=lkf(o.co);return l?{ci:o.ci,ids:[],lk:l}:S});return GCOLS.map((co,ci)=>({co,ci})).filter(o=>!pr(o.co)&&(m[o.ci]&&m[o.ci].ids.length||!(o.co.set===0||o.co.s.every(pkLkS)))).map(o=>m[o.ci]||{ci:o.ci,ids:[]})}
 function frSets(ids){const m={};GCOLS.forEach((co,ci)=>(st[co.k]||[]).forEach(s=>{if(s&&s.id)m[s.id]=ci}));const RKk={R:0,U:1,C:2},rr=c=>{const d=rdOf(c);return RKk[d&&d.r]??2},g={};
   ids.forEach(i=>{const ci=m[i]??99;(g[ci]=g[ci]||[]).push(i)});

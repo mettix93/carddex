@@ -418,3 +418,6 @@
 
 ## v789 (DEV)
 - Scambi: niente lampeggio ridisegnando la selezione (aggiornamento in place); riepilogo senza su/giù; simboli rarità sulla carta; tasto Riepilogo = Invia proposta, solo testo; lineetta tra rarità anche nella selezione
+
+## v790 (DEV)
+- Scambi: si può scegliere prima cosa si chiede (niente vincolo di rarità sul "+" di Chiedi); resta il controllo di parità per inviare. Test: tests/ask_first.js
