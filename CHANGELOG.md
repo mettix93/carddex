@@ -458,3 +458,6 @@
 
 ## v805 (DEV)
 - Bustine: ferme mentre scorrono; appena si fermano fanno un piccolo dondolio smorzato (perno in alto, ~3°); i nomi restano fermi; sostituisce il pendolo continuo della v804
+
+## v806 (DEV)
+- Bustine: il dondolio scatta solo se il carosello ha percorso almeno una bustina
