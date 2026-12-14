@@ -37,7 +37,9 @@ await p.evaluate(()=>{window.__s0=document.querySelector('#rcp .rqs');window.__t
 ok(await p.evaluate(()=>document.querySelectorAll('#rcp .rqx .cvr').length>=3),'simboli sulla carta come in selezione');
 const cnt=()=>p.evaluate(()=>({all:document.querySelectorAll('#rcp .rqi').length,gh:document.querySelectorAll('#rcp .rqi.rqg').length,rows:document.querySelectorAll('#rcp .rqw').length}));
 let q=await cnt();ok(q.all===5&&q.gh===0&&q.rows===2,'2 righe di rarità, 5 voci ('+JSON.stringify(q)+')');
-await p.click('#rcp .rqi:not(.gh) [data-k=g]');await p.waitForTimeout(250);
+await p.evaluate(()=>{window.__cf=[...document.querySelectorAll('#rcp .rqi .cvf')]});
+await p.click('#rcp .rqi:not(.rqg) [data-k=g]');await p.waitForTimeout(250);
+ok(await p.evaluate(()=>{const now=[...document.querySelectorAll('#rcp .rqi .cvf')];return __cf.length===now.length&&__cf.every((x,i)=>x===now[i])}),'riepilogo: le carte non vengono ricreate (niente lampeggio)');
 ok(await p.evaluate(()=>document.querySelector('#rcp .rqs')===__s0),'rimuovendo il foglio non si ricrea (niente su/giù)');
 ok(await p.evaluate(()=>Math.abs(document.querySelector('#rcp .rqs').getBoundingClientRect().top-__top0)<1),'altezza del foglio costante dopo la rimozione');
 q=await cnt();ok(q.gh===1,'rimuovo una carta mia: resta ingrigita ('+JSON.stringify(q)+')');
@@ -45,7 +47,7 @@ ok(await p.evaluate(()=>document.querySelector('#rcp button[data-a=send]').disab
 const sameR=await p.evaluate(()=>{const g=[...document.querySelectorAll('#rcp .rqw')].find(w=>w.querySelector('.rqi.rqg'));return !!g});
 await p.evaluate(()=>{const gh=document.querySelector('#rcp .rqi.rqg');const w=gh.closest('.rqw');window.__w=[...document.querySelectorAll('#rcp .rqw')].indexOf(w)});
 ok(await p.evaluate(()=>Math.abs(document.querySelector('#rcp .rqs').getBoundingClientRect().top-__top0)<1),'altezza costante dopo ripetute modifiche');
-await p.click('#rcp .rqw:nth-child('+(await p.evaluate(()=>__w+1))+') .rqc:nth-child(2) .rqi:not(.gh) [data-k=t]');await p.waitForTimeout(250);
+await p.click('#rcp .rqw:nth-child('+(await p.evaluate(()=>__w+1))+') .rqc:nth-child(2) .rqi:not(.rqg) [data-k=t]');await p.waitForTimeout(250);
 q=await cnt();ok(q.gh===0&&q.all===3&&q.rows===1,'tolta anche una stessa rarità dall\'altro lato: spariscono entrambe ('+JSON.stringify(q)+')');
 ok(await p.evaluate(()=>Math.abs(document.querySelector('#rcp .rqs').getBoundingClientRect().top-__top0)<1),'altezza costante anche quando spariscono righe');
 await p.click('#rcp .rqf [data-a=rcc]');await p.waitForTimeout(250);

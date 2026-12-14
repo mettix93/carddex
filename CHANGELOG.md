@@ -436,3 +436,6 @@
 
 ## v796-798 (DEV)
 - Riepilogo scambio: testo "Puoi scambiare x carte, della stessa rarità" (non verde), tasto Riepilogo grande come Invia proposta, foglio alto quanto il contenuto (altezza stabile), via il rettangolo dalla carta ingrigita (classe .gh dell app)
+
+## v799 (DEV)
+- Riepilogo scambio: togliendo/rimettendo una carta le altre non vengono ricreate (niente lampeggio)

@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v798";
+const APPV="v799";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5247,12 +5247,13 @@ const tot=o=>CT(o).reduce((a,x)=>a+x[1],0);
 let GH=[];
 const rk=i=>{const c=trCard(i);return c?trK(c):"C"};
 function item(k,i,n,gh){const c=trCard(i);if(!c)return"";const sn=(typeof SETS!=="undefined"&&SETS[c.sid]?SETS[c.sid].n:""),nu=(typeof numTxt==="function"?numTxt(c):"");
- return'<div class="rqi'+(gh?" rqg":"")+'"><div class="rqx"><div class="cvf">'+face(c,0)+'</div><span class="cvr">'+trSym(c)+'</span></div><div class="rqn"><span>'+nmH(c.name)+(n>1?" ×"+n:"")+'</span><small>'+esc([sn,nu].filter(Boolean).join(" · "))+'</small></div><button class="rqm" data-a="'+(gh?"rqad":"rqrm")+'" data-k="'+k+'" data-i="'+i+'" aria-label="'+(gh?"Rimetti":"Rimuovi")+'">'+(gh?"+":"−")+'</button></div>'}
+ return'<div class="rqi'+(gh?" rqg":"")+'" data-q="'+k+i+'"><div class="rqx"><div class="cvf">'+face(c,0)+'</div><span class="cvr">'+trSym(c)+'</span></div><div class="rqn"><span>'+nmH(c.name)+(n>1?" ×"+n:"")+'</span><small>'+esc([sn,nu].filter(Boolean).join(" · "))+'</small></div><button class="rqm" data-a="'+(gh?"rqad":"rqrm")+'" data-k="'+k+'" data-i="'+i+'" aria-label="'+(gh?"Rimetti":"Rimuovi")+'">'+(gh?"+":"−")+'</button></div>'}
 function body(){const cols=k=>{const o=k==="g"?FR.gv:FR.gt,m={R:[],U:[],C:[]};CT(o).forEach(([i,n])=>m[rk(i)].push(item(k,i,n,0)));GH.filter(x=>x.k===k).forEach(x=>m[rk(x.i)].push(item(k,x.i,1,1)));return m};
  const a=cols("g"),b=cols("t");return["R","U","C"].filter(r=>a[r].length||b[r].length).map(r=>'<div class="rqw"><div class="rqc">'+a[r].join("")+'</div><div class="rqc">'+b[r].join("")+'</div></div>').join("")||'<p class="rqe">Nessuna carta</p>'}
+function fill(l,h){const old={};l.querySelectorAll(".rqi").forEach(x=>{(old[x.dataset.q]=old[x.dataset.q]||[]).push(x)});const t=document.createElement("div");t.innerHTML=h;t.querySelectorAll(".rqi").forEach(n=>{const o=(old[n.dataset.q]||[]).shift();if(!o)return;o.className=n.className;const a=o.querySelector(".rqn span"),b=n.querySelector(".rqn span");if(a&&b&&a.innerHTML!==b.innerHTML)a.innerHTML=b.innerHTML;const ob=o.querySelector(".rqm"),nb=n.querySelector(".rqm");if(ob&&nb){ob.dataset.a=nb.dataset.a;ob.textContent=nb.textContent;ob.setAttribute("aria-label",nb.getAttribute("aria-label"))}n.replaceWith(o)});l.replaceChildren(...t.childNodes)}
 function open(){const e=$("#frm");if(!e||FR.v!=="pr")return;const old=document.getElementById("rcp"),u=FR.u,nm=esc((FR.pr[u]||{}).name||"?"),g=tot(FR.gv),t=tot(FR.gt);let same=false;try{same=!!frCtx().same}catch(x){}
  const dis=!(same&&g>0&&t>0);
- if(old){const l=old.querySelector(".rql"),y=l.scrollTop;old.querySelector(".rqh").innerHTML="<span>Offri · "+g+"</span><span>Chiedi · "+t+"</span>";l.innerHTML=body();l.scrollTop=y;old.querySelector('button[data-a=send]').disabled=dis;return}
+ if(old){const l=old.querySelector(".rql"),y=l.scrollTop;old.querySelector(".rqh").innerHTML="<span>Offri · "+g+"</span><span>Chiedi · "+t+"</span>";fill(l,body());l.scrollTop=y;old.querySelector('button[data-a=send]').disabled=dis;return}
  const d=document.createElement("div");d.id="rcp";d.innerHTML='<div class="rqb" data-a="rcc"></div><div class="rqs"><h3 class="rqt">Riepilogo scambio con '+nm+'</h3><div class="rqh"><span>Offri · '+g+'</span><span>Chiedi · '+t+'</span></div><div class="rql">'+body()+'</div><div class="rqf"><button class="frb2" data-a="rcc">Modifica</button><button class="frb2 p" data-a="send"'+(dis?" disabled":"")+'>Invia proposta</button></div></div>';e.appendChild(d);const q=d.querySelector(".rqs");q.style.minHeight=Math.ceil(q.getBoundingClientRect().height)+"px"}
 function close(){GH=[];const d=document.getElementById("rcp");if(d)d.remove()}
 window.pkRcpClose=close;
