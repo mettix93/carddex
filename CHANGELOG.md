@@ -473,3 +473,6 @@
 
 ## v810 (DEV)
 - Pop Pack: la fascetta scende (top 42,5% -> 78,5%) e copre la scritta "11 additional game cards" su tutte le 37 bustine (verificato su ogni immagine); vale anche nell'animazione di apertura
+
+## v811 (DEV)
+- Pop Pack: si può entrare nei Pop Pack anche senza averne (carosello spento come per le bustine, "Nessun Pop Pack: ottienilo in PokéBank"); toccando un pacchetto compare un popup dedicato con tasto "Vai alla PokéBank"
