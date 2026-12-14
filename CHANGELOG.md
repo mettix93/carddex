@@ -514,3 +514,6 @@
 
 ## v821 (DEV)
 - Anteprima mercatino: scritta MERCATINO con linee ai lati (stile nomi set del banco), etichetta VENDUTA su Snorlax (carta a colori). Carte del banco non più allungate: proporzione corretta a 63:88 (prima ~4,6% più alte, anche nel mercatino vero, in DEV). "Pokedollaro" -> "Pokédollaro" (unica occorrenza senza accento).
+
+## v822 (DEV)
+- PokéBank: sottotitolo "Converti doppie in Pokédollari: 50 (simbolo) per un Pop Pack!" (12,5 px, su una riga a 390 px). "Doppie totali" già mostra carte e Pokédollari di tutti i set, indipendente dal set scelto (verificato con test). Test: tests/pokebank_sub.js
