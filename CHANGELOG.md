@@ -455,3 +455,6 @@
 
 ## v804 (DEV)
 - Bustine: dondolano come pendoli appesi in alto al centro, in base a velocità/direzione del carosello (sobrio, max ~15°, si smorza da solo, tutte uguali); disattivato con "riduci movimento"
+
+## v805 (DEV)
+- Bustine: ferme mentre scorrono; appena si fermano fanno un piccolo dondolio smorzato (perno in alto, ~3°); i nomi restano fermi; sostituisce il pendolo continuo della v804
