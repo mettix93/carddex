@@ -489,3 +489,6 @@
 - Riepilogo Pop Pack: se non ce ne sono altri compare "Chiudi" (torna alla schermata Pop Pack); se ce ne sono resta "Apri un'altra (n)"
 - Bustine: dopo il cambio set il primo dondolio parte sempre (stato resettato alla ricostruzione del carosello)
 - Fascia in alto sotto i popup: il colore viene rimesso ogni 200 ms finché il popup è aperto (nel caso altro codice lo ripristini)
+
+## v815 (DEV)
+- Riepilogo bustine normali: se non ne restano compare "Chiudi" accanto a "Vai all'album", come nei Pop Pack
