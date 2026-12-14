@@ -370,3 +370,6 @@
 
 ## v773 (solo DEV)
 - Pokédex info: corretti refusi nei testi (Tartarughina, Bivalvo, "gigantesche", "invece", ecc.) e appellativi diversi dall'elenco ufficiale (Psi, Lodo, Danza, Acquaniglio, Minirondel, Longevo)
+
+## v774 (solo DEV)
+- Mercatino: fino al 15 gennaio 2027 resta chiuso anche di sabato (icona grigia); il popup dice "Il mercatino sta arrivando — Dal 15 gennaio, con i nuovi set, aprirà ogni sabato — Intanto tieni da parte le monete!". Il tasto di prova (pressione lunga) funziona ancora
