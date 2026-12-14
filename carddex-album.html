@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v776";
+const APPV="v777";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5214,5 +5214,17 @@ const ob=btn.onclick;btn.onclick=function(ev0){if(btn.dataset.pki){ON=!ON;try{lo
 new MutationObserver(()=>{if(vw.hidden){box.hidden=true;delete btn.dataset.pki;if(heart)btn.innerHTML=heart}}).observe(vw,{attributes:true,attributeFilter:["hidden"]});
 window.pkiUp=up;
 }catch(e){try{errRep(e,"info pokedex")}catch(x){console.error(e)}}})();
+/* v777 (DEV): sotto i popup a tendina anche la fascia in alto (colore tema) si scurisce come il resto */
+(function(){try{if(!PKDEV)return;
+const SEL=["#trm","#bks","#alw","#cvi2"];let on=0,sv=null;
+const rgba=v=>{const m=(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:null};
+const hex=a=>"#"+a.slice(0,3).map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,"0")).join("");
+function chk(){try{let ov=null,al=0,cl=null;for(const s of SEL){const e=document.querySelector(s);if(e&&!e.hidden&&getComputedStyle(e).display!=="none"){const c=rgba(getComputedStyle(e).backgroundColor);if(c&&c[3]>0){ov=e;cl=c;al=c[3];break}}}
+ const H=document.documentElement;
+ if(ov&&!on){on=1;const m=document.querySelector("meta[name=theme-color]");sv={m:m?m.content:"",v:H.style.getPropertyValue("background"),p:H.style.getPropertyPriority("background")};const b=rgba(getComputedStyle(H).backgroundColor);if(!b){on=0;return}
+  const a=Math.min(al,.85),o=hex([0,1,2].map(i=>b[i]*(1-a)+cl[i]*a));H.style.setProperty("background",o,"important");setTC(o)}
+ else if(!ov&&on){on=0;if(sv){if(sv.v)H.style.setProperty("background",sv.v,sv.p);else H.style.removeProperty("background");if(sv.m)setTC(sv.m)}sv=null}}catch(e){}}
+new MutationObserver(chk).observe(document.body,{attributes:true,subtree:true,childList:true,attributeFilter:["hidden","class","style"]});
+}catch(e){}})();
 </script>
 </body></html>

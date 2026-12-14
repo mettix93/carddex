@@ -379,3 +379,6 @@
 
 ## v776 (solo DEV)
 - Popup mercatino prima del 15 gennaio: "Sta arrivando il mercatino! / Dal 15 gennaio, aperto ogni sabato / Tieni da parte qualche Pokedollaro!"
+
+## v777 (solo DEV)
+- Popup a tendina (mercatino, info, ecc.): la fascia in alto (colore tema/status bar) si scurisce insieme al resto invece di restare bianca; alla chiusura torna identica a prima (tests/popup_band.js)
