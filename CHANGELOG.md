@@ -400,3 +400,6 @@
 
 ## v783 (DEV)
 - Info Pokédex: tolte le ombre dal blocco evoluzioni
+
+## v784 (DEV)
+- Carta aperta fuori dal Pokédex: via il numero Pokédex prima del nome (resta nel Pokédex). Test: tests/no_dexnum.js
