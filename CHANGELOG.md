@@ -445,3 +445,6 @@
 
 ## v801 (DEV)
 - Community: sulla riga utente le proposte in attesa inviate da me hanno un numerino con contorno blu (non pieno); il pallino sull'icona Community nel menu resta solo per ciò che richiede una mia risposta
+
+## v802 (DEV)
+- Community: un solo numerino per utente con la somma (da rispondere + inviati in attesa); pieno se c'è almeno uno da rispondere, solo contorno se ci sono solo i miei in attesa
