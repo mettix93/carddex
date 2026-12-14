@@ -412,3 +412,6 @@
 
 ## v787 (DEV)
 - Spin Roller: sotto ogni carta in palio avatar e nome di chi l'ha messa
+
+## v788 (DEV)
+- Riepilogo scambio: stile come i popup (chiaro/scuro), titolo "Riepilogo scambio con X", due colonne Offri/Chiedi per rarità con simboli, miniature grandi (5 per colonna), carta tolta ingrigita finché non si toglie la corrispondente, pillola a larghezza fissa, hint con numero blu, tabelline rare/non comuni/comuni
