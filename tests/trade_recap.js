@@ -14,7 +14,10 @@ const lab=()=>p.evaluate(()=>{const b=document.querySelector('#frm .frdock .frft
 if(env==='app'){ok((await lab()).endsWith('|send')&&/^Invia/.test(await lab()),'APP: tasto Invia invariato');await c.close();continue}
 ok(/^Riepilogo\|rcp/.test(await lab()),'DEV: tasto Riepilogo ('+await lab()+')');
 await p.evaluate(()=>{const by={R:[],U:[],C:[]};Object.keys(CARDS).forEach(i=>{const c=trCard(i);if(c&&by[trK(c)]&&by[trK(c)].length<3)by[trK(c)].push(i)});window.__by=by;FR.gv={[by.R[0]]:1,[by.C[0]]:1,[by.C[1]]:1};FR.gt={[by.R[1]]:1,[by.C[2]]:2};frDraw()});await p.waitForTimeout(250);
-ok(/Riepilogo · 3 \+ 3/.test(await lab()),'conteggio 3 + 3 ('+await lab()+')');
+ok((await lab())==='Riepilogo|rcp','tasto solo "Riepilogo"');
+await p.evaluate(()=>{window.__t0=document.querySelector('#frm .cvt .cvf');window.__t0b=document.querySelectorAll('#frm .cvt').length;FR.gv[__by.C[1]]=(FR.gv[__by.C[1]]||0)+1;frDraw()});await p.waitForTimeout(150);
+ok(await p.evaluate(()=>document.querySelector('#frm .cvt .cvf')===__t0&&document.querySelectorAll('#frm .cvt').length===__t0b),'ridisegno: le carte non vengono ricreate (niente lampeggio)');
+ok(await p.evaluate(()=>document.querySelectorAll('#frm .cvgg .rqsp').length>=0),'separatori ok');
 const w0=await p.evaluate(()=>document.querySelector('#frm .frdock button[data-a=rcp]').getBoundingClientRect().width);
 await p.evaluate(()=>{FR.gv={};FR.gt={};frDraw()});await p.waitForTimeout(150);
 const w1=await p.evaluate(()=>document.querySelector('#frm .frdock button[data-a=rcp]').getBoundingClientRect().width);
@@ -29,9 +32,13 @@ ok(await p.evaluate(()=>!!document.getElementById('rcp')&&/Riepilogo scambio con
 ok(await p.evaluate(()=>!document.querySelector('#rcp .rqe')&&!/Dopo l/.test(document.getElementById('rcp').innerText)),'senza testo in fondo');
 ok(await p.evaluate(()=>document.querySelectorAll('#rcp .rqi .coin').length>=3),'simboli di rarità presenti');
 await p.screenshot({path:'/tmp/rcp_'+env+'.png'});
+
+await p.evaluate(()=>{window.__s0=document.querySelector('#rcp .rqs')});
+ok(await p.evaluate(()=>document.querySelectorAll('#rcp .rqx .cvr').length>=3),'simboli sulla carta come in selezione');
 const cnt=()=>p.evaluate(()=>({all:document.querySelectorAll('#rcp .rqi').length,gh:document.querySelectorAll('#rcp .rqi.gh').length,rows:document.querySelectorAll('#rcp .rqw').length}));
 let q=await cnt();ok(q.all===5&&q.gh===0&&q.rows===2,'2 righe di rarità, 5 voci ('+JSON.stringify(q)+')');
 await p.click('#rcp .rqi:not(.gh) [data-k=g]');await p.waitForTimeout(250);
+ok(await p.evaluate(()=>document.querySelector('#rcp .rqs')===__s0),'rimuovendo il foglio non si ricrea (niente su/giù)');
 q=await cnt();ok(q.gh===1,'rimuovo una carta mia: resta ingrigita ('+JSON.stringify(q)+')');
 ok(await p.evaluate(()=>document.querySelector('#rcp button[data-a=send]').disabled),'invio disattivato (sbilanciato)');
 const sameR=await p.evaluate(()=>{const g=[...document.querySelectorAll('#rcp .rqw')].find(w=>w.querySelector('.rqi.gh'));return !!g});

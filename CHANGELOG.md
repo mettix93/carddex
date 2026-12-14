@@ -415,3 +415,6 @@
 
 ## v788 (DEV)
 - Riepilogo scambio: stile come i popup (chiaro/scuro), titolo "Riepilogo scambio con X", due colonne Offri/Chiedi per rarità con simboli, miniature grandi (5 per colonna), carta tolta ingrigita finché non si toglie la corrispondente, pillola a larghezza fissa, hint con numero blu, tabelline rare/non comuni/comuni
+
+## v789 (DEV)
+- Scambi: niente lampeggio ridisegnando la selezione (aggiornamento in place); riepilogo senza su/giù; simboli rarità sulla carta; tasto Riepilogo = Invia proposta, solo testo; lineetta tra rarità anche nella selezione
