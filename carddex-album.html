@@ -1875,7 +1875,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v785";
+const APPV="v786";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5227,5 +5227,25 @@ function chk(){try{let ov=null,al=0,cl=null;for(const s of SEL){const e=document
  else if(!ov&&on){on=0;if(sv){if(sv.v)H.style.setProperty("background",sv.v,sv.p);else H.style.removeProperty("background");if(sv.m)setTC(sv.m)}sv=null}}catch(e){}}
 new MutationObserver(chk).observe(document.body,{attributes:true,subtree:true,childList:true,attributeFilter:["hidden","class","style"]});
 }catch(e){}})();
+
+/* v786 (DEV): riepilogo prima di inviare la proposta di scambio */
+(function(){try{if(!PKDEV)return;
+const st=document.createElement("style");st.textContent="#rcp{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end}#rcp .rcb{position:absolute;inset:0;background:rgba(0,0,0,.45)}#rcp .rcs{position:relative;max-height:82%;display:flex;flex-direction:column;background:var(--bg,#f2f2f7);color:var(--tx,#1b2a49);border-radius:26px 26px 0 0;padding:14px 18px calc(var(--fbb,20px) + 8px);box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:rcu .28s cubic-bezier(.2,.9,.25,1)}@keyframes rcu{from{transform:translateY(100%)}to{transform:none}}"
++"html:not(.gml) #rcp .rcs{background:#1c1c1e;color:#fff}#rcp .rcg{width:38px;height:5px;border-radius:3px;background:rgba(142,142,147,.5);margin:0 auto 10px;flex:none}#rcp h3{margin:0 0 8px;font:700 20px -apple-system,system-ui,sans-serif}#rcp .rcl{overflow:auto;flex:1;min-height:0}"
++"#rcp .rch{display:flex;justify-content:space-between;margin:12px 0 6px;font:600 13px -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#8e8e93}#rcp .rcr{display:flex;align-items:center;gap:10px;padding:6px 0}#rcp .rct{width:38px;flex:none;aspect-ratio:63/88;border-radius:4px;overflow:hidden;position:relative}#rcp .rct *{max-width:100%}"
++"#rcp .rcn{flex:1;min-width:0;font:600 15px -apple-system,system-ui,sans-serif}#rcp .rcn small{display:block;font:400 12.5px -apple-system,system-ui,sans-serif;color:#8e8e93}#rcp .rcx{width:30px;height:30px;border:0;border-radius:50%;background:rgba(142,142,147,.2);color:inherit;font:600 16px/1 system-ui;flex:none}"
++"#rcp .rcm{margin:10px 0 0;font:500 13px -apple-system,system-ui,sans-serif;color:#8e8e93}#rcp .rcf{display:flex;gap:10px;margin-top:12px;flex:none}#rcp .rcf .frb2{flex:1;margin:0}#rcp .rcf .frb2:not(.p){background:rgba(142,142,147,.2);color:inherit}";document.head.appendChild(st);
+const CT=(o)=>{const r=[];Object.keys(o||{}).forEach(i=>{if(o[i]>0)r.push([i,o[i]])});return r};
+const tot=o=>CT(o).reduce((a,x)=>a+x[1],0);
+function rows(o,k){return CT(o).map(([i,n])=>{const c=trCard(i);if(!c)return"";const sn=(typeof SETS!=="undefined"&&SETS[c.sid]?SETS[c.sid].n:c.sid),nu=(typeof numTxt==="function"?numTxt(c):"");return'<div class="rcr"><div class="rct">'+face(c,0)+'</div><div class="rcn">'+nmH(c.name)+(n>1?" ×"+n:"")+'<small>'+esc(sn)+(nu?" · "+esc(nu):"")+'</small></div><button class="rcx" data-a="rcrm" data-k="'+k+'" data-i="'+i+'" aria-label="Rimuovi">−</button></div>'}).join("")}
+function open(){const e=$("#frm");if(!e||FR.v!=="pr")return;close();const u=FR.u,nm=esc((FR.pr[u]||{}).name||"?"),g=tot(FR.gv),t=tot(FR.gt);let LF=0,QL=0;try{LF=frPairLeft(u);QL=frQLeft()}catch(x){}
+const d=document.createElement("div");d.id="rcp";d.innerHTML='<div class="rcb" data-a="rcc"></div><div class="rcs"><div class="rcg"></div><h3>Riepilogo con '+nm+'</h3><div class="rcl"><div class="rch"><span>Offri</span><span>'+g+'</span></div>'+(rows(FR.gv,"g")||'<p class="rcm">Nessuna carta</p>')+'<div class="rch"><span>Chiedi</span><span>'+t+'</span></div>'+(rows(FR.gt,"t")||'<p class="rcm">Nessuna carta</p>')+'</div><p class="rcm">Dopo l’invio oggi potrai ancora proporre '+Math.max(0,QL-g)+' carte in tutto, '+Math.max(0,LF-g)+' con '+nm+'. La proposta vale 24 ore.</p><div class="rcf"><button class="frb2" data-a="rcc">Modifica</button><button class="frb2 p" data-a="send"'+(g>0&&t>0?"":" disabled")+'>Invia proposta</button></div></div>';e.appendChild(d)}
+function close(){const d=document.getElementById("rcp");if(d)d.remove()}
+window.pkRcpClose=close;
+function wire(){const e=$("#frm");if(!e||e._rc)return;e._rc=1;e.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a==="rcp"){ev.stopPropagation();open()}else if(a==="rcc"){ev.stopPropagation();close()}
+ else if(a==="rcrm"){ev.stopPropagation();const o=b.dataset.k==="g"?FR.gv:FR.gt,i=b.dataset.i;if(o[i]>1)o[i]--;else delete o[i];try{frDraw()}catch(x){}open()}},true)}
+const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();const e=$("#frm");if(!e)return r;if(FR.v!=="pr")close();else{const sb=e.querySelector('.frdock button[data-a="send"]');if(sb){sb.dataset.a="rcp";const g=tot(FR.gv),t=tot(FR.gt);sb.textContent="Riepilogo"+(g||t?" · "+g+" + "+t:"")}}}catch(x){}return r};
+}catch(e){try{console.error(e)}catch(x){}}})();
 </script>
 </body></html>
