@@ -427,3 +427,6 @@
 
 ## v792 (DEV)
 - Riepilogo scambio: altezza del foglio fissa (niente su/giù), testo allineato in alto alla carta
+
+## v793-794 (DEV)
+- Riepilogo scambio: foglio dentro lo schermo (tasti visibili), testo "della stessa rarità" su due righe, tasto Riepilogo al minimo, simboli rarità che stanno nella miniatura
