@@ -464,3 +464,6 @@
 
 ## v807 (DEV)
 - Bustine: il dondolio parte nell'istante in cui il carosello arriva sulla nuova bustina (agganciato alla fine dell'animazione, non più dedotto dalla velocità)
+
+## v808 (DEV)
+- Bustine: il dondolio parte un attimo prima dell'arrivo; solo avanti (direzione di marcia) e un indietro più piccolo, poi ferme in asse; ampiezza leggermente ridotta
