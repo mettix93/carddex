@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v820";
+const APPV="v821";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3351,8 +3351,8 @@ function mkClosed(){const r=mkRome(),n=(6-r.wd+7)%7||7,mn=Math.max(1,n*1440-(r.h
   const tx=d>=1?pl(d,"giorno","giorni"):hr>0?pl(hr,"ora","ore")+(m?" e "+pl(m,"minuto","minuti"):""):pl(m,"minuto","minuti"),td=(r.wd+6)%7;
   const wk='<div class="mkwk">'+["L","M","M","G","V","S","D"].map((l,i)=>'<i class="'+(i===5?"sat":i===td?"now":i<td?"past":"")+'">'+l+"</i>").join("")+"</div>";
   const pre=PKDEV&&mkD().f?mkD().f===-2:Date.now()<MKOPEN;
-  const pv=PKDEV?'<div class="mkrow mkpv"><div class="mkshelf">'+[["F5","hh"],["J27",""],["B27",""]].map((x,i)=>{const c=trCard(x[0]);return c?'<div class="mkit'+(x[1]?" "+x[1]:"")+(i===1?" mid":"")+'" style="--r:'+[-1.5,0,1.5][i]+'deg"><div class="mkw"><div class="mkt"><div class="mkc"><div class="cvf">'+face(c,0)+'</div></div><div class="mkpr">'+COINL+"</div></div></div></div>":""}).join("")+"</div></div>":"";
-  const e=trSheet(pre?{t:"Sta arrivando il mercatino!",n:"Dal 15 gennaio, aperto ogni sabato",h:pv+'<div class="mkrt">Tieni da parte qualche Pokedollaro!</div>',b:[]}:{t:"Il mercatino è chiuso",n:"Apre ogni sabato, dalle 00:00 alle 23:59",h:wk+'<div class="mkrt">Riapre tra '+tx+"</div>",b:[]});if(e)e.style.zIndex="95"}
+  const pv=PKDEV?'<div class="mkrow mkpv"><h3><i></i><span><em>Mercatino</em></span><i></i></h3><div class="mkshelf">'+[["F5","hh"],["J27",""],["B27",""]].map((x,i)=>{const c=trCard(x[0]);return c?'<div class="mkit'+(x[1]?" "+x[1]:"")+(i===1?" mid":"")+'" style="--r:'+[-1.5,0,1.5][i]+'deg"><div class="mkw"><div class="mkt"><div class="mkc"><div class="cvf">'+face(c,0)+'</div></div><div class="mkpr">'+COINL+"</div></div>"+(i===1?'<s class="mkgo">VENDUTA</s>':"")+"</div></div>":""}).join("")+"</div></div>":"";
+  const e=trSheet(pre?{t:"Sta arrivando il mercatino!",n:"Dal 15 gennaio, aperto ogni sabato",h:pv+'<div class="mkrt">Tieni da parte qualche Pokédollaro!</div>',b:[]}:{t:"Il mercatino è chiuso",n:"Apre ogni sabato, dalle 00:00 alle 23:59",h:wk+'<div class="mkrt">Riapre tra '+tx+"</div>",b:[]});if(e)e.style.zIndex="95"}
 (()=>{let t=0,lp=0;document.addEventListener("pointerdown",ev=>{if(!PKDEV||!ev.target.closest||!ev.target.closest("#pkmk"))return;lp=0;clearTimeout(t);t=setTimeout(()=>{lp=1;const D=mkD();D.f=D.f===1?-1:D.f===-1?-2:1;mkDs(D);mkBadge();toast(D.f===1?"Prova: mercatino aperto":D.f===-1?"Prova: chiuso (non è sabato)":"Prova: chiuso fino al 15 gennaio");try{hap(1)}catch(x){}},700)},true);["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,()=>clearTimeout(t),true));document.addEventListener("click",ev=>{if(lp&&ev.target.closest&&ev.target.closest("#pkmk")){lp=0;ev.stopImmediatePropagation();ev.preventDefault()}},true)})();
 function mkLeft(){const r=mkRome(),s=24*60-(r.h*60+r.m);return Math.floor(s/60)+" h "+(s%60)+" min"}
 function mkReopen(){const r=mkRome(),n=(6-r.wd+7)%7;return n===1?"domani":"tra "+n+" giorni"}
@@ -5304,6 +5304,6 @@ if(PKDEV){(function(){const c=document.createElement("style");c.textContent="htm
 if(PKDEV){(function(){const c=document.createElement("style");c.textContent="html body #frm .frli{width:26px;height:26px;border:0!important;border-radius:0;color:#0a84ff!important;background:none;margin-left:2px;padding:0;vertical-align:middle}html body #frm .frli svg{width:20px;height:20px}";document.head.appendChild(c)})()}
 
 /* v820 (DEV): anteprima banco nel popup "Sta arrivando il mercatino!" */
-if(PKDEV){(function(){const c=document.createElement("style");c.textContent="#trm .mkpv{margin:14px 0 4px;padding:16px 10px 14px}#trm .mkpv .mkshelf{gap:8px}#trm .mkpv .mkit{pointer-events:none}#trm .mkpv .mkpr{width:22px;height:22px;padding:0;justify-content:center;border-radius:3px}#trm .mkpv .mkpr svg{width:14px;height:14px}";document.head.appendChild(c)})()}
+if(PKDEV){(function(){const c=document.createElement("style");c.textContent="#trm .mkpv{margin:14px 0 4px;padding:14px 10px 16px}.mkt{aspect-ratio:67/90!important}#trm .mkpv .mkshelf{gap:8px}#trm .mkpv .mkit{pointer-events:none}#trm .mkpv .mkpr{width:22px;height:22px;padding:0;justify-content:center;border-radius:3px}#trm .mkpv .mkpr svg{width:14px;height:14px}";document.head.appendChild(c)})()}
 </script>
 </body></html>

@@ -11,7 +11,11 @@ await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(
 if(env==='dev')await p.evaluate(()=>{const D=mkD();D.f=-2;mkDs(D)});
 await p.evaluate(()=>mkClosed());await p.waitForTimeout(600);
 const r=await p.evaluate(()=>{const e=document.getElementById('trm');return {vis:e&&!e.hidden,n:e?e.querySelectorAll('.mkpv .mkit').length:0,hh:e?e.querySelectorAll('.mkpv .mkit.hh').length:0,coin:e?e.querySelectorAll('.mkpv .mkpr svg').length:0,num:e?[...e.querySelectorAll('.mkpv .mkpr')].every(x=>!/\d/.test(x.textContent)):0,txt:e?e.innerText:''}});
-if(env==='dev'){ok(r.vis&&r.n===3,'DEV: 3 carte nell\'anteprima');ok(r.hh===1,'DEV: solo la prima (Gengar holo) con effetto holo');ok(r.coin===3&&r.num,'DEV: cartellini col solo simbolo, nessun numero');ok(/Sta arrivando il mercatino/.test(r.txt),'DEV: titolo invariato');
+if(env==='dev'){ok(r.vis&&r.n===3,'DEV: 3 carte nell\'anteprima');ok(await p.evaluate(()=>{const h=document.querySelector('#trm .mkpv h3');return !!h&&/mercatino/i.test(h.textContent)&&h.querySelectorAll('i').length===2&&getComputedStyle(h).textTransform==='uppercase'}),'DEV: scritta MERCATINO con le linee ai lati come nel banco');
+ ok(await p.evaluate(()=>{const it=[...document.querySelectorAll('#trm .mkpv .mkit')];return it[1].querySelector('.mkgo')&&!it[0].querySelector('.mkgo')&&!it[2].querySelector('.mkgo')&&!it[1].classList.contains('got')&&getComputedStyle(it[1].querySelector('.cvf')).filter==='none'}),'DEV: etichetta VENDUTA solo su Snorlax, carta a colori');
+ ok(await p.evaluate(()=>[...document.querySelectorAll('#trm .mkpv .mkt .cvf')].every(f=>{const r=f.getBoundingClientRect();const q=r.height/r.width;return Math.abs(q-88/63)<0.03})),'DEV: proporzioni carta 63:88 (non allungate)');
+ ok(/Pokédollaro/.test(r.txt),'DEV: Pokédollaro con accento');
+ ok(r.hh===1,'DEV: solo la prima (Gengar holo) con effetto holo');ok(r.coin===3&&r.num,'DEV: cartellini col solo simbolo, nessun numero');ok(/Sta arrivando il mercatino/.test(r.txt),'DEV: titolo invariato');
  ok(await p.evaluate(()=>['F5','J27','B27'].every(i=>!!trCard(i))),'DEV: carte F5 Gengar, J27 Snorlax, B27 Farfetch\'d esistono');
  ok(await p.evaluate(()=>[mkRar(trCard('F5')),mkRar(trCard('J27')),mkRar(trCard('B27'))].join('')==='HRU'),'DEV: rarità holo / rara / non comune');}
 else{ok(r.n===0,'App: nessuna anteprima');}

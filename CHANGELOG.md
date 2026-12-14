@@ -511,3 +511,6 @@
 ## v820 (DEV)
 - Limiti di oggi (pagina amico): la (i) ora è blu con la stessa icona delle altre.
 - Popup "Sta arrivando il mercatino!": anteprima del banco (Gengar holo, Snorlax rara, Farfetch'd) con custodia, cartellino quadrato col solo simbolo Pokédollaro, sfondo blu, senza scritte. Test: tests/mk_preview.js
+
+## v821 (DEV)
+- Anteprima mercatino: scritta MERCATINO con linee ai lati (stile nomi set del banco), etichetta VENDUTA su Snorlax (carta a colori). Carte del banco non più allungate: proporzione corretta a 63:88 (prima ~4,6% più alte, anche nel mercatino vero, in DEV). "Pokedollaro" -> "Pokédollaro" (unica occorrenza senza accento).
