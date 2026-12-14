@@ -470,3 +470,6 @@
 
 ## v809 (DEV)
 - Bustine: dondolio di sole 2 oscillazioni (avanti, indietro più piccolo, poi fermo in asse, niente terza); parte quando la velocità scende sotto una soglia, quindi anche nelle scorse veloci parte mentre rallentano, e leggermente prima di prima
+
+## v810 (DEV)
+- Pop Pack: la fascetta scende (top 42,5% -> 78,5%) e copre la scritta "11 additional game cards" su tutte le 37 bustine (verificato su ogni immagine); vale anche nell'animazione di apertura

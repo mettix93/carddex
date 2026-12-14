@@ -118,7 +118,7 @@ html body #pkbar #ppx{box-sizing:border-box;width:44px!important;height:44px!imp
 html body #pkbar #ppx svg{width:18px;height:18px}
 #ppp{position:relative;display:flex;align-items:center;justify-content:center;flex:none}
 html body #pkbar #ppp{width:40px;height:40px;color:var(--gtx)}
-.pkpopb{display:none;position:absolute;left:-1.2%;right:-1.2%;top:42.5%;height:15%;container-type:inline-size;align-items:center;justify-content:center;background:var(--pkpp,linear-gradient(#0000,#0000)),linear-gradient(90deg,rgba(176,170,156,.96) 0,rgba(247,244,236,.95) 5%,rgba(250,248,242,.93) 50%,rgba(247,244,236,.95) 95%,rgba(176,170,156,.96) 100%);border-radius:1px;box-shadow:0 5px 7px -1px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 2px rgba(110,100,80,.35);color:#0a84ff;font-style:normal;pointer-events:none;z-index:3;text-align:center}
+.pkpopb{display:none;position:absolute;left:-1.2%;right:-1.2%;top:78.5%;height:15%;container-type:inline-size;align-items:center;justify-content:center;background:var(--pkpp,linear-gradient(#0000,#0000)),linear-gradient(90deg,rgba(176,170,156,.96) 0,rgba(247,244,236,.95) 5%,rgba(250,248,242,.93) 50%,rgba(247,244,236,.95) 95%,rgba(176,170,156,.96) 100%);border-radius:1px;box-shadow:0 5px 7px -1px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 2px rgba(110,100,80,.35);color:#0a84ff;font-style:normal;pointer-events:none;z-index:3;text-align:center}
 .pkpopb::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(0,0,0,.07));pointer-events:none}
 .pkpopb b{font:700 calc(100cqw*var(--pkr,.15))/1 "Stardos Stencil","Rockwell","Georgia",serif;letter-spacing:.04em;white-space:nowrap;position:relative;z-index:1;-webkit-mask-image:var(--pkgr);mask-image:var(--pkgr);-webkit-mask-size:96px 48px;mask-size:96px 48px}
 .pkpopb u{position:absolute;left:var(--pkfx,5%);right:var(--pkfx,5%);transform:translateX(var(--pkfs,0));top:12%;bottom:12%;border:max(1.3px,1.1cqw) solid #0a84ff;border-radius:2px;-webkit-mask-image:var(--pkgr);mask-image:var(--pkgr);-webkit-mask-size:96px 48px;mask-size:96px 48px;text-decoration:none;pointer-events:none}
@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v809";
+const APPV="v810";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
