@@ -430,3 +430,6 @@
 
 ## v793-794 (DEV)
 - Riepilogo scambio: foglio dentro lo schermo (tasti visibili), testo "della stessa rarità" su due righe, tasto Riepilogo al minimo, simboli rarità che stanno nella miniatura
+
+## v795 (DEV)
+- Riepilogo: tasto +/- di nuovo centrato verticalmente
