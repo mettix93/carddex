@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v790";
+const APPV="v791";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5266,7 +5266,7 @@ function wire(){const e=$("#frm");if(!e||e._rc)return;e._rc=1;e.addEventListener
  else if(a==="rqrm"){ev.stopPropagation();const k=b.dataset.k,i=b.dataset.i,o=k==="g"?FR.gv:FR.gt,op=k==="g"?"t":"g",r=rk(i);if(o[i]>1)o[i]--;else delete o[i];const j=GH.findIndex(x=>x.k===op&&rk(x.i)===r);if(j>=0)GH.splice(j,1);else GH.push({k,i});try{frDraw()}catch(x){}open()}
  else if(a==="rqad"){ev.stopPropagation();const k=b.dataset.k,i=b.dataset.i,o=k==="g"?FR.gv:FR.gt,j=GH.findIndex(x=>x.k===k&&x.i===i);if(j>=0)GH.splice(j,1);o[i]=(o[i]||0)+1;try{frDraw()}catch(x){}open()}},true)}
 const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();const e=$("#frm");if(!e)return r;if(FR.v!=="pr")close();else{const sb=e.querySelector('.frdock button[data-a="send"]');if(sb){sb.dataset.a="rcp";sb.textContent="Riepilogo"}
- const sp=e.querySelector(".frdock .frft span");if(sp&&!sp.querySelector("b")){const m=sp.textContent.match(/^(Massimo |Puoi scegliere ancora )(\d+)( carta| carte)(?:, (delle stesse rarità))?$/);if(m)sp.innerHTML=m[1]+'<b class="rqn2">'+m[2]+"</b>"+m[3]+(m[4]?"<br>"+m[4]:"")}}}catch(x){}return r};
+ const sp=e.querySelector(".frdock .frft span");if(sp){let m=0;try{m=Math.max(0,Math.min(frQLeft(),frPairLeft(FR.u),FRMAXC)-frCtx().ga.length)}catch(x){}sp.innerHTML='Puoi scambiare ancora <b class="rqn2">'+m+"</b> "+(m===1?"carta":"carte")+",<br>stessa rarità"}}}catch(x){}return r};
 }catch(e){try{console.error(e)}catch(x){}}})();
 </script>
 </body></html>

@@ -421,3 +421,6 @@
 
 ## v790 (DEV)
 - Scambi: si può scegliere prima cosa si chiede (niente vincolo di rarità sul "+" di Chiedi); resta il controllo di parità per inviare. Test: tests/ask_first.js
+
+## v791 (DEV)
+- Scambi: testo fisso accanto a Riepilogo "Puoi scambiare ancora x carte, stessa rarità" (x blu, scala con le carte offerte)
