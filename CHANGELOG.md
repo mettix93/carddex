@@ -391,3 +391,6 @@
 
 ## v780 (DEV)
 - Evoluzioni Pokédex: solo contorno circolare (bianco se visibile, colore silhouette se sconosciuto)
+
+## v781 (DEV)
+- Cerchi evoluzioni visibili: contorno dello stesso colore di "Tipo"
