@@ -476,3 +476,6 @@
 
 ## v811 (DEV)
 - Pop Pack: si può entrare nei Pop Pack anche senza averne (carosello spento come per le bustine, "Nessun Pop Pack: ottienilo in PokéBank"); toccando un pacchetto compare un popup dedicato con tasto "Vai alla PokéBank"
+
+## v812 (DEV)
+- Bustine: ampiezza del dondolio legata alla velocità della scorsa, da ~2° (scorsa lenta/una bustina) a ~3,7° (scorsa molto veloce); forma e tempi invariati
