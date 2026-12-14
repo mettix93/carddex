@@ -448,3 +448,7 @@
 
 ## v802 (DEV)
 - Community: un solo numerino per utente con la somma (da rispondere + inviati in attesa); pieno se c'è almeno uno da rispondere, solo contorno se ci sono solo i miei in attesa
+
+## v803 (DEV)
+- Offri (chat): carte ordinate rare/non comuni/comuni con linee di divisione e simbolo rarità (+holo) sulla carta, come nella scelta scambi
+- PokéBank: linee di divisione tra le rarità
