@@ -397,3 +397,6 @@
 
 ## v782 (DEV)
 - Frecce evoluzioni colore Tipo; "???" dei Pokémon non visti colore silhouette
+
+## v783 (DEV)
+- Info Pokédex: tolte le ombre dal blocco evoluzioni
