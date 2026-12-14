@@ -394,3 +394,6 @@
 
 ## v781 (DEV)
 - Cerchi evoluzioni visibili: contorno dello stesso colore di "Tipo"
+
+## v782 (DEV)
+- Frecce evoluzioni colore Tipo; "???" dei Pokémon non visti colore silhouette
