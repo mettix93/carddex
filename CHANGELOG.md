@@ -424,3 +424,6 @@
 
 ## v791 (DEV)
 - Scambi: testo fisso accanto a Riepilogo "Puoi scambiare ancora x carte, stessa rarità" (x blu, scala con le carte offerte)
+
+## v792 (DEV)
+- Riepilogo scambio: altezza del foglio fissa (niente su/giù), testo allineato in alto alla carta
