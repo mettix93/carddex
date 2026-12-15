@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v857";
+const APPV="v858";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5398,7 +5398,7 @@ const st=document.createElement("style");st.textContent="#rcp{position:absolute;
 +"#rcp .rqn{flex:1;min-width:0;font:600 13px/1.2 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;gap:3px;align-items:flex-start}#rcp .rqn small{font:400 11.5px -apple-system,system-ui,sans-serif;color:#4e5d7c}html:not(.gml) #rcp .rqn small{color:rgba(235,235,245,.65)}#rcp .rqn .coin{width:18px;height:18px}#rcp .rqx .cvr{width:auto!important;height:auto!important;gap:2px;right:2px!important;top:2px!important}#rcp .rqx .cvr .coin,#rcp .rqx .cvr svg{width:20px!important;height:20px!important}"
 +"#rcp .rqm{align-self:center;width:28px;height:28px;border:0;border-radius:50%;background:rgba(27,42,73,.1);color:inherit;font:600 17px/1 system-ui;flex:none;padding:0}html:not(.gml) #rcp .rqm{background:rgba(255,255,255,.14)}"
 +"#rcp .rqf{display:flex;gap:10px;margin-top:10px;flex:none}#rcp .rqf .frb2{flex:1;margin:0}#rcp .rqe{margin:8px 0;font:500 13px -apple-system,system-ui,sans-serif;color:#8e8e93}"
-+"#frm .frft .frb2[data-a=rcp]{width:auto;flex:1 1 0;min-width:0;height:48px;padding:0 10px;text-align:center;white-space:nowrap}#frm .frdock .frft span{flex:none;white-space:nowrap}#frm .frdock .frft span.ok{color:inherit!important}#rcp .rqf .frb2{height:48px}#frm .frg .rqsp,#cvs .cvgg .rqsp{grid-column:1/-1;height:1px;margin:2px 0;background:rgba(142,142,147,.3)}#frm .cvgg .rqsp{grid-column:1/-1;height:1px;margin:2px 0;background:rgba(142,142,147,.3)}#frm .frbx{direction:rtl}#frm .frbx>div{direction:ltr}#frm .frft span b.rqn2{color:#0a84ff}";document.head.appendChild(st);
++"#frm .frft .frb2[data-a=rcp]{width:calc((min(100vw,560px) - 46px)/2);flex:none;min-width:0;height:48px;padding:0 10px;text-align:center;white-space:nowrap}#frm .frdock .frft span{flex:none;white-space:nowrap}#frm .frdock .frft span.ok{color:inherit!important}#rcp .rqf .frb2{height:48px}#frm .frg .rqsp,#cvs .cvgg .rqsp{grid-column:1/-1;height:1px;margin:2px 0;background:rgba(142,142,147,.3)}#frm .cvgg .rqsp{grid-column:1/-1;height:1px;margin:2px 0;background:rgba(142,142,147,.3)}#frm .frbx{direction:rtl}#frm .frbx>div{direction:ltr}#frm .frft span b.rqn2{color:#0a84ff}";document.head.appendChild(st);
 const CT=o=>Object.keys(o||{}).filter(i=>o[i]>0).map(i=>[i,o[i]]);
 const tot=o=>CT(o).reduce((a,x)=>a+x[1],0);
 let GH=[];

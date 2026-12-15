@@ -639,3 +639,6 @@
 - Accetta a destra e Rifiuta a sinistra; "Offre" al posto di "Ti offre".
 - Etichette rarità con fulmini sopra ogni gruppo nella scelta carte.
 - Riepilogo: se non cliccabile mostra il motivo; foglio con "Invia (n fulmini)".
+
+## v858 (DEV)
+- Tasto Riepilogo nella scelta carte largo come Invia del foglio riepilogo. SQL 21 (en_left, en_day su profiles) eseguito su Supabase.
