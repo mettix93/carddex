@@ -619,3 +619,6 @@
 
 ## v852 (DEV)
 - Community: scambi in corso sempre aperti (senza espandi).
+
+## v853 (DEV)
+- Annullato "sempre aperti" (v852); Community mostra tutti gli scambi in corso, senza massimo, con espandi come nella pagina amico.
