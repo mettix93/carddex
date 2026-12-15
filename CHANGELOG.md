@@ -563,3 +563,6 @@
 
 ## v834 (App+DEV)
 - Fix scambi: la modalità DEV non pubblica più la collezione sul server (login cloud condiviso con App → la collezione DEV sovrascriveva quella App e gli amici vedevano/chiedevano carte che in App non hai). Ora il server riflette solo l’App.
+
+## v835 (DEV)
+- Squadra: 4ª opzione in Album (solo DEV). Pagina con 6 slot (carte intere in cornice dorata), scelta come le bacheche: 6 Pokémon tutti diversi (solo carte Pokémon), Conferma attivo solo a 6/6, Annulla/X tornano alla pagina. Una sola squadra, salvata in locale (carddex_team). Se una carta non è più tua lo slot torna vuoto.

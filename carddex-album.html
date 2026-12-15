@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v834";
+const APPV="v835";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4029,10 +4029,10 @@ function bcDetail(id){const i=BCH.findIndex(b=>b.id===id);BCI=i<0?0:i;bcList()}
 
 function bcPkBar(){let o=$("#bcpb");if(!BCK){if(o)o.remove();return}if(!o){o=document.createElement("div");o.id="bcpb";document.body.appendChild(o)}
   try{const r=$("#nvp").getBoundingClientRect();if(r.width>50){o.style.left=r.left+"px";o.style.width=r.width+"px";o.style.bottom=(innerHeight-r.bottom)+"px";o.style.height=r.height+"px"}}catch(e){}
-  const n=BCK.sel.length,cap=BCK.cap;o.innerHTML='<span>'+(cap>1?"Scegli le carte "+n+"/"+cap:"Scegli la carta")+'</span><button class="no">Annulla</button><button class="ok"'+(n?"":" disabled")+'>Conferma</button>';
+  const n=BCK.sel.length,cap=BCK.cap;o.innerHTML='<span>'+(BCK.team?"Squadra "+n+"/6":cap>1?"Scegli le carte "+n+"/"+cap:"Scegli la carta")+'</span><button class="no">Annulla</button><button class="ok"'+((BCK.team?n===6:n)?"":" disabled")+'>Conferma</button>';
   o.querySelector(".no").onclick=bcPkCancel;o.querySelector(".ok").onclick=bcPkOk}
 document.addEventListener("click",e=>{if(BCK&&e.target.closest&&e.target.closest("#acx,#set button[aria-label=Chiudi]")){e.stopPropagation();e.preventDefault();bcPkCancel()}},true);
-function bcPkCancel(){const ch=BCK&&BCK.chat,av=BCK&&BCK.av;bcPkEnd();if(av){avBack();return}if(ch){chBack(null);return}bcBack()}
+function bcPkCancel(){if(BCK&&BCK.team){bcPkEnd();bcBack(teamOpen);return}const ch=BCK&&BCK.chat,av=BCK&&BCK.av;bcPkEnd();if(av){avBack();return}if(ch){chBack(null);return}bcBack()}
 /* le carte appena scelte entrano nella teca una alla volta: arrivo davanti alla teca, sosta con alone dorato, poi si rimpiccioliscono e si posano; alla fine scende il vetro e solo allora scatta il finale (luce, suono, coriandoli) */
 function bcIn(e,L){if(!e.animate||!L.length)return;const old=document.getElementById("bcfx");if(old)old.remove();
   const fx=document.createElement("div");fx.id="bcfx";document.body.appendChild(fx);const FO=fx.getBoundingClientRect(),OX=FO.left,OY=FO.top,cs=e.querySelector(".bcase"),bin=cs&&cs.querySelector(".bin"),W=innerWidth,H=innerHeight,FL=1500,STEP=1350,T0=420;
@@ -4066,11 +4066,11 @@ function bcIn(e,L){if(!e.animate||!L.length)return;const old=document.getElement
     setTimeout(()=>{burst(el.getBoundingClientRect(),0);try{hap(1)}catch(x){}},FL*.97);
     a.onfinish=()=>{el.style.zIndex="";if(WD){el.style.opacity=1;fl.remove()}if(j===els.length-1)setTimeout(glass,260)}},T0+j*STEP)});
   setTimeout(()=>{els.forEach(el=>{el.style.opacity="";el.style.zIndex=""});if(cs)cs.classList.remove("bgx");fx.remove()},T0+(els.length-1)*STEP+FL+260+850+3200)}
-function bcPkOk(){if(!BCK||!BCK.sel.length)return;if(BCK.av){const id=BCK.sel[0];bcPkEnd();avBack();avSet(id);return}if(BCK.chat){const cr=BCK.cerco,id=cr?BCK.sel.join(","):BCK.sel[0];bcPkEnd();chBack(id,cr?"c":"e");return}const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
+function bcPkOk(){if(!BCK||!BCK.sel.length)return;if(BCK.team){if(BCK.sel.length!==6)return;teamSave(BCK.sel.slice());bcPkEnd();bcBack(teamOpen);return}if(BCK.av){const id=BCK.sel[0];bcPkEnd();avBack();avSet(id);return}if(BCK.chat){const cr=BCK.cerco,id=cr?BCK.sel.join(","):BCK.sel[0];bcPkEnd();chBack(id,cr?"c":"e");return}const b=BCK.b,sel=BCK.sel.slice();BCNEW=[];
   if(b.cards[BCK.i]&&!BCK.chain){b.cards[BCK.i]=sel[0];BCNEW=[BCK.i]}else{const em=[];for(let j=0;j<b.sz;j++){const k=(BCK.i+j)%b.sz;if(!b.cards[k])em.push(k)}sel.forEach((id,j)=>{if(em[j]!=null){b.cards[em[j]]=id;BCNEW.push(em[j])}})}
   bcSave();bcPkEnd();BCI=Math.max(0,BCH.indexOf(b));bcBack()}
 function bcPkEnd(){BCK=null;bcPkBar()}
-function bcBack(){const go=()=>{bcList()};if(document.body.classList.contains("asl")&&$("#set .aslw")){go();return}aslOpen();let n=0;const w=()=>{if(document.body.classList.contains("asl")&&$("#set .aslw")||++n>30){go();return}setTimeout(w,80)};setTimeout(w,200)}
+function bcBack(fn){const go=fn||(()=>{bcList()});if(document.body.classList.contains("asl")&&$("#set .aslw")){go();return}aslOpen();let n=0;const w=()=>{if(document.body.classList.contains("asl")&&$("#set .aslw")||++n>30){go();return}setTimeout(w,80)};setTimeout(w,200)}
 function bcPick(b,i){let em=0;for(let j=0;j<b.sz;j++)if(!b.cards[j])em++;BCK={b,i,chain:!b.cards[i],sel:[],cap:b.cards[i]?1:Math.max(1,em)};const m=b.o==="g"?"g":"c";aslGo(m);
   let n=0;const w=()=>{if(!BCK)return;if(MODE===m&&!document.body.classList.contains("asl")&&!document.body.classList.contains("sett")||++n>30){if(b.o==="c"&&COLS.some(c=>c.k===b.al)){cur=b.al;FLT="a";SR=[];SQ="";pg=0;sp=0;tabs();render()}bcPkBar();return}setTimeout(w,80)};setTimeout(w,250)}
 function bcRes(s){if(!s||!s.id||!s.o)return null;const g=BCK.b.o==="g";let c=CARDS[s.id];if(!c)return null;if(c.opts)c=CARDS[c.opts.includes(s.v)?s.v:c.opts[0]];else if(c.alt&&!g&&s.v==="n")c=CARDS[c.alt];return c?c.id:null}
@@ -4082,6 +4082,7 @@ function bcPkTap(i){const s=LIST()[i];if(!s||!s.id){return}
   if(!s.o){toast("Non hai ancora questa carta");return}const id=bcRes(s);if(!id)return;
   const b=BCK.b,ix=BCK.i,el=document.querySelector('#book .slot[data-i="'+i+'"]'),k=BCK.sel.indexOf(id);
   if(k>=0){BCK.sel.splice(k,1);if(el)el.classList.remove("bsel");bcPkBar();return}
+  if(BCK.team){const er=teamCan(BCK.sel,id);if(er){toast(er);return}BCK.sel.push(id);if(el)el.classList.add("bsel");hap(1);bcPkBar();return}
   if(b.cards.some((x,j)=>x===id&&!(j===ix&&b.cards[ix]&&!BCK.chain))){toast("È già in questa bacheca");return}
   if(BCK.sel.length>=BCK.cap){if(BCK.cap===1){const o=document.querySelector("#book .slot.bsel");if(o)o.classList.remove("bsel");BCK.sel=[]}else{toast("Hai già scelto "+BCK.cap+" carte");return}}
   BCK.sel.push(id);if(el)el.classList.add("bsel");hap(1);bcPkBar()}
@@ -4098,7 +4099,7 @@ function bcModal(eid){const ed=eid?bcFind(eid):null;let M=ed?{nm:ed.nm,st:ed.st}
     o.querySelector(".p").onclick=()=>{const nm=(M.nm||"").trim()||"Bacheca";if(ed){ed.nm=nm;ed.st=M.st;bcSave();o.hidden=true;bcDetail(ed.id);return}
       if(BCH.length>=BCMAX)return;const b={id:"b"+Date.now().toString(36),nm,st:M.st,sz:M.sz,o:M.o,al:M.o==="c"?M.al:null,cards:Array(M.sz).fill(null)};BCH.push(b);bcSave();o.hidden=true;bcDetail(b.id)}};
   draw();o.hidden=false}
-function drawAsl(){broOff();if(FCO)return drawAslFr();const e=$("#set");e.style.removeProperty("top");e.style.removeProperty("padding-top");e.onscroll=null;e.innerHTML='<h2>Album</h2><div class="aslw"><button class="asc" data-m="g"><span class="aic">'+ALI+'</span><div><b>Album</b><span>Le carte che ottieni aprendo le bustine, set per set.</span></div></button><button class="asc" data-m="f"><span class="aic">'+PFIC+'</span><div><b>Preferiti</b><span>Il tuo album con le tue carte preferite, visibili alla tua community.</span></div></button><button class="asc" data-m="b"><span class="aic">'+BCIC+'</span><div><b>Bacheche</b><span>Le carte che ami in mostra, in teche personalizzate.</span></div></button></div>';e.onclick=null;e.querySelectorAll(".asc").forEach(b=>b.onclick=()=>{if(b.dataset.m==="b")bcList();else if(b.dataset.m==="f"){PFGO=1;aslGo(MODE)}else aslGo(b.dataset.m)});aqBadge()}
+function drawAsl(){broOff();if(FCO)return drawAslFr();const e=$("#set");e.style.removeProperty("top");e.style.removeProperty("padding-top");e.onscroll=null;e.innerHTML='<h2>Album</h2><div class="aslw"><button class="asc" data-m="g"><span class="aic">'+ALI+'</span><div><b>Album</b><span>Le carte che ottieni aprendo le bustine, set per set.</span></div></button><button class="asc" data-m="f"><span class="aic">'+PFIC+'</span><div><b>Preferiti</b><span>Il tuo album con le tue carte preferite, visibili alla tua community.</span></div></button><button class="asc" data-m="b"><span class="aic">'+BCIC+'</span><div><b>Bacheche</b><span>Le carte che ami in mostra, in teche personalizzate.</span></div></button>'+(ENV==="dev"?'<button class="asc" data-m="t"><span class="aic">'+TMIC+'</span><div><b>Squadra</b><span>I tuoi 6 Pokémon, pronti a sfidare la community.</span></div></button>':"")+'</div>';e.onclick=null;e.querySelectorAll(".asc").forEach(b=>b.onclick=()=>{if(b.dataset.m==="t")teamOpen();else if(b.dataset.m==="b")bcList();else if(b.dataset.m==="f"){PFGO=1;aslGo(MODE)}else aslGo(b.dataset.m)});aqBadge()}
 let ALAST=null;
 function aslGo(m){goTab(m,2)}
 function drawAslFr(){const e=$("#set"),f=FCO;e.style.removeProperty("top");e.style.removeProperty("padding-top");e.onscroll=null;
@@ -4107,6 +4108,22 @@ function drawAslFr(){const e=$("#set"),f=FCO;e.style.removeProperty("top");e.sty
   e.querySelectorAll(".asc").forEach(b=>b.onclick=()=>{if(b.dataset.m==="b"){if(!f.b.length){toast("Non ha ancora bacheche");return}BRO={s:BCH};BCH=JSON.parse(JSON.stringify(f.b));BCI=0;bcList()}else{if(!f.l.length){toast("Non ha ancora preferiti");return}PFRO={u:f.u,n:f.n,l:f.l,fc:1};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);setTimeout(()=>{if(PFRO&&!PFM)try{pfOn()}catch(x){}},900)}})}
 function frCollOpen(u){const l=(FR.cf[u]||[]).filter(i=>CARDS[i]),b=((FR.cb||{})[u]||[]).filter(x=>x&&x.id&&x.sz>=1&&x.sz<=3&&Array.isArray(x.cards));if(!l.length&&!b.length){toast("Non ha ancora niente in mostra");return}FCO={u,n:frNm(u),l,b};const e=$("#frm");e.hidden=true;const c=$("#cvs");if(c)c.hidden=true;aslOpen()}
 function frCollOut(){const u=FCO&&FCO.u;broOff();FCO=null;try{bcPkEnd()}catch(e){}const B=document.body;B.classList.remove("asl");try{setOpen(0)}catch(e){}try{tabs();render();navSync()}catch(e){}if(u!=null){const e=frEl();FR.u=u;FR.v="fr";e.hidden=false;frDraw()}}
+/* ===== Squadra (DEV): 6 Pokémon diversi dalle tue carte ===== */
+const TMIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+const teamAll=()=>{try{const a=JSON.parse(localStorage.getItem(GK("carddex_team"))||"[]");return Array.isArray(a)?a.filter(i=>CARDS[i]).slice(0,6):[]}catch(e){return[]}};
+function teamSave(a){try{localStorage.setItem(GK("carddex_team"),JSON.stringify(a.slice(0,6)))}catch(e){}}
+function teamOwned(id){let S;try{S=MODE==="g"?st:(JSON.parse(localStorage.getItem(GK("carddex2g")))||{})}catch(e){return false}
+  return GCOLS.some(co=>(S[co.k]||[]).some(x=>{if(!x||!x.o||!x.id)return false;let c=CARDS[x.id];if(!c)return false;if(c.opts)c=CARDS[c.opts.includes(x.v)?x.v:c.opts[0]];return !!c&&c.id===id}))}
+const teamGet=()=>teamAll().filter(teamOwned);
+function teamCan(sel,id){const c=CARDS[id];if(!c||c.kd!=="p"||!c.dex)return"In squadra solo carte Pokémon";if(sel.some(x=>CARDS[x]&&CARDS[x].dex===c.dex))return"Hai già "+c.name+" in squadra";if(sel.length>=6)return"Squadra al completo: togli un Pokémon per sceglierne un altro";return""}
+function teamPick(){bcPick({o:"g",al:"",cards:[],sz:6,team:1},0);if(BCK){BCK.team=1;BCK.cap=6;BCK.chain=1;BCK.sel=teamGet();bcPkBar()}}
+function teamOpen(){const e=$("#set");if(!e)return;e.onclick=null;e.scrollTop=0;e.onscroll=null;e.style.removeProperty("top");e.style.removeProperty("padding-top");
+  const ids=teamGet(),n=ids.length;let g="";
+  for(let i=0;i<6;i++){const c=ids[i]?CARDS[ids[i]]:null;g+=c?'<button class="tmc" data-i="'+i+'" aria-label="'+(c.name||"")+'"><span class="tmn">'+(i+1)+'</span>'+face(c)+(c.h?HOLO:"")+'</button>':'<button class="tmc tme" data-a="pick"><span class="tmn">'+(i+1)+'</span><b>+</b></button>'}
+  e.innerHTML='<div class="bchd"><h2>Squadra</h2><div class="bcbs"><button class="bcb bcx" data-a="back" aria-label="Chiudi">'+XI+'</button></div></div><div class="tmw"><div class="tmbn"><b>'+(n===6?"La tua squadra":"Squadra incompleta")+'</b><span>'+n+"/6 Pokémon</span></div><div class=\"tmg\">"+g+'</div></div><p class="tmhint">'+(n===6?"Tocca una carta per vederla. Quando lancerai una sfida in chat, la squadra di quel momento resta congelata.":"Scegli 6 Pokémon diversi dalle carte che hai.")+'</p><button class="tmbtn" data-a="pick">'+(n?"Modifica squadra":"Scegli la squadra")+'</button>';
+  e.querySelector('[data-a=back]').onclick=()=>{bcPkEnd();drawAsl()};
+  e.querySelectorAll('[data-a=pick]').forEach(b=>b.onclick=teamPick);
+  e.querySelectorAll('.tmc[data-i]').forEach(b=>b.onclick=()=>{DXL=ids.map(id=>({id,o:1}));openCard(+b.dataset.i)})}
 function aslOpen(){const B=document.body,p=$("#pk"),op=p&&!p.hidden;ALAST="asl";navSet($("#nvp"),"c",1);vt(()=>{NAVB=0;if(op)pkHide();B.classList.remove("dex");B.classList.add("asl");setOpen(1);navSync()})}
 let SDV=0,SDT=0;
 const usrGet=()=>{try{return JSON.parse(localStorage.getItem("carddex_user"))||{}}catch(e){return{}}};
@@ -5355,5 +5372,17 @@ if(PKDEV){(function(){
     const rs=document.documentElement.style;rs.setProperty("--xsp1",tile(131,20,5,9));rs.setProperty("--xsp2",tile(97,15,4.2,7.5));rs.setProperty("--xsp3",tile(71,11,3.2,5.4))})();
   const vw=document.getElementById("vw"),vb=document.getElementById("vbg");if(vw){const x=document.createElement("div");x.id="xms";x.innerHTML="<i class=\"a\"></i><i class=\"b\"></i><i class=\"c\"></i>";vw.insertBefore(x,vb?vb.nextSibling:vw.firstChild)}
 })()}
+
+(function(){const st=document.createElement("style");st.textContent=
+"#set .tmw{margin:6px 16px 0;padding:14px 12px 16px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,206,60,.16),rgba(255,206,60,0) 60%),linear-gradient(180deg,#1b2233,#10141f);border:1px solid rgba(255,206,60,.35);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}"+
+"#set .tmbn{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 12px}#set .tmbn b{font-size:17px;letter-spacing:.2px;color:#ffe08a}#set .tmbn span{font-size:13px;opacity:.7}"+
+"#set .tmg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"+
+"#set .tmc{position:relative;aspect-ratio:67/90;padding:0;border:0;border-radius:6px;background:rgba(255,255,255,.05);overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}"+
+"#set .tmc>img,#set .tmc>.cf,#set .tmc>div:not(.hbg){width:100%;height:100%;display:block;border-radius:6px}#set .tmc>svg{position:absolute;right:4px;bottom:4px}"+
+"#set .tmn{position:absolute;left:-4px;top:-6px;z-index:3;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:linear-gradient(180deg,#ffd75e,#e0a21c);color:#3b2a00;font:800 12px/20px system-ui;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.45)}"+
+"#set .tme{background:transparent;border:2px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4)}#set .tme b{font-size:34px;font-weight:300}"+
+"#set .tmhint{margin:12px 24px 0;font-size:13px;line-height:1.35;opacity:.65;text-align:center}"+
+"#set .tmbtn{display:block;margin:14px auto 22px;padding:13px 28px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:600 16px system-ui}";
+document.head.appendChild(st)})();
 </script>
 </body></html>
