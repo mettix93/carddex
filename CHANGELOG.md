@@ -547,3 +547,7 @@
 - Riflesso (glare) ritagliato esattamente sull'illustrazione di Delibird (prima il buco era quello delle carte normali, sbagliato).
 - Holo più holo: arcobaleno più saturo, fiocchi di neve più grandi e netti mescolati alle forme holo classiche.
 - DEV: "Natale: effetto 1" (riflesso fuori dall'illustrazione) / "effetto 2" (riflesso + luccichio a fiocchi su tutta la carta, segue l'inclinazione).
+
+## v830 (DEV)
+- Natale: scelto l'effetto su tutta la carta (unico); tolti i due pulsanti di prova, resta "anteprima della carta".
+- Popup regalo: titolo "Buon Natale!", sotto "Dal team di PullTime".
