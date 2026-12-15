@@ -551,3 +551,6 @@
 ## v830 (DEV)
 - Natale: scelto l'effetto su tutta la carta (unico); tolti i due pulsanti di prova, resta "anteprima della carta".
 - Popup regalo: titolo "Buon Natale!", sotto "Dal team di PullTime".
+
+## v831 (DEV)
+- Carta Delibird di Natale: nella scheda la riga "Si registrerà nel Pokédex all’uscita della seconda generazione" (la carta si vede solo se ottenuta; alla gen 2 va attivato dex 225).
