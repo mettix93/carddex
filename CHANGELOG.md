@@ -642,3 +642,8 @@
 
 ## v858 (DEV)
 - Tasto Riepilogo nella scelta carte largo come Invia del foglio riepilogo. SQL 21 (en_left, en_day su profiles) eseguito su Supabase.
+
+## v860 (DEV)
+- Info scambi: testi nuovi. Riga amico con fulmine. Fulmine del contatore dello stesso colore dei numeri.
+- Scelta carte: Offri/Chiedi senza contatori e piu piccoli, lente a sinistra del contatore energie (in alto a destra); testo prima della (i) riformulato.
+- Riepilogo: tasto a destra con bordo sinistro allineato a Invia del foglio; titolo "Riepilogo scambio" con pillola energie a destra.
