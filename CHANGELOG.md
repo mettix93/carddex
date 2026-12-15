@@ -523,3 +523,9 @@
 
 ## v824 (DEV)
 - Chat, menu "+": "Cerca una carta" e "Offri una carta" sono bloccate quando le 5 carte proposte di oggi sono finite (toast "Hai già proposto 5 carte oggi, riprova domani"). "Esibisci una carta" e Spin Roller restano libere. Test `tests/chat_quota.js`.
+
+## v825 (DEV)
+- Regalo di Natale: Delibird 032/198 (Chilling Reign, timbro Holiday Calendar 2022) come Promo 55, in fondo all'album Promo dopo Mew antico. Missione-regalo "Buon Natale!" disponibile dal 25 dicembre 2026 al 6 gennaio 2027 (data italiana, scadenza inclusa). Popup "Buon Natale dal team di PullTime!" (poi "Scopri il regalo"), scheda "Apri il regalo", poi animazione di riscatto come la carta di compleanno. Non registra il Pokédex (dex 0): si attiverà all'uscita della seconda generazione.
+- Holo ghiaccio: riflesso freddo + fiocchi luccicanti sull'illustrazione, in miniatura, album, carta aperta e riepilogo; nel viewer l'holo è in toni ghiaccio.
+- Carta aperta: sfondo con neve che cade (3 prove selezionabili da Impostazioni → Sviluppo: Notte nevosa, Bufera, Bosco innevato).
+- Prove DEV in Impostazioni: "Natale: regalo Delibird (simula 25 dic)" on/off e le 3 prove di sfondo. Test `tests/xmas_card.js`.
