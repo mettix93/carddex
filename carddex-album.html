@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v832";
+const APPV="v833";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3751,7 +3751,7 @@ function pkGestures(){const stg=$("#pks");let g=null,vel=0,lt=0,lx=0;
 function pkZoom(){if(pkPh!=="show"||pkBusy)return;pkBusy=1;const w=$("#pkw");w.style.transition="transform .5s ease-out";pkRY=Math.round(pkRY/360)*360;pkRX=0;pkApply();
   setTimeout(()=>{$("#pk").classList.add("close");pkPh="close";$("#pkm").textContent="Scorri lungo la linea per tagliare la bustina";pkBusy=0;pkDvShow()},300)}
 function pkUnzoom(){if(pkPh!=="close"||$("#pk").classList.contains("chain"))return;pkDvHide();$("#pk").classList.remove("close");pkPh="show";$("#pkm").textContent=""}
-/* Lucky Pack (1/20, garantita alla 21ª) e God Pack (1/100) */
+/* Lucky Pack (1/25, garantita alla 25ª) e God Pack (1/100) */
 /* DEV: le carte di un Lucky/God forzato entrano davvero (animazioni album e Pokédex) e poi spariscono quando esci dalla pagina */
 let pkTs=null;
 function pkTestBegin(){if(pkTs)return;const ks=[SKEY,GK("carddex_pk"),GK("carddex_ms"),GK("carddex_stats"),GK("carddex_dxq"),GK("carddex_aq")],o={};ks.forEach(k=>{try{o[k]=localStorage.getItem(k)}catch(e){o[k]=null}});pkTs={o,st:JSON.stringify(st),dq:JSON.stringify(PKDQ),aq:JSON.stringify(PKAQ)};try{localStorage.setItem("carddex_tsnap",JSON.stringify(o))}catch(e){}}
@@ -3759,8 +3759,8 @@ function pkTestEnd(){if(!pkTs)return;const T=pkTs;pkTs=null;for(const k in T.o){
   st=JSON.parse(T.st);PKDQ=JSON.parse(T.dq);PKAQ=JSON.parse(T.aq);try{fillSt()}catch(e){}try{if(!document.body.classList.contains("dex"))render()}catch(e){}try{tabs()}catch(e){}try{dxBadge();aqBadge();pkBadge()}catch(e){}}
 document.addEventListener("click",ev=>{if(!pkTs||!ev.target.closest||!ev.target.closest(".nvp,#nvp"))return;if(aqRun||dxFilling||PKAQ.length||PKDQ.length)return;setTimeout(()=>{if(pkTs&&!aqRun&&!dxFilling&&!PKAQ.length&&!PKDQ.length)pkTestEnd()},350)},true);
 let pkForce="",PKSCN=null;
-const PKLK={p:20,g:100};
-function pkRoll(){if(PKSCN)return{k:"n",t:1};const t=pkForce;pkForce="";if(t)return{k:t,t:1};if(PKPOP)return{k:"n"};if(rndI(PKLK.g)===0)return{k:"g"};const o=pkSt();if((o.lk||0)>=PKLK.p||rndI(PKLK.p)===0)return{k:"l"};return{k:"n"}}
+const PKLK={p:25,g:100};
+function pkRoll(){if(PKSCN)return{k:"n",t:1};const t=pkForce;pkForce="";if(t)return{k:t,t:1};if(PKPOP)return{k:"n"};if(rndI(PKLK.g)===0)return{k:"g"};const o=pkSt();if((o.lk||0)>=PKLK.p-1||rndI(PKLK.p)===0)return{k:"l"};return{k:"n"}}
 function pkNw(c){for(const co of COLS){const s=(st[co.k]||[]).find(x=>x.id===c.id);if(s)return s.o?0:1}return 1}
 function pkRarePool(sid){const P=Object.values(CARDS).filter(c=>c.sid===sid&&!c.go&&!c.opts),R=c=>{const d=rdOf(c);return d?d.r:""};return{ho:P.filter(c=>R(c)==="R"&&c.h),ra:P.filter(c=>R(c)==="R"&&!c.h)}}
 function pkDrawK(sid,k){const base=pkDraw(sid),N=base.length,{ho,ra}=pkRarePool(sid),all=ho.concat(ra);if(!ho.length||N<3)return base;

@@ -1,4 +1,4 @@
-// Lucky / God Pack: composizione, garanzia alla 21ª, DEV forzato non salva nulla
+// Lucky / God Pack: composizione, garanzia alla 25ª, DEV forzato non salva nulla
 const {chromium}=require('playwright');
 const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:402,height:874}});
@@ -15,8 +15,8 @@ const r=await p.evaluate(()=>{const R=c=>{const d=rdOf(c);return d?d.r:""},o={};
     o[sid]=bad}
   return o});
 ok(Object.values(r).every(v=>v===0),"composizione Lucky/God in tutti i set "+JSON.stringify(r));
-const pity=await p.evaluate(()=>{const o=pkSt();o.lk=20;pkSv(o);let n=0;for(let i=0;i<300;i++)if(pkRoll().k==="n")n++;o.lk=0;pkSv(o);return n});
-ok(pity===0,"con 20 bustine senza Lucky la successiva è garantita");
+const pity=await p.evaluate(()=>{const o=pkSt();o.lk=24;pkSv(o);let n=0;for(let i=0;i<300;i++)if(pkRoll().k==="n")n++;o.lk=0;pkSv(o);return n});
+ok(pity===0,"con 24 bustine senza Lucky la 25ª è garantita");
 const keep=()=>p.evaluate(()=>JSON.stringify({pk:localStorage.getItem(GK("carddex_pk")),own:Object.values(st).flat().filter(x=>x.o).length,dq:PKDQ.length,aq:PKAQ.length}));
 await p.mouse.click(201,400);await p.waitForTimeout(1800);await p.waitForTimeout(300);
 const s0=await keep();

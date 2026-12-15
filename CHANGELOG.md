@@ -557,3 +557,6 @@
 
 ## v832 (App+DEV)
 - Popup "Missione completata!" (una sola missione): sotto il titolo compare anche la descrizione del compito.
+
+## v833 (App+DEV)
+- Lucky Pack: probabilità 1/25 (prima 1/20), garantito alla 25ª bustina senza Lucky/God (prima alla 21ª). God Pack invariato (1/100).
