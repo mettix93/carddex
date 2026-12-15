@@ -33,5 +33,9 @@ T(await ev(()=>frPtLeft()===5),'scambi di ieri non contano');
 // accettazione bloccata se mancano punti
 await ev(i=>{FR.tr=[{id:"e",from_user:"me",to_user:"y",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()},{id:"f",from_user:"x",to_user:"me",give:[i.R[0],i.U[0]],get:[i.R[1],i.U[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()}]},ids);
 T(await ev(()=>frCost(FR.tr[1].give)>frPtLeft()&&/Servono 5 energie scambio, ne hai 2/.test(frWhyAcc("x",FR.tr[1]))),'accettazione: servono 5, ne hai 2');
+await ev(i=>{FR.tr=[];FR.u="x";FR.co={x:{}};FR.tab="give";FR.gv={[i.R[0]]:1};FR.gt={}},ids);
+T(await ev(i=>{const m=frWhyAdd(i.R[1]);return /Ti restano 2 energie scambio/.test(m)&&/ne costa 3/.test(m)},ids),'messaggio: restano 2 (non 5) e la carta ne costa 3');
+await ev(i=>{FR.gv={[i.R[0]]:1,[i.U[0]]:1}},ids);
+T(await ev(i=>/Hai usato tutte le energie/.test(frWhyAdd(i.C[0])),ids),'selezione a 5: hai usato tutte le energie');
 T(er.length===0,'nessun errore JS '+er.join('|'));
 console.log(ok+' OK, '+ko+' FAIL');await b.close()})();

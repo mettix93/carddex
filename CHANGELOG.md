@@ -594,3 +594,6 @@
 
 ## v844 (DEV)
 - Scelta carte per lo scambio: riga di testo "Carte della stessa rarita', entro le energie scambio" con (i); barra in basso con solo il contatore "Energie scambio x/y" (azzurro); popup (i) riscritto in 4 punti.
+
+## v845 (DEV)
+- Scelta carte scambio: il messaggio quando una carta supera il limite ora dice quante energie restano dopo le carte gia' scelte e quanto costa la carta ("Ti restano 2 energie scambio / questa carta ne costa 3").
