@@ -520,3 +520,6 @@
 
 ## v823 (DEV)
 - Da Pop Pack (freccia indietro o "Vai alla PokéBank") a PokéBank: la pagina sotto resta Pop Pack finché la PokéBank è opaca, poi torna a Bustine → niente più scatto delle icone in alto. Test `tests/pop_to_bank.js`.
+
+## v824 (DEV)
+- Chat, menu "+": "Cerca una carta" e "Offri una carta" sono bloccate quando le 5 carte proposte di oggi sono finite (toast "Hai già proposto 5 carte oggi, riprova domani"). "Esibisci una carta" e Spin Roller restano libere. Test `tests/chat_quota.js`.
