@@ -682,3 +682,7 @@
 - Pillola +/− delle carte: blu piena con scritte bianche quando la carta è selezionata (scambio e PokéBank).
 - Caselle rarità Offri/Chiedi: azzurrino se non tornano, azzurro pieno con scritte e simboli bianchi se tornano (prima arancione/verde).
 - Test trade_points esteso (31 OK).
+
+## v866 (DEV)
+- PokéBank: tolto il contatore Pokédollari dal fondo; "Da convertire" a sinistra.
+- Messaggio dopo la conversione: senza la parte "Puoi convertirne 50 in un Pop Pack".
