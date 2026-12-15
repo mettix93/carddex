@@ -676,3 +676,9 @@
 - Costo prima di Riepilogo: stile "Da convertire" (etichetta + numero blu con fulmine, animazione al cambio).
 - Foglio Riepilogo: pillola energie più in basso, titolo allineato; sfondo foglio con più spazio sopra.
 - Test: bank_rows nuovo; trade_recap, pop_empty, conv_price aggiornati.
+
+## v865 (DEV)
+- Selezione carte da scambiare: blocchi in base alle energie e all'abbinamento per rarità (si calcola il costo minimo per abbinare le carte già scelte; se supera le energie la carta non si può aggiungere, con messaggio: "Hai usato tutte le energie…" oppure "Per abbinare le carte servono N energie scambio, ne hai X"). Carte non aggiungibili in grigio.
+- Pillola +/− delle carte: blu piena con scritte bianche quando la carta è selezionata (scambio e PokéBank).
+- Caselle rarità Offri/Chiedi: azzurrino se non tornano, azzurro pieno con scritte e simboli bianchi se tornano (prima arancione/verde).
+- Test trade_points esteso (31 OK).

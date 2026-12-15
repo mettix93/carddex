@@ -67,5 +67,17 @@ T(await ev(()=>frPtLeft()===5),'proposta di ieri accettata oggi: proponente non 
 // proposta aperta di oggi: recuperabile
 await ev(()=>{const n=Date.now();FR.tr=[{id:"s3",from_user:"me",to_user:"x",give:[__i.R[0]],get:[__i.R[1]],status:"pending",created_at:new Date(n-10000).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
 T(await ev(()=>frPtLeft()===2&&frPtBack()===3),'proposta aperta di oggi: 2/5, 3 recuperabili');
+
+// ---- blocchi in selezione (abbinamento + energie) ----
+await ev(i=>{window.__i=i;FR.me={uid:"me"};FR.u="x";FR.co={x:{}};FR.tab="give";FR.tr=[{id:"q",from_user:"me",to_user:"y",give:[i.U[0]],get:[i.U[1]],status:"pending",created_at:new Date(Date.now()-5000).toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()}];FR.gv={[i.R[0]]:1};FR.gt={}},ids);
+T(await ev(()=>frPtLeft()===3),'blocchi: 3 energie disponibili');
+T(await ev(()=>frNeedAdd(__i.R[1],"give")>3&&frNeedAdd(__i.C[0],"give")>3),'blocchi: con una rara offerta (3/3) non posso offrire altro');
+T(await ev(()=>{FR.tab="get";return frNeedAdd(__i.U[0],"get")>3&&frNeedAdd(__i.C[0],"get")>3&&frNeedAdd(__i.R[1],"get")===3}),'blocchi: chiedere solo una rara');
+T(await ev(()=>{FR.tab="get";const m=frWhyAdd(__i.U[0]);return /Per abbinare le carte servono 5 energie scambio/.test(m)&&/ne hai 3/.test(m)}),'blocchi: messaggio abbinamento');
+T(await ev(()=>{FR.tab="give";const m=frWhyAdd(__i.C[0]);return /Hai usato tutte le energie/.test(m)&&/ne costa 1/.test(m)}),'blocchi: messaggio energie finite');
+await ev(()=>{FR.tr=[];FR.tab="get"});
+T(await ev(()=>frNeedAdd(__i.U[0],"get")===5&&frPtLeft()===5),'blocchi: con 5 energie rara offerta + non comune chiesta = 5, consentito');
+await ev(()=>{FR.gv={[__i.C[0]]:1};FR.gt={}});
+T(await ev(()=>frNeedAdd(__i.C[1],"get")===1&&frNeedAdd(__i.C[1],"give")===2),'blocchi: comune offerta, comune chiesta costa 1 in tutto');
 T(er.length===0,'nessun errore JS '+er.join('|'));
 console.log(ok+' OK, '+ko+' FAIL');await b.close()})();
