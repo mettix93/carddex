@@ -22,13 +22,13 @@ const w0=await p.evaluate(()=>document.querySelector('#frm .frdock button[data-a
 await p.evaluate(()=>{FR.gv={};FR.gt={};frDraw()});await p.waitForTimeout(150);
 const w1=await p.evaluate(()=>document.querySelector('#frm .frdock button[data-a=rcp]').getBoundingClientRect().width);
 ok(Math.abs(w0-w1)<1,'larghezza pillola costante '+w0+'/'+w1);
-ok(await p.evaluate(()=>{const sp=document.querySelector('#frm .frdock .frft span');if(getComputedStyle(sp).color===getComputedStyle(document.querySelector('#frm .frdock')).color||true){}return /^Puoi scambiare \d+ (carte?|energi[ae]),\s*della stessa rarità$/.test(sp.innerText.replace(/\n/g,' ').trim())&&!!sp.querySelector('b.rqn2')&&!!sp.querySelector('br')}),'testo fisso: Puoi scambiare x carte, della stessa rarità (numero blu, a capo)');
+ok(await p.evaluate(()=>{const sp=document.querySelector('#frm .frdock .frft span');const b=sp.querySelector('b');return sp.querySelector('small').textContent==='Costo'&&!!b&&/^\d+$/.test(b.textContent.trim())&&!!b.querySelector('.frbolt')&&getComputedStyle(b).color==='rgb(10, 132, 255)'||b.classList.contains('z')}),'dock: Costo n con fulmine blu');
 ok(await p.evaluate(()=>[...document.querySelectorAll('#frm .frbx>div')].map(d=>d.querySelector('em').textContent.toLowerCase()).join()), 'ordine righe');
 const ord=await p.evaluate(()=>{const r=[...document.querySelectorAll('#frm .frbx>div')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);return r.map(d=>d.querySelector('em').textContent.toLowerCase()).join('|')});
 ok(ord==='rare|non comuni|comuni','tabelline: rare, non comuni, comuni ('+ord+')');
-await p.evaluate(()=>{const by=__by;FR.gv={[by.R[0]]:1,[by.C[0]]:1,[by.C[1]]:1};FR.gt={[by.R[1]]:1,[by.C[2]]:2};frDraw()});await p.waitForTimeout(250);
+await p.evaluate(()=>{FR.tr=[];const by=__by;FR.gv={[by.R[0]]:1,[by.C[0]]:1,[by.C[1]]:1};FR.gt={[by.R[1]]:1,[by.C[2]]:2};frDraw()});await p.waitForTimeout(250);
 await p.click('#frm .frdock button[data-a=rcp]');await p.waitForTimeout(500);
-ok(await p.evaluate(()=>!!document.getElementById('rcp')&&/Riepilogo scambio con Giulia/.test(document.querySelector('#rcp .rqt').textContent)),'foglio "Riepilogo scambio con Giulia"');
+ok(await p.evaluate(()=>!!document.getElementById('rcp')&&/^Riepilogo scambio$/.test(document.querySelector('#rcp .rqt').textContent.trim())&&!!document.querySelector('#rcp .frpl2')),'foglio "Riepilogo scambio" con pillola energie');
 ok(await p.evaluate(()=>!document.querySelector('#rcp .rqe')&&!/Dopo l/.test(document.getElementById('rcp').innerText)),'senza testo in fondo');
 ok(await p.evaluate(()=>document.querySelectorAll('#rcp .rqi .coin').length>=3),'simboli di rarità presenti');
 await p.screenshot({path:'/tmp/rcp_'+env+'.png'});

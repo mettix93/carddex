@@ -665,3 +665,14 @@
 - Bustine, Energie scambio, Pokédollari e Pop Pack (ora popup come gli altri, non più scheda con "Chiudi").
 - Testi della stessa dimensione e peso; in App tutto invariato.
 - Test pop_empty / pop_to_bank aggiornati al nuovo popup Pop Pack.
+
+## v864 (DEV)
+- Popup Pokédollari: testo "Puoi convertirli in Pop Pack o acquistare carte al mercatino" + "Converti doppie: Rara 3 / Non comune 2 / Comune 1" con gettoni; niente più barra né tasto di conversione.
+- Popup Pop Pack: ora contiene la conversione (Pokédollari attuali, barra, tasto 50 → +1 POP) e dice che ha 5 carte e più probabilità di holo.
+- PokéBank: righe "Rare/Non comuni/Comuni" con i Pokédollari corrispondenti; sulle carte simboli rarità/holo come nella selezione scambio (via i gettoni).
+- Info scambi punto 2: "Chi propone spende energie con la proposta, chi riceve spende accettando."
+- Popup energie: "N in tue proposte aperte" (a capo).
+- Sotto Offri/Chiedi: "Solo carte della stessa rarità…" con fallback senza "Solo" (e più corto) se non entra in una riga.
+- Costo prima di Riepilogo: stile "Da convertire" (etichetta + numero blu con fulmine, animazione al cambio).
+- Foglio Riepilogo: pillola energie più in basso, titolo allineato; sfondo foglio con più spazio sopra.
+- Test: bank_rows nuovo; trade_recap, pop_empty, conv_price aggiornati.
