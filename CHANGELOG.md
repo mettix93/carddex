@@ -616,3 +616,6 @@
 
 ## v851 (DEV)
 - Community: "Scambi in corso" mostra gli stessi scambi, identici e apribili, della pagina amico (misti), non più righe per utente.
+
+## v852 (DEV)
+- Community: scambi in corso sempre aperti (senza espandi).
