@@ -659,3 +659,9 @@
 - Popup: sfondo uniforme sfocato (blur 8px + velo) su Pokédollari, bustine, energie, info, Pop Pack/schede, avvisi, fogli (prima alcuni erano bianchi pieni o senza sfocatura).
 - Popup "Come funzionano gli scambi", punto 3: "Le energie usate per una proposta tornano se non va a buon fine."
 - Selezione carte: Offri/Chiedi allargata, stessa distanza (8px) da indietro, lente e contatore energie; si adatta alla larghezza dello schermo.
+
+## v863 (DEV)
+- Popup contatore con struttura unica: etichetta, numero grande, barra, riga di stato, riga di regola, timer, bottone (solo se serve).
+- Bustine, Energie scambio, Pokédollari e Pop Pack (ora popup come gli altri, non più scheda con "Chiudi").
+- Testi della stessa dimensione e peso; in App tutto invariato.
+- Test pop_empty / pop_to_bank aggiornati al nuovo popup Pop Pack.

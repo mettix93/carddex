@@ -14,9 +14,9 @@ const r=await p.evaluate(()=>({pop:!!PKPOP,none:document.getElementById('pkp').c
 console.log(env,JSON.stringify(r));
 if(env==='dev'){ok(r.pop&&r.none,'entro nei Pop Pack anche a 0, carosello spento');ok(/Nessun Pop Pack/.test(r.txt),'testo: '+r.txt);
  await p.evaluate(()=>pkSelect(0));await p.waitForTimeout(400);
- const t=await p.evaluate(()=>{const e=document.getElementById('trm');return e&&!e.hidden?e.innerText:''});ok(/Non hai Pop Pack da aprire/.test(t)&&/Ottienili convertendo i Pokédollari/.test(t),'popup dedicato: '+t.replace(/\n/g,' | '));
- ok(await p.evaluate(()=>!document.getElementById('bks')||document.getElementById('bks').hidden),'non si apre il popup bustine normale');
- await p.evaluate(()=>{[...document.querySelectorAll('#trm .trbtn')].find(x=>/PokéBank/.test(x.textContent)).click()});await p.waitForTimeout(500);const q=await p.evaluate(()=>[!document.getElementById('cvs').hidden,PKPOP]);ok(q[0]&&q[1]===0,'vai alla PokéBank: PokéBank già aperta subito, Pop Pack chiuso dietro');}
+ const t=await p.evaluate(()=>{const e=document.getElementById('bks');return e&&!e.hidden?e.innerText:''});ok(/Pop Pack/.test(t)&&/Non hai Pop Pack da aprire/.test(t)&&/convertendo/.test(t),'popup dedicato: '+t.replace(/\n/g,' | '));
+ ok(await p.evaluate(()=>!!document.getElementById('ppg')&&!document.querySelector('#bks #bkf')),'popup Pop Pack, non quello delle bustine');
+ await p.evaluate(()=>{document.getElementById('ppg').click()});await p.waitForTimeout(500);const q=await p.evaluate(()=>[!document.getElementById('cvs').hidden,PKPOP]);ok(q[0]&&q[1]===0,'vai alla PokéBank: PokéBank già aperta subito, Pop Pack chiuso dietro');}
 else ok(!r.pop,'App: nessun ingresso senza Pop Pack');
 ok(!er.length,env+': nessun errore '+er.join('|'));await c.close()}
 await b.close();srv.close();process.exit(bad)})()

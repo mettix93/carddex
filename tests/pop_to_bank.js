@@ -13,7 +13,7 @@ await p.evaluate(()=>{const o=pkSt();o.pp=0;pkSv(o);cvOpen()});await p.waitForTi
 await p.evaluate(()=>ppGo());await p.waitForTimeout(800);
 ok((await st()).pop,via+': siamo nella schermata Pop Pack');
 if(via==='back')await p.evaluate(()=>document.getElementById('ppx').click());
-else{await p.evaluate(()=>{ppEmpty()});await p.waitForTimeout(300);await p.evaluate(()=>{[...document.querySelectorAll('#trm .trbtn')].find(x=>/PokéBank/.test(x.textContent)).click()})}
+else{await p.evaluate(()=>{ppEmpty()});await p.waitForTimeout(300);await p.evaluate(()=>{(document.getElementById('ppg')||[...document.querySelectorAll('#trm .trbtn')].find(x=>/PokéBank/.test(x.textContent))).click()})}
 const seen=[];for(const t of [30,100,180,250]){await p.waitForTimeout(t===30?30:70+(t>100?10:0));seen.push(await st())}
 ok(seen.every(x=>x.pop&&/Pop Pack/.test(x.title)),via+': durante la dissolvenza la pagina sotto resta Pop Pack (nessun scatto) '+JSON.stringify(seen.map(x=>x.title)));
 ok(seen[seen.length-1].cv===1,via+': PokéBank aperta');
