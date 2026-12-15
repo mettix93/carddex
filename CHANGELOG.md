@@ -689,3 +689,7 @@
 
 ## v867 (DEV)
 - Box rarità Offri/Chiedi: quelli che non tornano hanno scritte e simboli bianchi e lo stesso colore del tasto Riepilogo disattivato; quelli ancora vuoti hanno scritte e simbolo grigi.
+
+## v868 (DEV)
+- Offri/Chiedi e PokéBank: sui tasti dei set un pallino con il numero di carte selezionate in quel set.
+- Annullando una tua proposta compare "Proposta annullata (+N ⚡)" con le energie rimborsate.
