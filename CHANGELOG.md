@@ -554,3 +554,6 @@
 
 ## v831 (DEV)
 - Carta Delibird di Natale: nella scheda la riga "Si registrerà nel Pokédex all’uscita della seconda generazione" (la carta si vede solo se ottenuta; alla gen 2 va attivato dex 225).
+
+## v832 (App+DEV)
+- Popup "Missione completata!" (una sola missione): sotto il titolo compare anche la descrizione del compito.

@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v831";
+const APPV="v832";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3527,7 +3527,7 @@ function msCheck0(){try{msDay();const L=msReady(),M=msSt();msStamp(L);msBadge(L.
   nw.forEach(x=>{M["nt_"+x.id]=1});msSv(M);
   const m=document.getElementById("msp");if(m&&!m.hidden){msBuild();return}
   msPop=1;const one=nw.length===1,go=()=>{msPop=0;if(nw[0].xm){msClaimGo(nw[0].id,1);return}msGo(nw[0].id)},cl=()=>{msPop=0};
-  const xm=one&&nw[0].xm,e=trSheet({t:xm?"Buon Natale!":one?"Missione completata!":nw.length+" missioni completate!",n:xm?"Dal team di PullTime":one?"«"+nw[0].t+"»":nw.slice(0,4).map(x=>"«"+x.t+"»").join(" · ")+(nw.length>4?" …":""),h:'<div class="msmy">'+(xm?MYS.replace(/<svg[\s\S]*?<\/svg>/,XMGIFT):MYS)+"</div>",b:[{t:xm?"Scopri il regalo":one?"Vai alla missione":"Vai alle missioni",p:1,f:go},{t:"Più tardi",f:cl}]});
+  const xm=one&&nw[0].xm,e=trSheet({t:xm?"Buon Natale!":one?"Missione completata!":nw.length+" missioni completate!",n:xm?"Dal team di PullTime":one?"«"+nw[0].t+"»"+(nw[0].d?'<br><span style="font-size:.92em;opacity:.78">'+(typeof nw[0].d==="function"?nw[0].d():nw[0].d)+"</span>":""):nw.slice(0,4).map(x=>"«"+x.t+"»").join(" · ")+(nw.length>4?" …":""),h:'<div class="msmy">'+(xm?MYS.replace(/<svg[\s\S]*?<\/svg>/,XMGIFT):MYS)+"</div>",b:[{t:xm?"Scopri il regalo":one?"Vai alla missione":"Vai alle missioni",p:1,f:go},{t:"Più tardi",f:cl}]});
   const x=e.querySelector(".cvx");if(x){const o=x.onclick;x.onclick=()=>{cl();o&&o()}}
   e.addEventListener("click",ev=>{if(ev.target===e)cl()},{once:true});
   try{sfx("nuova")}catch(x2){}}catch(e){msPop=0}}
