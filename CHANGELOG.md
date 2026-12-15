@@ -607,3 +607,6 @@
 
 ## v848 (DEV)
 - Nuovo simbolo Squadra (medaglia) nel menu Account.
+
+## v849 (DEV)
+- Voce barra "Album" rinominata "Collezione".
