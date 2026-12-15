@@ -576,3 +576,6 @@
 
 ## v838 (DEV)
 - Squadra: 2 colonne x 3 righe, celle orizzontali (proporzione dell'illustrazione).
+
+## v839 (DEV)
+- Delibird di Natale: ora parte il verso (dex 225 per il solo suono).
