@@ -628,3 +628,6 @@
 
 ## v855 (DEV)
 - Tolto il testo "Costo: n energie" sotto le carte della proposta ricevuta (il costo e sul tasto Accetta).
+
+## v856 (DEV)
+- Messaggio Accetta senza energie: "Riprova domani o annulla una tua proposta aperta" (se hai proposte aperte), altrimenti "Riprova domani".
