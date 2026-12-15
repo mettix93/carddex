@@ -647,3 +647,10 @@
 - Info scambi: testi nuovi. Riga amico con fulmine. Fulmine del contatore dello stesso colore dei numeri.
 - Scelta carte: Offri/Chiedi senza contatori e piu piccoli, lente a sinistra del contatore energie (in alto a destra); testo prima della (i) riformulato.
 - Riepilogo: tasto a destra con bordo sinistro allineato a Invia del foglio; titolo "Riepilogo scambio" con pillola energie a destra.
+
+## v861 (DEV)
+- Energie scambio: il costo di una proposta si paga nel giorno in cui la mandi; ogni mattina si riparte da 5/5.
+- Rimborso: proposta rifiutata, annullata o scaduta restituisce le energie anche nei giorni dopo, fino al tetto di 5 (se sei già a 5 non arriva nulla).
+- Proposta di ieri accettata oggi: il proponente non paga altro; chi accetta paga oggi.
+- Popup energie: "o se una tua proposta non va a buon fine"; "in proposte aperte" mostra solo ciò che può tornare.
+- Test trade_points aggiornato (24 OK).

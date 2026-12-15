@@ -19,16 +19,16 @@ T(await ev(()=>frPtLeft()===2&&frPtResv()===3),'proposta aperta riserva 3');
 T(await ev(i=>frCost([i.R[0]])>frPtLeft(),ids),'una seconda rara non ci sta più');
 T(await ev(i=>{let e="";frSend("y",[i.R[0]],[i.R[1]]).catch(x=>e=x.message);return new Promise(r=>setTimeout(()=>r(/energi|finito|restano/.test(e)),200))},ids),'invio bloccato per punti');
 // scaduta: libera
-await ev(()=>{FR.tr[0].expires_at=new Date(Date.now()-1000).toISOString()});
-T(await ev(()=>frPtLeft()===5),'proposta scaduta libera i punti');
+await ev(()=>{FR.tr[0].created_at=new Date(Date.now()-10000).toISOString();FR.tr[0].expires_at=new Date(Date.now()-1000).toISOString()});
+T(await ev(()=>frPtLeft()===5),'proposta scaduta lo stesso giorno: punti tornano');
 // ricevuta non riserva
 await ev(i=>{FR.tr=[{id:"b",from_user:"x",to_user:"me",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()}]},ids);
 T(await ev(()=>frPtLeft()===5),'proposta ricevuta non riserva');
 // accettata oggi spende
 await ev(i=>{FR.tr=[{id:"c",from_user:"x",to_user:"me",give:[i.R[0]],get:[i.R[1]],status:"accepted",done_at:new Date().toISOString(),created_at:new Date().toISOString(),expires_at:new Date().toISOString()},{id:"d",from_user:"me",to_user:"y",give:[i.U[0]],get:[i.U[1]],status:"accepted",done_at:new Date().toISOString(),created_at:new Date().toISOString(),expires_at:new Date().toISOString()}]},ids);
-T(await ev(()=>frPtUsed()===5&&frPtLeft()===0),'scambi accettati oggi: 3+2 = 5 spesi');
+T(await ev(()=>frPtLeft()===0),'scambi accettati oggi: 3+2 = 5 spesi');
 // ieri non conta
-await ev(()=>{FR.tr.forEach(t=>{t.done_at=new Date(Date.now()-30*36e5).toISOString()})});
+await ev(()=>{FR.tr.forEach(t=>{t.done_at=new Date(Date.now()-30*36e5).toISOString();t.created_at=t.done_at})});
 T(await ev(()=>frPtLeft()===5),'scambi di ieri non contano');
 // accettazione bloccata se mancano punti
 await ev(i=>{FR.tr=[{id:"e",from_user:"me",to_user:"y",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()},{id:"f",from_user:"x",to_user:"me",give:[i.R[0],i.U[0]],get:[i.R[1],i.U[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()}]},ids);
@@ -37,5 +37,35 @@ await ev(i=>{FR.tr=[];FR.u="x";FR.co={x:{}};FR.tab="give";FR.gv={[i.R[0]]:1};FR.
 T(await ev(i=>{const m=frWhyAdd(i.R[1]);return /Ti restano 2 energie scambio/.test(m)&&/ne costa 3/.test(m)},ids),'messaggio: restano 2 (non 5) e la carta ne costa 3');
 await ev(i=>{FR.gv={[i.R[0]]:1,[i.U[0]]:1}},ids);
 T(await ev(i=>/Hai usato tutte le energie/.test(frWhyAdd(i.C[0])),ids),'selezione a 5: hai usato tutte le energie');
+
+// ---- rimborsi (regola: rifiutata/annullata/scaduta tornano, anche il giorno dopo, tetto 5) ----
+await ev(i=>{window.__i=i},ids);
+// proposta di ieri ancora aperta: oggi si riparte da 5/5
+await ev(()=>{const i=__i,n=Date.now();FR.tr=[{id:"y1",from_user:"me",to_user:"x",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date(n-30*36e5).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===5&&frPtResv()===3&&frPtBack()===0),'proposta di ieri ancora aperta: oggi 5/5, nulla da recuperare');
+// 5+3: spendo 5, poi la proposta di ieri scade -> 3
+await ev(()=>{const i=__i,n=Date.now();FR.tr=[{id:"y2",from_user:"me",to_user:"x",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date(n-30*36e5).toISOString(),expires_at:new Date(n-1000).toISOString()},{id:"a1",from_user:"x",to_user:"me",give:[i.R[2],i.U[2]],get:[i.R[3],i.U[3]],status:"accepted",done_at:new Date(n-5000).toISOString(),created_at:new Date(n-36e5).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===3),'speso 5 oggi, poi scade proposta di ieri da 3: ne tornano 3');
+// già a 5: nessun rimborso
+await ev(()=>{FR.tr=[{id:"y3",from_user:"me",to_user:"x",give:[__i.R[0]],get:[__i.R[1]],status:"pending",created_at:new Date(Date.now()-30*36e5).toISOString(),expires_at:new Date(Date.now()-1000).toISOString()}]});
+T(await ev(()=>frPtLeft()===5),'scaduta con contatore già a 5: resta 5');
+// tetto: speso 1, rimborso 3 -> arriva solo 1
+await ev(()=>{const i=__i,n=Date.now();FR.tr=[{id:"y4",from_user:"me",to_user:"x",give:[i.R[0]],get:[i.R[1]],status:"declined",created_at:new Date(n-30*36e5).toISOString(),done_at:new Date(n-1000).toISOString(),expires_at:new Date(n+36e5).toISOString()},{id:"a2",from_user:"x",to_user:"me",give:[i.C[0]],get:[i.C[1]],status:"accepted",done_at:new Date(n-5000).toISOString(),created_at:new Date(n-36e5).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===5),'speso 1, rifiutata di ieri da 3: ne arriva 1 sola (tetto 5)');
+// rifiutata il giorno dopo con contatore a 1 -> 4
+await ev(()=>{const i=__i,n=Date.now();FR.tr=[{id:"y5",from_user:"me",to_user:"x",give:[i.R[0]],get:[i.R[1]],status:"declined",created_at:new Date(n-30*36e5).toISOString(),done_at:new Date(n-1000).toISOString(),expires_at:new Date(n+36e5).toISOString()},{id:"a3",from_user:"x",to_user:"me",give:[i.U[2],i.U[3]],get:[i.U[0],i.U[1]],status:"accepted",done_at:new Date(n-5000).toISOString(),created_at:new Date(n-36e5).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===4),'speso 4, rifiutata di ieri da 3: 1+3 = 4');
+// annullata il giorno dopo: rimborsa
+await ev(()=>{const i=__i,n=Date.now();FR.tr=[{id:"y6",from_user:"me",to_user:"x",give:[i.R[0]],get:[i.R[1]],status:"cancelled",created_at:new Date(n-30*36e5).toISOString(),done_at:new Date(n-1000).toISOString(),expires_at:new Date(n+36e5).toISOString()},{id:"a4",from_user:"x",to_user:"me",give:[i.R[2],i.U[2]],get:[i.R[3],i.U[3]],status:"accepted",done_at:new Date(n-5000).toISOString(),created_at:new Date(n-36e5).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===3),'annullata di ieri: rimborsa anche il giorno dopo');
+// stesso giorno: proposta+rifiuto = netto zero
+await ev(()=>{const n=Date.now();FR.tr=[{id:"s1",from_user:"me",to_user:"x",give:[__i.R[0]],get:[__i.R[1]],status:"declined",created_at:new Date(n-10000).toISOString(),done_at:new Date(n-1000).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===5),'proposta e rifiuto lo stesso giorno: 5/5');
+// proposta di ieri accettata oggi: il proponente non paga altro
+await ev(()=>{const n=Date.now();FR.tr=[{id:"s2",from_user:"me",to_user:"x",give:[__i.R[0]],get:[__i.R[1]],status:"accepted",created_at:new Date(n-30*36e5).toISOString(),done_at:new Date(n-1000).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===5),'proposta di ieri accettata oggi: proponente non paga altre energie');
+// proposta aperta di oggi: recuperabile
+await ev(()=>{const n=Date.now();FR.tr=[{id:"s3",from_user:"me",to_user:"x",give:[__i.R[0]],get:[__i.R[1]],status:"pending",created_at:new Date(n-10000).toISOString(),expires_at:new Date(n+36e5).toISOString()}]});
+T(await ev(()=>frPtLeft()===2&&frPtBack()===3),'proposta aperta di oggi: 2/5, 3 recuperabili');
 T(er.length===0,'nessun errore JS '+er.join('|'));
 console.log(ok+' OK, '+ko+' FAIL');await b.close()})();
