@@ -17,7 +17,7 @@ T(await ev(()=>frPtLeft()===5),'5 punti a inizio giornata');
 await ev(i=>{FR.tr=[{id:"a",from_user:"me",to_user:"x",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()}]},ids);
 T(await ev(()=>frPtLeft()===2&&frPtResv()===3),'proposta aperta riserva 3');
 T(await ev(i=>frCost([i.R[0]])>frPtLeft(),ids),'una seconda rara non ci sta più');
-T(await ev(i=>{let e="";frSend("y",[i.R[0]],[i.R[1]]).catch(x=>e=x.message);return new Promise(r=>setTimeout(()=>r(/punti/.test(e)),200))},ids),'invio bloccato per punti');
+T(await ev(i=>{let e="";frSend("y",[i.R[0]],[i.R[1]]).catch(x=>e=x.message);return new Promise(r=>setTimeout(()=>r(/energi|finito|restano/.test(e)),200))},ids),'invio bloccato per punti');
 // scaduta: libera
 await ev(()=>{FR.tr[0].expires_at=new Date(Date.now()-1000).toISOString()});
 T(await ev(()=>frPtLeft()===5),'proposta scaduta libera i punti');
@@ -32,6 +32,6 @@ await ev(()=>{FR.tr.forEach(t=>{t.done_at=new Date(Date.now()-30*36e5).toISOStri
 T(await ev(()=>frPtLeft()===5),'scambi di ieri non contano');
 // accettazione bloccata se mancano punti
 await ev(i=>{FR.tr=[{id:"e",from_user:"me",to_user:"y",give:[i.R[0]],get:[i.R[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()},{id:"f",from_user:"x",to_user:"me",give:[i.R[0],i.U[0]],get:[i.R[1],i.U[1]],status:"pending",created_at:new Date().toISOString(),expires_at:new Date(Date.now()+864e5).toISOString()}]},ids);
-T(await ev(()=>frCost(FR.tr[1].give)>frPtLeft()&&/Servono 5 punti scambio, ne hai 2/.test(frWhyAcc("x",FR.tr[1]))),'accettazione: servono 5, ne hai 2');
+T(await ev(()=>frCost(FR.tr[1].give)>frPtLeft()&&/Servono 5 energie scambio, ne hai 2/.test(frWhyAcc("x",FR.tr[1]))),'accettazione: servono 5, ne hai 2');
 T(er.length===0,'nessun errore JS '+er.join('|'));
 console.log(ok+' OK, '+ko+' FAIL');await b.close()})();
