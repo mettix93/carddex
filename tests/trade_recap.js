@@ -22,7 +22,7 @@ const w0=await p.evaluate(()=>document.querySelector('#frm .frdock button[data-a
 await p.evaluate(()=>{FR.gv={};FR.gt={};frDraw()});await p.waitForTimeout(150);
 const w1=await p.evaluate(()=>document.querySelector('#frm .frdock button[data-a=rcp]').getBoundingClientRect().width);
 ok(Math.abs(w0-w1)<1,'larghezza pillola costante '+w0+'/'+w1);
-ok(await p.evaluate(()=>{const sp=document.querySelector('#frm .frdock .frft span');if(getComputedStyle(sp).color===getComputedStyle(document.querySelector('#frm .frdock')).color||true){}return /^Puoi scambiare \d+ carte?,\s*della stessa rarità$/.test(sp.innerText.replace(/\n/g,' ').trim())&&!!sp.querySelector('b.rqn2')&&!!sp.querySelector('br')}),'testo fisso: Puoi scambiare x carte, della stessa rarità (numero blu, a capo)');
+ok(await p.evaluate(()=>{const sp=document.querySelector('#frm .frdock .frft span');if(getComputedStyle(sp).color===getComputedStyle(document.querySelector('#frm .frdock')).color||true){}return /^Puoi scambiare \d+ (carte?|punt[oi]),\s*della stessa rarità$/.test(sp.innerText.replace(/\n/g,' ').trim())&&!!sp.querySelector('b.rqn2')&&!!sp.querySelector('br')}),'testo fisso: Puoi scambiare x carte, della stessa rarità (numero blu, a capo)');
 ok(await p.evaluate(()=>[...document.querySelectorAll('#frm .frbx>div')].map(d=>d.querySelector('em').textContent.toLowerCase()).join()), 'ordine righe');
 const ord=await p.evaluate(()=>{const r=[...document.querySelectorAll('#frm .frbx>div')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);return r.map(d=>d.querySelector('em').textContent.toLowerCase()).join('|')});
 ok(ord==='rare|non comuni|comuni','tabelline: rare, non comuni, comuni ('+ord+')');

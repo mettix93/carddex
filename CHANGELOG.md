@@ -585,3 +585,6 @@
 
 ## v841 (DEV)
 - Cambio nome utente una sola volta (profilo > "Cambia nome (1 sola volta)"): doppia conferma, controllo nome libero, blocco lato server (trigger profiles_name_once, `carddex-supabase-20.sql`, GIA' ESEGUITO su Supabase il 15/12/2026). Il nome del profilo server prevale su quello locale.
+
+## v842 (DEV)
+- Scambi a punti (solo DEV, sostituisce i limiti a carte): 5 punti al giorno, comune 1 / non comune 2 / rara-holo 3; costo = carte di un lato, speso da entrambi all'accettazione; le proposte aperte riservano i punti di chi le manda (si liberano a chiusura/scadenza); proposte ricevute non riservano e si spengono se mancano punti. Info (i), box punti, costo sulla proposta, messaggi. Controllo solo lato app: il blocco sul server va preparato (SQL) prima di portarlo in App. Test: tests/trade_points.js.
