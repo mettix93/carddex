@@ -654,3 +654,8 @@
 - Proposta di ieri accettata oggi: il proponente non paga altro; chi accetta paga oggi.
 - Popup energie: "o se una tua proposta non va a buon fine"; "in proposte aperte" mostra solo ciò che può tornare.
 - Test trade_points aggiornato (24 OK).
+
+## v862 (DEV)
+- Popup: sfondo uniforme sfocato (blur 8px + velo) su Pokédollari, bustine, energie, info, Pop Pack/schede, avvisi, fogli (prima alcuni erano bianchi pieni o senza sfocatura).
+- Popup "Come funzionano gli scambi", punto 3: "Le energie usate per una proposta tornano se non va a buon fine."
+- Selezione carte: Offri/Chiedi allargata, stessa distanza (8px) da indietro, lente e contatore energie; si adatta alla larghezza dello schermo.
