@@ -631,3 +631,11 @@
 
 ## v856 (DEV)
 - Messaggio Accetta senza energie: "Riprova domani o annulla una tua proposta aperta" (se hai proposte aperte), altrimenti "Riprova domani".
+
+## v857 (DEV)
+- Contatore energie (stile Pokédollari) in Community, pagina amico e scelta carte; tocco = popup stile bustine (x/5, ricarica a mezzanotte o annullando proposte).
+- Energie dell amico: riga nella pagina amico + avviso su Proponi (richiede carddex-supabase-21.sql: en_left, en_day).
+- Popup info scambi ridisegnato (tessere rarità, 5 energie al giorno, 3 passi), unico per Community e scelta carte.
+- Accetta a destra e Rifiuta a sinistra; "Offre" al posto di "Ti offre".
+- Etichette rarità con fulmini sopra ogni gruppo nella scelta carte.
+- Riepilogo: se non cliccabile mostra il motivo; foglio con "Invia (n fulmini)".
