@@ -591,3 +591,6 @@
 
 ## v843 (DEV)
 - "Punti scambio" rinominati "energie scambio" (testi, riquadro, info); dove manca spazio (schede Offri/Chiedi, lista proposte) il numero e' seguito dal fulmine.
+
+## v844 (DEV)
+- Scelta carte per lo scambio: riga di testo "Carte della stessa rarita', entro le energie scambio" con (i); barra in basso con solo il contatore "Energie scambio x/y" (azzurro); popup (i) riscritto in 4 punti.
