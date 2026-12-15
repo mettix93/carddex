@@ -582,3 +582,6 @@
 
 ## v840 (DEV)
 - Squadra: grafica semplificata in linea con l'app (carte vetro, illustrazione + nome Pokémon + tipo); nome del solo Pokémon e tipo anche nelle sfide.
+
+## v841 (DEV)
+- Cambio nome utente una sola volta (profilo > "Cambia nome (1 sola volta)"): doppia conferma, controllo nome libero, blocco lato server (trigger profiles_name_once, `carddex-supabase-20.sql`, GIA' ESEGUITO su Supabase il 15/12/2026). Il nome del profilo server prevale su quello locale.
