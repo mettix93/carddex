@@ -610,3 +610,6 @@
 
 ## v849 (DEV)
 - Voce barra "Album" rinominata "Collezione".
+
+## v850 (DEV)
+- Titolo pagina "Album" -> "Collezione".
