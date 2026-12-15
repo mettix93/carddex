@@ -569,3 +569,7 @@
 
 ## v836 (DEV)
 - Squadra: carte ritagliate sulle illustrazioni (stessa dimensione sempre, il ritaglio si trasla per tipo di carta), 3 colonne x 2 righe a tutta pagina, sfondo/cornice da team Pokémon (banda rossa, Poké Ball, cornici del colore del tipo).
+
+## v837 (DEV)
+- Sfide a squadre in chat (simulate in locale): menu allegati "Sfida a squadre", aperta o a un amico (24h), voto 10h, banner in chat, vista con le due squadre in colonna e VS, premio 5p/voto (tetto 50, da 3 voti, max 100p/giorno), pari = proroga 2h, zero voti = annullata, max 3 sfide in chat, medaglie Roccia/Cascata/Tuono sull'avatar. Pulsanti di simulazione nelle impostazioni DEV.
+- Ritagli squadra: dimensione identica via container query.

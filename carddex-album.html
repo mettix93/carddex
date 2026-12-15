@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v836";
+const APPV="v837";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4118,9 +4118,9 @@ const teamGet=()=>teamAll().filter(teamOwned);
 function teamCan(sel,id){const c=CARDS[id];if(!c||c.kd!=="p"||!c.dex)return"In squadra solo carte Pokémon";if(sel.some(x=>CARDS[x]&&CARDS[x].dex===c.dex))return"Hai già "+c.name+" in squadra";if(sel.length>=6)return"Squadra al completo: togli un Pokémon per sceglierne un altro";return""}
 function teamPick(){bcPick({o:"g",al:"",cards:[],sz:6,team:1},0);if(BCK){BCK.team=1;BCK.cap=6;BCK.chain=1;BCK.sel=teamGet();bcPkBar()}}
 /* finestra dell'illustrazione (x,y,w,h in % della carta) per tipo di carta; il ritaglio ha sempre la stessa dimensione e si trasla */
-const TMW={n:[10.40,11.30,79.62,40.5],g:[10.98,11.25,78.29,39.95],x:[7.8,9.9,84.4,37.5]},TMA=.78;
-function teamArt(c,A){A=A||TMA;const w=c.xm?TMW.x:"GDVT".includes(c.sid)?TMW.g:TMW.n,aw=w[2]/100,ah=w[3]/100*90/67,H=1/A,S=Math.max(1/aw,H/ah),cx=(w[0]+w[2]/2)/100,cy=(w[1]+w[3]/2)/100*90/67;
-  return'<span class="tma"><span class="tmi" style="width:'+(S*100).toFixed(2)+'%;left:'+((.5-S*cx)*100).toFixed(2)+'%;top:'+(((H/2-S*cy)/H)*100).toFixed(2)+'%">'+face(c,1)+'</span></span>'}
+const TMW={n:[10.40,11.30,79.62,40.5],g:[10.98,11.25,78.29,39.95],x:[7.8,9.9,84.4,37.5]};
+function teamArt(c){const w=c.xm?TMW.x:"GDVT".includes(c.sid)?TMW.g:TMW.n;
+  return'<span class="tma"><span class="tmi" style="--aw:'+(w[2]/100).toFixed(4)+';--ah:'+(w[3]/100*90/67).toFixed(4)+';--cx:'+((w[0]+w[2]/2)/100).toFixed(4)+';--cy:'+((w[1]+w[3]/2)/100*90/67).toFixed(4)+'">'+face(c,1)+'</span></span>'}
 const TMBALL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12H9.2M14.8 12H21.5"/><circle cx="12" cy="12" r="3"/></svg>';
 function teamOpen(){const e=$("#set");if(!e)return;e.onclick=null;e.scrollTop=0;e.onscroll=null;e.style.removeProperty("top");e.style.removeProperty("padding-top");
   const ids=teamGet(),n=ids.length,nm=((usrGet().n||"")+"").trim()||"Allenatore";let g="";
@@ -4129,6 +4129,98 @@ function teamOpen(){const e=$("#set");if(!e)return;e.onclick=null;e.scrollTop=0;
   e.querySelector('[data-a=back]').onclick=()=>{bcPkEnd();drawAsl()};
   e.querySelectorAll('[data-a=pick]').forEach(b=>b.onclick=teamPick);
   e.querySelectorAll('.tmc[data-i]').forEach(b=>b.onclick=()=>{DXL=ids.map(id=>({id,o:1}));openCard(+b.dataset.i)})}
+/* ===== Sfide a squadre (DEV): due squadre a confronto, voto della community per 10 ore ===== */
+const TCV=10*36e5,TCW=24*36e5,TCEXT=2*36e5,TCMAX=3,TCDAY=100,TCPV=5,TCPCAP=50,TCMINV=3;
+const TCMD=[null,{n:"Roccia",c:"#a89b85",i:'<path d="M12 4l6 3.5v7L12 18l-6-3.5v-7z"/>'},{n:"Cascata",c:"#3b9bff",i:'<path d="M12 4c3 4 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5 5-9z"/>'},{n:"Tuono",c:"#ffb800",i:'<path d="M13 3L6 13h5l-1 8 8-11h-5z"/>'}];
+const tcOff=()=>{try{return+localStorage.getItem("carddex_tcoff")||0}catch(e){return 0}},tcNow=()=>Date.now()+tcOff();
+const tcRd=()=>{try{const o=JSON.parse(localStorage.getItem(GK("carddex_tch"))||"{}")||{};o.l=Array.isArray(o.l)?o.l:[];o.w=o.w||0;o.e=o.e||{};o.sw=o.sw||{};return o}catch(e){return{l:[],w:0,e:{},sw:{}}}};
+const tcWr=o=>{try{localStorage.setItem(GK("carddex_tch"),JSON.stringify(o))}catch(e){}};
+const tcMe=()=>({u:(typeof FR!=="undefined"&&FR.me&&FR.me.uid)||"me",n:((usrGet().n||"")+"").trim()||"Tu"});
+const tcAct=x=>x.st==="wait"||x.st==="vote",tcPart=(x,u)=>x.a.u===u||!!(x.b&&x.b.u===u),tcMine=(o,u)=>o.l.find(x=>tcAct(x)&&tcPart(x,u));
+const tcWins=u=>{const o=tcRd();return u===tcMe().u?o.w:(o.sw[u]||0)},tcMedal=w=>w>=10?3:w>=5?2:w>=1?1:0;
+const tcMedalH=m=>m?'<i class="tcmd" style="--mc:'+TCMD[m].c+'" title="Medaglia '+TCMD[m].n+'"><svg viewBox="0 0 24 24" fill="currentColor">'+TCMD[m].i+"</svg></i>":"";
+const tcPrize=n=>n>=TCMINV?Math.min(TCPCAP,TCPV*n):0;
+function tcLeft(ms){ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h?h+"h "+String(m).padStart(2,"0")+"m":Math.max(1,m)+" min"}
+function tcCreate(mode,to){const o=tcRd(),me=tcMe(),t=teamGet();
+  if(t.length!==6)return{err:"Prima completa la squadra (Album › Squadra)"};
+  if(tcMine(o,me.u))return{err:"Hai già una sfida in corso"};
+  if(o.l.filter(tcAct).length>=TCMAX)return{err:"Troppe sfide in corso in chat, riprova più tardi"};
+  if(mode==="dm"){if(!to)return{err:"Scegli un amico"};if(tcMine(o,to.u))return{err:to.n+" ha già una sfida in corso"}}
+  const x={id:"t"+Date.now().toString(36)+Math.floor(Math.random()*1e3),a:{u:me.u,n:me.n,team:t},b:null,mode,to:mode==="dm"?to:null,st:"wait",t0:tcNow(),votes:{},ext:0};o.l.unshift(x);tcWr(o);return{ok:1,id:x.id}}
+function tcAccept(id,who){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="wait")return{err:"Sfida non più disponibile"};
+  if(who.u===x.a.u)return{err:"È la tua sfida"};if(x.mode==="dm"&&x.to&&x.to.u!==who.u)return{err:"Sfida riservata a "+x.to.n};
+  if(!who.team||who.team.length!==6)return{err:"Prima completa la squadra"};if(tcMine(o,who.u))return{err:"Hai già una sfida in corso"};
+  x.b={u:who.u,n:who.n,team:who.team};x.st="vote";x.tv=tcNow();x.te=x.tv+TCV;tcWr(o);return{ok:1}}
+function tcEnd(id,u,why){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="wait")return{err:"Sfida non più disponibile"};if(u!==x.a.u&&!(x.to&&x.to.u===u))return{err:"Non puoi"};x.st="void";x.why=why;x.te=tcNow();x.notif=tcPart(x,tcMe().u)?1:0;tcWr(o);return{ok:1}}
+function tcVote(id,u,side){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="vote"||tcNow()>=x.te)return{err:"Votazione chiusa"};if(tcPart(x,u))return{err:"Chi partecipa non può votare"};if(x.votes[u])return{err:"Hai già votato"};if(side!=="a"&&side!=="b")return{err:"Voto non valido"};x.votes[u]=side;tcWr(o);return{ok:1}}
+/* chiude le sfide scadute: nessun voto = annullata, pari = proroga di 2 ore (una volta), poi nessun vincitore */
+function tcTick(){const o=tcRd(),now=tcNow(),me=tcMe().u,out=[];let ch=0;
+  o.l.forEach(x=>{if(x.st==="wait"&&now>=x.t0+TCW){x.st="void";x.why="exp";x.te=x.t0+TCW;x.notif=tcPart(x,me)?1:0;ch=1;if(x.notif)out.push(x.id)}
+    else if(x.st==="vote"&&now>=x.te){const v=Object.values(x.votes),va=v.filter(k=>k==="a").length,vb=v.length-va,n=v.length;
+      if(!n){x.st="void";x.why="novote";ch=1}
+      else if(va===vb){if(!x.ext){x.ext=1;x.te+=TCEXT;ch=1;return}x.st="done";x.res={w:null,va,vb,pz:0};ch=1}
+      else{const w=va>vb?"a":"b",wu=x[w].u;let pz=tcPrize(n);const day=(()=>{try{return FRDAY(new Date(now))}catch(e){return new Date(now).toISOString().slice(0,10)}})();pz=Math.max(0,Math.min(pz,TCDAY-(o.e[day]||0)));
+        x.st="done";x.res={w,va,vb,pz,m0:0};ch=1;if(wu===me){const m0=tcMedal(o.w);o.w++;o.e[day]=(o.e[day]||0)+pz;x.res.m=tcMedal(o.w)>m0?tcMedal(o.w):0;if(pz){const k=pkSt();k.pts=(k.pts||0)+pz;pkSv(k)}}else o.sw[wu]=(o.sw[wu]||0)+1}
+      if(x.st!=="wait"&&x.st!=="vote"){x.te=Math.min(x.te,now);x.notif=tcPart(x,me)?1:0;if(x.notif)out.push(x.id)}}});
+  if(ch)tcWr(o);return out}
+function tcTickRun(q){let ids=[];try{ids=tcTick()}catch(e){}if(!q){try{tcBanSync()}catch(e){}}
+  const o=tcRd(),me=tcMe().u,p=o.l.find(x=>x.notif&&tcPart(x,me)&&!document.getElementById("tcv")?.offsetParent);
+  if(p&&!q){p.notif=0;tcWr(o);tcResult(p)}}
+function tcResult(x){const me=tcMe().u,r=x.res,opp=x.a.u===me?x.b:x.a;let t,n;
+  if(x.st==="void"){t="Sfida annullata";n=x.why==="novote"?"Nessun voto: nessun vincitore. Puoi lanciarne un’altra.":x.why==="exp"?"Nessuno ha accettato in tempo.":x.why==="dec"?"La sfida è stata rifiutata.":"La sfida è stata annullata."}
+  else if(!r||!r.w){t="Pareggio";n=r?r.va+" – "+r.vb+": nessun vincitore."+"":""}
+  else if(x[r.w].u===me){t="Hai vinto!";n=r.va+" – "+r.vb+(r.pz?" · +"+r.pz+" Pokédollari":" · servivano 3 voti per il premio")+(r.m?" · Nuova medaglia: "+TCMD[r.m].n+"!":"")}
+  else{t="Hai perso";n=r.va+" – "+r.vb+": ha vinto "+esc(x[r.w].n)+"."}
+  const e=trSheet({t,n,h:r&&r.m&&x[r.w].u===me?'<div class="tcbig">'+tcMedalH(r.m)+"</div>":"",b:[{t:"Vedi la sfida",p:1,f:()=>tcOpen(x.id)},{t:"Chiudi"}]});if(e)e.style.zIndex="99"}
+function tcFriends(){const me=tcMe().u;let a=[];try{a=(FR.fs||[]).filter(f=>f.status==="accepted").map(f=>f.requester===me?f.addressee:f.requester).filter(Boolean).map(u=>({u,n:frNm(u)}))}catch(e){}
+  if(!a.length&&ENV==="dev")a=TCSIM.map(x=>({u:x.u,n:x.n}));return a}
+function tcMenu(){tcTickRun(1);const o=tcRd(),me=tcMe(),m=tcMine(o,me.u);if(m){tcOpen(m.id);return}
+  if(teamGet().length!==6){const e=trSheet({t:"Sfida a squadre",n:"Prima scegli i tuoi 6 Pokémon: Album › Squadra.",b:[{t:"Ok",p:1}]});if(e)e.style.zIndex="95";return}
+  const e=trSheet({t:"Sfida a squadre",n:"La tua squadra resta congelata per tutta la sfida.",b:[{t:"Sfida aperta",p:1,f:()=>tcGo("open")},{t:"Sfida un amico",f:()=>tcPickFriend()},{t:"Annulla"}]});if(e)e.style.zIndex="95"}
+function tcPickFriend(){const a=tcFriends().slice(0,8);if(!a.length){toast("Non hai ancora amici",1);return}
+  const e=trSheet({t:"Sfida un amico",n:"Ha 24 ore per rispondere.",b:a.map(f=>({t:f.n,f:()=>tcGo("dm",f)})).concat([{t:"Annulla"}])});if(e)e.style.zIndex="95"}
+function tcGo(mode,to){const r=tcCreate(mode,to);if(r.err){toast(r.err,1);return}toast(mode==="open"?"Sfida lanciata!":"Sfida inviata a "+to.n);try{tcBanSync()}catch(e){}tcOpen(r.id)}
+function tcBanH(){const o=tcRd(),now=tcNow(),L=o.l.filter(x=>tcAct(x)||now-(x.te||0)<36e5),ic='<span class="spbi">'+TMIC+"</span>";
+  return L.map(x=>{let sub;if(x.st==="wait")sub=(x.mode==="open"?esc(x.a.n)+" cerca uno sfidante":esc(x.a.n)+" ➜ "+esc(x.to.n))+" · "+tcLeft(x.t0+TCW-now);else if(x.st==="vote")sub=esc(x.a.n)+" vs "+esc(x.b.n)+" · voto "+tcLeft(x.te-now);else if(x.st==="done")sub=x.res&&x.res.w?"Ha vinto "+esc(x[x.res.w].n):"Pareggio";else sub="Sfida annullata";
+    return'<button class="spbn tcbn" data-a="tcgo" data-id="'+x.id+'">'+ic+"<b>Sfida a squadre</b><small>"+sub+"</small></button>"}).join("")}
+function tcBanSync(){const e=document.getElementById("tcb");if(e){const h=tcBanH();if(e.__h!==h){e.__h=h;e.innerHTML=h}}}
+function tcCol(x,side,now){const u=x[side],me=tcMe().u,w=x.res&&x.res.w,cls=(w===side?" win":w&&w!==side?" los":"");
+  if(!u)return'<div class="tcco"><div class="tcnm"><span class="fra">?</span><b>In attesa…</b></div>'+Array.from({length:6},(_,i)=>'<div class="tcc tcq"><b>?</b></div>').join("")+"</div>";
+  return'<div class="tcco'+cls+'"><div class="tcnm">'+frAv(u.n,u.u)+"<b>"+esc(u.n)+(u.u===me?" (tu)":"")+"</b></div>"+u.team.map(id=>{const c=CARDS[id];return c?'<div class="tcc" style="--tc:'+cardCol(c)+'">'+teamArt(c)+'<span class="tmnm">'+nmH(c.name)+"</span></div>":'<div class="tcc tcq"></div>'}).join("")+"</div>"}
+function tcOpen(id){let e=$("#tcv");if(!e){e=document.createElement("div");e.id="tcv";document.body.appendChild(e);e.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;tcAct2(b.dataset.a,e.dataset.id)})}
+  e.dataset.id=id;e.hidden=false;tcDraw(id);clearInterval(e._t);e._t=setInterval(()=>{if(e.hidden){clearInterval(e._t);return}tcTickRun(1);tcDraw(id)},15000)}
+function tcAct2(a,id){const me=tcMe();let r;
+  if(a==="x"){const e=$("#tcv");e.hidden=true;clearInterval(e._t);try{tcBanSync()}catch(x){}return}
+  if(a==="acc")r=tcAccept(id,{u:me.u,n:me.n,team:teamGet()});
+  else if(a==="can"||a==="dec")r=tcEnd(id,me.u,a==="dec"?"dec":"can");
+  else if(a==="va"||a==="vb")r=tcVote(id,me.u,a==="va"?"a":"b");
+  if(r&&r.err)toast(r.err,1);else if(a==="va"||a==="vb")toast("Voto registrato");
+  tcTickRun(1);tcDraw(id);try{tcBanSync()}catch(x){}}
+function tcDraw(id){const e=$("#tcv");if(!e)return;const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x){e.hidden=true;return}
+  const me=tcMe(),now=tcNow(),part=tcPart(x,me.u),mineA=x.a.u===me.u;if(part&&x.notif){x.notif=0;tcWr(o)}
+  const nv=Object.keys(x.votes).length,voted=x.votes[me.u];let st="",sub="",bar="";
+  if(x.st==="wait"){st=x.mode==="open"?"Sfida aperta":"Sfida a "+esc(x.to.n);sub="Scade tra "+tcLeft(x.t0+TCW-now);
+    if(mineA)bar='<button class="tcb2" data-a="can">Annulla sfida</button>';
+    else if(x.mode==="open"||x.to.u===me.u){bar='<button class="tcb2 p" data-a="acc">Accetta la sfida</button>'+(x.mode==="dm"?'<button class="tcb2" data-a="dec">Rifiuta</button>':"")}
+    else bar='<p class="tcms">Solo '+esc(x.to.n)+" può accettare.</p>"}
+  else if(x.st==="vote"){st="Votazione aperta";sub=tcLeft(x.te-now)+(x.ext?" · proroga per il pareggio":"")+" · hanno votato "+nv;
+    if(part)bar='<p class="tcms">Stai partecipando: non puoi votare.</p>';
+    else if(voted)bar='<p class="tcms">Hai votato '+esc(x[voted==="a"?"a":"b"].n)+'. I risultati a fine votazione.</p>';
+    else bar='<button class="tcb2 p" data-a="va">Vota '+esc(x.a.n)+'</button><button class="tcb2 p" data-a="vb">Vota '+esc(x.b.n)+"</button>"}
+  else if(x.st==="done"){const r=x.res;if(r.w){st="Vince "+esc(x[r.w].n)+"!";sub=r.va+" – "+r.vb+(r.pz?" · premio "+r.pz+" Pokédollari":" · nessun premio (meno di 3 voti)")}else{st="Pareggio";sub=r.va+" – "+r.vb+" · nessun vincitore"}bar='<button class="tcb2 p" data-a="x">Chiudi</button>'}
+  else{st="Sfida annullata";sub=x.why==="novote"?"Nessun voto: nessun vincitore":x.why==="exp"?"Nessuno ha accettato in tempo":x.why==="dec"?"Sfida rifiutata":"Annullata da "+esc(x.a.n);bar='<button class="tcb2 p" data-a="x">Chiudi</button>'}
+  e.innerHTML='<div class="tchd"><h2>Sfida a squadre</h2><button class="bcb tcx" data-a="x" aria-label="Chiudi">'+XI+'</button></div><div class="tcst"><b>'+st+"</b><span>"+sub+'</span></div><div class="tcvs">'+tcCol(x,"a",now)+'<div class="tcmid"><i></i><b>VS</b><i></i></div>'+tcCol(x,"b",now)+'</div><div class="tcbar">'+bar+"</div>"}
+/* simulazione DEV: sfidanti, accettazione, voti, avanzamento del tempo */
+const TCSIM=[{u:"sim-g",n:"Giulia"},{u:"sim-m",n:"Marco"},{u:"sim-a",n:"Anna"}];
+function tcSimTeam(u){let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))>>>0;const P=Object.values(CARDS).filter(c=>c.kd==="p"&&c.dex&&!c.go&&!c.opts&&!c.xm&&"BJFRYZ".includes(c.sid)),seen=new Set(),out=[];let k=0;while(out.length<6&&k<2000){h=(h*1664525+1013904223)>>>0;const c=P[h%P.length];k++;if(c&&!seen.has(c.dex)){seen.add(c.dex);out.push(c.id)}}return out}
+function tcDev(a){const o=tcRd(),me=tcMe();
+  if(a==="tc1"){const u=TCSIM.find(s=>!tcMine(o,s.u));if(!u){toast("Tutti i finti utenti hanno già una sfida");return}const x={id:"t"+Date.now().toString(36),a:{u:u.u,n:u.n,team:tcSimTeam(u.u)},b:null,mode:"open",to:null,st:"wait",t0:tcNow(),votes:{},ext:0};if(o.l.filter(tcAct).length>=TCMAX){toast("Troppe sfide in corso in chat",1);return}o.l.unshift(x);tcWr(o);toast(u.n+" ha lanciato una sfida aperta: aprila dalla chat")}
+  else if(a==="tc2"){const x=o.l.find(y=>y.st==="wait"&&y.a.u===me.u);if(!x){toast("Lancia prima una tua sfida");return}const u=(x.mode==="dm"&&x.to?TCSIM.find(s=>s.u===x.to.u)||x.to:TCSIM.find(s=>!tcMine(o,s.u)));if(!u){toast("Nessuno disponibile");return}const r=tcAccept(x.id,{u:u.u,n:u.n,team:tcSimTeam(u.u)});toast(r.err||u.n+" ha accettato la sfida")}
+  else if(a==="tc3"){const x=o.l.find(y=>y.st==="vote");if(!x){toast("Nessuna sfida in votazione");return}let n=0;for(let i=0;i<4;i++){const u="v"+Math.floor(Math.random()*1e5),r=tcVote(x.id,u,Math.random()<.5?"a":"b");if(r.ok)n++}toast(n+" voti simulati")}
+  else if(a==="tc4"){try{localStorage.setItem("carddex_tcoff",String(tcOff()+TCV))}catch(e){}toast("Avanzato di 10 ore");tcTickRun()}
+  else if(a==="tc5"){try{localStorage.removeItem(GK("carddex_tch"));localStorage.removeItem("carddex_tcoff")}catch(e){}try{tcBanSync()}catch(e){}const v=$("#tcv");if(v)v.hidden=true;toast("Sfide azzerate")}
+  try{tcBanSync()}catch(e){}}
+setInterval(()=>{try{if(ENV==="dev")tcTickRun()}catch(e){}},30000);
 function aslOpen(){const B=document.body,p=$("#pk"),op=p&&!p.hidden;ALAST="asl";navSet($("#nvp"),"c",1);vt(()=>{NAVB=0;if(op)pkHide();B.classList.remove("dex");B.classList.add("asl");setOpen(1);navSync()})}
 let SDV=0,SDT=0;
 const usrGet=()=>{try{return JSON.parse(localStorage.getItem("carddex_user"))||{}}catch(e){return{}}};
@@ -4453,7 +4545,8 @@ const frX='<button class="cvx" data-a="x" aria-label="Chiudi"><svg viewBox="0 0 
 FR.av=FR.av||{};
 function avArt(id){const c=id&&(trCard(id)||CARDS[id]);if(!c)return"";return face(c,0)}
 function avKind(id){const c=id&&(trCard(id)||CARDS[id]);return c&&c.kd==="t"?" avt":c&&c.kd==="e"?" avn":""}
-const frAv=(n,u)=>{const id=u&&FR.av&&FR.av[u],a=id&&avArt(id);return a&&/^<img/.test(a)?'<span class="fra avc'+(/\/en\/ex\//.test(a)?" avx":"")+avKind(id)+'">'+a+"</span>":'<span class="fra">'+esc((n||"?")[0].toUpperCase())+"</span>"};
+const frAv0=(n,u)=>{const id=u&&FR.av&&FR.av[u],a=id&&avArt(id);return a&&/^<img/.test(a)?'<span class="fra avc'+(/\/en\/ex\//.test(a)?" avx":"")+avKind(id)+'">'+a+"</span>":'<span class="fra">'+esc((n||"?")[0].toUpperCase())+"</span>"};
+const frAv=(n,u)=>{const h=frAv0(n,u);if(!PKDEV)return h;let m=0;try{m=tcMedal(tcWins(u))}catch(e){}return m?h.replace(/<\/span>$/,tcMedalH(m)+"</span>"):h};
 async function avLoad(ids){if(FRS.on||!ids.length)return;const need=ids.filter(u=>u&&!(FR.avT&&FR.avT[u]&&Date.now()-FR.avT[u]<60000));if(!need.length)return;FR.avT=FR.avT||{};need.forEach(u=>FR.avT[u]=Date.now());
   try{const r=await sbReq("/rest/v1/profiles?user_id=in.("+need.join(",")+")&select=user_id,avatar");(r||[]).forEach(p=>{FR.av[p.user_id]=p.avatar||""})}catch(e){}}
 function frFaces(ids,max){ids=ids.slice(0,max||12);return'<div class="trr">'+ids.map(i=>{const c=trCard(i);return c?'<div class="trfc"><div class="cvf">'+face(c,0)+"</div></div>":""}).join("")+"</div>"}
@@ -4584,6 +4677,7 @@ function frEl(){let e=$("#frm");
       else if(a==="chv"){chShow(d.i)}
       else if(a==="chx"){FR.chd=null;chPv()}
       else if(a==="chs"){chSend()}
+      else if(a==="tcgo"){tcOpen(d.id)}
       else if(a==="spgo"){const gg=FR.sp&&FR.sp.g;d.g?spBub(+d.g):gg?spBub(gg.id):spEntry()}
       else if(a==="spb"){spBub(+d.g)}
       else if(a==="spgo2"){spRun()}
@@ -4689,7 +4783,7 @@ function chPvH(){const d=FR.chd,ids=d?chIds(d.card).filter(i=>trCard(i)):[],c=id
 function chPv(){const e=document.getElementById("chpv");if(e)e.innerHTML=chPvH();chBtn();chLay()}
 function chBtn(){const b=document.querySelector("#frm .chs"),i=document.getElementById("chin");if(b)b.disabled=!((i&&i.value.trim())||FR.chd)}
 function chView(HD,IC){const v=esc(FR.chv||"");
-  return HD("Chat","home")+'<div class="frbody frch"><div id="spb" class="spb">'+spBanH()+'</div><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
+  return HD("Chat","home")+'<div class="frbody frch"><div id="spb" class="spb">'+spBanH()+'</div><div id="tcb" class="spb">'+(PKDEV?tcBanH():"")+'</div><div id="chl" class="chl">'+chListH()+'</div></div><div class="chdk"><div id="chpv">'+chPvH()+'</div><div class="chbar"><button class="chp" data-a="chp" aria-label="Allega">'+IC('<path d="M12 5v14M5 12h14"/>',2.2)+'</button><input id="chin" maxlength="400" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Scrivi un messaggio" value="'+v+'"><button class="chs" data-a="chs" aria-label="Invia" disabled>'+IC('<path d="M12 19V5M5 12l7-7 7 7"/>',2.4)+"</button></div></div>"}
 function chLay(){const e=$("#frm");if(e&&!e.classList.contains("chkb")&&!e.style.top&&!e.hidden)FR.kbBase=e.getBoundingClientRect().top;const b=e&&e.querySelector(".frch"),h=e&&e.querySelector(".cvhd"),d=e&&e.querySelector(".chdk");if(!b||!h||!d)return;const er=e.getBoundingClientRect(),hh=Math.round(h.getBoundingClientRect().bottom-er.top),dd=Math.round(er.bottom-d.getBoundingClientRect().top);e.style.setProperty("--chh",hh+"px");e.style.setProperty("--chd",dd+"px");if(!d._ro&&window.ResizeObserver){d._ro=new ResizeObserver(()=>{const x=$("#frm");if(x&&x.querySelector(".chdk")===d)chLay()});d._ro.observe(d)}}
 function chAfter(){chTapInit();chLay();const e=$("#frm"),b=e&&e.querySelector(".frch");if(b)b.scrollTop=b.scrollHeight;chBtn();chKb()}
 /* la tastiera di iOS non restringe la pagina: seguo la parte visibile */
@@ -4710,7 +4804,7 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
   document.addEventListener("touchmove",ev=>{if(!(document.activeElement&&document.activeElement.id==="chin"))return;const f=ev.target.closest&&ev.target.closest(".frch");if(!f){const y0=ev.touches[0]?ev.touches[0].clientY:ty;if(y0-ty>46&&ev.target.closest&&ev.target.closest(".chdk")){const i=document.getElementById("chin");if(i)i.blur();return}if(!(ev.target.closest&&ev.target.closest("#chin")))ev.preventDefault();return}
     const y=ev.touches[0]?ev.touches[0].clientY:ty,d=y-ty;if(d>46){const i=document.getElementById("chin");if(i)i.blur();return}if((f.scrollTop<=0&&d>0)||(f.scrollTop+f.clientHeight>=f.scrollHeight-1&&d<0))ev.preventDefault()},{passive:false});
   document.addEventListener("focusout",ev=>{if(ev.target&&ev.target.id==="chin"){FR.kbK="";[80,350,900].forEach(t=>setTimeout(chKbFix,t))}});try{vv.addEventListener("scroll",chKbFix)}catch(e){}}
-function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const lq=()=>{if(PKDEV&&frQLeft()<=0){toast("Hai già proposto "+FRMAXU+" carte oggi, riprova domani",1);return 1}return 0};const items=[["Cerca una carta",()=>{if(lq())return;chPickAlbum(1)}],["Offri una carta",()=>{if(lq())return;pk("o")()}],["Esibisci una carta",()=>chPickAlbum()],["Spin Roller!",()=>spMenu()]];const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
+function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const lq=()=>{if(PKDEV&&frQLeft()<=0){toast("Hai già proposto "+FRMAXU+" carte oggi, riprova domani",1);return 1}return 0};const items=[["Cerca una carta",()=>{if(lq())return;chPickAlbum(1)}],["Offri una carta",()=>{if(lq())return;pk("o")()}],["Esibisci una carta",()=>chPickAlbum()],["Spin Roller!",()=>spMenu()]].concat(PKDEV?[["Sfida a squadre",()=>tcMenu()]]:[]);const kb=i&&document.activeElement===i;sheet(items,"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
 function chPickAlbum(cerco){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
   try{bcPick(cerco===1?{o:"g",sz:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
@@ -4779,7 +4873,7 @@ function spBubIn(gid,uid,tm){let sp=FR.sp;if(sp&&!(sp.g&&sp.g.id===gid)){const o
   if(s==="seen"){const E=sp.e;return X((g.winner===me?"Hai vinto tu!":"Ha vinto "+esc(frNm(g.winner))+"!")+" · "+E.length+" carte","Tocca per rivedere",'<span class="spbt">'+E.map(x=>{const c=trCard(x.card);return c?'<span class="chcf"><div class="cvf">'+face(c,0)+"</div></span>":""}).join("")+"</span>")}
   return X("Concluso","")}
 function spBubB(m){const tm=new Date(m.created_at).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});return'<button class="chc spbub" data-a="spb" data-g="'+esc(m.card)+'" data-u="'+m.user_id+'" data-t="'+tm+'">'+spBubIn(+m.card,m.user_id,tm)+"</button>"}
-function spBanSync(){const e=document.getElementById("spb");if(e){const h=spBanH();if(e.__h!==h){e.__h=h;e.innerHTML=h}}
+function spBanSync(){try{if(PKDEV)tcBanSync()}catch(x){}const e=document.getElementById("spb");if(e){const h=spBanH();if(e.__h!==h){e.__h=h;e.innerHTML=h}}
   document.querySelectorAll("#frm .spbub").forEach(b=>{const h=spBubIn(+b.dataset.g,b.dataset.u,b.dataset.t),k=h.replace(/(data-sp="cd">)[^<]*/,"$1");if(b.__k!==k){b.__k=k;b.innerHTML=h}})}
 async function spPost(gid){const row={body:"Spin Roller!",card:String(gid),kind:"s"};try{if(FRS.on){FRS.chat=FRS.chat||[];FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}else await sbReq("/rest/v1/chat_msgs",{m:"POST",h:{Prefer:"return=minimal"},b:row})}catch(x){}}
 /* scelta della carta */
@@ -4978,9 +5072,9 @@ function appInfo(){cvInfo("c");const e=$("#cvi2");if(!e)return;const X=e.querySe
 function bdKeep(){const g=i=>{const x=document.querySelector("#set #"+i);return x?x.value:""},d=g("ubdd"),m=g("ubdm");return()=>{if(!d&&!m)return;const a=document.querySelector("#set #ubdd"),b=document.querySelector("#set #ubdm");if(a&&d)a.value=d;if(b&&m)b.value=m;bdLbl(document.querySelector("#set"))}}
 function drawSet(){const B=document.body;if(!B.classList.contains("sett")||B.classList.contains("dex")||B.classList.contains("asl"))return;const r=bdKeep();try{drawSet0()}finally{r()}}
 function drawSet0(){try{if(cuGet()&&!drawSet0.r){drawSet0.r=1;setTimeout(()=>{drawSet0.r=0},4000);pnRefresh()}}catch(x){}const e=$("#set");e.style.removeProperty("top");e.style.removeProperty("padding-top");e.onscroll=null;const sw=(id,on)=>'<button class="sw'+(on?" on":"")+'" data-a="'+id+'" role="switch" aria-checked="'+(!!on)+'"><i></i></button>';
-  {const H=usrCard()+'<div class="ush">Impostazioni</div><div class="sgt">Aspetto</div><div class="sgr"><div class="seg">'+[["c","Classica"],["n","Notte"],["a","Auto"]].map(([k,t])=>'<button data-a="th" data-v="'+k+'" class="'+(THM===k?"on":"")+'">'+t+'</button>').join("")+'</div></div><div class="sgt">Preferenze</div><div class="sgr">'+(cuGet()&&PNS!=="na"?'<div class="row"><span>Notifiche<small>Scambi, nuovi membri e bustine</small></span>'+sw("pn",PNS==="on")+'</div>':"")+'<div class="row"><span>Effetti sonori<small>Versi dei Pokémon e suoni</small></span>'+sw("cry",CRYON)+'</div><div class="row"><span>Effetti di luce<small>Luce che segue il movimento</small></span>'+sw("luce",LUCE)+'</div></div><div class="sgt">Dati</div><div class="sgr"><button class="row act" data-a="bke">Esporta backup</button><button class="row act" data-a="bki">Importa backup</button><button class="row act" data-a="int">Informazioni</button><button class="row act" data-a="inf">Copyright e crediti</button></div>'+(PKDEV?'<div class="sgt">Scene video</div><div class="sgr"><button class="row act" data-a="sc1">Scambio Giovannino e Pierpiero</button><button class="row act" data-a="sc2">Bustina con Charizard</button><button class="row act" data-a="sc3">Pikachu nel Pokédex</button><button class="row act" data-a="sc4">Missione Mew antico</button><button class="row act" data-a="q24">Pikachu di compleanno</button><button class="row act" data-a="xm0">Natale: rigenera il regalo Delibird (simula 25 dic)</button><button class="row act" data-a="xm1">Natale: anteprima della carta</button><button class="row act" data-a="sps3">Spin Roller!: 3 giocatori, spicchi uguali</button><button class="row act" data-a="sps5">Spin Roller!: 5 giocatori, rarità miste</button><button class="row act" data-a="sps8">Spin Roller!: 8 giocatori, rare e comuni</button><div class="row"><span>Ripresa pulita<small>Nasconde le scritte DEV</small></span>'+sw("rip",SCN.on)+'</div></div>':"")+(PKDEV&&localStorage.getItem("carddex_err")?'<div class="sgt">Diagnostica</div><div class="sgr"><button class="row act" data-a="erc">Copia ultimo errore</button></div>':"")+'<p class="appv">PullTime '+(PKDEV?"1.0 · "+APPV:"1.0")+'</p>';if(e.__sh!==H||!e.querySelector(".ucw"))e.innerHTML=H;e.__sh=H}
+  {const H=usrCard()+'<div class="ush">Impostazioni</div><div class="sgt">Aspetto</div><div class="sgr"><div class="seg">'+[["c","Classica"],["n","Notte"],["a","Auto"]].map(([k,t])=>'<button data-a="th" data-v="'+k+'" class="'+(THM===k?"on":"")+'">'+t+'</button>').join("")+'</div></div><div class="sgt">Preferenze</div><div class="sgr">'+(cuGet()&&PNS!=="na"?'<div class="row"><span>Notifiche<small>Scambi, nuovi membri e bustine</small></span>'+sw("pn",PNS==="on")+'</div>':"")+'<div class="row"><span>Effetti sonori<small>Versi dei Pokémon e suoni</small></span>'+sw("cry",CRYON)+'</div><div class="row"><span>Effetti di luce<small>Luce che segue il movimento</small></span>'+sw("luce",LUCE)+'</div></div><div class="sgt">Dati</div><div class="sgr"><button class="row act" data-a="bke">Esporta backup</button><button class="row act" data-a="bki">Importa backup</button><button class="row act" data-a="int">Informazioni</button><button class="row act" data-a="inf">Copyright e crediti</button></div>'+(PKDEV?'<div class="sgt">Scene video</div><div class="sgr"><button class="row act" data-a="sc1">Scambio Giovannino e Pierpiero</button><button class="row act" data-a="sc2">Bustina con Charizard</button><button class="row act" data-a="sc3">Pikachu nel Pokédex</button><button class="row act" data-a="sc4">Missione Mew antico</button><button class="row act" data-a="q24">Pikachu di compleanno</button><button class="row act" data-a="xm0">Natale: rigenera il regalo Delibird (simula 25 dic)</button><button class="row act" data-a="xm1">Natale: anteprima della carta</button><button class="row act" data-a="tc1">Sfide: un finto utente lancia una sfida aperta</button><button class="row act" data-a="tc2">Sfide: un finto utente accetta la mia sfida</button><button class="row act" data-a="tc3">Sfide: aggiungi 4 voti finti</button><button class="row act" data-a="tc4">Sfide: avanza di 10 ore</button><button class="row act" data-a="tc5">Sfide: azzera tutto</button><button class="row act" data-a="sps3">Spin Roller!: 3 giocatori, spicchi uguali</button><button class="row act" data-a="sps5">Spin Roller!: 5 giocatori, rarità miste</button><button class="row act" data-a="sps8">Spin Roller!: 8 giocatori, rare e comuni</button><div class="row"><span>Ripresa pulita<small>Nasconde le scritte DEV</small></span>'+sw("rip",SCN.on)+'</div></div>':"")+(PKDEV&&localStorage.getItem("carddex_err")?'<div class="sgt">Diagnostica</div><div class="sgr"><button class="row act" data-a="erc">Copia ultimo errore</button></div>':"")+'<p class="appv">PullTime '+(PKDEV?"1.0 · "+APPV:"1.0")+'</p>';if(e.__sh!==H||!e.querySelector(".ucw"))e.innerHTML=H;e.__sh=H}
   usrBind(e);
-  e.onclick=ev=>{if(ev.target.tagName==="H2"||(ev.target.classList&&ev.target.classList.contains("ush"))){SDV=(SDV||0)+1;clearTimeout(SDT);SDT=setTimeout(()=>{SDV=0},2500);if(SDV>=7&&!DEVOK){SDV=0;try{localStorage.setItem("carddex_devok","1")}catch(x){}toast("Sviluppo attivato");setTimeout(()=>location.reload(),500)}return}const b=ev.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a;if(a==="q24"){q24Give();return}if(/^xm[0-2]$/.test(a)){xmAct(a);return}if(a==="sps3"){spScene([1,1,1]);return}if(a==="sps5"){spScene([2,1,3,1,2]);return}if(a==="sps8"){spScene([3,3,1,2,1,2,3,1]);return}if(a==="env"){if(b.dataset.v!==ENV){try{localStorage.setItem("carddex_env",b.dataset.v)}catch(x){}try{sessionStorage.setItem("cdx_set","1")}catch(x){}fadeTo(()=>location.reload())}return}if(a==="th")setTheme(b.dataset.v);else if(a==="cry")setCry();else if(a==="pn"){b.disabled=true;pnToggle().catch(x=>toast(x.message||"Errore")).finally(()=>{try{drawSet()}catch(x){}})}else if(a==="luce")setLuce();else if(a==="sc1")SCN.trade();else if(a==="sc2")SCN.pack();else if(a==="sc3")SCN.dex();else if(a==="sc4")SCN.mew();else if(a==="rip")SCN.rip(!SCN.on);else if(a==="int")appIntro();else if(a==="inf")appInfo();else if(a==="bke")bkExport();else if(a==="bki")bkImport();else if(a==="erc"){const t=localStorage.getItem("carddex_err")||"";try{navigator.clipboard.writeText(t).then(()=>toast("Errore copiato"),()=>toast(t.slice(0,160)))}catch(x){toast(t.slice(0,160))}}setTimeout(()=>{if(!e.hidden)drawSet()},a==="luce"?500:0)}}
+  e.onclick=ev=>{if(ev.target.tagName==="H2"||(ev.target.classList&&ev.target.classList.contains("ush"))){SDV=(SDV||0)+1;clearTimeout(SDT);SDT=setTimeout(()=>{SDV=0},2500);if(SDV>=7&&!DEVOK){SDV=0;try{localStorage.setItem("carddex_devok","1")}catch(x){}toast("Sviluppo attivato");setTimeout(()=>location.reload(),500)}return}const b=ev.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a;if(a==="q24"){q24Give();return}if(/^xm[0-2]$/.test(a)){xmAct(a);return}if(/^tc[1-5]$/.test(a)){tcDev(a);return}if(a==="sps3"){spScene([1,1,1]);return}if(a==="sps5"){spScene([2,1,3,1,2]);return}if(a==="sps8"){spScene([3,3,1,2,1,2,3,1]);return}if(a==="env"){if(b.dataset.v!==ENV){try{localStorage.setItem("carddex_env",b.dataset.v)}catch(x){}try{sessionStorage.setItem("cdx_set","1")}catch(x){}fadeTo(()=>location.reload())}return}if(a==="th")setTheme(b.dataset.v);else if(a==="cry")setCry();else if(a==="pn"){b.disabled=true;pnToggle().catch(x=>toast(x.message||"Errore")).finally(()=>{try{drawSet()}catch(x){}})}else if(a==="luce")setLuce();else if(a==="sc1")SCN.trade();else if(a==="sc2")SCN.pack();else if(a==="sc3")SCN.dex();else if(a==="sc4")SCN.mew();else if(a==="rip")SCN.rip(!SCN.on);else if(a==="int")appIntro();else if(a==="inf")appInfo();else if(a==="bke")bkExport();else if(a==="bki")bkImport();else if(a==="erc"){const t=localStorage.getItem("carddex_err")||"";try{navigator.clipboard.writeText(t).then(()=>toast("Errore copiato"),()=>toast(t.slice(0,160)))}catch(x){toast(t.slice(0,160))}}setTimeout(()=>{if(!e.hidden)drawSet()},a==="luce"?500:0)}}
 
 /* ===== Pokédex ===== */
 let DXS="g",DXF="a";let DXV="3";try{if(localStorage.getItem("carddex_dxv")==="5")DXV="5"}catch(e){}
@@ -5386,13 +5480,28 @@ if(PKDEV){(function(){
 "#set .tmbn span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}#set .tmbn small{font:700 10px system-ui;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.8)}#set .tmbn b{font:italic 900 22px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px rgba(0,0,0,.45)}#set .tmbn em{font:800 15px system-ui;font-style:normal;color:#ffe08a;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:12px}"+
 "#set .tmg{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 8px 6px}"+
 "#set .tmc{position:relative;aspect-ratio:.78;padding:2px;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,var(--tc,#888),rgba(255,255,255,.55) 45%,var(--tc,#888));clip-path:polygon(0 9%,9% 0,100% 0,100% 91%,91% 100%,0 100%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}"+
-"#set .tma{position:absolute;inset:2px;overflow:hidden;clip-path:polygon(0 9%,9% 0,100% 0,100% 91%,91% 100%,0 100%);background:#0b0f18;display:block}"+
-"#set .tmi{position:absolute;display:block;aspect-ratio:67/90}#set .tmi img,#set .tmi .ph{width:100%;height:100%;display:block;object-fit:cover}"+
+"#set .tma,#tcv .tma{container-type:size;position:absolute;inset:2px;overflow:hidden;clip-path:polygon(0 9%,9% 0,100% 0,100% 91%,91% 100%,0 100%);background:#0b0f18;display:block}"+
+"#set .tmi,#tcv .tmi{--W:max(calc(100cqw / var(--aw)),calc(100cqh / var(--ah)));position:absolute;display:block;aspect-ratio:67/90;width:var(--W);left:calc(50cqw - var(--cx) * var(--W));top:calc(50cqh - var(--cy) * var(--W))}#set .tmi img,#set .tmi .ph,#tcv .tmi img,#tcv .tmi .ph{width:100%;height:100%;display:block;object-fit:cover}"+
 "#set .tmnm{position:absolute;left:2px;right:2px;bottom:2px;padding:16px 6px 5px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.82));color:#fff;font:800 11px/1.1 system-ui;letter-spacing:.6px;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;clip-path:polygon(0 0,100% 0,100% 100%,9% 100%,0 91%)}"+
 "#set .tmn{position:absolute;left:5px;top:4px;z-index:3;min-width:18px;height:18px;border-radius:9px;padding:0 5px;background:rgba(0,0,0,.6);color:#ffe08a;font:800 11px/18px system-ui;text-align:center}"+
 "#set .tme{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);filter:none;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4)}#set .tme b{font-size:34px;font-weight:300}"+
 "#set .tmhint{margin:12px 24px 0;font-size:13px;line-height:1.35;opacity:.65;text-align:center}"+
 "#set .tmbtn{display:block;margin:14px auto 22px;padding:13px 28px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:600 16px system-ui}";
+document.head.appendChild(st)})();
+
+(function(){const st=document.createElement("style");st.textContent=
+"#tcv{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0,#1b2a4d,#0a0f1d 70%);color:#fff;padding:env(safe-area-inset-top,0) 8px env(safe-area-inset-bottom,0)}#tcv[hidden]{display:none}"+
+"#tcv .tchd{display:flex;align-items:center;justify-content:space-between;padding:10px 4px}#tcv .tchd h2{margin:0;font-size:1.15rem}#tcv .tcx{background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:50%}#tcv .tcx svg{width:18px;height:18px}"+
+"#tcv .tcst{text-align:center;padding:2px 8px 8px}#tcv .tcst b{display:block;font-size:1.05rem;font-style:italic;text-transform:uppercase;letter-spacing:.04em;color:#ffe08a}#tcv .tcst span{font-size:.82rem;opacity:.8}"+
+"#tcv .tcvs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 34px 1fr;gap:4px}"+
+"#tcv .tcco{display:grid;grid-template-rows:auto repeat(6,minmax(0,1fr));gap:6px;min-height:0;padding:4px;border-radius:12px;background:rgba(255,255,255,.04)}#tcv .tcco.win{box-shadow:0 0 0 2px #ffd34d,0 0 18px rgba(255,211,77,.5)}#tcv .tcco.los{opacity:.55}"+
+"#tcv .tcnm{display:flex;align-items:center;gap:6px;min-width:0;font-size:.82rem}#tcv .tcnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tcv .tcnm .fra{flex:none;width:26px;height:26px;position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#33406a;font-size:.8rem;font-weight:700}"+
+"#tcv .tcc{position:relative;min-height:0;padding:2px;background:linear-gradient(135deg,var(--tc,#888),rgba(255,255,255,.55) 45%,var(--tc,#888));clip-path:polygon(0 12%,6% 0,100% 0,100% 88%,94% 100%,0 100%)}#tcv .tcc.tcq{background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:1.3rem;opacity:.6}"+
+"#tcv .tcc .tmnm{position:absolute;left:2px;right:2px;bottom:2px;padding:1px 4px;font-size:.62rem;font-weight:700;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.2));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+"#tcv .tcmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}#tcv .tcmid i{flex:1;width:2px;background:linear-gradient(transparent,#e3350d,transparent)}#tcv .tcmid b{font-size:1.1rem;font-style:italic;color:#fff;background:#e3350d;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.8rem}"+
+"#tcv .tcbar{display:flex;gap:8px;padding:10px 4px 12px}#tcv .tcb2{flex:1;padding:12px 8px;border:0;border-radius:12px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}#tcv .tcb2.p{background:#e3350d}#tcv .tcms{margin:0;flex:1;text-align:center;font-size:.85rem;opacity:.85;padding:8px 0}"+
+".tcmd{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border-radius:50%;background:#10151f;color:var(--mc);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px var(--mc)}.tcmd svg{width:10px;height:10px}.tcbig{display:flex;justify-content:center;padding:6px}.tcbig .tcmd{position:static;width:44px;height:44px}.tcbig .tcmd svg{width:28px;height:28px}"+
+".tcbn small{display:block;opacity:.75;font-size:.72rem;font-weight:400}";
 document.head.appendChild(st)})();
 </script>
 </body></html>
