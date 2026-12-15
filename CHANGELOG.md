@@ -573,3 +573,6 @@
 ## v837 (DEV)
 - Sfide a squadre in chat (simulate in locale): menu allegati "Sfida a squadre", aperta o a un amico (24h), voto 10h, banner in chat, vista con le due squadre in colonna e VS, premio 5p/voto (tetto 50, da 3 voti, max 100p/giorno), pari = proroga 2h, zero voti = annullata, max 3 sfide in chat, medaglie Roccia/Cascata/Tuono sull'avatar. Pulsanti di simulazione nelle impostazioni DEV.
 - Ritagli squadra: dimensione identica via container query.
+
+## v838 (DEV)
+- Squadra: 2 colonne x 3 righe, celle orizzontali (proporzione dell'illustrazione).
