@@ -625,3 +625,6 @@
 
 ## v854 (DEV)
 - Tasto Accetta mostra il costo: "Accetta (n fulmine)".
+
+## v855 (DEV)
+- Tolto il testo "Costo: n energie" sotto le carte della proposta ricevuta (il costo e sul tasto Accetta).
