@@ -16,7 +16,7 @@ T(await p.evaluate(a=>teamCan(a.slice(0,6),a[6])!==""&&/completo/.test(teamCan(a
 await p.evaluate(()=>{goTab('a');aslOpen()});await p.waitForTimeout(900);
 T(await p.evaluate(()=>!!document.querySelector('#set .asc[data-m=t]')),'4ª opzione Squadra in album');
 await p.evaluate(()=>document.querySelector('#set .asc[data-m=t]').click());await p.waitForTimeout(300);
-T(await p.evaluate(()=>/0\/6/.test(document.querySelector('#set .tmbn').textContent)&&document.querySelectorAll('#set .tme').length===6),'pagina vuota 0/6, 6 slot vuoti');
+T(await p.evaluate(()=>/0 \/ 6/.test(document.querySelector('#set .tmsub').textContent)&&document.querySelectorAll('#set .tme').length===6),'pagina vuota 0/6, 6 slot vuoti');
 await p.screenshot({path:'/tmp/team0.png',scale:'css'});
 await p.evaluate(()=>document.querySelector('#set .tmbtn').click());await p.waitForTimeout(1800);
 T(await p.evaluate(()=>!!(BCK&&BCK.team&&BCK.cap===6)),'selezione squadra avviata');
@@ -27,7 +27,7 @@ await p.evaluate(a=>{BCK.sel=a.slice(0,6);bcPkBar()},ids);
 T(await p.evaluate(()=>!document.querySelector('#bcpb .ok').disabled&&/6\/6/.test(document.querySelector('#bcpb span').textContent)),'con 6 carte Conferma attivo');
 await p.evaluate(()=>document.querySelector('#bcpb .ok').click());await p.waitForTimeout(2500);
 T(await p.evaluate(a=>JSON.stringify(teamGet())===JSON.stringify(a.slice(0,6)),ids),'squadra salvata');
-T(await p.evaluate(()=>/6\/6/.test(document.querySelector('#set .tmbn').textContent)&&document.querySelectorAll('#set .tmc[data-i]').length===6),'pagina con 6 carte');
+T(await p.evaluate(()=>/6 \/ 6/.test(document.querySelector('#set .tmsub').textContent)&&document.querySelectorAll('#set .tmc[data-i]').length===6),'pagina con 6 carte');
 await p.waitForTimeout(500);await p.screenshot({path:'/tmp/team6.png',scale:'css'});
 // annulla riporta alla pagina squadra
 await p.evaluate(()=>document.querySelector('#set .tmbtn').click());await p.waitForTimeout(1800);

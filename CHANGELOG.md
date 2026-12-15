@@ -579,3 +579,6 @@
 
 ## v839 (DEV)
 - Delibird di Natale: ora parte il verso (dex 225 per il solo suono).
+
+## v840 (DEV)
+- Squadra: grafica semplificata in linea con l'app (carte vetro, illustrazione + nome Pokémon + tipo); nome del solo Pokémon e tipo anche nelle sfide.
