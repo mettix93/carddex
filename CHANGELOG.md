@@ -613,3 +613,6 @@
 
 ## v850 (DEV)
 - Titolo pagina "Album" -> "Collezione".
+
+## v851 (DEV)
+- Community: "Scambi in corso" mostra gli stessi scambi, identici e apribili, della pagina amico (misti), non più righe per utente.
