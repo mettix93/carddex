@@ -13,6 +13,11 @@ ok(await p.evaluate(()=>msAll().some(m=>m.id==='natale')&&msReady().some(m=>m.id
 const pop=await p.evaluate(()=>{const e=document.getElementById('trm');return e&&!e.hidden?e.textContent:''});console.log(pop.slice(0,120));
 ok(/Buon Natale dal team di PullTime!/.test(pop)&&/Scopri il regalo/.test(pop),'popup "Buon Natale dal team di PullTime!"');
 await p.screenshot({path:'/tmp/xm_pop.png'});
+// "Scopri il regalo" apre subito la carta, senza passare dalle missioni
+await p.evaluate(()=>{[...document.querySelectorAll('#trm .trbtn')].find(x=>/Scopri il regalo/.test(x.textContent)).click()});await p.waitForTimeout(1800);
+ok(await p.evaluate(()=>!!document.querySelector('.msrv')&&!!msSt().c_natale&&(document.getElementById('msp')||{hidden:true}).hidden),'Scopri il regalo: parte subito l\'animazione, missioni non aperte');
+await p.screenshot({path:'/tmp/xm_direct.png'});
+await p.evaluate(()=>{document.querySelectorAll('.msrv').forEach(e=>e.remove());const M=msSt();delete M.c_natale;msSv(M);});
 // elenco missioni
 await p.evaluate(()=>{document.getElementById('trm').hidden=true;goTab('b');setTimeout(()=>{msBuild()},300)});await p.waitForTimeout(1600);
 await p.evaluate(()=>msFocus('natale'));await p.waitForTimeout(500);await p.screenshot({path:'/tmp/xm_list.png'});

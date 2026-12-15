@@ -532,3 +532,6 @@
 
 ## v826 (DEV)
 - Popup "Buon Natale dal team di PullTime!": nella carta misteriosa l'icona regalo sostituisce il punto di domanda (solo in questo popup).
+
+## v827 (DEV)
+- Popup "Buon Natale dal team di PullTime!": "Scopri il regalo" riscatta e fa partire subito l'animazione di apertura, senza passare dalla pagina Missioni (logica di riscatto estratta in `msClaimGo`, usata anche dalla pagina Missioni).
