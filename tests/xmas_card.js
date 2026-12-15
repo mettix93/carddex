@@ -30,7 +30,7 @@ const v=await p.evaluate(()=>({xm:document.getElementById('vw').classList.contai
 ok(v.dn,'missione completata');
 ok(v.xm&&!v.hid,'viewer con sfondo neve');
 for(const n of [2,1]){await p.evaluate(n=>{document.getElementById('vw').hidden=true;xmAct('xm'+n)},n);await p.waitForTimeout(2600);await p.screenshot({path:'/tmp/xm_bg'+n+'.png'});
- ok(await p.evaluate(n=>document.getElementById('vw').dataset.xb===String(n),n),'sfondo '+n+' attivo')}
+ ok(await p.evaluate(n=>document.getElementById('card').dataset.xf===String(n)&&document.getElementById('vw').dataset.xb==='1'&&!!document.querySelector('#card .xmg'),n),'effetto '+n+' attivo (sfondo a pallini)')}
 await p.evaluate(()=>{document.getElementById('vw').hidden=true;cur='gQ';goTab('a');tabs();render()});await p.waitForTimeout(800);
 
 await p.evaluate(()=>{document.getElementById('vw').hidden=true;document.getElementById('trm')&&(document.getElementById('trm').hidden=true)});
