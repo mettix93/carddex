@@ -686,3 +686,6 @@
 ## v866 (DEV)
 - PokéBank: tolto il contatore Pokédollari dal fondo; "Da convertire" a sinistra.
 - Messaggio dopo la conversione: senza la parte "Puoi convertirne 50 in un Pop Pack".
+
+## v867 (DEV)
+- Box rarità Offri/Chiedi: quelli che non tornano hanno scritte e simboli bianchi e lo stesso colore del tasto Riepilogo disattivato; quelli ancora vuoti hanno scritte e simbolo grigi.
