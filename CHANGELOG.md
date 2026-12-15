@@ -535,3 +535,9 @@
 
 ## v827 (DEV)
 - Popup "Buon Natale dal team di PullTime!": "Scopri il regalo" riscatta e fa partire subito l'animazione di apertura, senza passare dalla pagina Missioni (logica di riscatto estratta in `msClaimGo`, usata anche dalla pagina Missioni).
+
+## v828 (DEV)
+- Carta di Natale aperta: fascia in alto e tasti seguono il colore dello sfondo (colore carta = cima dello sfondo neve).
+- Holo: di nuovo l'holo classico, ma con brillantini a fiocco di neve (6 braccia con ramificazioni) al posto dei quadratini; tolte le stelline e il riflesso ghiaccio. Riquadro holo ricentrato sull'illustrazione di questa carta (inset 9,9/7,8/52,6/7,8 %).
+- Sfondo: solo la bufera, con neve più lenta e verticale. Due prove: 1 = pallini, 2 = fiocchi di neve.
+- DEV: "Natale: rigenera il regalo" ora rigenera sempre (non più on/off), si può ripremere dopo averlo aperto.

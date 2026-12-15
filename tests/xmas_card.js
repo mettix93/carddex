@@ -26,11 +26,16 @@ ok(/Buon Natale dal team di PullTime!/.test(li)&&/Apri il regalo/.test(li),'sche
 // riscatto
 await p.evaluate(()=>document.querySelector('.msc[data-m="natale"]').click());await p.waitForTimeout(3500);await p.screenshot({path:'/tmp/xm_rev.png'});
 await p.mouse.move(60,420);await p.mouse.down();for(let i=0;i<14;i++){await p.mouse.move(60+i*22,420);await p.waitForTimeout(40)}await p.mouse.up();await p.waitForTimeout(2200);await p.screenshot({path:'/tmp/xm_flip.png'});await p.mouse.click(195,420);await p.waitForTimeout(3500);await p.screenshot({path:'/tmp/xm_view.png'});
-const v=await p.evaluate(()=>({xm:document.getElementById('vw').classList.contains('xm'),hid:document.getElementById('vw').hidden,xmf:document.querySelectorAll('#vw #fr .xmf b').length,dn:!!msSt().c_natale}));console.log(JSON.stringify(v));
+const v=await p.evaluate(()=>({xm:document.getElementById('vw').classList.contains('xm'),hid:document.getElementById('vw').hidden,xmf:0,dn:!!msSt().c_natale}));console.log(JSON.stringify(v));
 ok(v.dn,'missione completata');
-ok(v.xm&&!v.hid&&v.xmf>=10,'viewer con sfondo neve e fiocchi sulla carta');
-for(const n of [2,3,1]){await p.evaluate(n=>{document.getElementById('vw').hidden=true;xmAct('xm'+n)},n);await p.waitForTimeout(2600);await p.screenshot({path:'/tmp/xm_bg'+n+'.png'});
+ok(v.xm&&!v.hid,'viewer con sfondo neve');
+for(const n of [2,1]){await p.evaluate(n=>{document.getElementById('vw').hidden=true;xmAct('xm'+n)},n);await p.waitForTimeout(2600);await p.screenshot({path:'/tmp/xm_bg'+n+'.png'});
  ok(await p.evaluate(n=>document.getElementById('vw').dataset.xb===String(n),n),'sfondo '+n+' attivo')}
 await p.evaluate(()=>{document.getElementById('vw').hidden=true;cur='gQ';goTab('a');tabs();render()});await p.waitForTimeout(800);
-await p.screenshot({path:'/tmp/xm_album.png'});ok(await p.evaluate(()=>document.querySelectorAll('.slot .xmf').length>=1),'fiocchi luccicanti anche nella miniatura dell\'album');
+
+await p.evaluate(()=>{document.getElementById('vw').hidden=true;document.getElementById('trm')&&(document.getElementById('trm').hidden=true)});
+await p.evaluate(()=>xmAct('xm0'));await p.waitForTimeout(1500);
+ok(await p.evaluate(()=>!msSt().c_natale&&msReady().some(m=>m.id==='natale')&&/Buon Natale dal team/.test((document.getElementById('trm')||{}).textContent||'')),'rigenera: dopo averlo aperto il regalo torna disponibile con il popup');
+await p.evaluate(()=>xmAct('xm0'));await p.waitForTimeout(1500);
+ok(await p.evaluate(()=>msReady().some(m=>m.id==='natale')),'rigenera due volte di fila: ancora disponibile');
 ok(!er.length,'nessun errore '+er.join('|'));await b.close();process.exit(bad?1:0)})();
