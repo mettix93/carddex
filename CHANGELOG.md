@@ -604,3 +604,6 @@
 ## v847 (DEV)
 - Energie scambio: contatore "fulmine x/5" in alto a destra in Community e nella pagina amico (tocco = popup), al posto della (i) nella riga della scelta carte; in basso nella scelta solo "Costo n". Via il riquadro energie dalla pagina amico.
 - Community: riepilogo "Scambi in corso" (da rispondere, da concludere, in attesa) sotto la chat. Pagina amico: due gruppi, "Scambi in corso" e "Scambi conclusi".
+
+## v848 (DEV)
+- Nuovo simbolo Squadra (medaglia) nel menu Account.

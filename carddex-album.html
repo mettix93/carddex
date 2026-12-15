@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v847";
+const APPV="v848";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4109,7 +4109,7 @@ function drawAslFr(){const e=$("#set"),f=FCO;e.style.removeProperty("top");e.sty
 function frCollOpen(u){const l=(FR.cf[u]||[]).filter(i=>CARDS[i]),b=((FR.cb||{})[u]||[]).filter(x=>x&&x.id&&x.sz>=1&&x.sz<=3&&Array.isArray(x.cards));if(!l.length&&!b.length){toast("Non ha ancora niente in mostra");return}FCO={u,n:frNm(u),l,b};const e=$("#frm");e.hidden=true;const c=$("#cvs");if(c)c.hidden=true;aslOpen()}
 function frCollOut(){const u=FCO&&FCO.u;broOff();FCO=null;try{bcPkEnd()}catch(e){}const B=document.body;B.classList.remove("asl");try{setOpen(0)}catch(e){}try{tabs();render();navSync()}catch(e){}if(u!=null){const e=frEl();FR.u=u;FR.v="fr";e.hidden=false;frDraw()}}
 /* ===== Squadra (DEV): 6 Pokémon diversi dalle tue carte ===== */
-const TMIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+const TMIC='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.87625 13.0953L4.70122 7.87653C4.44132 7.55166 4.31138 7.38922 4.21897 7.20834C4.13698 7.04787 4.07706 6.87705 4.04084 6.70052C4 6.50155 4 6.29354 4 5.8775V5.2C4 4.0799 4 3.51984 4.21799 3.09202C4.40973 2.71569 4.71569 2.40973 5.09202 2.21799C5.51984 2 6.0799 2 7.2 2H16.8C17.9201 2 18.4802 2 18.908 2.21799C19.2843 2.40973 19.5903 2.71569 19.782 3.09202C20 3.51984 20 4.0799 20 5.2V5.8775C20 6.29354 20 6.50155 19.9592 6.70052C19.9229 6.87705 19.863 7.04787 19.781 7.20834C19.6886 7.38922 19.5587 7.55166 19.2988 7.87652L15.1238 13.0953M5.00005 3L12.0001 12L19 3M15.5355 13.4645C17.4882 15.4171 17.4882 18.5829 15.5355 20.5355C13.5829 22.4882 10.4171 22.4882 8.46446 20.5355C6.51185 18.5829 6.51185 15.4171 8.46446 13.4645C10.4171 11.5118 13.5829 11.5118 15.5355 13.4645Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const teamAll=()=>{try{const a=JSON.parse(localStorage.getItem(GK("carddex_team"))||"[]");return Array.isArray(a)?a.filter(i=>CARDS[i]).slice(0,6):[]}catch(e){return[]}};
 function teamSave(a){try{localStorage.setItem(GK("carddex_team"),JSON.stringify(a.slice(0,6)))}catch(e){}}
 function teamOwned(id){let S;try{S=MODE==="g"?st:(JSON.parse(localStorage.getItem(GK("carddex2g")))||{})}catch(e){return false}
