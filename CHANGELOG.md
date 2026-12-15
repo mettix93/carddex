@@ -600,3 +600,7 @@
 
 ## v846 (DEV)
 - Scelta carte scambio: le schede Offri/Chiedi tornano a mostrare il numero di carte (le energie restano solo nel contatore in basso).
+
+## v847 (DEV)
+- Energie scambio: contatore "fulmine x/5" in alto a destra in Community e nella pagina amico (tocco = popup), al posto della (i) nella riga della scelta carte; in basso nella scelta solo "Costo n". Via il riquadro energie dalla pagina amico.
+- Community: riepilogo "Scambi in corso" (da rispondere, da concludere, in attesa) sotto la chat. Pagina amico: due gruppi, "Scambi in corso" e "Scambi conclusi".
