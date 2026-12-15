@@ -529,3 +529,6 @@
 - Holo ghiaccio: riflesso freddo + fiocchi luccicanti sull'illustrazione, in miniatura, album, carta aperta e riepilogo; nel viewer l'holo è in toni ghiaccio.
 - Carta aperta: sfondo con neve che cade (3 prove selezionabili da Impostazioni → Sviluppo: Notte nevosa, Bufera, Bosco innevato).
 - Prove DEV in Impostazioni: "Natale: regalo Delibird (simula 25 dic)" on/off e le 3 prove di sfondo. Test `tests/xmas_card.js`.
+
+## v826 (DEV)
+- Popup "Buon Natale dal team di PullTime!": nella carta misteriosa l'icona regalo sostituisce il punto di domanda (solo in questo popup).
