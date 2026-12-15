@@ -597,3 +597,6 @@
 
 ## v845 (DEV)
 - Scelta carte scambio: il messaggio quando una carta supera il limite ora dice quante energie restano dopo le carte gia' scelte e quanto costa la carta ("Ti restano 2 energie scambio / questa carta ne costa 3").
+
+## v846 (DEV)
+- Scelta carte scambio: le schede Offri/Chiedi tornano a mostrare il numero di carte (le energie restano solo nel contatore in basso).
