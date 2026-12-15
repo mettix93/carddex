@@ -560,3 +560,6 @@
 
 ## v833 (App+DEV)
 - Lucky Pack: probabilità 1/25 (prima 1/20), garantito alla 25ª bustina senza Lucky/God (prima alla 21ª). God Pack invariato (1/100).
+
+## v834 (App+DEV)
+- Fix scambi: la modalità DEV non pubblica più la collezione sul server (login cloud condiviso con App → la collezione DEV sovrascriveva quella App e gli amici vedevano/chiedevano carte che in App non hai). Ora il server riflette solo l’App.
