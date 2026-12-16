@@ -766,3 +766,6 @@
 
 ## v891
 - Impostazioni › Sviluppo: «Anteprima App dopo il rilascio» (novità DEV accese, dati DEV, regole scambi a energie, senza simulatore/scene video/Normale-Lucky-God; badge «ANT» sulla scheda Impostazioni) e «App attuale (senza novità)»; «Esci dall'anteprima».
+
+## v892 (solo DEV)
+- Dondolio bustine: dopo una trascinata lunga il verso del dondolio seguiva lo scatto di assestamento (spesso opposto al gesto); ora segue il verso reale del dito (anche invertendo senza staccare).

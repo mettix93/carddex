@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v891";
+const APPV="v892";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3544,7 +3544,7 @@ function pkCarBuild(){const c=$("#pkcar");c.innerHTML=pkP().map((x,i)=>`<div cla
   if(c._g)return;c._g=1;let g=null;
   c.addEventListener("pointerdown",e=>{if($("#pkp").classList.contains("go"))return;cancelAnimationFrame(pkCRaf);g={mov:pkCMov,x:e.clientX,t:performance.now(),p:pkCPos,mv:0,lx:e.clientX,lt:performance.now(),v:0,el:e.target.closest(".pkci")};try{c.setPointerCapture(e.pointerId)}catch(x){}});
   c.addEventListener("pointermove",e=>{if(!g)return;const dx=e.clientX-g.x;g.mv=Math.max(g.mv,Math.abs(dx));const now=performance.now();g.v=(e.clientX-g.lx)/Math.max(1,now-g.lt)*.5+g.v*.5;g.lx=e.clientX;g.lt=now;if(g.mv>6)pkCarPos(g.p-dx/pkCarStep())});
-  const up=e=>{if(!g)return;const x=g;g=null;const N=pkP().length;
+  const up=e=>{if(!g)return;const x=g;g=null;const N=pkP().length;try{if(performance.now()-x.lt>90)x.v=0;const ddx=e.clientX-x.x;window.__pkS={t:performance.now(),s:Math.abs(x.v)>.03?(x.v<0?1:-1):(ddx<0?1:-1)}}catch(_){}
     if(x.mv<8&&x.mov){pkCarGo(Math.round(pkCPos));return}
     if(x.mv<8){const el=x.el||(document.elementFromPoint(e.clientX,e.clientY)||{}).closest&&document.elementFromPoint(e.clientX,e.clientY).closest(".pkci");if(!el)return;const d=parseFloat(el.dataset.d);if(Math.abs(d)<.5)pkSelect(+el.dataset.i);else pkCarGo(Math.round(pkCPos+d));return}
     if(performance.now()-x.lt>90)x.v=0;{const E=56,W=innerWidth,sx=x.x,ex=e.clientX,edge=(sx<E&&ex>W-E)||(sx>W-E&&ex<E);if(edge&&Math.abs(x.v)>.12){const vs=-x.v/pkCarStep()*1000,m=Math.max(-16,Math.min(16,vs*.45)),t=Math.round(pkCPos+(Math.abs(m)<2?(m<0?-2:2):m));pkCarGo(t,0,1);return}}const dx=e.clientX-x.x,b0=Math.round(x.p);let t=b0;if(Math.abs(dx)>=22||Math.abs(x.v)>.2&&Math.abs(dx)>=8)t=b0+(dx<0?1:-1);pkCarGo(t)};
@@ -5458,19 +5458,19 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
 /* v813 DEV: bustine ferme finché non si avvicina l'ultimo "swipe" (il suono resta com'è): il dondolio è calcolato in modo che la massima angolazione cada al suono dell'ultimo scatto; due oscillazioni (avanti nella direzione di marcia, indietro un po' meno, poi in asse); ampiezza legata alla velocità. Perno in alto al centro, nome fermo */
 (function(){try{if(!PKDEV)return;
  const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
- let th=0,ts=0,raf=0,rest=null,tg=0,dr=0,fired=1,am=1,go0=0,dl=0;const T=.8,A=.056,K=2.77,TP=.16;
+ let th=0,ts=0,raf=0,rest=null,tg=0,dr=0,sd=0,fired=1,am=1,go0=0,dl=0;const T=.8,A=.056,K=2.77,TP=.16;
  const els=()=>document.querySelectorAll("#pkcar .pkci");
  function apply(){const go=document.getElementById("pkp")&&document.getElementById("pkp").classList.contains("go"),a=(go||RM())?0:th;
   els().forEach(el=>{const im=el.querySelector("img");if(!im)return;const w=el.offsetWidth,ih=im.offsetHeight,px=w/2,py=ih*.05;
    el.querySelectorAll("img,.pkpopb").forEach(c=>{c.style.transformOrigin=(px-c.offsetLeft).toFixed(1)+"px "+(py-c.offsetTop).toFixed(1)+"px";c.style.transform=a?"rotate("+a.toFixed(4)+"rad)":""})})}
  function tick(t){raf=0;const u=(t-ts)/1000;if(u>=T){th=0;apply();return}
-  const x=u/T,win=x<.7?1:(1-(()=>{const y=(x-.7)/.3;return y*y*(3-2*y)})());th=dr*A*am*Math.sin(2*Math.PI*u/T)*Math.exp(-K*u)*win;apply();raf=requestAnimationFrame(tick)}
+  const x=u/T,win=x<.7?1:(1-(()=>{const y=(x-.7)/.3;return y*y*(3-2*y)})());th=sd*A*am*Math.sin(2*Math.PI*u/T)*Math.exp(-K*u)*win;apply();raf=requestAnimationFrame(tick)}
  function stop(){cancelAnimationFrame(raf);raf=0;if(th){th=0;apply()}}
  function fire(){if(fired)return;fired=1;if(RM())return;ts=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
  const op=pkCarPos;pkCarPos=function(pos){if(rest===null)rest=Math.round(pkCPos);if(!pkCMov)stop();const r=op.apply(this,arguments);try{if(pkCMov&&!fired&&performance.now()-go0>=dl)fire()}catch(e){}return r};
  document.addEventListener("pointerdown",e=>{try{if(e.target.closest&&e.target.closest("#pkcar")){stop();fired=1}}catch(x){}},true);
  const ob=pkCarBuild;pkCarBuild=function(){const r=ob.apply(this,arguments);try{stop();fired=1;rest=Math.round(pkCPos)}catch(e){}return r};
- const og=pkCarGo;pkCarGo=function(t,fn,fl,q){let on=0;try{stop();tg=t;const a=pkCPos,d=t-a;dr=Math.sign(d)||1;fired=1;if(rest===null)rest=Math.round(a);
+ const og=pkCarGo;pkCarGo=function(t,fn,fl,q){let on=0;try{stop();tg=t;const a=pkCPos,d=t-a;dr=Math.sign(d)||1;{const k=window.__pkS;sd=(k&&performance.now()-k.t<60)?k.s:dr;window.__pkS=null}fired=1;if(rest===null)rest=Math.round(a);
    if(!q&&Math.round(t)!==rest){rest=Math.round(t);on=1;const D=fl?Math.min(1900,420+Math.abs(d)*130):Math.min(380,160+Math.abs(d)*120),P=fl?4:3,tp=t-dr*.5,fr=(tp-a)/d,tt=(fr>0&&fr<1)?D*(1-Math.pow(1-fr,1/P))/1000:0;
     dl=Math.max(0,tt-TP)*1000;go0=performance.now();am=Math.max(1,Math.min(1.9,Math.abs(d)*P/(D/1000)*pkCarStep()/2000));fired=0}}catch(e){}
   return og.call(this,t,function(){try{if(on)fire()}catch(e){}if(fn)fn()},fl,q)};
