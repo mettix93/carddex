@@ -760,3 +760,6 @@
 
 ## v889 (solo DEV)
 - Scambi a energie: ogni blocco per energie insufficienti (accetta, selezione, riepilogo) mostra solo «Non hai abbastanza energie scambio».
+
+## v890
+- Impostazioni (solo per chi ha lo Sviluppo attivo): sezione «Sviluppo» con «Anteprima come App» / «Torna a Dev» (prima si poteva solo con doppio tocco sulla scheda Impostazioni).

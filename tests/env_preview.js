@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();const p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();const er=[];p.on('pageerror',e=>er.push(String(e)));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.addInitScript(()=>{if(!localStorage.getItem('_i')){localStorage.setItem('_i','1');localStorage.setItem('carddex_env','dev')}localStorage.setItem('carddex_devok','1')});await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
+const lbl=()=>p.evaluate(()=>{const e=document.querySelector('#set button[data-a=env]');return e&&e.textContent});
+await p.evaluate(()=>{goTab("s")});await p.waitForTimeout(700);
+ok(await lbl()==='Anteprima come App','DEV: bottone Anteprima come App');
+await p.click('#set button[data-a=env]');await p.waitForTimeout(1800);
+ok(await p.evaluate(()=>ENV==='app'&&!PKDEV&&localStorage.getItem('carddex_env')==='app'),'dopo il click: ENV=app, niente DEV');
+await p.evaluate(()=>{goTab("s")});await p.waitForTimeout(700);ok(await lbl()==='Torna a Dev','App: bottone Torna a Dev');
+await p.click('#set button[data-a=env]');await p.waitForTimeout(1800);ok(await p.evaluate(()=>ENV==='dev'&&PKDEV),'torna a DEV');
+ok(!er.length,'no errori '+er);await b.close();process.exit(bad)})();
