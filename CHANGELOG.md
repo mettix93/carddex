@@ -715,3 +715,8 @@
 
 ## v875 (APP)
 - Proposta di scambio in App: max 2 carte non comuni per lato (oltre a 1 rara); comuni fino al limite di 3. Messaggio "Puoi scambiare al massimo 2 carte non comuni alla volta". DEV invariato.
+
+## v876 (APP)
+- Scambi in App: quota unica di 3 carte al giorno che si consuma sia proponendo sia accettando (niente rimborsi, tetto per amico tolto). Per scambio e per lato max 1 rara e 2 non comuni.
+- Pillola "carte rimaste oggi (N/3)" nella pagina amico, popup "Limiti di oggi" riscritto, messaggi senza nome amico, blocco in Accetta se la proposta supera le carte rimaste.
+- Test: `trade_day` riscritto; rimosso `user_cap` (vecchio modello DEV a 5 carte, superato dalle energie).

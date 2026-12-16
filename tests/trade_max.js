@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
 (async()=>{const b=await chromium.launch(),p=await(await b.newContext({viewport:{width:402,height:874},serviceWorkers:'block'})).newPage();p.on('pageerror',e=>{console.log('ERR',e.message);bad=1});await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('carddex_env','app'));
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
-await p.evaluate(()=>{frOpen("t")});await p.waitForTimeout(300);await p.evaluate(()=>{FRS.on||FRS.setup();FR.u="sim-g";FR.v="fr";frDraw();FR.gv={};FR.gt={};FR.tab="give";FR.v="pr";frDraw()});await p.waitForTimeout(300);
+await p.evaluate(()=>{frOpen("t")});await p.waitForTimeout(300);await p.evaluate(()=>{FRS.on||FRS.setup();FR.u="sim-g";FR.v="fr";frDraw();FR.tr=[];FR.gv={};FR.gt={};FR.tab="give";FR.v="pr";frDraw()});await p.waitForTimeout(300);
 const n0=await p.evaluate(()=>[...document.querySelectorAll('#frm .frtb button')].map(e=>e.textContent));
 ok(n0[0]==='Offri (0/3)'&&n0[1]==='Chiedi (0/3)','contatori 0/3 ('+n0+')');
 ok(await p.evaluate(()=>!document.querySelector('#frm .frmx')),'nessuna riga extra sotto la barra');
