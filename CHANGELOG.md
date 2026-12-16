@@ -840,3 +840,6 @@
 ## v912 (DEV)
 - Conferma acquisto bustina: testo "Il contatore bustine passa a x/6", bottone "Compra (50 moneta)" nel formato degli altri tasti.
 - Bottone "+1 bustina (50)": icona bustina più vicina all'1.
+
+## v913 (DEV)
+- Bottone "+1 bustina": alto 44 come pillola Missioni e le altre pillole della pagina.
