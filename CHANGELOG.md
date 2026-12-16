@@ -729,3 +729,6 @@
 
 ## v879 (solo DEV)
 - Interruttore in Scambi: regole a energie / a carte (come App). Salvato sul dispositivo. Simulatore valido in entrambe.
+
+## v880 (solo DEV)
+- Spin Roller, scelta carta: titoletti Rare/Non comuni/Comuni con (xN spicchi).
