@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v882";
+const APPV="v883";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4596,7 +4596,7 @@ function frEnPub(){if(!FREN||FRS.on||!FR.me||!FR.me.uid||!FR.ts||FR.enOff||!cuGe
 function frLnFit(e){const s=e.querySelector(".frln>span");if(!s)return;for(const t of (FRCM?["Solo carte della stessa rarità, entro le carte rimaste","Carte della stessa rarità, entro le carte rimaste","Carte della stessa rarità"]:["Solo carte della stessa rarità, entro le tue energie scambio","Carte della stessa rarità, entro le tue energie scambio","Carte della stessa rarità, entro le tue energie","Carte della stessa rarità"])){s.textContent=t;if(s.scrollWidth<=s.clientWidth+1)break}}
 function cvRqL(k){return'<div class="rqsp rql2"><span>'+({R:"Rare",U:"Non comuni",C:"Comuni"}[k]||"")+'</span><span class="rqb2">'+COINL.repeat(PKPT[k]||1)+"</span></div>"}
 function spRqL(k){const w={R:3,U:2,C:1}[k]||1;return'<div class="rqsp rql2"><span>'+({R:"Rare",U:"Non comuni",C:"Comuni"}[k]||"")+'</span><span class="rqb2">(x'+w+" "+(w===1?"spicchio":"spicchi")+")</span></div>"}
-function frRqL(k){return'<div class="rqsp rql2"><span>'+({R:"Rare",U:"Non comuni",C:"Comuni"}[k]||"")+'</span><span class="rqb2">'+FRBOLT.repeat(FRPC[k]||1)+"</span></div>"}
+function frRqL(k){return'<div class="rqsp rql2"><span>'+({R:"Rare",U:"Non comuni",C:"Comuni"}[k]||"")+'</span><span class="rqb2">'+(FRCM?"(max "+({R:1,U:2,C:3}[k]||3)+")":FRBOLT.repeat(FRPC[k]||1))+"</span></div>"}
 function enDraw(){const e=$("#bks");if(!e||!e.querySelector("#enp"))return;const n=frPtLeft(),r=frPtBack(),d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const t=Math.floor((m-d)/1000),p=x=>String(x).padStart(2,"0");
   $("#bkn").innerHTML=n+'<span class="sl"></span>'+FRPT;$("#bkf").style.width=Math.min(100,n/FRPT*100)+"%";
   $("#enp").innerHTML=(n===1?"Hai 1 energia scambio":"Hai "+n+" energie scambio")+(r>0?"<br>"+r+" in tue proposte aperte":"");

@@ -738,3 +738,6 @@
 
 ## v882
 - Spin Roller: titoletti rarità con lo stesso stile di PokéBank/Offri (riga grigia, (xN spicchi) dopo il titolo).
+
+## v883 (solo DEV)
+- Versione scambio 2 (carte): titoletti Offri/Chiedi con (max 1)/(max 2)/(max 3) al posto dei fulmini.
