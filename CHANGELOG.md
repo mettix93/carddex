@@ -709,3 +709,6 @@
 
 ## v873 (DEV)
 - PokéBank: sottotitolo "Converti le doppie in Pokédollari: usali per i Pop Pack o al mercatino"; nel popup "Converti doppie" aggiunta la frase sull'uso al mercatino.
+
+## v874 (APP)
+- Proposta di scambio in App: una sola carta rara per lato (Offri/Chiedi); comuni e non comuni liberi entro il limite di 3 carte. Messaggio "Puoi scambiare una sola carta rara alla volta". DEV invariato. Test `rare_one`.
