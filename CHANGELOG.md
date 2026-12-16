@@ -741,3 +741,6 @@
 
 ## v883 (solo DEV)
 - Versione scambio 2 (carte): titoletti Offri/Chiedi con (max 1)/(max 2)/(max 3) al posto dei fulmini.
+
+## v884 (solo DEV)
+- Versione scambio 2: si può partire anche da Chiedi (niente obbligo di offrire prima); pillola Riepilogo sempre x/3 (bug x/5 dopo rimozione carta).
