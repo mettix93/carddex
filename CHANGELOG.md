@@ -789,3 +789,6 @@
 
 ## v898 (DEV)
 - Icona Community: omini piu vicini; fascia Pop Pack "5 CARDS"; tolto testo sotto le bustine Pop Pack; Pokedex: cerchio corrente pieno, tap su evoluzione/pre-evoluzione porta a quel Pokemon con scorrimento avanti/indietro
+
+## v899 (DEV)
+- Popup Pokedollari: nuovo testo, senza rarita; popup converti doppie: "acquistare Pop Pack"
