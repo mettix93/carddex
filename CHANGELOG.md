@@ -696,3 +696,6 @@
 
 ## v869 (DEV)
 - Cambio nome: tolto il messaggio "Cambia nome (1 sola volta)"; si tocca il proprio nome utente e compare la conferma.
+
+## v870 (APP e DEV)
+- Limiti scambi in App: proposte totali 5 → 3 carte al giorno; con lo stesso amico 10 → 3 carte al giorno (e per scambio). Contatori e popup si adeguano. DEV invariato (energie).

@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v869";
+const APPV="v870";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4569,13 +4569,13 @@ function frFaces(ids,max){ids=ids.slice(0,max||12);return'<div class="trr">'+ids
 function frTile(id,mx,k){const c=trCard(id);if(!c)return"";return'<button class="frt'+(k?" on":"")+'" data-a="tg" data-i="'+id+'" data-m="'+mx+'"><div class="cvf">'+face(c,0)+"</div>"+(mx>1||k?'<b class="frn">'+(k?k+"/":"×")+mx+"</b>":"")+"</button>"}
 function frLeft(t){const m=Math.max(0,Date.parse(t.expires_at)-Date.now()),h=Math.floor(m/36e5);const mm=Math.max(1,Math.ceil(m/6e4)%60||(h>=1?0:1));return h>=1?"scade tra "+h+" h"+(mm&&h<3?" "+mm+" min":""):"scade tra "+Math.max(1,Math.ceil(m/6e4))+" min"}
 function frList(){const me=FR.me&&FR.me.uid;return FR.fs.map(f=>{const u=f.requester===me?f.addressee:f.requester;return{f,u,p:FR.pr[u]||{name:"?"},acc:f.status==="accepted",inc:f.status==="pending"&&f.addressee===me}})}
-const FRMAXC=PKDEV?5:10;
+const FRMAXC=PKDEV?5:3;
 /* v576: limite di 10 carte al giorno (giorno solare, ora italiana) per ogni coppia di amici; conta gli scambi accettati */
 const FRDAY=d=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"}).format(d)}catch(e){return d.toISOString().slice(0,10)}};
 function frPairLeft(u){if(PKDEV)return frPtLeft();try{const dk=FRDAY(new Date());let n=0;(FR.tr||[]).forEach(t=>{if(t.status!=="accepted"||!(t.from_user===u||t.to_user===u))return;const w=t.done_at||t.created_at;if(w&&FRDAY(new Date(w))===dk)n+=(t.give||[]).length});return Math.max(0,FRMAXC-n-(FRS.ox&&FRS.on?FRS.ox[u]||0:0))}catch(e){return FRMAXC}}
 const frMx=u=>PKDEV?FRPT:Math.min(FRMAXC,frPairLeft(u),PKDEV?frQLeft():99); /* v743: max 10 proposte inviate al giorno in totale (giorno di calendario, ora italiana; contano tutte, anche rifiutate/annullate/scadute). Solo DEV */ const FRMAXP=10; let FRPX=0; function frPropLeft(){try{const me=FR.me&&FR.me.uid,dk=FRDAY(new Date());let n=0;(FR.tr||[]).forEach(t=>{if(t.from_user===me&&t.created_at&&FRDAY(new Date(t.created_at))===dk)n++});return Math.max(0,FRMAXP-n-(PKDEV?FRPX:0))}catch(e){return FRMAXP}}
 /* v755 (DEV): due limiti. 1) massimo 5 carte PROPOSTE al giorno per giocatore (giorno italiano; contano tutte le proposte inviate, senza rimborso). 2) massimo 5 carte scambiate al giorno tra due utenti (scambi accettati) */
-const FRMAXU=5;FRS.ox=FRS.ox||{};
+const FRMAXU=3;FRS.ox=FRS.ox||{};
 function frQUsed(){try{const me=FR.me&&FR.me.uid,dk=FRDAY(new Date());let n=0;(FR.tr||[]).forEach(t=>{if(t.from_user===me&&t.created_at&&FRDAY(new Date(t.created_at))===dk)n+=(t.give||[]).length});return Math.min(FRMAXU,n+FRPX)}catch(e){return 0}}
 /* v842 (DEV): punti scambio al giorno (5): comune 1, non comune 2, rara/holo 3. Una proposta aperta riserva i punti di chi la manda; chi riceve li usa solo all'accettazione. */
 const FRPT=5,FRPC={C:1,U:2,R:3};
