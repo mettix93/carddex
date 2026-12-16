@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v910";
+const APPV="v911";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5638,11 +5638,11 @@ new MutationObserver(()=>{fix();requestAnimationFrame(fix);setTimeout(fix,120);s
 hook()})();
 
 (function(){if(!PPOFF)return;const st=document.createElement("style");st.textContent=`html body #cvs .cvpl2 .cvpg:nth-child(2){display:none!important}
-html body #pkbuy{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--pkb,max(10px,calc(var(--sab,env(safe-area-inset-bottom,0px)) - 20px))) + 76px);z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 20px;border:0;border-radius:23px;background:#0a84ff;color:#fff;font:700 22px/22px -apple-system,system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 16px rgba(10,132,255,.3);transition:opacity .2s}
-html body #pkbuy.off{opacity:.4;box-shadow:none}html body #pkbuy svg,html body #pkbuy .coin{width:22px;height:22px;flex:none}html body #pkbuy span{display:block;height:22px}html body #pkbuy em{display:flex;align-items:center;gap:4px;font:inherit;font-style:normal;height:22px}
+html body #pkbuy{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--pkb,max(10px,calc(var(--sab,env(safe-area-inset-bottom,0px)) - 20px))) + 76px);z-index:3;display:block;width:max-content;height:48px;padding:0 24px;border:0;border-radius:22px;background:#0a84ff;color:#fff;font:600 16px -apple-system,system-ui,sans-serif;white-space:nowrap!important;line-height:normal;box-shadow:0 6px 16px rgba(10,132,255,.3);transition:opacity .2s}
+html body #pkbuy.off{opacity:.4;box-shadow:none}html body #pkbuy svg,html body #pkbuy .coin{display:inline!important;width:1em;height:1em;vertical-align:-.14em;margin:0 0 0 1px}
 html body #pk.pop #pkbuy,html body #pkp.go #pkbuy{opacity:0;pointer-events:none}`;document.head.appendChild(st);
 const real=()=>{const o=pkSt();try{if(pkSync(o))pkSv(o)}catch(e){}return o};
-function upd(){try{const p=$("#pkp");if(!p)return;let b=$("#pkbuy");if(!b){b=document.createElement("button");b.id="pkbuy";b.type="button";b.setAttribute("aria-label","Compra una bustina");b.innerHTML="<span>+1</span>"+PKI+"<em>("+PKCOST+COINL+")</em>";b.onclick=ask;p.appendChild(b)}const o=real();b.classList.toggle("off",(o.dl||0)>=PKCAP||(o.pts||0)<PKCOST)}catch(e){}}
+function upd(){try{const p=$("#pkp");if(!p)return;let b=$("#pkbuy");if(!b){b=document.createElement("button");b.id="pkbuy";b.type="button";b.setAttribute("aria-label","Compra una bustina");b.innerHTML="+1 "+PKI+" ("+PKCOST+COINL+")";b.onclick=ask;p.appendChild(b)}const o=real();b.classList.toggle("off",(o.dl||0)>=PKCAP||(o.pts||0)<PKCOST)}catch(e){}}
 function ask(){const o=real(),dl=o.dl||0,pts=o.pts||0;
 if(dl>=PKCAP){try{sfx("mkn")}catch(x){}toast("Contatore pieno ("+PKCAP+"/"+PKCAP+")",1);return}
 if(pts<PKCOST){try{sfx("mkn")}catch(x){}toast("Non hai abbastanza Pokédollari",1);return}

@@ -833,3 +833,6 @@
 
 ## v910 (DEV)
 - PokéBank: pillola Pokédollari identica a quella del mercatino (stessa larghezza, stessi margini, cifre tabulari).
+
+## v911 (DEV)
+- Bottone "+1 bustina (50 P)": stesso formato del tasto "Invia (N energie)" del riepilogo scambio (testo 600 16px, icone 1em, stessi spazi, altezza 48).
