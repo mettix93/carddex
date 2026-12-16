@@ -732,3 +732,6 @@
 
 ## v880 (solo DEV)
 - Spin Roller, scelta carta: titoletti Rare/Non comuni/Comuni con (xN spicchi).
+
+## v881
+- Miniature scambi (in corso e completati): icone rarità/holo sulla carta in alto a destra, come nelle doppie (non più sotto).
