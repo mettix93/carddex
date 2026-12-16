@@ -1842,7 +1842,7 @@ html:not(.gml) body .cvr,html:not(.gml) body .cvr .coin{color:#fff!important}htm
 html:not(.gml) body .cvc{border-color:#ffffff55}
 .frq{font:700 .8em -apple-system,system-ui,sans-serif;opacity:.75;margin-left:2px}
 .pkgd .hs,.pkfl .hs{width:16px;height:16px;right:3px;top:3px}.pkgd .hs svg,.pkfl .hs svg{width:10px;height:10px}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&display=swap&text=POPACKRTE%205%20-"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@700&display=swap&text=POPACKRTEDSXx%205%20-"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
 </head><body><div id="bgl"></div>
 <div id="app">
 <header><div class="tabs" id="tabs"></div><div id="sn"></div></header>
@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v901";
+const APPV="v902";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5603,7 +5603,7 @@ const bw=parseFloat(getComputedStyle(u).borderTopWidth)||1,fb=parseFloat(getComp
 const ib=ink(b.textContent,fb),ie=ink(m.textContent,fe),hb=ib.aa+ib.ad,he=ie.aa+ie.ad,t0=u.offsetTop+bw,h=u.offsetHeight-2*bw,g=(h-hb-he)/3;
 const top=(i,fs,inkTop)=>inkTop-((fs-(i.fa+i.fd))/2+i.fa-i.aa);
 b.style.top=top(ib,fb,t0+g).toFixed(2)+"px";m.style.top=top(ie,fe,t0+2*g+hb).toFixed(2)+"px"})}catch(e){}}
-const o=ppFit;ppFit=function(){const r=o.apply(this,arguments);p5();return r};window.addEventListener("resize",()=>setTimeout(p5,60));window.pkP5=p5;
+const o=ppFit;ppFit=function(){const r=o.apply(this,arguments);p5();return r};window.addEventListener("resize",()=>setTimeout(p5,60));window.pkP5=p5;try{document.fonts.ready.then(()=>setTimeout(p5,50));document.fonts.addEventListener("loadingdone",()=>setTimeout(p5,50))}catch(e){}
 new MutationObserver(()=>p5()).observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});setTimeout(p5,400);setTimeout(p5,1500)})();
 </script>
 </body></html>

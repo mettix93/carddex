@@ -798,3 +798,6 @@
 
 ## v901 (DEV)
 - Fascia Pop Pack: "x5 CARDS" nello stile di POP PACK, spaziature verticali centrate (calcolate dal font); icona Community: omini laterali piu piccoli
+
+## v902 (DEV)
+- Font Stardos Stencil: aggiunte lettere D S X x al sottoinsieme (mancavano, "x5 CARDS" usava un font di riserva per D e S)
