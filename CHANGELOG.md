@@ -846,3 +846,6 @@
 
 ## v914 (DEV)
 - Segno meno davanti ai costi che si spendono: "Invia (−N energie)", "Accetta (−N energie)", "+1 bustina (−50)", "Compra (−50)".
+
+## v915 (DEV, senza Pop Pack)
+- Schermata Bustine: in alto Missioni, Mercatino, Pokédollari (pillola); contatore bustine in basso a destra allineato al bottone "+1 bustina", stesso stile del contatore energie, testo x/6.
