@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v904";
+const APPV="v905";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5628,6 +5628,12 @@ let q=0;const sch=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;run()})};
 new MutationObserver(sch).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
 function hook(){const pk=document.getElementById("pk"),pp=document.getElementById("pkp");if(!pk||!pp)return setTimeout(hook,400);
 const o={attributes:true,attributeFilter:["class"]};new MutationObserver(sch).observe(pk,o);new MutationObserver(sch).observe(pp,o);new MutationObserver(sch).observe(pp,{childList:true,subtree:true});sch()}
+hook()})();
+
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html.gml body .pkpopb{background:var(--pkpp,linear-gradient(#0000,#0000)),linear-gradient(90deg,rgb(196,212,238) 0,rgb(220,232,250) 4%,rgb(220,232,250) 96%,rgb(196,212,238) 100%)!important;color:#4678d6!important;box-shadow:0 4px 6px -1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25)!important}html.gml body .pkpopb::after{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%,rgba(0,0,40,.05))!important}html.gml body .pkpopb u{border-color:#4678d6!important}html:not(.gml) body .pkpopb{background:var(--pkpp,linear-gradient(#0000,#0000)),linear-gradient(90deg,rgb(206,220,246) 0,rgb(232,240,252) 4%,rgb(232,240,252) 96%,rgb(206,220,246) 100%)!important;color:#6898ec!important;box-shadow:0 4px 6px -1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25)!important}html:not(.gml) body .pkpopb::after{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%,rgba(0,0,40,.05))!important}html:not(.gml) body .pkpopb u{border-color:#6898ec!important}html body .pkpopb b{top:17%}html body .pkpopb .pkp5{top:57%}`;document.head.appendChild(st);
+function fix(){try{ppFit()}catch(e){}try{window.pkP5()}catch(e){}}
+function hook(){const c=document.getElementById("pkcar");if(!c)return setTimeout(hook,400);
+new MutationObserver(()=>{fix();requestAnimationFrame(fix);setTimeout(fix,120);setTimeout(fix,450)}).observe(c,{childList:true})}
 hook()})();
 </script>
 </body></html>

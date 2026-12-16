@@ -807,3 +807,7 @@
 
 ## v904 (DEV)
 - Pop Pack: bustine disponibili in blu a 3 livelli (posterizzate, tema Classica/Notte); non disponibili restano grigie e sbiadite. Solo DEV/anteprima.
+
+## v905 (DEV)
+- Pop Pack: fascia POP PACK in bianco/blu delle bustine (versione A liscia), Classica e Notte.
+- Fix: scritte della fascia che si accavallavano al cambio set (posizione ricalcolata a ogni ricostruzione del carosello + valori di default in CSS).
