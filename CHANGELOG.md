@@ -811,3 +811,7 @@
 ## v905 (DEV)
 - Pop Pack: fascia POP PACK in bianco/blu delle bustine (versione A liscia), Classica e Notte.
 - Fix: scritte della fascia che si accavallavano al cambio set (posizione ricalcolata a ogni ricostruzione del carosello + valori di default in CSS).
+
+## v906 (DEV)
+- Pop Pack: nessun flash dei colori originali all'ingresso (immagini nascoste finche non sono filtrate).
+- Filtro bustine: soglie a percentili (40%/86%) uguali per tutti, invece di min-max per immagine: Jungle, Fossil e gli altri set ora in linea con Set Base.
