@@ -804,3 +804,6 @@
 
 ## v903 (DEV)
 - Pop Pack: sfondo con sfumatura azzurra (classica e notte) dalle pillole dei set; testo "Nessun Pop Pack: acquistali coi Pokedollari" su una riga
+
+## v904 (DEV)
+- Pop Pack: bustine disponibili in blu a 3 livelli (posterizzate, tema Classica/Notte); non disponibili restano grigie e sbiadite. Solo DEV/anteprima.

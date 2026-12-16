@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v903";
+const APPV="v904";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5609,5 +5609,25 @@ new MutationObserver(()=>p5()).observe(document.body,{attributes:true,subtree:tr
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html.gml body #pk.pop #pkstudio{background-image:linear-gradient(180deg,rgba(207,225,255,0) 0,rgba(207,225,255,0) calc(var(--ppy,143px) + 4px),#cfe1ff calc(var(--ppy,143px) + 170px),#a9cbff 100%)!important}html body #pk.pop .pkpt{white-space:nowrap;padding:0 8px;font-size:min(17px,4.3vw)}html:not(.gml) body #pk.pop #pkstudio{background-image:linear-gradient(180deg,rgba(10,36,85,0) 0,rgba(10,36,85,0) calc(var(--ppy,143px) + 4px),#0a2455 calc(var(--ppy,143px) + 170px),#0f3a85 100%)!important}`;document.head.appendChild(st);
 function ppy(){try{const e=document.querySelector("#pkst");if(!e)return;const r=e.getBoundingClientRect();if(r.bottom>0)document.documentElement.style.setProperty("--ppy",Math.round(r.bottom)+"px")}catch(x){}}
 const pk=document.getElementById("pk");if(pk)new MutationObserver(()=>{setTimeout(ppy,50);setTimeout(ppy,600)}).observe(pk,{attributes:true,attributeFilter:["class"]});addEventListener("resize",()=>setTimeout(ppy,80));setTimeout(ppy,800)})();
+
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html body #pk.pop #pkp.none .pkcar{opacity:.4!important;filter:grayscale(1)}`;document.head.appendChild(st);
+const SC=[[16,40,92],[70,120,214],[220,232,250]],SN=[[44,78,150],[104,152,236],[232,240,252]],N=3,cache={};
+function mk(src,gm){const key=(gm?"c":"n")+src;if(cache[key])return Promise.resolve(cache[key]);
+return new Promise(res=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;const x=cv.getContext("2d");x.drawImage(im,0,0);const d=x.getImageData(0,0,cv.width,cv.height),a=d.data,S=gm?SC:SN;let lo=255,hi=0;
+for(let i=0;i<a.length;i+=4){if(a[i+3]<10)continue;const l=.3*a[i]+.59*a[i+1]+.11*a[i+2];if(l<lo)lo=l;if(l>hi)hi=l}
+const mx=t=>{const k=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,p=S[k],q=S[k+1];return p.map((v,i)=>Math.round(v+(q[i]-v)*u))};
+for(let i=0;i<a.length;i+=4){let l=(.3*a[i]+.59*a[i+1]+.11*a[i+2]-lo)/(hi-lo||1);l=Math.max(0,Math.min(1,l));const c=mx(Math.round(l*(N-1))/(N-1));a[i]=c[0];a[i+1]=c[1];a[i+2]=c[2]}
+x.putImageData(d,0,0);res(cache[key]=cv.toDataURL())}catch(e){res(null)}};im.onerror=()=>res(null);im.src=src})}
+let busy=0,again=0;
+async function run(){if(busy){again=1;return}busy=1;try{do{again=0;const pk=document.getElementById("pk"),pp=document.getElementById("pkp");
+const on=!!(pk&&pp&&pk.classList.contains("pop")&&!pp.classList.contains("none")),gm=document.documentElement.classList.contains("gml");
+for(const im of document.querySelectorAll("#pkcar .pkci img")){if(!im.dataset.o)im.dataset.o=im.getAttribute("src");const o=im.dataset.o;
+const w=on?(await mk(o,gm))||o:o;if(!on||again===0){if(im.getAttribute("src")!==w)im.setAttribute("src",w)}}
+}while(again)}catch(e){}busy=0}
+let q=0;const sch=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;run()})};
+new MutationObserver(sch).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+function hook(){const pk=document.getElementById("pk"),pp=document.getElementById("pkp");if(!pk||!pp)return setTimeout(hook,400);
+const o={attributes:true,attributeFilter:["class"]};new MutationObserver(sch).observe(pk,o);new MutationObserver(sch).observe(pp,o);new MutationObserver(sch).observe(pp,{childList:true,subtree:true});sch()}
+hook()})();
 </script>
 </body></html>
