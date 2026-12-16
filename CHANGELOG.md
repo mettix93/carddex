@@ -735,3 +735,6 @@
 
 ## v881
 - Miniature scambi (in corso e completati): icone rarità/holo sulla carta in alto a destra, come nelle doppie (non più sotto).
+
+## v882
+- Spin Roller: titoletti rarità con lo stesso stile di PokéBank/Offri (riga grigia, (xN spicchi) dopo il titolo).
