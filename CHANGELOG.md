@@ -795,3 +795,6 @@
 
 ## v900 (DEV)
 - Fascia Pop Pack: "x5 CARDS" leggibile (font pieno, no granulosita); popup scambio doppie: costi con simboli ripetuti
+
+## v901 (DEV)
+- Fascia Pop Pack: "x5 CARDS" nello stile di POP PACK, spaziature verticali centrate (calcolate dal font); icona Community: omini laterali piu piccoli
