@@ -777,3 +777,6 @@
 
 ## v894
 - Titolo "+" in chat (DEV): "Opzioni"
+
+## v895
+- Tasti dentro gli scambi espansi (annulla, accetta, rifiuta) = stessa dimensione dei tag fuori (DEV)
