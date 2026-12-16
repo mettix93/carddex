@@ -815,3 +815,9 @@
 ## v906 (DEV)
 - Pop Pack: nessun flash dei colori originali all'ingresso (immagini nascoste finche non sono filtrate).
 - Filtro bustine: soglie a percentili (40%/86%) uguali per tutti, invece di min-max per immagine: Jungle, Fossil e gli altri set ora in linea con Set Base.
+
+## v907 (DEV)
+- Niente Pop Pack in DEV/anteprima (interruttore PPOFF; localStorage carddex_pop=1 li riattiva): la bustina si compra con i Pokédollari.
+- Bottone "+1 bustina | 50" nella schermata Bustine: conferma (stesso popup del mercatino), toast "Contatore pieno (6/6)" o "Ti mancano N Pokédollari", spento (azzurrino) quando non si puo comprare.
+- In DEV/anteprima il contatore bustine e ora quello vero (3 al giorno, max 6) come in App.
+- Testi: "acquistare una bustina o carte rare al mercatino".
