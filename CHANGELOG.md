@@ -780,3 +780,6 @@
 
 ## v895
 - Tasti dentro gli scambi espansi (annulla, accetta, rifiuta) = stessa dimensione dei tag fuori (DEV)
+
+## v896
+- Icona Community ridisegnata: omini laterali ~meta visibili, simmetrica (DEV)
