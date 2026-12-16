@@ -757,3 +757,6 @@
 
 ## v888 (solo DEV)
 - Community: tornando da un'altra pagina riparte sempre dalla cima.
+
+## v889 (solo DEV)
+- Scambi a energie: ogni blocco per energie insufficienti (accetta, selezione, riepilogo) mostra solo «Non hai abbastanza energie scambio».
