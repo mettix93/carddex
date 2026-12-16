@@ -774,3 +774,6 @@
 - Icona Community simmetrica e centrata; info Pokédex acceso di default; Account senza scroll animato al rientro, Community: ri-tap riporta in cima; nessun flash dell'Account aprendo un utente
 - Testi: sottotitolo Community, PokéBank su una riga, titolo "+" chat, rimosso "in tue proposte aperte"
 - Pop up pokédollari con monete; pallini PokéBank/Pop Pack; numerini scambi più marcati; icone rarità 16px uniformi; badge Nuova!/Pokédex dentro la carta nel riepilogo; anteprima: energie altrui x/5
+
+## v894
+- Titolo "+" in chat (DEV): "Opzioni"
