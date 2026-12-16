@@ -827,3 +827,6 @@
 - DEV: 950 Pokédollari iniziali una tantum, poi si scalano normalmente (niente piu minimo 1000).
 - Testi: "Usa i Pokédollari per acquistare bustine o carte rare al mercatino."
 - PokéBank: ricompare il contatore Pokédollari in alto a destra (nascosto solo il Pop Pack).
+
+## v909 (DEV)
+- Bottone "+1 bustina (50 P)": testo e icone tutti a 22px bold, stesso stile del bottone di conversione (#ptx).
