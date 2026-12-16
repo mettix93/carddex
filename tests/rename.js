@@ -17,9 +17,9 @@ const er=[];p.on('pageerror',e=>er.push(e.message));
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(2500);
 await p.evaluate(async()=>{await frEnsure();goTab('s');});await p.waitForTimeout(1200);
 await p.evaluate(()=>cuUi());await p.waitForTimeout(300);
-T(await p.evaluate(()=>!!document.querySelector('#set .unch')),'bottone Cambia nome visibile');
+T(await p.evaluate(()=>!document.querySelector('#set .unch')&&document.querySelector('#unm').readOnly),'niente bottone: nome cliccabile');
 T(await p.evaluate(()=>document.querySelector('#unm').readOnly),'campo bloccato di default');
-await p.evaluate(()=>document.querySelector('.unch').click());await p.waitForTimeout(400);
+await p.evaluate(()=>document.querySelector('#unm').click());await p.waitForTimeout(400);
 await p.screenshot({path:'/tmp/rn1.png'});
 // conferma "Sì, conferma"
 await p.evaluate(()=>[...document.querySelectorAll('button')].filter(x=>/Sì, conferma/.test(x.textContent)&&x.offsetParent).pop().click());await p.waitForTimeout(500);
@@ -29,7 +29,7 @@ await p.evaluate(()=>{const u=document.querySelector('#unm');u.value='Luigi';u.d
 await p.evaluate(()=>[...document.querySelectorAll('button')].filter(x=>/Sì, conferma/.test(x.textContent)&&x.offsetParent).pop().click());await p.waitForTimeout(800);
 T(patches.length===0&&await p.evaluate(()=>usrGet().n==='Mario'),'nome già usato: rifiutato');
 // vero cambio
-await p.evaluate(()=>document.querySelector('.unch')&&document.querySelector('.unch').click());await p.waitForTimeout(900);
+await p.evaluate(()=>document.querySelector('#unm').click());await p.waitForTimeout(900);
 await p.evaluate(()=>[...document.querySelectorAll('button')].filter(x=>/Sì, conferma/.test(x.textContent)&&x.offsetParent).pop().click());await p.waitForTimeout(400);
 await p.evaluate(()=>{const u=document.querySelector('#unm');u.value='Marione';u.dispatchEvent(new Event('change'))});await p.waitForTimeout(1000);
 await p.evaluate(()=>[...document.querySelectorAll('button')].filter(x=>/Sì, conferma/.test(x.textContent)&&x.offsetParent).pop().click());await p.waitForTimeout(1000);

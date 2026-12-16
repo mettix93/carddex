@@ -693,3 +693,6 @@
 ## v868 (DEV)
 - Offri/Chiedi e PokéBank: sui tasti dei set un pallino con il numero di carte selezionate in quel set.
 - Annullando una tua proposta compare "Proposta annullata (+N ⚡)" con le energie rimborsate.
+
+## v869 (DEV)
+- Cambio nome: tolto il messaggio "Cambia nome (1 sola volta)"; si tocca il proprio nome utente e compare la conferma.
