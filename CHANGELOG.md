@@ -763,3 +763,6 @@
 
 ## v890
 - Impostazioni (solo per chi ha lo Sviluppo attivo): sezione «Sviluppo» con «Anteprima come App» / «Torna a Dev» (prima si poteva solo con doppio tocco sulla scheda Impostazioni).
+
+## v891
+- Impostazioni › Sviluppo: «Anteprima App dopo il rilascio» (novità DEV accese, dati DEV, regole scambi a energie, senza simulatore/scene video/Normale-Lucky-God; badge «ANT» sulla scheda Impostazioni) e «App attuale (senza novità)»; «Esci dall'anteprima».
