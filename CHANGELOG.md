@@ -792,3 +792,6 @@
 
 ## v899 (DEV)
 - Popup Pokedollari: nuovo testo, senza rarita; popup converti doppie: "acquistare Pop Pack"
+
+## v900 (DEV)
+- Fascia Pop Pack: "x5 CARDS" leggibile (font pieno, no granulosita); popup scambio doppie: costi con simboli ripetuti

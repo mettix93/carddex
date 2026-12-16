@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v899";
+const APPV="v900";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3142,7 +3142,7 @@ function pkPack(){const tr=[],tb=[];for(let i=0;i<=24;i++){tb.push((i*100/24).to
   for(let i=24;i>=0;i--)tr.push((i*100/24).toFixed(2)+"% "+(10.7+pkJ[i]).toFixed(2)+"%");
   const ca="polygon(0 0,100% 0,"+tr.join(",")+")",bo="polygon("+tb.join(",")+",100% 100%,0 100%)";
   const fc=clip=>`<div class="pkr f" style="clip-path:${clip};-webkit-clip-path:${clip}"><b class="pkrm"><i class="pkrs"></i><i class="pkrw"></i></b></div>`;
-  return `<div class="pkbody">${fc(bo)}<i class="pkpopb"><u></u><b>POP PACK</b><em class="pkp5">5 CARDS</em></i></div><div class="pkcap">${fc(ca)}</div><div class="pkgl0"></div><div class="pkcl"></div>`}
+  return `<div class="pkbody">${fc(bo)}<i class="pkpopb"><u></u><b>POP PACK</b><em class="pkp5">x5 CARDS</em></i></div><div class="pkcap">${fc(ca)}</div><div class="pkgl0"></div><div class="pkcl"></div>`}
 function pkFace(S){return `<div class="pkct">✂ taglia</div><div class="pkgl"></div><div class="pksw"></div><div class="pkpf"></div>`}
 const PKBLK=[["B","J","F"],["R","Y","Z"],["G","D"],["V","T"],["H","I"],["K","M","N"]],PKTH=.85,UL_AT=[0,Date.parse("2027-01-15T00:00:00+01:00")],PKBN=["Base, Jungle e Fossil","Team Rocket e Gym","Neo Genesis e Neo Discovery","Neo Revelation e Neo Destiny","EX Rubino e Zaffiro e EX Tempesta di Sabbia"];
 const PKIDS={};let pkCvC=null;
@@ -3540,7 +3540,7 @@ function pkCnt(sid){const L=(st["g"+sid]||[]).filter(x=>x.id);return L.filter(x=
 const PKU=n=>PKPOP?(n===1?"1 Pop Pack disponibile":n+" Pop Pack disponibili"):(n===1?"1 bustina disponibile":n+" bustine disponibili");
 function pkSetTtl(){const t=$("#pkp .pkpt");if(t)t.innerHTML=`<b>${esc(PKSET[PKCUR].n)}</b><em>${pkCnt(PKCUR)}</em>`}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target;if(t&&t.closest("#pkms"))msBuild();else if(t&&t.closest("#pknv button[data-t],#nvp button[data-t]")){const m=$("#msp");if(m)m.hidden=true}},true);
-function pkCarBuild(){const c=$("#pkcar");c.innerHTML=pkP().map((x,i)=>`<div class="pkci" data-i="${i}" aria-label="${esc(x.n)}"><img alt="" src="${pkImg(x)}"><i class="pkpopb"><u></u><b>POP PACK</b><em class="pkp5">5 CARDS</em></i><span class="pkcnm">${esc(x.n)}</span></div>`).join("");pkSetTtl();pkCLast=null;pkCarPos(0);requestAnimationFrame(pkTtl);
+function pkCarBuild(){const c=$("#pkcar");c.innerHTML=pkP().map((x,i)=>`<div class="pkci" data-i="${i}" aria-label="${esc(x.n)}"><img alt="" src="${pkImg(x)}"><i class="pkpopb"><u></u><b>POP PACK</b><em class="pkp5">x5 CARDS</em></i><span class="pkcnm">${esc(x.n)}</span></div>`).join("");pkSetTtl();pkCLast=null;pkCarPos(0);requestAnimationFrame(pkTtl);
   if(c._g)return;c._g=1;let g=null;
   c.addEventListener("pointerdown",e=>{if($("#pkp").classList.contains("go"))return;cancelAnimationFrame(pkCRaf);g={mov:pkCMov,x:e.clientX,t:performance.now(),p:pkCPos,mv:0,lx:e.clientX,lt:performance.now(),v:0,el:e.target.closest(".pkci")};try{c.setPointerCapture(e.pointerId)}catch(x){}});
   c.addEventListener("pointermove",e=>{if(!g)return;const dx=e.clientX-g.x;g.mv=Math.max(g.mv,Math.abs(dx));const now=performance.now();g.v=(e.clientX-g.lx)/Math.max(1,now-g.lt)*.5+g.v*.5;g.lx=e.clientX;g.lt=now;if(g.mv>6)pkCarPos(g.p-dx/pkCarStep())});
@@ -4604,7 +4604,7 @@ function enDraw(){const e=$("#bks");if(!e||!e.querySelector("#enp"))return;const
 function enOpen(){const e=bkBuild();if(!e._o)e._o=e.innerHTML;const X=e.querySelector(".cvx").outerHTML;
   e.innerHTML='<div class="ptc">'+X+'<small>Energie scambio</small><b id="bkn"></b><div class="bk6 bk5"><i id="bkf"></i></div><p class="ensp" id="enp"></p><p class="ctr2">Si ricaricano a mezzanotte o se una tua proposta non va a buon fine</p><div id="bkc"></div></div>';
   e.style.zIndex="100";enDraw();e.hidden=false;clearInterval(bkT);bkT=setInterval(enDraw,1000)}
-function frInfoH(X){const R=k=>RSY[k];return'<div class="ptc">'+X+'<small>Come funziona</small><b class="cvit">Scambio doppie</b><div class="cvrt"><div><span class="rs">'+RSY.C+'</span><em>Comune</em><b>1 '+FRBOLT+'</b></div><div><span class="rs">'+RSY.U+'</span><em>Non comune</em><b>2 '+FRBOLT+'</b></div><div><span class="rs">'+RSY.R+'</span><em>Rara, holo</em><b>3 '+FRBOLT+'</b></div></div><div class="cvfl"><b>'+FRPT+'</b>'+FRBOLT+'<span>energie scambio al giorno</span></div><ol class="cvst"><li><i>1</i><span>Scegli un amico: offri e chiedi carte della <b>stessa rarità</b>.</span></li><li><i>2</i><span><b>Chi propone</b> spende energie con la proposta, <b>chi riceve</b> spende accettando.</span></li><li><i>3</i><span>Le energie usate per una proposta <b>tornano</b> se non va a buon fine.</span></li></ol><p class="cvnt">Solo <b>doppie</b>. Le energie si ricaricano a mezzanotte.</p></div>'}
+function frInfoH(X){const R=k=>RSY[k];return'<div class="ptc">'+X+'<small>Come funziona</small><b class="cvit">Scambio doppie</b><div class="cvrt"><div><span class="rs">'+RSY.C+'</span><em>Comune</em><b>'+FRBOLT+'</b></div><div><span class="rs">'+RSY.U+'</span><em>Non comune</em><b>'+FRBOLT.repeat(2)+'</b></div><div><span class="rs">'+RSY.R+'</span><em>Rara, holo</em><b>'+FRBOLT.repeat(3)+'</b></div></div><div class="cvfl"><b>'+FRPT+'</b>'+FRBOLT+'<span>energie scambio al giorno</span></div><ol class="cvst"><li><i>1</i><span>Scegli un amico: offri e chiedi carte della <b>stessa rarità</b>.</span></li><li><i>2</i><span><b>Chi propone</b> spende energie con la proposta, <b>chi riceve</b> spende accettando.</span></li><li><i>3</i><span>Le energie usate per una proposta <b>tornano</b> se non va a buon fine.</span></li></ol><p class="cvnt">Solo <b>doppie</b>. Le energie si ricaricano a mezzanotte.</p></div>'}
 function frCmSum(){return FR.me&&FR.me.uid?frTrSec(FR.me,FR.tr,1):""}
 function frPtLeft(){try{let l=FRPT;frPtEv().forEach(e=>{l=Math.min(FRPT,Math.max(0,l+e[1]))});return l}catch(e){return FRPT}}
 function frPtBack(){return Math.min(frPtResv(),FRPT-frPtLeft())}
@@ -5594,6 +5594,6 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html body .nvp button[data-t=u] svg{width:var(--cmw,34px)!important;height:var(--cmh,28px)!important}`;document.head.appendChild(st)})();
 
-(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`.pkp5{display:none}html body .pkpopb{top:72%;height:19.5%;flex-direction:column;gap:.2em}html body #pk.pop #pkpop5{display:none!important}html body .pkpopb .pkp5{display:block;position:relative;z-index:1;font:700 calc(100cqw*var(--pkr,.15)*.45)/1 "Stardos Stencil","Rockwell","Georgia",serif;font-style:normal;letter-spacing:.06em;white-space:nowrap;font-weight:700;-webkit-mask-image:var(--pkgr);mask-image:var(--pkgr);-webkit-mask-size:96px 48px;mask-size:96px 48px}`;document.head.appendChild(st)})();
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`.pkp5{display:none}html body .pkpopb{top:72%;height:19.5%;flex-direction:column;gap:.2em}html body #pk.pop #pkpop5{display:none!important}html body .pkpopb .pkp5{display:block;position:relative;z-index:1;font:800 calc(100cqw*var(--pkr,.15)*.52)/1 -apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;font-style:normal;letter-spacing:.08em;white-space:nowrap}`;document.head.appendChild(st)})();
 </script>
 </body></html>
