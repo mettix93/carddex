@@ -699,3 +699,7 @@
 
 ## v870 (APP e DEV)
 - Limiti scambi in App: proposte totali 5 → 3 carte al giorno; con lo stesso amico 10 → 3 carte al giorno (e per scambio). Contatori e popup si adeguano. DEV invariato (energie).
+
+## v871 (DEV)
+- Simulatore scambi aggiornato alle energie: tolte le righe dei vecchi limiti (carte proposte/scambiate), aggiunte "Energie scambio" (ne restano 3 / 1 / 0, Ripristina), "Annulla la tua ultima proposta"; rifiuto/accetta/scadenza coerenti con i rimborsi.
+- Test simulatore aggiornato (flusso Riepilogo→Invia, energie, annullo).
