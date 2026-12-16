@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v874";
+const APPV="v875";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4619,8 +4619,9 @@ function frCtx(){const u=FR.u,co=FR.co[u]||{},my=frSpareOf(frColl(),frResv()),fs
   return{u,co,my,fs,G,T,ga,ta,tg:trTally(ga),tt:trTally(ta),am:av(my),af:av(fs),mc:frColl(),same:!!ga.length&&trSame(ga,ta)}}
 function frLkd(id,give){const c=trCard(id);if(!c||!c.sid)return 0;return give?((FR.cl[FR.u]||[]).includes(c.sid)?1:0):(pkLkS(c.sid)?1:0)}
 function frNeedAdd(id,tab,X){X=X||frCtx();const c=trCard(id);if(!c)return 0;const k=trK(c),g=Object.assign({},X.tg),t=Object.assign({},X.tt),o=tab==="give"?g:t;o[k]=(o[k]||0)+1;let n=0;new Set(Object.keys(g).concat(Object.keys(t))).forEach(q=>{n+=Math.max(g[q]||0,t[q]||0)*(FRPC[q]||1)});return n}
-function frRoom(id,X){X=X||frCtx();const give=FR.tab==="give",c=trCard(id);if(!c)return 0;if(frLkd(id,give))return 0;let r=((give?X.my:X.fs)[id]||0)-((give?X.G:X.T)[id]||0);if(PKDEV&&r>0&&!((give?X.G:X.T)[id]||0)&&frNeedAdd(id,FR.tab,X)>frPtLeft())return 0;if(!give&&!PKDEV){const k=trK(c);r=Math.min(r,(X.tg[k]||0)-(X.tt[k]||0))}if(!PKDEV&&r>0&&trK(c)==="R"&&frRares(give?X.ga:X.ta)>=1)return 0;return r}
-const frRares=a=>{try{return a.filter(i=>{const c=trCard(i);return c&&trK(c)==="R"}).length}catch(e){return 0}};
+function frRoom(id,X){X=X||frCtx();const give=FR.tab==="give",c=trCard(id);if(!c)return 0;if(frLkd(id,give))return 0;let r=((give?X.my:X.fs)[id]||0)-((give?X.G:X.T)[id]||0);if(PKDEV&&r>0&&!((give?X.G:X.T)[id]||0)&&frNeedAdd(id,FR.tab,X)>frPtLeft())return 0;if(!give&&!PKDEV){const k=trK(c);r=Math.min(r,(X.tg[k]||0)-(X.tt[k]||0))}if(!PKDEV&&r>0&&frRarMax(trK(c),give?X.ga:X.ta))return 0;return r}
+const frRares=(a,k)=>{try{return a.filter(i=>{const c=trCard(i);return c&&trK(c)===(k||"R")}).length}catch(e){return 0}};
+const frRarMax=(k,a)=>k==="R"?frRares(a)>=1:k==="U"?frRares(a,"U")>=2:false;
 function frAllSets(G,lkf){const m={};G.forEach(S=>m[S.ci]=S);const pr=co=>co.s.every(x=>x==="Q"||x==="X");if(lkf)return GCOLS.map((co,ci)=>({co,ci})).filter(o=>!pr(o.co)&&o.co.set!==0&&!(!PKDEV&&Date.now()<UL_AT[1]&&o.co.s.every(pkLkS))).map(o=>{const S=m[o.ci]||{ci:o.ci,ids:[]},l=lkf(o.co);return l?{ci:o.ci,ids:[],lk:l}:S});return GCOLS.map((co,ci)=>({co,ci})).filter(o=>!pr(o.co)&&(m[o.ci]&&m[o.ci].ids.length||!(o.co.set===0||o.co.s.every(pkLkS)))).map(o=>m[o.ci]||{ci:o.ci,ids:[]})}
 function frSets(ids){const m={};GCOLS.forEach((co,ci)=>(st[co.k]||[]).forEach(s=>{if(s&&s.id)m[s.id]=ci}));const RKk={R:0,U:1,C:2},rr=c=>{const d=rdOf(c);return RKk[d&&d.r]??2},g={};
   ids.forEach(i=>{const ci=m[i]??99;(g[ci]=g[ci]||[]).push(i)});
@@ -4717,7 +4718,7 @@ function frEl(){let e=$("#frm");
       else if(a==="tg"){const m=ev.target.closest(".cvm");if(!m)return;const o=FR.tab==="give"?FR.gv:FR.gt,id=d.i,k0=o[id]||0,dir=m.dataset.d==="-1"?-1:1;let k=k0+dir;
         if(dir>0&&frLkd(id,FR.tab==="give")){toast(FR.tab==="give"?frNm(FR.u)+" non ha ancora sbloccato questo set":"Non hai ancora sbloccato questo set");return}
         if(dir>0&&(PKDEV?(frCost(frCtx()[FR.tab==="give"?"ga":"ta"])+frCost([id])>frPtLeft()||frNeedAdd(id,FR.tab)>frPtLeft()):frCtx()[FR.tab==="give"?"ga":"ta"].length>=frMx(FR.u))){toast(PKDEV?frWhyAdd(id):frPairLeft(FR.u)<FRMAXC?"Limite di oggi con questo amico raggiunto":"Limite di "+FRMAXC+" carte raggiunto");return}
-        if(dir>0&&frRoom(id)<=0){const c=trCard(id),q=c?trK(c):"C",X=frCtx();if(!PKDEV&&q==="R"&&frRares(X[FR.tab==="give"?"ga":"ta"])>=1)toast("Puoi scambiare una sola carta rara alla volta");else if(FR.tab==="get"&&!(X.tg[q]||0))toast("Per chiedere "+(TRN[q]?TRN[q][0]:"questa carta")+" devi darne una");else if(FR.tab==="get"&&(X.tt[q]||0)>=(X.tg[q]||0))toast("Hai già chiesto tutte le "+TRN[q][1]+" che dai");else toast("Non hai altre copie doppie");return}
+        if(dir>0&&frRoom(id)<=0){const c=trCard(id),q=c?trK(c):"C",X=frCtx();if(!PKDEV&&frRarMax(q,X[FR.tab==="give"?"ga":"ta"]))toast(q==="R"?"Puoi scambiare una sola carta rara alla volta":"Puoi scambiare al massimo 2 carte non comuni alla volta");else if(FR.tab==="get"&&!(X.tg[q]||0))toast("Per chiedere "+(TRN[q]?TRN[q][0]:"questa carta")+" devi darne una");else if(FR.tab==="get"&&(X.tt[q]||0)>=(X.tg[q]||0))toast("Hai già chiesto tutte le "+TRN[q][1]+" che dai");else toast("Non hai altre copie doppie");return}
         if(k<0)k=0;if(k)o[id]=k;else delete o[id];try{hap(1)}catch(x){}frDraw()}
       else if(a==="ch"){chOpen()}
       else if(a==="chp"){chMenu()}

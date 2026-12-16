@@ -712,3 +712,6 @@
 
 ## v874 (APP)
 - Proposta di scambio in App: una sola carta rara per lato (Offri/Chiedi); comuni e non comuni liberi entro il limite di 3 carte. Messaggio "Puoi scambiare una sola carta rara alla volta". DEV invariato. Test `rare_one`.
+
+## v875 (APP)
+- Proposta di scambio in App: max 2 carte non comuni per lato (oltre a 1 rara); comuni fino al limite di 3. Messaggio "Puoi scambiare al massimo 2 carte non comuni alla volta". DEV invariato.
