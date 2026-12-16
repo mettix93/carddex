@@ -754,3 +754,6 @@
 
 ## v887 (solo DEV)
 - Menzioni: la lista @ scorre anche con la tastiera aperta; nomi in stile testo normale (non grassetto).
+
+## v888 (solo DEV)
+- Community: tornando da un'altra pagina riparte sempre dalla cima.
