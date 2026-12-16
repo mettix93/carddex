@@ -821,3 +821,9 @@
 - Bottone "+1 bustina | 50" nella schermata Bustine: conferma (stesso popup del mercatino), toast "Contatore pieno (6/6)" o "Ti mancano N Pokédollari", spento (azzurrino) quando non si puo comprare.
 - In DEV/anteprima il contatore bustine e ora quello vero (3 al giorno, max 6) come in App.
 - Testi: "acquistare una bustina o carte rare al mercatino".
+
+## v908 (DEV)
+- Toast "Non hai abbastanza Pokédollari"; bottone "+1 bustina (50 P)".
+- DEV: 950 Pokédollari iniziali una tantum, poi si scalano normalmente (niente piu minimo 1000).
+- Testi: "Usa i Pokédollari per acquistare bustine o carte rare al mercatino."
+- PokéBank: ricompare il contatore Pokédollari in alto a destra (nascosto solo il Pop Pack).
