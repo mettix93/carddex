@@ -801,3 +801,6 @@
 
 ## v902 (DEV)
 - Font Stardos Stencil: aggiunte lettere D S X x al sottoinsieme (mancavano, "x5 CARDS" usava un font di riserva per D e S)
+
+## v903 (DEV)
+- Pop Pack: sfondo con sfumatura azzurra (classica e notte) dalle pillole dei set; testo "Nessun Pop Pack: acquistali coi Pokedollari" su una riga

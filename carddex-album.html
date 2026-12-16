@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v902";
+const APPV="v903";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3592,7 +3592,7 @@ function ppPopup(){const e=bkBuild();if(!e._o)e._o=e.innerHTML;const X=e.querySe
   e.style.zIndex="100";e.hidden=false;clearInterval(bkT);ppDraw();$("#ppcv").onclick=()=>{if(!ppGive(1))return;try{cvPb()}catch(x){}pkBarUpd();sfx("coin");sfx("gain",.45);ppDraw()};$("#ppg").onclick=()=>{e.hidden=true;ppToBank()}}
 function ppInfo(){if(PKDEV){ppPopup();return}const n=pkSt().pp||0;if(n<1){ppEmpty();return}const e=trSheet({t:"Hai "+n+" Pop Pack",n:n===1?"Scegli una bustina per aprirlo":"Scegli una bustina per aprirne uno",h:"",b:[{t:"Chiudi",p:1}]});if(e)e.style.zIndex="95"}
 function pkBarUpd(){pkAlign();const a=$("#pkbpn"),b=$("#pkbkn");if(a){const v=pkSt().pts||0;a.innerHTML=COINL;const bp=$("#pkbp");if(bp){let d=bp.querySelector(":scope>.fdt");if(!PKDEV&&(v>=PKCOST||(pkSt().pp||0)>0)){if(!d){d=document.createElement("span");d.className="fdt";bp.appendChild(d)}}else if(d)d.remove()}}if(b)b.textContent=PKTEST?"∞":pkAvail();{const pn=$("#ppn"),pc=$("#ppc"),o=pkSt();if(pn)pn.textContent=PKDEV&&(o.pp||0)>9?"9+":o.pp||"";{const pb=$("#ppcb");if(pb)pb.textContent=pk999(o.pts||0)}if(PKDEV){const pp=$("#ppp");if(pp){let d=pp.querySelector(":scope>.fdt");if((o.pts||0)>=PKCOST&&!(o.pp||0)){if(!d){d=document.createElement("span");d.className="fdt";pp.appendChild(d)}}else if(d)d.remove()}}if(pc){let d=pc.querySelector(":scope>.fdt");if(!PKDEV&&(o.pts||0)>=PKCOST){if(!d){d=document.createElement("span");d.className="fdt";pc.appendChild(d)}}else if(d)d.remove()}const h=$("#pkbar .pbt");if(h)h.textContent=PKPOP?"Pop Pack":"Bustine"}if(MODE==="g")try{tabs()}catch(e){}pkNone();requestAnimationFrame(pkTtl)}
-function pkNone(){const p=$("#pkp");if(!p)return;const z=!PKTEST&&pkAvail()<1,t=p.querySelector(".pkpt");p.classList.toggle("none",z);if(t){if(z)t.textContent=PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossime bustine tra "+pkLeft();else pkSetTtl()}}
+function pkNone(){const p=$("#pkp");if(!p)return;const z=!PKTEST&&pkAvail()<1,t=p.querySelector(".pkpt");p.classList.toggle("none",z);if(t){if(z)t.textContent=PKPOP?(PKDEV?"Nessun Pop Pack: acquistali coi Pokédollari":"Nessun Pop Pack: ottienilo in PokéBank"):"Prossime bustine tra "+pkLeft();else pkSetTtl()}}
 
 /* ===== scambio doppie con codici (solo carte delle bustine) ===== */
 let TRM="c",TR={reply:null};
@@ -3732,7 +3732,7 @@ function pkStage(i,from){if(PKPOP)setTimeout(ppFit,0);const e=pkBuild(),S=PKSET[
   $("#pkn").textContent=S.n;$("#pkcnt").textContent=PKTEST?"Bustine illimitate (prova)":n>0?PKU(n):(PKPOP?"Nessun Pop Pack disponibile":"Nessuna bustina disponibile");
   const pk0=$("#pk");pk0.classList.remove("holo");pk0.classList.remove("god","lucky","sm","gband");pkForce="";pkDvHide();pk0.style.setProperty("--cc",pkP()[i].c);try{$("#pkw").getAnimations({subtree:true}).forEach(a=>a.cancel())}catch(e){}$("#pks").hidden=false;$("#pkd").hidden=true;$("#pkd").innerHTML="";$("#pksum").hidden=true;$("#pksum").innerHTML="";$("#pkg").classList.remove("on");$("#pkc2").textContent="";
   const w=$("#pkw");w.style.display="";w.style.opacity=n>0?1:.45;w.style.transition="none";w.querySelectorAll(".pkcap,.pkbody,.pkct,.pkcl").forEach(f=>{f.style.opacity="";f.style.display=""});pkApply();w.style.setProperty("--cut",0);w.classList.remove("rl","cutting");
-  $("#pkm").textContent=n>0?"":(PKPOP?"Nessun Pop Pack: ottienilo in PokéBank":"Prossime bustine tra "+pkLeft()+" (a mezzogiorno)");pk0.classList.remove("chain");pkQ(n);
+  $("#pkm").textContent=n>0?"":(PKPOP?(PKDEV?"Nessun Pop Pack: acquistali coi Pokédollari":"Nessun Pop Pack: ottienilo in PokéBank"):"Prossime bustine tra "+pkLeft()+" (a mezzogiorno)");pk0.classList.remove("chain");pkQ(n);
   void w.offsetWidth;w.style.transition="";pkPh="show";pk0.classList.remove("close");pk0.classList.add("studio");pkTheme(STC());
   if(from){const t=$("#pkw").getBoundingClientRect(),k=from.width/t.width,dx=from.left+from.width/2-(t.left+t.width/2),dy=from.top+from.height/2-(t.top+t.height/2);try{$("#pkwr").animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:"none"}],{duration:980,easing:"cubic-bezier(.3,.7,.25,1)"})}catch(e){}return}
   try{$("#pkwr").animate([{transform:"translateY(-110vh) rotate(18deg)",easing:"cubic-bezier(.45,0,.9,.6)"},{transform:"translateY(16px) rotate(-3deg)",offset:.6,easing:"ease-out"},{transform:"translateY(-6px) rotate(1deg)",offset:.8},{transform:"none"}],{duration:1100})}catch(e){}}
@@ -5605,5 +5605,9 @@ const top=(i,fs,inkTop)=>inkTop-((fs-(i.fa+i.fd))/2+i.fa-i.aa);
 b.style.top=top(ib,fb,t0+g).toFixed(2)+"px";m.style.top=top(ie,fe,t0+2*g+hb).toFixed(2)+"px"})}catch(e){}}
 const o=ppFit;ppFit=function(){const r=o.apply(this,arguments);p5();return r};window.addEventListener("resize",()=>setTimeout(p5,60));window.pkP5=p5;try{document.fonts.ready.then(()=>setTimeout(p5,50));document.fonts.addEventListener("loadingdone",()=>setTimeout(p5,50))}catch(e){}
 new MutationObserver(()=>p5()).observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});setTimeout(p5,400);setTimeout(p5,1500)})();
+
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html.gml body #pk.pop #pkstudio{background-image:linear-gradient(180deg,rgba(207,225,255,0) 0,rgba(207,225,255,0) calc(var(--ppy,143px) + 4px),#cfe1ff calc(var(--ppy,143px) + 170px),#a9cbff 100%)!important}html body #pk.pop .pkpt{white-space:nowrap;padding:0 8px;font-size:min(17px,4.3vw)}html:not(.gml) body #pk.pop #pkstudio{background-image:linear-gradient(180deg,rgba(10,36,85,0) 0,rgba(10,36,85,0) calc(var(--ppy,143px) + 4px),#0a2455 calc(var(--ppy,143px) + 170px),#0f3a85 100%)!important}`;document.head.appendChild(st);
+function ppy(){try{const e=document.querySelector("#pkst");if(!e)return;const r=e.getBoundingClientRect();if(r.bottom>0)document.documentElement.style.setProperty("--ppy",Math.round(r.bottom)+"px")}catch(x){}}
+const pk=document.getElementById("pk");if(pk)new MutationObserver(()=>{setTimeout(ppy,50);setTimeout(ppy,600)}).observe(pk,{attributes:true,attributeFilter:["class"]});addEventListener("resize",()=>setTimeout(ppy,80));setTimeout(ppy,800)})();
 </script>
 </body></html>
