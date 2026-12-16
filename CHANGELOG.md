@@ -769,3 +769,8 @@
 
 ## v892 (solo DEV)
 - Dondolio bustine: dopo una trascinata lunga il verso del dondolio seguiva lo scatto di assestamento (spesso opposto al gesto); ora segue il verso reale del dito (anche invertendo senza staccare).
+
+## v893 (DEV + anteprima)
+- Icona Community simmetrica e centrata; info Pokédex acceso di default; Account senza scroll animato al rientro, Community: ri-tap riporta in cima; nessun flash dell'Account aprendo un utente
+- Testi: sottotitolo Community, PokéBank su una riga, titolo "+" chat, rimosso "in tue proposte aperte"
+- Pop up pokédollari con monete; pallini PokéBank/Pop Pack; numerini scambi più marcati; icone rarità 16px uniformi; badge Nuova!/Pokédex dentro la carta nel riepilogo; anteprima: energie altrui x/5
