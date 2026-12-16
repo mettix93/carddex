@@ -830,3 +830,6 @@
 
 ## v909 (DEV)
 - Bottone "+1 bustina (50 P)": testo e icone tutti a 22px bold, stesso stile del bottone di conversione (#ptx).
+
+## v910 (DEV)
+- PokéBank: pillola Pokédollari identica a quella del mercatino (stessa larghezza, stessi margini, cifre tabulari).
