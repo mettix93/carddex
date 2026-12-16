@@ -726,3 +726,6 @@
 
 ## v878 (APP e DEV)
 - Miniature delle carte nelle proposte (inviate, ricevute, storico) e nella schermata "Hai dato / Hai ricevuto": sotto ogni carta le icone di rarità e holo, come nella selezione carte.
+
+## v879 (solo DEV)
+- Interruttore in Scambi: regole a energie / a carte (come App). Salvato sul dispositivo. Simulatore valido in entrambe.
