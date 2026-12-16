@@ -783,3 +783,6 @@
 
 ## v896
 - Icona Community ridisegnata: omini laterali ~meta visibili, simmetrica (DEV)
+
+## v897 (DEV)
+- Popup converti doppie: nuovo testo, senza bottone; popup Pop Pack: icona bustina POP; fascia Pop Pack piu alta con "5 cards"; icona Community teste a meta
