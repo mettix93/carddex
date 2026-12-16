@@ -703,3 +703,6 @@
 ## v871 (DEV)
 - Simulatore scambi aggiornato alle energie: tolte le righe dei vecchi limiti (carte proposte/scambiate), aggiunte "Energie scambio" (ne restano 3 / 1 / 0, Ripristina), "Annulla la tua ultima proposta"; rifiuto/accetta/scadenza coerenti con i rimborsi.
 - Test simulatore aggiornato (flusso Riepilogo→Invia, energie, annullo).
+
+## v872 (DEV)
+- Dondolio bustine: afferrando il carosello a metà animazione e trascinando nell'altra direzione, il dondolio della direzione precedente non continua più; dopo il rilascio parte nel verso nuovo. Test `pack_sway_rev`.

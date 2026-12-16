@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v871";
+const APPV="v872";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5453,6 +5453,7 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
  function stop(){cancelAnimationFrame(raf);raf=0;if(th){th=0;apply()}}
  function fire(){if(fired)return;fired=1;if(RM())return;ts=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
  const op=pkCarPos;pkCarPos=function(pos){if(rest===null)rest=Math.round(pkCPos);if(!pkCMov)stop();const r=op.apply(this,arguments);try{if(pkCMov&&!fired&&performance.now()-go0>=dl)fire()}catch(e){}return r};
+ document.addEventListener("pointerdown",e=>{try{if(e.target.closest&&e.target.closest("#pkcar")){stop();fired=1}}catch(x){}},true);
  const ob=pkCarBuild;pkCarBuild=function(){const r=ob.apply(this,arguments);try{stop();fired=1;rest=Math.round(pkCPos)}catch(e){}return r};
  const og=pkCarGo;pkCarGo=function(t,fn,fl,q){let on=0;try{stop();tg=t;const a=pkCPos,d=t-a;dr=Math.sign(d)||1;fired=1;if(rest===null)rest=Math.round(a);
    if(!q&&Math.round(t)!==rest){rest=Math.round(t);on=1;const D=fl?Math.min(1900,420+Math.abs(d)*130):Math.min(380,160+Math.abs(d)*120),P=fl?4:3,tp=t-dr*.5,fr=(tp-a)/d,tt=(fr>0&&fr<1)?D*(1-Math.pow(1-fr,1/P))/1000:0;
