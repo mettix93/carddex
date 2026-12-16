@@ -723,3 +723,6 @@
 
 ## v877 (APP)
 - Pillola carte rimaste nella pagina amico: allineata in alto a destra (bordo 16px, stessa altezza e quota del tasto indietro, 44px), testo centrato.
+
+## v878 (APP e DEV)
+- Miniature delle carte nelle proposte (inviate, ricevute, storico) e nella schermata "Hai dato / Hai ricevuto": sotto ogni carta le icone di rarità e holo, come nella selezione carte.
