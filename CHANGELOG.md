@@ -751,3 +751,6 @@
 ## v886 (solo DEV)
 - Chat: digitando @ compare l'elenco della community (filtra mentre scrivi), @Nome evidenziato nei messaggi.
 - Push menzione: pronti carddex-supabase-22.sql + ramo "mention" in supabase/push-function.ts (NON ancora installati).
+
+## v887 (solo DEV)
+- Menzioni: la lista @ scorre anche con la tastiera aperta; nomi in stile testo normale (non grassetto).
