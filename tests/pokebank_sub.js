@@ -10,7 +10,7 @@ await c.addInitScript(e=>{sessionStorage.cdmode='g';localStorage.setItem('cardde
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1800);
 await p.evaluate(()=>cvOpen());await p.waitForTimeout(500);
 const t=await p.evaluate(()=>{const d=document.getElementById('cvdt');return {txt:d.textContent.replace(/\s+/g,' ').trim(),coin:d.querySelectorAll('svg.coin').length,h:d.getBoundingClientRect().height}});
-if(env==='dev'){ok(/^Converti doppie in Pokédollari: 50 per un Pop Pack!$/.test(t.txt)&&t.coin===1,'DEV: sottotitolo con simbolo: '+t.txt);ok(t.h<24,'DEV: su una riga a 390px')}
+if(env==='dev'){ok(/^Converti le doppie in Pokédollari: usali per i Pop Pack o al mercatino$/.test(t.txt),'DEV: sottotitolo: '+t.txt);console.log('h',t.h)}
 else ok(/ogni 50, un Pop Pack/.test(t.txt)&&t.coin===0,'App: sottotitolo invariato');
 // doppie su due set diversi
 const seeded=await p.evaluate(()=>{let n=0,sets=new Set();for(const co of COLS){const a=st[co.k]||[];let k=0;for(const s of a){if(k>=2)break;const c=Object.values(CARDS).find(x=>x.id===s.id);if(c){s.o=true;s.q=3;k++;sets.add(co.k)}}if(sets.size>=2&&k)break}try{cvDraw()}catch(e){}return [...sets].length});

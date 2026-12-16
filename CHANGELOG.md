@@ -706,3 +706,6 @@
 
 ## v872 (DEV)
 - Dondolio bustine: afferrando il carosello a metà animazione e trascinando nell'altra direzione, il dondolio della direzione precedente non continua più; dopo il rilascio parte nel verso nuovo. Test `pack_sway_rev`.
+
+## v873 (DEV)
+- PokéBank: sottotitolo "Converti le doppie in Pokédollari: usali per i Pop Pack o al mercatino"; nel popup "Converti doppie" aggiunta la frase sull'uso al mercatino.
