@@ -744,3 +744,6 @@
 
 ## v884 (solo DEV)
 - Versione scambio 2: si può partire anche da Chiedi (niente obbligo di offrire prima); pillola Riepilogo sempre x/3 (bug x/5 dopo rimozione carta).
+
+## v885 (solo DEV)
+- Pagina Collezione: nuove sottotitoli di Album/Preferiti/Bacheche/Squadra.
