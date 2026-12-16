@@ -843,3 +843,6 @@
 
 ## v913 (DEV)
 - Bottone "+1 bustina": alto 44 come pillola Missioni e le altre pillole della pagina.
+
+## v914 (DEV)
+- Segno meno davanti ai costi che si spendono: "Invia (−N energie)", "Accetta (−N energie)", "+1 bustina (−50)", "Compra (−50)".
