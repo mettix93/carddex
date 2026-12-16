@@ -720,3 +720,6 @@
 - Scambi in App: quota unica di 3 carte al giorno che si consuma sia proponendo sia accettando (niente rimborsi, tetto per amico tolto). Per scambio e per lato max 1 rara e 2 non comuni.
 - Pillola "carte rimaste oggi (N/3)" nella pagina amico, popup "Limiti di oggi" riscritto, messaggi senza nome amico, blocco in Accetta se la proposta supera le carte rimaste.
 - Test: `trade_day` riscritto; rimosso `user_cap` (vecchio modello DEV a 5 carte, superato dalle energie).
+
+## v877 (APP)
+- Pillola carte rimaste nella pagina amico: allineata in alto a destra (bordo 16px, stessa altezza e quota del tasto indietro, 44px), testo centrato.
