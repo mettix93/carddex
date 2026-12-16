@@ -56,6 +56,25 @@ Deno.serve(async (req) => {
       n = await send(ids, b.status === "void"
         ? { title: "Spin Roller!", body: "Partita annullata: servivano almeno 3 giocatori", tag: "se" + b.id, go: "sp:" + b.id }
         : { title: "Spin Roller! concluso", body: "La ruota ha deciso: apri l'app per scoprire chi ha vinto", tag: "se" + b.id, go: "sp:" + b.id });
+    } else if (b.type === "mention") {
+      /* @Nome in chat: avvisa chi è taggato (come WhatsApp: arriva sempre). Il nome più lungo vince, niente doppioni, mai l'autore. */
+      const { data: m } = await sb.from("chat_msgs").select("user_id,name,body").eq("id", b.id).maybeSingle();
+      if (m && m.body && m.body.includes("@")) {
+        const { data: ps } = await sb.from("profiles").select("user_id,name").eq("status", "approved");
+        const low = m.body.toLowerCase();
+        const hit = new Set<string>();
+        for (const p of (ps || []).sort((x, y) => (y.name || "").length - (x.name || "").length)) {
+          if (!p.name || p.user_id === m.user_id) continue;
+          const tag = "@" + p.name.toLowerCase();
+          let i = low.indexOf(tag);
+          while (i >= 0) {
+            const before = i === 0 ? " " : low[i - 1], after = low[i + tag.length] || " ";
+            if (!/\w/.test(before) && !/\w/.test(after)) { hit.add(p.user_id); break; }
+            i = low.indexOf(tag, i + 1);
+          }
+        }
+        if (hit.size) n = await send([...hit], { title: (m.name || "Un amico") + " ti ha taggato", body: m.body.trim().slice(0, 120), tag: "mn" + b.id, go: "ch" });
+      }
     } else if (b.type === "market") {
       /* NON ancora attivo: da pubblicare insieme al lancio del mercatino (cron: ogni ora; invia solo sabato alle 9 ora italiana) */
       const w = new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", hour12: false });

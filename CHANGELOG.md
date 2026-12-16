@@ -747,3 +747,7 @@
 
 ## v885 (solo DEV)
 - Pagina Collezione: nuove sottotitoli di Album/Preferiti/Bacheche/Squadra.
+
+## v886 (solo DEV)
+- Chat: digitando @ compare l'elenco della community (filtra mentre scrivi), @Nome evidenziato nei messaggi.
+- Push menzione: pronti carddex-supabase-22.sql + ramo "mention" in supabase/push-function.ts (NON ancora installati).

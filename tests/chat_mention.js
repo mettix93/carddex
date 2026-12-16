@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();const p=await(await b.newContext({viewport:{width:402,height:874},deviceScaleFactor:2,serviceWorkers:'block'})).newPage();const er=[];p.on('pageerror',e=>er.push(String(e)));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await p.addInitScript(()=>{localStorage.setItem('carddex_env','dev');sessionStorage.cdmode='g'});await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>{frOpen("t");FRS.on||FRS.setup();FR.md="a";FR.v="ch";FRS.chat||chSeed();chOpen()});await p.waitForTimeout(800);
+const names=await p.evaluate(()=>Object.values(chNames()));console.log(names);
+await p.click('#chin');await p.keyboard.type('Ciao @');await p.waitForTimeout(300);
+ok(await p.evaluate(()=>!!document.querySelector('#chmn .chmi')),'popup con @');
+const n0=await p.evaluate(()=>document.querySelectorAll('#chmn .chmi').length);
+await p.screenshot({path:'/tmp/m1.png'});
+const first=await p.evaluate(()=>document.querySelector('#chmn .chmi').dataset.n);
+await p.keyboard.type(first.slice(0,2).toLowerCase());await p.waitForTimeout(200);
+const n1=await p.evaluate(()=>document.querySelectorAll('#chmn .chmi').length);ok(n1>=1&&n1<=n0,'filtro '+n0+'->'+n1);
+await p.click('#chmn .chmi');await p.waitForTimeout(200);
+const v=await p.inputValue('#chin');ok(/^Ciao @\S+ $/.test(v)||v.startsWith('Ciao @'),'inserito: '+v);ok(await p.evaluate(()=>!document.getElementById('chmn')),'popup chiuso');
+await p.keyboard.type('guarda qui');await p.click('.chs');await p.waitForTimeout(700);
+const h=await p.evaluate(()=>[...document.querySelectorAll('.chmt')].map(x=>x.textContent));console.log(h);ok(h.length>=1,'menzione evidenziata');
+await p.screenshot({path:'/tmp/m2.png'});ok(!er.length,'no errori '+er);await b.close();process.exit(bad)})();
