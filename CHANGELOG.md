@@ -786,3 +786,6 @@
 
 ## v897 (DEV)
 - Popup converti doppie: nuovo testo, senza bottone; popup Pop Pack: icona bustina POP; fascia Pop Pack piu alta con "5 cards"; icona Community teste a meta
+
+## v898 (DEV)
+- Icona Community: omini piu vicini; fascia Pop Pack "5 CARDS"; tolto testo sotto le bustine Pop Pack; Pokedex: cerchio corrente pieno, tap su evoluzione/pre-evoluzione porta a quel Pokemon con scorrimento avanti/indietro

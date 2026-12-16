@@ -7,7 +7,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
 for(const env of ['dev','app']){
 const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:780},serviceWorkers:'block'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
 await p.route(/^https?:\/\/(?!localhost)/,r=>r.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64')}));
-await c.addInitScript(e=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env',e)},env);
+await c.addInitScript(e=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env',e);if(e==='dev'&&!localStorage.getItem('carddex_pki'))localStorage.setItem('carddex_pki','0')},env);
 await p.goto('http://localhost:8765/carddex-album.html');await p.waitForTimeout(1500);
 await p.evaluate(()=>goTab('d'));await p.waitForTimeout(900);
 const open=id=>p.evaluate(id=>{DXL=[{id,o:1}];openCard(0)},id).then(()=>p.waitForTimeout(700));
