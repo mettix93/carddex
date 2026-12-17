@@ -929,3 +929,6 @@
 - Apertura bustina: i raggi dietro le carte hanno sempre lo stesso colore (non anticipano più holo/rara)
 - Orizzontale: nell'apertura bustina pacchetto più in alto e tasti Apri visibili
 - Pallino sulla tab Bustine quando il Mercatino è aperto e non visto, sparisce insieme a quello sul Mercatino
+
+## v939 (DEV)
+- Contatori nelle liste (amici, scambi): stessa misura degli altri contatori (18px, font 11)
