@@ -915,3 +915,6 @@
 ## v935 (DEV)
 - Messaggi in basso accorciati a una riga (testi nuovi solo in DEV)
 - Contatori (18px, font 11) e pallini (10px) uniformi: blu con anello del colore della barra, Classica e Notte
+
+## v936 (DEV)
+- Orizzontale: la barra menu principale non esce più accorciata (larghezza piena, icone con testo)

@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v935";
+const APPV="v936";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5700,5 +5700,8 @@ const st=document.createElement("style");st.textContent="html{--fdb:#fff}html:no
 +"html body :is(.fdt,.frnw,.mkdt,.cvtb button.dot .frd){width:10px;height:10px;border-radius:50%;background:#0a84ff;box-shadow:0 0 0 2px var(--fdb)}"
 +"html body .nvp :is(.dxb,#pkbn){top:2px;right:calc(50% - 24px)}html body .nvp .fdt{top:6px;right:calc(50% - 20px)}";
 document.head.appendChild(st)})();
+
+/* v936 (DEV): orizzontale, barra menu a larghezza piena (non accorciata) */
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="@media (orientation:landscape) and (max-height:700px){html body #app #nv{width:min(440px,calc(100vw - 2*max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))))!important;gap:0!important}html body #app #nv .nvp,html body #pknv .nvp{width:100%!important}html body .nvp button{flex:1 1 0!important;width:auto!important;min-width:0!important}html body .nvp button span{display:block!important}}";document.head.appendChild(st)})();
 </script>
 </body></html>
