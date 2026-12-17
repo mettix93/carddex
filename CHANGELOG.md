@@ -855,3 +855,6 @@
 
 ## v917 (DEV)
 - Schermata Bustine: pillola Pokédollari identica a PokéBank e mercatino (79,1 x 44); Mercatino e Missioni restano a 8 px di distanza.
+
+## v918 (DEV)
+- Da Community verso un'altra pagina del menu (es. Account) ora c'e sempre la dissolvenza; prima era istantaneo quando la pagina era gia aperta sotto.
