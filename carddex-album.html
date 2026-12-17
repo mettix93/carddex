@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v969";
+const APPV="v970";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5181,7 +5181,8 @@ function dxScope(D,d){const S=DXS;const o=S==="t"?[...(D.own.c[d]||[]),...(D.own
   const cand=(D.all[d]||[]).filter(c=>(S==="t"?(D.sets.c.has(c.sid)||D.sets.g.has(c.sid)):D.sets[S].has(c.sid))&&!pkLkS(c.sid));return{o,cand}}
 let DXPF={};try{DXPF=JSON.parse(localStorage.getItem(GK("carddex_dxp")))||{}}catch(e){}
 let DXQ="",DXE=[],DXLT={d:0,t:0},DXP=null,DXTM=0;
-function dxMatch(D,d,gs){const {o,cand}=dxScope(D,d),cards=PKDEV&&o.length?[]:[...cand];o.forEach(x=>{if(!cards.some(c=>c.id===x.c.id))cards.push(x.c)});
+function dxMatch(D,d,gs){if(PKDEV){const nm=String(dxName(d,D.all)||"").toLowerCase(),ty=TYP[d-1]||"";return gs.some(g=>g.toks.length&&g.toks.every(t=>nm.split(/[\s\-:.'’]+/).some(z=>z.startsWith(t))||(/^#?\d+$/.test(t)&&+t.replace("#","")===d)||((STYQ[t]||STYQ[t.replace(/[àa]$/,"")])&&ty.includes(STYQ[t]||STYQ[t.replace(/[àa]$/,"")]))))}
+  const {o,cand}=dxScope(D,d),cards=PKDEV&&o.length?[]:[...cand];o.forEach(x=>{if(!cards.some(c=>c.id===x.c.id))cards.push(x.c)});
   if(!cards.length){const nm=dxName(d,D.all).toLowerCase();if(PKDEV)return gs.some(g=>g.toks.every(t=>nm.split(/[\s\-:.'’]+/).some(z=>z.startsWith(t))||(/^#?\d+$/.test(t)&&+t.replace("#","")===d)));
   return gs.some(g=>g.toks.every(t=>nm.includes(t)||("#"+pad(d)).includes(t)))}
   return cards.some(c=>{const ow=o.filter(x=>x.c.id===c.id),s0=ow[0]&&ow[0].s,x={o:ow.length>0,q:ow.reduce((a,z)=>a+(z.s.q>1?z.s.q:1),0),lg:s0&&s0.lg,cd:s0&&s0.cd,ed:s0&&s0.ed,gr:s0&&s0.gr};return gs.some(g=>srMatch(c,g.toks,g.ph,!!c.h,x))})}

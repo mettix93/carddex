@@ -1032,3 +1032,6 @@
 
 ## v969 (DEV)
 - Pokedex ricerca: per i Pokemon ottenuti contano solo le carte possedute (non piu le carte non ancora ottenute)
+
+## v970 (DEV)
+- Pokedex ricerca: solo nome Pokemon (inizio), numero esatto, tipo
