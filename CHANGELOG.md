@@ -918,3 +918,9 @@
 
 ## v936 (DEV)
 - Orizzontale: la barra menu principale non esce più accorciata (larghezza piena, icone con testo)
+
+## v937 (DEV)
+- "Energie Scambio" con le iniziali maiuscole ovunque
+- Posta: bottoni sotto gli scambi espansi allineati a destra con i tasti principali
+- Offri/Chiedi: nuova frase sotto il titolo, "Stessa rarità, entro le tue Energie Scambio", su una riga
+- Riepilogo scambio: le copie della stessa carta sono voci separate, senza ×2
