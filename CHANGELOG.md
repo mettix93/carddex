@@ -1041,3 +1041,6 @@
 
 ## v972 (DEV)
 - Riepilogo scambio (trTxt): ordine rare, non comuni, comuni
+
+## v973 (DEV)
+- PokeBank: apertura senza dissolvenza
