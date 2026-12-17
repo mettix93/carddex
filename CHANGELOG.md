@@ -996,3 +996,9 @@
 ## v959 (DEV)
 - Bolla barra menu ferma anche tornando da Album/Preferiti (barra nascosta: misura senza animare).
 - Bacheche: pallini e "Bacheca 1/x" non spariscono piu con carte che hanno animazioni continue (guardia solo sulle animazioni finite della lista); controllo posizione barra con valori plausibili.
+
+## v960 (DEV)
+- Avvio: app nascosta finche la schermata non e pronta (niente versioni intermedie), con dissolvenza.
+- Offri/Chiedi: testo "Offri e chiedi carte della stessa rarita".
+- "Costo 0⚡" e PokeBank "Da convertire 0" sulla stessa riga, etichetta come "Riepilogo".
+- Espandendo uno scambio gli avatar restano gli stessi (niente lampeggio).
