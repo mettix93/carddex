@@ -7,7 +7,7 @@ await c.addInitScript(t=>{localStorage.setItem('carddex_devok','1');localStorage
 await p.goto('http://localhost:8766/carddex-album.html');await p.waitForTimeout(2200);
 await p.evaluate(()=>{const K=Object.keys(CARDS).filter(k=>/^B\d/.test(k));BCH.length=0;for(let i=0;i<3;i++)BCH.push({id:'t'+i,nm:'Bacheca '+(i+1),o:'g',al:null,st:'g',sz:1,cards:[K[i]]});aslOpen()});await p.waitForTimeout(900);
 await p.evaluate(()=>{document.querySelector('.asc[data-m="b"]').click()});await p.waitForTimeout(1800);
-const m=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),q=s=>document.querySelector('#set '+s);const hb=Math.max(...[...document.querySelectorAll('#set .bchd .bcb')].map(e=>R(e).bottom));const cr=bcUn(q('.bcase'));const d=R(q('.bcdt i.on'));return {nb:document.body.classList.contains('nb'),nv:getComputedStyle(document.getElementById('nv')).display,xL:R(q('.bcx')).left,fR:R(q('.bcfsb')).right,hb,inf:[R(q('.bcinf')).top,R(q('.bcinf')).bottom],cs:[cr.top,cr.bottom],pn:[R(q('.bcpn')).top,R(q('.bcpn')).bottom],dC:d.top+d.height/2,dT:R(q('.bcdt i')).top}});
+const m=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),q=s=>document.querySelector('#set '+s);const hb=Math.max(...[...document.querySelectorAll('#set .bchd .bcb')].map(e=>R(e).bottom));const cr=bcUn(q('.bcase'));const d=R(q('.bcdt i.on'));return {nb:(getComputedStyle(document.getElementById('nv')).display==='none'),nv:getComputedStyle(document.getElementById('nv')).display,xL:R(q('.bcx')).left,fR:R(q('.bcfsb')).right,hb,inf:[R(q('.bcinf')).top,R(q('.bcinf')).bottom],cs:[cr.top,cr.bottom],pn:[R(q('.bcpn')).top,R(q('.bcpn')).bottom],dC:d.top+d.height/2,dT:R(q('.bcdt i')).top}});
 const t=th+': ';
 ok(m.nb&&m.nv==='none',t+'Bacheche: barra nascosta');
 ok(Math.abs(m.xL-16)<.6&&Math.abs(m.fR-386)<.6,t+'freccia a sinistra, tasti a destra '+m.xL+'/'+m.fR);
@@ -20,9 +20,9 @@ if(th==='c'){await p.evaluate(()=>{document.querySelector('#set .bcfsb').click()
  ok(Math.abs(f.x[0]-f.bcx[0])<1&&Math.abs(f.x[1]-f.bcx[1])<1,'schermo intero: indietro dove era la freccia');
  await p.evaluate(()=>{document.querySelector('#bcfs .bfe').click()});await p.waitForTimeout(500)}
 await p.evaluate(()=>{document.querySelector('#set .bcx').click()});await p.waitForTimeout(900);
-ok(await p.evaluate(()=>!!document.querySelector('.aslw')&&!document.body.classList.contains('nb')&&getComputedStyle(document.getElementById('nv')).display!=='none'),t+'indietro → scelta con barra');
+ok(await p.evaluate(()=>!!document.querySelector('.aslw')&&!(getComputedStyle(document.getElementById('nv')).display==='none')&&getComputedStyle(document.getElementById('nv')).display!=='none'),t+'indietro → scelta con barra');
 await p.evaluate(()=>{document.querySelector('.asc[data-m="t"]').click()});await p.waitForTimeout(1500);
-const s=await p.evaluate(()=>({nb:document.body.classList.contains('nb'),nv:getComputedStyle(document.getElementById('nv')).display,x:document.querySelector('#set .bcx').getBoundingClientRect().left}));
+const s=await p.evaluate(()=>({nb:(getComputedStyle(document.getElementById('nv')).display==='none'),nv:getComputedStyle(document.getElementById('nv')).display,x:document.querySelector('#set .bcx').getBoundingClientRect().left}));
 ok(s.nb&&s.nv==='none'&&Math.abs(s.x-16)<.6,t+'Squadra: barra nascosta, freccia a sinistra');
 await p.evaluate(()=>{document.querySelector('#set .bcx').click()});await p.waitForTimeout(900);
 ok(await p.evaluate(()=>!!document.querySelector('.aslw')&&getComputedStyle(document.getElementById('nv')).display!=='none'),t+'Squadra: indietro → scelta con barra');

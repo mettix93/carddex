@@ -985,3 +985,5 @@
 - Bacheche e Squadra senza barra menu: freccia indietro al posto della X, pallini al posto della barra; in Bacheche spazi verticali distribuiti (titolo/tasti e pallini fissi).
 - Schermo intero bacheca: Esci dove è Schermo intero, indietro dove è la freccia.
 - Scelta carte (barra Annulla/Conferma) invariata.
+## v957 (DEV)
+- Senza barra menu riscritto: regole CSS immediate (niente flash all avvio, in Bacheche e Squadra), correzioni verticali per frame; Bacheche non si muove piu durante/dopo lo swipe.
