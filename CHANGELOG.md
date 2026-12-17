@@ -852,3 +852,6 @@
 
 ## v916 (DEV)
 - Spin Roller: avatar sotto le carte piu grandi (28 px), simboli di rarita sulle carte in palio, la schermata scorre cosi dalla 5a carta in poi si vedono tutte con avatar e nome.
+
+## v917 (DEV)
+- Schermata Bustine: pillola Pokédollari identica a PokéBank e mercatino (79,1 x 44); Mercatino e Missioni restano a 8 px di distanza.
