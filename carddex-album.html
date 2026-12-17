@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v958";
+const APPV="v959";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5248,6 +5248,7 @@ function applyMode(){document.body.dataset.m=MODE;const l=isL();document.documen
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(THM==="a")applyMode()})}catch(e){}
 function navSet(r,on,anim){if(!r)return;let tg=null;r.querySelectorAll("button[data-t]").forEach(b=>{const o=b.dataset.t===on;b.classList.toggle("on",o);if(o)tg=b});const l=r.querySelector(".lens");if(!l||!tg)return;
   if(PKDEV&&anim&&r.style.getPropertyValue("--lx")===tg.offsetLeft+"px"&&r.style.getPropertyValue("--lw")===tg.offsetWidth+"px")anim=0; /* v958 (DEV): bolla ferma se resta sulla stessa icona */
+  if(PKDEV&&!tg.offsetWidth){const hv=r.closest("#nv");if(hv){hv.style.setProperty("display","flex","important");const w=tg.offsetWidth,x=tg.offsetLeft;hv.style.removeProperty("display");if(w){r.style.setProperty("--lw",w+"px");r.style.setProperty("--lx",x+"px");return}}} /* v959 (DEV): barra nascosta -> misura senza animare */
   r.style.setProperty("--lw",tg.offsetWidth+"px");r.style.setProperty("--lx",tg.offsetLeft+"px");
   if(anim&&l.dataset.p){r.classList.add("mv");clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove("mv"),420)}else{l.style.transition="none";void l.offsetWidth;requestAnimationFrame(()=>{l.style.transition=""})}l.dataset.p="1"}
 let NAVB=0;
@@ -5528,7 +5529,7 @@ const setY=(e,d)=>{d=Math.round(d*100)/100;if(Math.abs((e.__ty||0)-d)<.2)return;
 const place=(e,T)=>{const S=sum(e),nat=R(e).top-S,anc=S-(e.__ty||0);setY(e,T-nat-anc)};
 const clearAll=()=>{TS.forEach(e=>{e.__ty=0;e.style.translate=""});TS.clear()};
 let NAVK="";
-function navC(){const n=g("nv");if(!n)return NAVC||0;const k=innerWidth+"x"+innerHeight;if(n.offsetHeight>0){const r=R(n);if(r.height>0){NAVC=(r.top+r.bottom)/2;NAVK=k;return NAVC}}
+function navC(){const n=g("nv");if(!n)return NAVC||0;const k=innerWidth+"x"+innerHeight;if(n.offsetHeight>0){const r=R(n);if(r.height>0){const c=(r.top+r.bottom)/2;if(c>innerHeight*.75&&c<innerHeight){NAVC=c;NAVK=k;return NAVC}}}
  if(NAVC&&NAVK===k)return NAVC;NAVK=k;n.style.setProperty("display","flex","important");const r=R(n);n.style.removeProperty("display");if(r.height>0)NAVC=(r.top+r.bottom)/2;return NAVC}
 const vals=(Hb,Z,hp,hs,hb,hn)=>{const gp=(Z-Hb-(hp+hs+hb+hn))/5;const pillsT=Hb+gp,snT=pillsT+hp+gp,bkT=snT+hs+gp,pnT=bkT+hb+gp;return{g:gp,pillsT,snT,bkT,pnT,hp,hs}};
 function album(){
@@ -5552,7 +5553,7 @@ function nbBc(){try{if(!por()||!B.matches(BC))return;const e=g("set");if(!e)retu
  const dd=nv.querySelector(".bcdt i");const dh=dd?dd.offsetHeight||7:7;
  const cur=()=>ce.classList.contains("bcase")?bcUn(ce):R(ce);
  const ih=inf.offsetHeight||28,hp=Math.max(16,pq?pq.offsetHeight:0);
- const anim=(typeof BCD!=="undefined"&&!!BCD)||(bc.getAnimations&&bc.getAnimations({subtree:true}).length>0),key=ce.className+"|"+innerWidth+"x"+innerHeight;
+ const anim=(typeof BCD!=="undefined"&&!!BCD)||(bc.getAnimations&&bc.getAnimations().some(a=>{try{return a.effect.getComputedTiming().iterations!==Infinity}catch(x){return 1}})),key=ce.className+"|"+innerWidth+"x"+innerHeight;
  if(anim){if(BCC&&BCC.k===key){const w=(el,v)=>{if(el&&v&&el.style.top!==v)el.style.top=v};w(nv,BCC.nv);w(inf,BCC.inf);w(pq,BCC.pq);if(BCC.mt!==undefined&&bc.style.marginTop!==BCC.mt)bc.style.marginTop=BCC.mt}return}
  const mt0=parseFloat(bc.style.marginTop)||0;const r0=cur();
  const hc=r0.height;

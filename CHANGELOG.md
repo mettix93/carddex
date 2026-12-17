@@ -992,3 +992,7 @@
 - Bolla della barra menu ferma se resta sulla stessa icona (tornando da pagine secondarie).
 - Avvio: app nascosta finche non parte (niente schermata grigia con tasti album).
 - Bacheche: "Bacheca 1/x" nella stessa posizione del numero pagina album; posizione barra ricalcolata se cambia la finestra.
+
+## v959 (DEV)
+- Bolla barra menu ferma anche tornando da Album/Preferiti (barra nascosta: misura senza animare).
+- Bacheche: pallini e "Bacheca 1/x" non spariscono piu con carte che hanno animazioni continue (guardia solo sulle animazioni finite della lista); controllo posizione barra con valori plausibili.
