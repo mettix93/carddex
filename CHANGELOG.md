@@ -972,3 +972,6 @@
 
 ## v952 (DEV)
 - Missioni: niente barra menu (come il Mercatino); la barra torna alla chiusura.
+
+## v953 (DEV)
+- Bacheche a schermo intero: i tasti in alto a destra (Esci da schermo intero, Chiudi) restano esattamente dove sono nella pagina Bacheche.
