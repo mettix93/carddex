@@ -1013,3 +1013,6 @@
 
 ## v963 (DEV)
 - Avvio: la copertura nascondeva solo #app, ma Bustine (#pk) sta fuori: ora nasconde tutto finche non e pronto.
+
+## v964 (DEV)
+- Bacheche/Album: usa l altezza reale del layout (clientHeight) invece di innerHeight, che su iPhone in app a schermo intero riporta 812 invece di 874; diagnostica estesa.
