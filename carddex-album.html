@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v924";
+const APPV="v925";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5368,7 +5368,7 @@ const st=document.createElement("style");st.textContent="#pki{position:absolute;
 +"#pkt p{margin:4px 0 0;font-size:12.5px;line-height:1.3;opacity:.95;text-align:left;-webkit-hyphens:none;hyphens:none;text-wrap:wrap}#pkt p:first-child{margin-top:0;color:#eef1f7;opacity:1}#pkt p+p{color:rgba(235,235,245,.62);opacity:1}#pkt{text-shadow:none}"
 +"#pke{display:flex;align-items:center;justify-content:center;min-height:30px;font-size:12px}#pke .ev{display:flex;align-items:center;gap:6px}#pke .evc{display:flex;flex-direction:column;gap:6px}#pke .evc.g2{display:grid;grid-template-columns:auto auto;gap:4px 10px}"
 +"#pke .ar{color:rgba(235,235,245,.62);opacity:1;font-size:16px;line-height:1}#pke .evn.no small{color:rgba(0,0,0,.55);opacity:1}#pke .evn{display:flex;flex-direction:column;align-items:center;width:76px;font-size:12.5px;line-height:1.2;text-align:center}"
-+"#pke .evn .cr{width:72px;height:72px;border-radius:50%;border:2px solid rgba(235,235,245,.62);box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none}#pke .evn img{width:54px;height:54px;object-fit:contain}#pke .evn.no .cr{border-color:rgba(0,0,0,.55)}#pke .evn.cur .cr{background:rgba(235,235,245,.62);border-color:transparent}#pke .evn[data-d]{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}#pke .evn.no img{filter:brightness(0) opacity(.55)}"
++"#pke .evn .cr{width:72px;height:72px;border-radius:50%;border:2px solid rgba(235,235,245,.62);box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none}#pke .evn img{width:54px;height:54px;object-fit:contain}#pke .evn.no .cr{border-color:rgba(0,0,0,.55)}#pke .evn.cur .cr{background:rgba(235,235,245,.62);border-color:transparent}#pke .evn[data-d]{cursor:pointer;-webkit-tap-highlight-color:transparent}#pke .evn.no img{filter:brightness(0) opacity(.55)}"
 +"#pke .evn small{margin-top:2px;opacity:.95}#pke .evn.sm{flex-direction:row;width:auto;gap:4px;text-align:left}#pke .evn.sm .cr{width:46px;height:46px}#pke .evn.sm img{width:35px;height:35px}#pke .evn.sm small{margin:0;max-width:80px}"
 +"#pke .nov{opacity:.95;font-size:12.5px}#vw.fs #pki,#vw.fs #vsh[data-pki]{display:none!important}";document.head.appendChild(st);
 const vw=document.getElementById("vw"),stage=document.getElementById("stage"),btn=document.getElementById("vsh"),cardEl=document.getElementById("card");
@@ -5379,6 +5379,9 @@ function goDex(t,dir){if(navB)return;const i=DXE.findIndex(x=>x.d===t);if(i<0)re
   try{stage.animate([{transform:"none",opacity:1},{transform:"translateX("+(-dir*W)+"px)",opacity:0}],{duration:170,easing:"ease-in"}).onfinish=()=>{openCard(i,1);stage.animate([{transform:"translateX("+(dir*W)+"px)",opacity:0},{transform:"none",opacity:1}],{duration:230,easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish=()=>{navB=0}}}catch(e){openCard(i,1);navB=0}}
 function anc(d){const a=[];let x=d,g=0;while(PKI.d[x]&&PKI.d[x].f&&g++<6){x=PKI.d[x].f;a.push(x)}return a}
 document.getElementById("pke").addEventListener("click",ev0=>{const n=ev0.target.closest(".evn[data-d]");if(!n)return;const c=cur();if(!c)return;const t=+n.dataset.d;let dir;if(anc(c.dex).includes(t))dir=-1;else if(anc(t).includes(c.dex))dir=1;else dir=t>c.dex?1:-1;ev0.stopPropagation();goDex(t,dir)});
+{let tp=null;const hit=ev=>{const l=document.querySelectorAll("#pke .evn[data-d]");for(const n of l){const r=n.getBoundingClientRect();if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)return n}return null};
+stage.addEventListener("pointerdown",ev=>{tp=ev.isPrimary?{x:ev.clientX,y:ev.clientY,t:Date.now(),n:hit(ev)}:null},true);
+stage.addEventListener("pointerup",ev=>{const q=tp;tp=null;if(!q||!q.n||!ev.isPrimary)return;if(Math.hypot(ev.clientX-q.x,ev.clientY-q.y)>10||Date.now()-q.t>500)return;const n=hit(ev);if(n!==q.n)return;n.dispatchEvent(new MouseEvent("click",{bubbles:true}))},true)}
 const cur=()=>{if(!DXL||!document.body.classList.contains("dex")||vw.hidden||vw.classList.contains("mk"))return null;const s=LIST()[curI];if(!s)return null;let c;try{c=eff(s)}catch(e){return null}return c&&c.kd==="p"&&c.dex>0&&c.dex<=386&&PKI.d[c.dex]?c:null};
 const fm=(n,u)=>(n/10).toFixed(1).replace(".",",")+" "+u;
 function ev(d,D,own,sz){const r=own(d),nm=r?dxName(d,D.all):"#"+pad(d)+" ???";

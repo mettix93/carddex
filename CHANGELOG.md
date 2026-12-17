@@ -878,3 +878,6 @@
 
 ## v924 (DEV)
 - Pokédex evoluzioni: cerchio del Pokémon selezionato con riempimento uguale al contorno (uniforme)
+
+## v925 (DEV)
+- Pokédex evoluzioni: i cerchi non intercettano più il tocco; tap riconosciuto dalla carta, swipe funziona anche partendo da un cerchio

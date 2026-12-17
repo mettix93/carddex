@@ -11,11 +11,13 @@ await p.evaluate(()=>{const o=dxScope;dxScope=function(D,d){const r=o.apply(this
 ok(await p.evaluate(()=>!document.getElementById('pki').hidden),'info accese di default');
 ok(await p.evaluate(()=>{const e=document.querySelector('#pke .evn.cur .cr');return e&&getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'}),'cerchio corrente pieno');
 const dirs=[];await p.evaluate(()=>{window.__d=[];const o=Element.prototype.animate;Element.prototype.animate=function(k){try{if(this.id==='stage'&&k[0].transform&&k[0].transform!=='none')__d.push(k[0].transform)}catch(e){}return o.apply(this,arguments)}});
-await p.click('#pke .evn[data-d="3"]');await p.waitForTimeout(900);
+const tapAt=async d=>{const r=await p.evaluate(d=>{const q=document.querySelector('#pke .evn[data-d="'+d+'"] .cr').getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]},d);await p.mouse.move(r[0],r[1]);await p.mouse.down();await p.mouse.up()};
+await tapAt(3);await p.waitForTimeout(900);
 ok(await p.evaluate(()=>LIST()[curI].id==='B15'),'click Venusaur: va a Venusaur');
-await p.click('#pke .evn[data-d="1"]');await p.waitForTimeout(900);
+await tapAt(1);await p.waitForTimeout(900);
 ok(await p.evaluate(()=>LIST()[curI].id==='B44'),'click Bulbasaur: torna indietro');
 const d=await p.evaluate(()=>__d);console.log(JSON.stringify(d));
 ok(!/-/.test(d[0]||'-')&&/-/.test(d[1]||''),'direzioni: avanti poi indietro');
+{const r=await p.evaluate(()=>{const q=document.querySelector('#pke .evn .cr').getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]});const i0=await p.evaluate(()=>curI);await p.mouse.move(r[0]+40,r[1]);await p.mouse.down();await p.mouse.move(r[0]-40,r[1],{steps:8});await p.mouse.up();await p.waitForTimeout(900);ok(await p.evaluate(i0=>curI!==i0,i0),'swipe partendo da un cerchio: scorre carta')}
 ok(errs.length===0,'nessun errore '+errs.join('|'));
 await b.close();process.exit(bad)})();
