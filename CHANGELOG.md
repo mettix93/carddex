@@ -957,3 +957,6 @@
 
 ## v947 (DEV)
 - Chat: toccando un Offro la cui carta l’altro non ha più doppia compare "Carta non più disponibile" e non si apre lo scambio.
+
+## v948 (DEV)
+- Pillola "completato" (pagine amici e Posta): vuota con testo e contorno azzurri spenti, non più verde.
