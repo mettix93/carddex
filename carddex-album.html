@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v966";
+const APPV="v967";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2339,6 +2339,17 @@ const LGW={italiano:"it",inglese:"en",giapponese:"ja",francese:"fr",tedesco:"de"
 function srMatch(c,toks,ph,hv,x){x=x||{};const o=rdOf(c)||{};const nm=(c.name||"").toLowerCase();
   const ty=o.t||(c.kd==="p"&&c.dex?(TYP[c.dex-1]||""):"");const il=(o.i>=0?RD.ill[o.i]:"").toLowerCase();
   if(ph.length&&!ph.every(f=>f(c,o,ty,il,nm,x)))return false;
+  const wst=(t,w)=>t.split(/[\s\-:.'’]+/).some(z=>z.startsWith(w));
+  if(PKDEV)return toks.every(w=>{
+    if(wst(nm,w))return true;
+    if(/^\d+x$/.test(w))return (x.q||0)>=parseInt(w);
+    if(/^#?\d+$/.test(w)){const n=+w.replace("#","");return c.kd==="p"&&c.dex===n}
+    if(STYQ[w.replace(/[àa]$/,"")]||STYQ[w])return ty.includes(STYQ[w]||STYQ[w.replace(/[àa]$/,"")]);
+    if(/^comun/.test(w))return o.r==="C";
+    if(/^rar[ae]$/.test(w))return o.r==="R";
+    if(w==="holo"||w==="olo")return !!hv;
+    if(w.length>=3&&wst(il,w))return true;
+    return false});
   return toks.every(w=>{
     if(nm.includes(w))return true;
     if(/^\d+x$/.test(w))return (x.q||0)>=parseInt(w);
@@ -2354,7 +2365,7 @@ function srMatch(c,toks,ph,hv,x){x=x||{};const o=rdOf(c)||{};const nm=(c.name||"
     if(w.length>=3&&il.includes(w))return true;
     return false})}
 function srGroup(q){const ph=[];let r=q.replace(/\bnon\s+comun[ei]\b/g,()=>{ph.push((c,o)=>o.r==="U");return " "});
-  r=r.replace(/\b(?:1ª|1a|prima)\s+edizione\b/g,()=>{ph.push((c,o,t,i,n,x)=>x.ed==="1");return " "});let toks=r.split(/[\s,;]+/).filter(Boolean).filter(w=>w!=="e"&&w!=="and");if(toks.length>1)toks=toks.filter(w=>w.length>2||/^#?\d+(x)?$/.test(w));return {toks,ph}}
+  if(!PKDEV)r=r.replace(/\b(?:1ª|1a|prima)\s+edizione\b/g,()=>{ph.push((c,o,t,i,n,x)=>x.ed==="1");return " "});let toks=r.split(/[\s,;]+/).filter(Boolean).filter(w=>w!=="e"&&w!=="and");if(toks.length>1)toks=toks.filter(w=>w.length>2||/^#?\d+(x)?$/.test(w));return {toks,ph}}
 function doSearch(q){q=q.trim().toLowerCase();if(!q)return;SR=[];
   const gs=q.split(/\s+(?:o|or|oppure)\s+/).map(srGroup).filter(g=>g.toks.length||g.ph.length);
   const tot={};COLS.forEach(c=>st[c.k].forEach(s=>{if(s.id&&s.o)tot[s.id]=(tot[s.id]||0)+(s.q>1?s.q:1)}));

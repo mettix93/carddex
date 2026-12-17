@@ -1023,3 +1023,6 @@
 
 ## v966 (DEV)
 - Bacheche: titolo fermo mentre si inclina la bacheca (layout in cache)
+
+## v967 (DEV)
+- Ricerca: solo inizio parola (nome/illustratore); tolte lingua, condizione, shadowless, valutata, 1a edizione. Restano nome, numero, tipo, rarita, holo, Nx, illustratore
