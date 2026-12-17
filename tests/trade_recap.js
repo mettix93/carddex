@@ -53,6 +53,6 @@ ok(await p.evaluate(()=>!document.getElementById('rcp')&&FR.v==='pr'),'Modifica:
 await p.evaluate(()=>{const by=__by;FR.gv={[by.R[0]]:1,[by.C[0]]:1};FR.gt={[by.R[1]]:1,[by.C[2]]:1};frDraw()});await p.waitForTimeout(250);
 await p.click('#frm .frdock button[data-a=rcp]');await p.waitForTimeout(300);
 await p.click('#rcp button[data-a=send]');await p.waitForTimeout(800);
-ok(await p.evaluate(()=>FR.v==='mail'&&!document.getElementById('rcp')),'Invia proposta: inviata (v='+await p.evaluate(()=>FR.v)+')');
+ok(await p.evaluate(()=>FR.v==='fr'&&!document.getElementById('rcp')),'Invia proposta: inviata (v='+await p.evaluate(()=>FR.v)+')');
 ok(!er.length,'nessun errore '+er.join('|'));await c.close()}
 await b.close();srv.close();process.exit(bad)})()

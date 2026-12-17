@@ -1044,3 +1044,7 @@
 
 ## v973 (DEV)
 - PokeBank: apertura senza dissolvenza
+
+## v974 (DEV)
+- Pulizia: tolte 21 funzioni mai chiamate (pkPick ripristinata), schermata Home, 164 regole CSS di classi non usate
+- Dopo l invio di una proposta resti nella pagina utente (Posta non piu raggiunta in DEV)
