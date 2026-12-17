@@ -981,3 +981,7 @@
 ## v955 (DEV)
 - Album e Preferiti senza barra menu: freccia indietro al posto della X, pallini dove stava la barra, nome set grande come in Bustine, spazi verticali distribuiti (titolo/tasti e pallini fissi).
 - Bustine: pillole, nome set e bustine riallineati con le stesse spaziature.
+## v956 (DEV)
+- Bacheche e Squadra senza barra menu: freccia indietro al posto della X, pallini al posto della barra; in Bacheche spazi verticali distribuiti (titolo/tasti e pallini fissi).
+- Schermo intero bacheca: Esci dove è Schermo intero, indietro dove è la freccia.
+- Scelta carte (barra Annulla/Conferma) invariata.
