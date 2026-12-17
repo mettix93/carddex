@@ -895,3 +895,6 @@
 ## v929 (DEV)
 - Riepilogo conversione: ordine holo, rare, non comuni, comuni (poi set e numero); testo Converti (+N) si rimpicciolisce invece di andare a capo
 - PokéBank: il tasto in basso ora si chiama Riepilogo ed è grande come quello degli scambi
+
+## v930 (DEV)
+- Pillola Pokédollari: testo+simbolo centrati esattamente (come in Mercatino) anche in Bustine e PokéBank; area di tocco su tutta la pillola
