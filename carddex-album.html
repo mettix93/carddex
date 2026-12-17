@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v965";
+const APPV="v966";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5560,6 +5560,7 @@ function nbBc(){try{if(!por()||!B.matches(BC)){Z(1);return}const e=g("set");if(!
  const ih=inf.offsetHeight||28,hp=Math.max(16,pq?pq.offsetHeight:0);
  const anim=(typeof BCD!=="undefined"&&!!BCD)||(bc.getAnimations&&bc.getAnimations().some(a=>{try{return a.effect.getComputedTiming().iterations!==Infinity}catch(x){return 1}})),key=ce.className+"|"+innerWidth+"x"+VH();
  if(anim){if(BCC&&BCC.k===key){const w=(el,v)=>{if(el&&v&&el.style.top!==v)el.style.top=v};w(nv,BCC.nv);w(inf,BCC.inf);w(pq,BCC.pq);if(BCC.mt!==undefined&&bc.style.marginTop!==BCC.mt)bc.style.marginTop=BCC.mt;Z(6)}else Z(7);return}
+ if(BCC&&BCC.done&&BCC.k===key&&BCC.ce===ce&&BCC.infE===inf&&BCC.nvE===nv){const w=(el,v)=>{if(el&&v&&el.style.top!==v)el.style.top=v};w(nv,BCC.nv);w(inf,BCC.inf);w(pq,BCC.pq);if(bc.style.marginTop!==BCC.mt)bc.style.marginTop=BCC.mt;Z(9);return}
  const mt0=parseFloat(bc.style.marginTop)||0;const r0=cur();
  const hc=r0.height;
  const bh=HBK||(((document.documentElement.clientWidth-32-36)/3)*88/63*3+36),ag=ALG||(nc-dh/2-Hb-(44+20+bh+16))/5; /* "Bacheca 1/x" come il numero pagina dell'album: stessa distanza dai pallini */
@@ -5568,7 +5569,7 @@ function nbBc(){try{if(!por()||!B.matches(BC)){Z(1);return}const e=g("set");if(!
  const dc=nv.querySelector(".bcdt")||nv;{const cy=()=>{const q=R(dc);return q.top+q.height/2};put(nv,R(nv).top+(nc-cy()))}
  put(inf,infT);if(pq)put(pq,pnT);
  {const d=caseT-r0.top;if(Math.abs(d)>.5)bc.style.marginTop=Math.round(mt0+d*2)+"px"}
- Z(9);try{window.__nbd=[pq?Math.round(R(pq).top):"-",Math.round(R(nv).top),getComputedStyle(nv).opacity,getComputedStyle(nv).visibility,Math.round(Hb),Math.round(R(inf).top),Math.round(r0.top),Math.round(hc),Math.round(ag)].join(",")}catch(x){}BCC={k:key,nv:nv.style.top,inf:inf.style.top,pq:pq?pq.style.top:"",mt:bc.style.marginTop}}catch(x){Z("E:"+(x&&x.message))}}
+ Z(9);try{window.__nbd=[pq?Math.round(R(pq).top):"-",Math.round(R(nv).top),getComputedStyle(nv).opacity,getComputedStyle(nv).visibility,Math.round(Hb),Math.round(R(inf).top),Math.round(r0.top),Math.round(hc),Math.round(ag)].join(",")}catch(x){}BCC={k:key,ce:ce,infE:inf,nvE:nv,done:1,nv:nv.style.top,inf:inf.style.top,pq:pq?pq.style.top:"",mt:bc.style.marginTop}}catch(x){Z("E:"+(x&&x.message))}}
 function bust(){
  const pst=g("pkst"),pt=document.querySelector("#pkp .pkpt"),car=g("pkcar");if(!pst||!pt||!car)return;
  const tb=[...pst.querySelectorAll(".tab")];if(!tb.length)return;const nm=car.querySelector(".pkcnm");if(!nm)return;
@@ -5589,7 +5590,7 @@ function frame(){
  if(s==="A")album();else if(s==="B")nbBc();else if(s==="P")bust()}
 const tick=()=>{try{frame()}catch(e){window.__nbc="F:"+(e&&e.message)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
 try{const po=pnLay;pnLay=function(){const l=[...TS].map(e=>[e,e.style.translate]);l.forEach(([e])=>e.style.translate="");try{return po.apply(this,arguments)}finally{l.forEach(([e,v])=>e.style.translate=v)}}}catch(e){}
-try{const ob=bcLay;bcLay=function(){const r=ob.apply(this,arguments);nbBc();return r}}catch(e){}
+try{const ob=bcLay;bcLay=function(){BCC=null;const r=ob.apply(this,arguments);nbBc();return r}}catch(e){}
 window.__nbFrame=frame;
 })();
 

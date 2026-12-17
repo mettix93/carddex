@@ -1020,3 +1020,6 @@
 ## v965 (DEV)
 - Avvio: copertura con opacity su body (nessuna schermata vecchia visibile)
 - Bacheche: #set senza overflow/scroll iOS/animazione per far comparire pallini e Bacheca n/N
+
+## v966 (DEV)
+- Bacheche: titolo fermo mentre si inclina la bacheca (layout in cache)
