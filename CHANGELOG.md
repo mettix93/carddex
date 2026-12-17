@@ -942,3 +942,6 @@
 
 ## v942 (DEV)
 - Fix schermata bianca: tornando indietro entro 1 secondo dal tocco su una bustina, il timer di chiusura della scelta bustine nascondeva la schermata appena riaperta. Ora viene annullato.
+
+## v943 (DEV)
+- Mercatino: tasto sotto la carta "Compra (−120 moneta)" come gli altri tasti, icona a 1px.

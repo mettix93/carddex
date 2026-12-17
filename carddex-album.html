@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v942";
+const APPV="v943";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3398,7 +3398,7 @@ function mkEdges(){const H=88/63,Wp=1.088,Hp=1.064*H,R=.049,d=Math.PI/180;let o=
   add(0,-Hp/2,Wp-2*R,-90);add(0,Hp/2,Wp-2*R,90);add(-Wp/2,0,Hp-2*R,180);add(Wp/2,0,Hp-2*R,0);
   [[-Wp/2+R,-Hp/2+R,180],[Wp/2-R,-Hp/2+R,270],[Wp/2-R,Hp/2-R,0],[-Wp/2+R,Hp/2-R,90]].forEach(([cx,cy,a0])=>{for(let j=0;j<3;j++){const al=a0+15+30*j;add(cx+R*Math.cos(15*d)*Math.cos(al*d),cy+R*Math.cos(15*d)*Math.sin(al*d),2*R*Math.sin(15*d),al)}});return o}
 function mkSync(){const V=MKV;if(!V||V.rev)return;const vw=$("#vw"),c=V.f.L[curI];if(!c)return;V.i=curI;vw.style.setProperty("--cc",MKBLUE);vw.classList.remove("holo");
-  const r=mkRar(c),P=MKP[r];$("#mkbuy .mkpb").innerHTML=COINL+"<b>"+P+"</b>";{const sp=card.querySelector(".mkpl1 .mkpr");if(sp){sp.innerHTML=COINL+"<b>"+P+"</b>";const t=document.querySelector("#mkp .mkt"),w=t&&t.offsetWidth;if(w){const k=card.offsetWidth*1.088/w;sp.style.cssText="left:"+(2*k).toFixed(1)+"px;bottom:"+(2*k).toFixed(1)+"px;transform:scale("+k.toFixed(3)+");transform-origin:0 100%"}}}$("#mkbuy").classList.toggle("no",(pkSt().pts||0)<P);
+  const r=mkRar(c),P=MKP[r];if(PKDEV)$("#mkbuy").innerHTML="Compra (−"+P+COINL+")";else $("#mkbuy .mkpb").innerHTML=COINL+"<b>"+P+"</b>";{const sp=card.querySelector(".mkpl1 .mkpr");if(sp){sp.innerHTML=COINL+"<b>"+P+"</b>";const t=document.querySelector("#mkp .mkt"),w=t&&t.offsetWidth;if(w){const k=card.offsetWidth*1.088/w;sp.style.cssText="left:"+(2*k).toFixed(1)+"px;bottom:"+(2*k).toFixed(1)+"px;transform:scale("+k.toFixed(3)+");transform-origin:0 100%"}}}$("#mkbuy").classList.toggle("no",(pkSt().pts||0)<P);
   const s=trSlot(c.id),qn=s&&s.o?(s.q||1):0,t=$("#mkntag");t.hidden=false;t.className="pkn "+(qn?"d":"nw");t.textContent=qn?qn+"x":"NUOVA!";t.style.top=mkTop()+"px"}
 const mkTop=()=>Math.max(8,$("#vw").clientHeight/2-card.offsetHeight*.532-36);
 function mkAsk(){const V=MKV;if(!V||V.busy||V.bought)return;const c=V.f.L[V.i],r=mkRar(c),P=MKP[r],pts=pkSt().pts||0;
@@ -5735,5 +5735,7 @@ setInterval(sync,20000);document.addEventListener("visibilitychange",sync);setTi
 const f=()=>{try{const m=document.getElementById("mkp"),on=!!m&&!m.hidden&&m.offsetParent!==null;if(document.body.classList.contains("mkOn")!==on)document.body.classList.toggle("mkOn",on)}catch(e){}};
 const pk=document.getElementById("pk");if(pk)new MutationObserver(f).observe(pk,{attributes:true,childList:true,subtree:true,attributeFilter:["hidden","class","style"]});
 document.addEventListener("click",()=>setTimeout(f,60),true);setInterval(f,1000);f()})();
+/* v943 (DEV): tasto Compra del Mercatino come gli altri: "Compra (−120 moneta)" */
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body #mkbuy{gap:0}html body #mkbuy svg{display:inline;width:1em;height:1em;vertical-align:-.14em;margin:0 0 0 1px}";document.head.appendChild(st)})();
 </script>
 </body></html>
