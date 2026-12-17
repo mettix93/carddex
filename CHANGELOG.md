@@ -1002,3 +1002,6 @@
 - Offri/Chiedi: testo "Offri e chiedi carte della stessa rarita".
 - "Costo 0⚡" e PokeBank "Da convertire 0" sulla stessa riga, etichetta come "Riepilogo".
 - Espandendo uno scambio gli avatar restano gli stessi (niente lampeggio).
+
+## v961 (DEV)
+- Diagnostica Bacheche nella riga rossa in basso (bc<codice>/nc<centro barra>/<stato>).
