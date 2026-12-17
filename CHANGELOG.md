@@ -911,3 +911,7 @@
 ## v934 (DEV)
 - Riepilogo conversione: il ×N ha lo stesso colore del tasto (−)
 - PokéBank: rientrando riparte sempre dalla cima della pagina
+
+## v935 (DEV)
+- Messaggi in basso accorciati a una riga (testi nuovi solo in DEV)
+- Contatori (18px, font 11) e pallini (10px) uniformi: blu con anello del colore della barra, Classica e Notte

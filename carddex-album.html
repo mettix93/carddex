@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v934";
+const APPV="v935";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5689,5 +5689,16 @@ window.cvRecap=function(go){const e=$("#cvs");if(!e)return;const old=document.ge
   if(b.classList.contains("rqb")||b.dataset.a==="x"){d.remove();return}
   if(b.dataset.a==="ok"){d.remove();go();return}
   if(b.classList.contains("rqm")){const id=b.dataset.id,k=cvSel[id]||0;if(k>1)cvSel[id]=k-1;else delete cvSel[id];try{navigator.vibrate&&navigator.vibrate(8)}catch(q){}try{cvUpd()}catch(q){}draw()}}}})();
+
+/* v935 (DEV): messaggi in una riga + contatori e pallini uniformi */
+(function(){if(!PKDEV)return;
+const M={"Hai raggiunto il massimo di Pokédollari":"Massimo di Pokédollari raggiunto","Le tue carte per questo scambio non sono più disponibili":"Carte non più disponibili","Nessuna tua proposta in attesa: inviane una da un amico":"Nessuna proposta in attesa","Il compleanno è obbligatorio: scegli giorno e mese":"Scegli giorno e mese del compleanno","Scegli il tuo compleanno: non si potrà cambiare":"Compleanno: non si potrà cambiare","Dati uniti: carte del telefono e del cloud insieme":"Dati uniti: telefono e cloud","Non hai Pop Pack da aprire. Converti Pokédollari.":"Nessun Pop Pack: converti Pokédollari","Non riesco a creare l’immagine di questa carta":"Immagine della carta non creata","Questo dispositivo non supporta le notifiche":"Notifiche non supportate","Notifiche non consentite: puoi cambiarlo dalle impostazioni dello smartphone":"Notifiche bloccate nelle impostazioni","Nessun movimento rilevato: controlla Impostazioni › Safari › Movimento e orientamento":"Nessun movimento: controlla Safari","Ho ripristinato le carte dell’album Fossil":"Album Fossil ripristinato","Nel Gioco le carte arrivano dalle bustine":"Qui le carte arrivano dalle bustine","Risposta non trovata tra le tue offerte":"Risposta non trovata","Puoi scambiare una sola carta rara alla volta":"Max 1 carta rara alla volta","Puoi scambiare al massimo 2 carte non comuni alla volta":"Max 2 non comuni alla volta","Regalo di Natale rigenerato: tra poco compare il popup":"Regalo rigenerato: popup in arrivo","Avvio sicuro: azzerate le animazioni in sospeso":"Avvio sicuro: animazioni azzerate","Tutti i finti utenti hanno già una sfida":"Finti utenti già tutti in sfida","Scena pronta: apri la bustina Charizard":"Scena pronta: apri Charizard","Per le notifiche aggiungi prima PullTime alla schermata Home (Condividi › Aggiungi alla schermata Home)":"Per le notifiche aggiungi PullTime alla Home\n(Condividi › Aggiungi alla schermata Home)"};
+const R=[[/^Con (.+) oggi: (\d+) su (\d+) carte scambiate$/,"Con $1 oggi: $2 su $3 carte"],[/^(.+) non ha ancora sbloccato questo set$/,"Set non sbloccato da $1"],[/^(.+) ha lanciato una sfida aperta: aprila dalla chat$/,"Sfida aperta da $1: vai in chat"],[/^(.+) oggi non ha più energie scambio:\npotrà accettare da domani$/,"$1 ha finito le energie oggi"]];
+const t0=toast;toast=function(t,w,go){if(typeof t==="string"){if(M[t])t=M[t];else for(const [re,to] of R)if(re.test(t)){t=t.replace(re,to);break}}return t0(t,w,go)};
+const st=document.createElement("style");st.textContent="html{--fdb:#fff}html:not(.gml){--fdb:#1c1c1e}"
++"html body :is(.dxb,.aqn,.msbn,.nvp #pkbn){box-sizing:border-box;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#0a84ff;color:#fff;font:700 11px/18px -apple-system,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--fdb)}"
++"html body :is(.fdt,.frnw,.mkdt,.cvtb button.dot .frd){width:10px;height:10px;border-radius:50%;background:#0a84ff;box-shadow:0 0 0 2px var(--fdb)}"
++"html body .nvp :is(.dxb,#pkbn){top:2px;right:calc(50% - 24px)}html body .nvp .fdt{top:6px;right:calc(50% - 20px)}";
+document.head.appendChild(st)})();
 </script>
 </body></html>
