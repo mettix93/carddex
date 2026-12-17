@@ -1035,3 +1035,6 @@
 
 ## v970 (DEV)
 - Pokedex ricerca: solo nome Pokemon (inizio), numero esatto, tipo
+
+## v971 (DEV)
+- Pokedex ricerca per tipo: tipi veri dei Pokemon (18 tipi, #1-386), non piu le energie delle carte
