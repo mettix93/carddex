@@ -978,3 +978,6 @@
 
 ## v954 (DEV)
 - Preferiti: griglia nella stessa posizione verticale dell'Album (stessa altezza intestazione).
+## v955 (DEV)
+- Album e Preferiti senza barra menu: freccia indietro al posto della X, pallini dove stava la barra, nome set grande come in Bustine, spazi verticali distribuiti (titolo/tasti e pallini fissi).
+- Bustine: pillole, nome set e bustine riallineati con le stesse spaziature.
