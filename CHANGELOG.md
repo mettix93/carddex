@@ -891,3 +891,7 @@
 
 ## v928 (DEV)
 - PokéBank: foglio "Riepilogo conversione" prima di convertire (riepilogo per rarità con simboli, carte con xN a sinistra del tasto −, Modifica / Converti (+N))
+
+## v929 (DEV)
+- Riepilogo conversione: ordine holo, rare, non comuni, comuni (poi set e numero); testo Converti (+N) si rimpicciolisce invece di andare a capo
+- PokéBank: il tasto in basso ora si chiama Riepilogo ed è grande come quello degli scambi
