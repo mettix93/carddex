@@ -945,3 +945,6 @@
 
 ## v943 (DEV)
 - Mercatino: tasto sotto la carta "Compra (−120 moneta)" come gli altri tasti, icona a 1px.
+
+## v944 (DEV)
+- Bustine: riflesso specchiato (inclinazione opposta) e staccato dalla bustina quanto basta perché con il dondolio massimo gli angoli non si tocchino; solo DEV.
