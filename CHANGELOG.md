@@ -936,3 +936,6 @@
 ## v940 (DEV)
 - Costi e conferme: Annulla (+N⚡) con conferma "Riavrai N Energie Scambio" (o "Ne recuperi solo N: arrivi a 5/5"), conferma Accetta con costo e Energie rimaste; conferma Annulla con tasto grigio.
 - Distanza uguale (1px) tra testo e icona: tasti Posta, riepiloghi, Costo, toast, Mercatino (info e popup "Compra (−N)"), popup energie.
+
+## v941 (DEV)
+- Mercatino: niente barra menu (resta in tutte le altre pagine); meno spazio vuoto in fondo.
