@@ -904,3 +904,6 @@
 
 ## v932 (DEV)
 - Community: lo swipe indietro dal bordo non esce più dalla home di Community (pagina principale); resta sulle sottopagine
+
+## v933 (DEV)
+- Swipe indietro da Mercatino: fondo pieno come le altre pagine (niente preview di Bustine sotto)
