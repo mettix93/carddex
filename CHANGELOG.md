@@ -1026,3 +1026,6 @@
 
 ## v967 (DEV)
 - Ricerca: solo inizio parola (nome/illustratore); tolte lingua, condizione, shadowless, valutata, 1a edizione. Restano nome, numero, tipo, rarita, holo, Nx, illustratore
+
+## v968 (DEV)
+- Pokedex: caselle senza carte, nome solo inizio e numero esatto
