@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v922";
+const APPV="v923";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4699,7 +4699,7 @@ function frView(){const me=FR.me,v=FR.v,u=FR.u;
         return W("Posta","home",h)}
   return""}
 function frDraw(){const e=$("#frm");try{cpBarSync();setTimeout(cpBarSync,0)}catch(x){}if(!e||e.hidden)return;if(FR.v==="anim"&&e.querySelector(".anst"))return;{const ci=e.querySelector("#chin");if(ci)FR.chv=ci.value}const b=e.querySelector(".frbody"),y=b?b.scrollTop:0,sc=e.querySelector(".frscr"),y2=sc?sc.scrollTop:0,i=e.querySelector("#frin"),iv=i?i.value:"";
-  const an=FR.v==="anim";{const h=frView();if(an||e.__fh!==h||!e.firstChild){if(PKDEV&&!an&&e.firstChild&&FR.v==="pr"&&e.__fv==="pr"&&window.pkMorph)window.pkMorph(e,h);else e.innerHTML=h}e.__fh=an?null:h;e.__fv=FR.v}e.classList.toggle("anm",an);if(an&&FR.anV!==FR.dn){FR.anV=FR.dn;setTimeout(frStage,40)}try{topRefresh()}catch(x){}const vch=FR.lvv!==FR.v;FR.lvv=FR.v;const b2=e.querySelector(".frbody");if(b2&&!(vch&&FR.v==="cp"))b2.scrollTop=y;const s2=e.querySelector(".frscr");if(s2)s2.scrollTop=y2;const i2=e.querySelector("#frin");if(i2&&iv)i2.value=iv;
+  const an=FR.v==="anim";{const h=frView();if(an||e.__fh!==h||!e.firstChild){if(PKDEV&&!an&&e.firstChild&&FR.v==="pr"&&e.__fv==="pr"&&window.pkMorph)window.pkMorph(e,h);else e.innerHTML=h}e.__fh=an?null:h;e.__fv=FR.v}e.classList.toggle("anm",an);if(an&&FR.anV!==FR.dn){FR.anV=FR.dn;setTimeout(frStage,40)}try{topRefresh()}catch(x){}const vch=FR.lvv!==FR.v,ov=FR.lvv;FR.lvv=FR.v;let y3=y;if(PKDEV&&vch){const hm=v=>v==="home"||v==="sim";if(hm(ov)&&!hm(FR.v)){FR.hy=y;FR.hn=FR.v}else if(hm(FR.v)&&!hm(ov)){y3=(FR.hn==="pr"||FR.hn==="fr")&&(ov==="pr"||ov==="fr"||ov==="cp")?(FR.hy||0):0;FR.hn=""}}const b2=e.querySelector(".frbody");if(b2&&!(vch&&FR.v==="cp"))b2.scrollTop=y3;const s2=e.querySelector(".frscr");if(s2)s2.scrollTop=y2;const i2=e.querySelector("#frin");if(i2&&iv)i2.value=iv;
   if(FR.v==="done"&&FR.dn&&FR.dn!==FR.dnA){FR.dnA=FR.dn;setTimeout(frAnim,60)}
   if(FR.v==="ch")chAfter();else if(e.style.height)chKbOff();if(FR.v==="sp"||FR.v==="ch"||FR.v==="cp")try{spAfter()}catch(x){}try{if(e.querySelector("[data-a=spinfo]"))infoOnce("sp",()=>{if(!e.hidden)spInfo()});else if(e.querySelector("[data-a=inf]"))infoOnce("fr",()=>{if(!e.hidden)cvInfo("t")})}catch(x){}}
 function frEl(){let e=$("#frm");
@@ -4762,7 +4762,7 @@ function frEl(){let e=$("#frm");
     e.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.id==="chin"){ev.preventDefault();chSend()}}}
   return e}
 async function frOpen(md){const e=frEl();FR.md=md||"t";const fresh=PKDEV&&(e.hidden||FR.v!=="home");
-  FR.v=(!cuGet()||!(usrGet().n||"").trim())&&!FRS.on?"need":FRS.on?"sim":"home";FR.ld=FRS.on?0:1;e.hidden=false;if(fresh){const q=e.querySelector(".frbody"),w=e.querySelector(".frscr");if(q)q.scrollTop=0;if(w)w.scrollTop=0}frDraw();
+  FR.v=(!cuGet()||!(usrGet().n||"").trim())&&!FRS.on?"need":FRS.on?"sim":"home";FR.ld=FRS.on?0:1;e.hidden=false;if(fresh){const q=e.querySelector(".frbody"),w=e.querySelector(".frscr");if(q)q.scrollTop=0;if(w)w.scrollTop=0;FR.hn=""}frDraw();
   if(FR.v==="need")return;
   await frPub(1);await frLoad();FR.ld=0;try{await chFetch();await chPoll(1)}catch(x){}frDraw()}
 

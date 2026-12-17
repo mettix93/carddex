@@ -872,3 +872,6 @@
 
 ## v922 (DEV)
 - Bustine: (+) sempre visibile, spento se contatore pieno (toast "Contatore pieno") o mancano Pokédollari; blocco contatore+(+) centrato nella pagina
+
+## v923 (DEV)
+- Community: dopo la chat si torna in cima; dopo una pagina utente il tasto indietro riporta allo stesso punto
