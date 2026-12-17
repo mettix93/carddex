@@ -881,3 +881,6 @@
 
 ## v925 (DEV)
 - Pokédex evoluzioni: i cerchi non intercettano più il tocco; tap riconosciuto dalla carta, swipe funziona anche partendo da un cerchio
+
+## v926 (DEV)
+- Chat: "Offri una carta" diventa "Proponi una carta" (menu + e titolo della scelta carte)
