@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v945";
+const APPV="v946";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4085,7 +4085,7 @@ function bcRes(s){if(!s||!s.id||!s.o)return null;const g=BCK.b.o==="g";let c=CAR
 function bcPkTap(i){const s=LIST()[i];if(!s||!s.id){return}
   if(BCK.cerco){const c=CARDS[s.id],el=document.querySelector('#book .slot[data-i="'+i+'"]');if(!c)return;if(s.o){toast("Questa carta ce l’hai già");return}if(c.sid==="Q"||c.sid==="X"||c.sid==="S"||pkLkS(c.sid)){toast("Questa carta non è disponibile");return}
     const k=BCK.sel.indexOf(s.id);if(k>=0){BCK.sel.splice(k,1);if(el)el.classList.remove("bsel");bcPkBar();return}
-    if(BCK.sel.length>=BCK.cap){toast("Puoi cercare al massimo "+BCK.cap+" carte");return}
+    if(BCK.sel.length>=BCK.cap){if(PKDEV&&BCK.cap===1){const o=document.querySelector("#book .slot.bsel");if(o)o.classList.remove("bsel");BCK.sel=[]}else{toast("Puoi cercare al massimo "+BCK.cap+" carte");return}}
     BCK.sel.push(s.id);if(el)el.classList.add("bsel");hap(1);bcPkBar();return}
   if(!s.o){toast("Non hai ancora questa carta");return}const id=bcRes(s);if(!id)return;
   const b=BCK.b,ix=BCK.i,el=document.querySelector('#book .slot[data-i="'+i+'"]'),k=BCK.sel.indexOf(id);
@@ -4749,7 +4749,7 @@ function frEl(){let e=$("#frm");
       else if(a==="spbot"){const S=FRS.sp;if(S&&S.g&&S.g.status==="open"){const u=["sim-g","sim-h","sim-i","sim-j"].find(x=>!S.e.some(y=>y.user_id===x));if(u){const c=["B1","B2","B3","J4"][S.e.length%4];S.e.push({user_id:u,card:c,w:spW(c),created_at:new Date().toISOString()});spFetch().then(()=>frDraw())}}}
       else if(a==="chdel"){/* si cancella solo tenendo premuto (vedi chLp) */}
       else if(a==="cps"){FR.cpk.ci=+d.ci;cpGrid()}else if(a==="tci"){if(d.lk){toast(d.lk==="2"?frNm(FR.u)+" non ha ancora sbloccato questo set":"Non hai ancora sbloccato questo set");return}FR.tci=+d.ci;frDraw();const q=e.querySelector(".frscr");if(q)q.scrollTop=0}
-      else if(a==="cpick"&&FR.cpk.spin){FR.cpk.sel=(FR.cpk.sel||[])[0]===d.i?[]:[d.i];document.querySelectorAll("#frm .cpt").forEach(t=>t.classList.toggle("sel",(FR.cpk.sel||[]).includes(t.dataset.i)));cpBarSync()}
+      else if(a==="cpick"&&(FR.cpk.spin||PKDEV)){FR.cpk.sel=(FR.cpk.sel||[])[0]===d.i?[]:[d.i];document.querySelectorAll("#frm .cpt").forEach(t=>t.classList.toggle("sel",(FR.cpk.sel||[]).includes(t.dataset.i)));cpBarSync()}
       else if(a==="cpick"){const S=FR.cpk.sel=FR.cpk.sel||[],k=S.indexOf(d.i);if(k>=0)S.splice(k,1);else if(S.length>=10){toast("Puoi offrire al massimo 10 carte");return}else S.push(d.i);const t=ev.target.closest(".cpt");if(t)t.classList.toggle("sel",S.includes(d.i));cpBarSync()}
       else if(a==="cpso"){FR.cpk.so=1;const z=document.getElementById("cpsb");if(z)z.outerHTML=fsH(1,FR.cpk.q,"cpso","cpsx","cpq");const q=document.getElementById("cpq");if(q)q.focus()}
       else if(a==="cpsx"){const had=(FR.cpk.q||"").trim();FR.cpk.so=0;FR.cpk.q="";const z=document.getElementById("cpsb");if(z)z.outerHTML=fsH(0,"","cpso","cpsx","cpq");if(had)cpGrid()}
@@ -4878,7 +4878,7 @@ function chKb(){if(chKbOn)return;chKbOn=1;const vv=window.visualViewport;if(vv){
 function chMenu(){if(Date.now()-(FR.mt||0)<700)return;FR.mt=Date.now();const i=document.getElementById("chin");if(i)FR.chv=i.value;const pk=k=>()=>{FR.cpk={k,q:"",ci:null};FR.v="cp";frDraw()};const lq=()=>{if(FREN&&frQLeft()<=0){toast(frWhy().replace("\n",": "),1);return 1}return 0};const items=[["Cerca una carta",()=>{if(lq())return;chPickAlbum(1)}],[PKDEV?"Proponi una carta":"Offri una carta",()=>{if(lq())return;pk("o")()}],["Esibisci una carta",()=>chPickAlbum()],["Spin Roller!",()=>spMenu()]].concat(PKDEV?[["Sfida a squadre",()=>tcMenu()]]:[]);const kb=i&&document.activeElement===i;sheet(items,PKDEV?"Opzioni":"Allega una carta");const sh=$("#sh");if(kb){const v=window.visualViewport,h=v?Math.max(0,innerHeight-v.height-v.offsetTop):0;sh.style.paddingBottom=(h+8)+"px"}}
 /* Esibisci: stessa scelta dell'album delle bacheche (una carta), poi si torna in chat */
 function chPickAlbum(cerco){const e=$("#frm");const i=document.getElementById("chin");if(i)FR.chv=i.value;e.hidden=true;chKbOff();
-  try{bcPick(cerco===1?{o:"g",sz:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
+  try{bcPick(cerco===1?{o:"g",sz:PKDEV?1:10,cards:[],nm:"Chat"}:{o:"g",sz:1,cards:[null],nm:"Chat"},0);if(BCK){BCK.chat=1;if(cerco===1)BCK.cerco=1}}catch(x){e.hidden=false;toast("Album non disponibile")}}
 
 /* swipe indietro dal bordo sinistro (stile iOS) sulle pagine con (<) di community e collezioni */
 (function(){let T=null;const EDGE=24,pick=()=>{for(const id of["#cvs","#frm","#msp","#mkp"]){if(PKDEV&&id==="#frm"&&(FR.v==="home"||FR.v==="sim"||FR.v==="need"))continue;const e=document.querySelector(id);if(e&&!e.hidden&&e.offsetParent!==null||e&&!e.hidden&&getComputedStyle(e).position==="fixed"){const b=e.querySelector(".cvbk")||e.querySelector(".cvx")||e.querySelector("#msx")||e.querySelector("#mkx");if(b)return{e,b}}}return null};
@@ -5065,7 +5065,7 @@ function cpView(HD,IC){const G=cpGroups();if(FR.cpk.ci==null&&G[0])FR.cpk.ci=(G.
   return HD(FR.cpk.spin?"Spin Roller!":(PKDEV?"Proponi una carta":"Offri"),"ch")+(FR.cpk.spin?spCpHead():"")+'<div class="frbody cpbody"><div class="cpch">'+G.map(S=>pillH(GCOLS[S.ci],S.ci===FR.cpk.ci&&!qq,'data-a="cps" data-ci="'+S.ci+'"')).join("")+'</div><div id="cpg">'+cpGridH(G)+'</div></div>'+fsH(so,FR.cpk.q,"cpso","cpsx","cpq")}
 function cpBarSync(){let o=$("#bcpb");const e=$("#frm"),on=FR.v==="cp"&&e&&!e.hidden;if(!on){if(o&&!BCK)o.remove();return}
   if(BCK)return;if(!o){o=document.createElement("div");o.id="bcpb";document.body.appendChild(o)}
-  const n=(FR.cpk.sel||[]).length;o.innerHTML="<span>"+(FR.cpk.spin?(n?"Carta scelta":"Scegli una carta"):n?"Scegli le carte "+n+"/10":"Scegli le carte")+'</span><button class="no">'+"Annulla"+'</button><button class="ok"'+(n?"":" disabled")+">Conferma</button>";
+  const n=(FR.cpk.sel||[]).length;o.innerHTML="<span>"+(FR.cpk.spin||PKDEV?(n?"Carta scelta":"Scegli una carta"):n?"Scegli le carte "+n+"/10":"Scegli le carte")+'</span><button class="no">'+"Annulla"+'</button><button class="ok"'+(n?"":" disabled")+">Conferma</button>";
   o.style.cssText="bottom:var(--fbb,20px);left:16px;right:16px;width:auto;max-width:none;transform:none;justify-content:flex-end;height:64px;padding:0 7px 0 22px";
   o.querySelector(".no").onclick=()=>{FR.cpk.sel=[];FR.cpk.spin=0;FR.v="ch";frDraw()};o.querySelector(".ok").onclick=()=>{if(FR.cpk.spin){spPickOk();return}const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}}
 function cpKb(){const v=window.visualViewport;if(!v||FR.v!=="cp")return;FR.cpkb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));const e=$("#frm");if(e)e.style.setProperty("--cpkb",FR.cpkb+"px");cpBarSync()}

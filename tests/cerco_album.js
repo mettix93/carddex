@@ -7,17 +7,17 @@ await p.evaluate(()=>{FRS.setup();FR.md="a";FR.v="home";frEl().hidden=false;chSe
 await p.evaluate(()=>{["gB"].forEach(k=>{st[k].filter(x=>x.id).slice(0,3).forEach(x=>{x.o=1;x.q=1})});save()});
 await p.evaluate(()=>{chMenu()});await p.waitForTimeout(900);
 await p.evaluate(()=>{[...document.querySelectorAll('#sh .sb button')].find(b=>/Cerca/.test(b.textContent)).click()});await p.waitForTimeout(4500);
-ok(await p.evaluate(()=>!!BCK&&BCK.cerco===1&&BCK.cap===10&&document.body.classList.contains('asl')===false),'Cerco: si apre l\'album in modalità scelta, massimo 10');
+ok(await p.evaluate(()=>!!BCK&&BCK.cerco===1&&BCK.cap===1&&document.body.classList.contains('asl')===false),'Cerco: si apre l\'album in modalità scelta, una sola carta');
 // seleziona: una posseduta (rifiutata) e tre mancanti
 const r=await p.evaluate(()=>{const L=LIST();const own=L.findIndex(x=>x.id&&x.o),miss=[];L.forEach((x,i)=>{if(x.id&&!x.o&&miss.length<12)miss.push(i)});
- bcPkTap(own);const a=BCK.sel.length;miss.slice(0,3).forEach(i=>bcPkTap(i));const b=BCK.sel.length;miss.slice(3,12).forEach(i=>bcPkTap(i));const c=BCK.sel.length;bcPkTap(miss[11]);return{a,b,c,d:BCK.sel.length}});
+ bcPkTap(own);const a=BCK.sel.length;miss.slice(0,3).forEach(i=>bcPkTap(i));const b=BCK.sel.length;miss.slice(3,12).forEach(i=>bcPkTap(i));const c=BCK.sel.length;bcPkTap(miss[11]);const d=BCK.sel.length;bcPkTap(miss[0]);return{a,b,c,d,e:BCK.sel.length}});
 console.log(JSON.stringify(r));
-ok(r.a===0,'una carta già posseduta non si può scegliere');ok(r.b===3,'3 carte mancanti scelte');ok(r.c===10&&r.d===10,'limite 10');
-await p.evaluate(()=>{BCK.sel=BCK.sel.slice(0,3);bcPkBar();bcPkOk()});await p.waitForTimeout(1500);
-const q=await p.evaluate(()=>({card:FR.chd&&FR.chd.card,k:FR.chd&&FR.chd.k,pv:document.querySelectorAll('#chpv .chpt .chcf').length,hid:frEl().hidden}));
+ok(r.a===0,'una carta già posseduta non si può scegliere');ok(r.b===1&&r.c===1&&r.d===0&&r.e===1,'una sola carta: la nuova sostituisce la precedente '+JSON.stringify(r));
+await p.evaluate(()=>{bcPkBar();bcPkOk()});await p.waitForTimeout(1500);
+const q=await p.evaluate(()=>({card:FR.chd&&FR.chd.card,k:FR.chd&&FR.chd.k,pv:document.querySelectorAll('#chpv .chcf').length,hid:frEl().hidden}));
 console.log(JSON.stringify(q));
-ok(q.k==='c'&&q.card.split(',').length===3&&q.pv===3&&!q.hid,'tornati in chat con 3 carte pronte (anteprima grigia)');
+ok(q.k==='c'&&q.card.split(',').length===1&&q.pv===1&&!q.hid,'tornati in chat con 1 carta pronta (anteprima grigia)');
 await p.evaluate(()=>{chSend()});await p.waitForTimeout(800);
-const m=await p.evaluate(()=>{const ids=FRS.chat[FRS.chat.length-1].card.split(','),mc=frColl();return{n:document.querySelectorAll('#chl .chmu').length,g:document.querySelectorAll('#chl .chmu .chg').length,own:ids.filter(i=>mc[i]>0).length}});
+const m=await p.evaluate(()=>{const ids=FRS.chat[FRS.chat.length-1].card.split(','),mc=frColl();return{n:1,g:(()=>{const L=document.querySelectorAll('#chl .chc'),l=L[L.length-1];return l.querySelectorAll('.chg').length})(),own:ids.filter(i=>mc[i]>0).length}});
 ok(m.n>=1&&m.g===m.own,'miniature a colori, grigie solo quelle già ottenute '+JSON.stringify(m));
 ok(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(bad)})();

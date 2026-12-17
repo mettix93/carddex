@@ -951,3 +951,6 @@
 
 ## v945 (DEV)
 - Chat: toccando un Cerco di cui non hai la carta doppia compare un avviso e non si apre la scelta carte.
+
+## v946 (DEV)
+- Chat: Cerco e Offro una sola carta alla volta (scegliendone un’altra sostituisce la precedente); barra "Scegli una carta / Carta scelta".
