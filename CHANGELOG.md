@@ -975,3 +975,6 @@
 
 ## v953 (DEV)
 - Bacheche a schermo intero: i tasti in alto a destra (Esci da schermo intero, Chiudi) restano esattamente dove sono nella pagina Bacheche.
+
+## v954 (DEV)
+- Preferiti: griglia nella stessa posizione verticale dell'Album (stessa altezza intestazione).
