@@ -849,3 +849,6 @@
 
 ## v915 (DEV, senza Pop Pack)
 - Schermata Bustine: in alto Missioni, Mercatino, Pokédollari (pillola); contatore bustine in basso a destra allineato al bottone "+1 bustina", stesso stile del contatore energie, testo x/6.
+
+## v916 (DEV)
+- Spin Roller: avatar sotto le carte piu grandi (28 px), simboli di rarita sulle carte in palio, la schermata scorre cosi dalla 5a carta in poi si vedono tutte con avatar e nome.
