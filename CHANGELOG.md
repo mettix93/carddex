@@ -875,3 +875,6 @@
 
 ## v923 (DEV)
 - Community: dopo la chat si torna in cima; dopo una pagina utente il tasto indietro riporta allo stesso punto
+
+## v924 (DEV)
+- Pokédex evoluzioni: cerchio del Pokémon selezionato con riempimento uguale al contorno (uniforme)
