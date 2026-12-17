@@ -963,3 +963,6 @@
 
 ## v949 (DEV)
 - Pillole "annullata", "rifiutata", "scaduta": vuote con testo e contorno grigi (come "completato" vuota azzurra).
+
+## v950 (DEV)
+- Scambi conclusi: stati al maschile (annullato, rifiutato, scaduto, completato); "Ti offriva" diventa "Offriva".
