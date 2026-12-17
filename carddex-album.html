@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v927";
+const APPV="v928";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3646,7 +3646,7 @@ function cvBuild(){let e=$("#cvs");if(e)return e;e=document.createElement("div")
   $("#cvq").onclick=()=>cvInfo(TRM);
   $("#cvcv").onclick=ptOpen;$("#cvpp").onclick=()=>{if(!PKDEV&&!(pkSt().pp||0)){toast("Non hai Pop Pack da aprire. Converti Pokédollari.",1);return}ppGo()};
   $("#trp").onclick=trPaste;$("#tro").onclick=trGo;
-  $("#cvok").onclick=()=>{if(PKDEV){let t0=0;for(const x of cvList()){const k=cvSel[x.c.id]||0;if(k>0)t0+=k*cvPt(x.c)}if(t0>0&&(pkSt().pts||0)+t0>999){try{sfx("mkn")}catch(q){}toast("Hai raggiunto il massimo di Pokédollari",1);return}}let tot=0,n=0;for(const x of cvList()){const k=cvSel[x.c.id]||0;if(k>0){x.s.q-=k;tot+=k*cvPt(x.c);n+=k}}if(!tot)return;save();const o=pkSt(),b0=o.pts||0,g=PKDEV?0:Math.floor((b0+tot)/PKCOST)-Math.floor(b0/PKCOST);o.pts=b0+tot;pkSv(o);{const M=msSt();M.earn=(M.earn||0)+tot;msSv(M)}cvSel={};cvSync();if(g>0){ppGive(g);ptDone=g;ptOpen(1);sfx("coin");sfx("gain",.45)}else toast(n+(n===1?" carta":" carte")+" → +"+tot+(tot===1?" Pokédollaro":" Pokédollari")+"!");cvPb();pkBarUpd()};
+  $("#cvok").onclick=()=>{if(PKDEV){let t0=0;for(const x of cvList()){const k=cvSel[x.c.id]||0;if(k>0)t0+=k*cvPt(x.c)}if(t0>0&&(pkSt().pts||0)+t0>999){try{sfx("mkn")}catch(q){}toast("Hai raggiunto il massimo di Pokédollari",1);return}if(t0>0&&TRM!=="t"&&!window.__cvGo&&window.cvRecap){window.cvRecap(()=>{window.__cvGo=1;try{$("#cvok").onclick()}finally{window.__cvGo=0}});return}}let tot=0,n=0;for(const x of cvList()){const k=cvSel[x.c.id]||0;if(k>0){x.s.q-=k;tot+=k*cvPt(x.c);n+=k}}if(!tot)return;save();const o=pkSt(),b0=o.pts||0,g=PKDEV?0:Math.floor((b0+tot)/PKCOST)-Math.floor(b0/PKCOST);o.pts=b0+tot;pkSv(o);{const M=msSt();M.earn=(M.earn||0)+tot;msSv(M)}cvSel={};cvSync();if(g>0){ppGive(g);ptDone=g;ptOpen(1);sfx("coin");sfx("gain",.45)}else toast(n+(n===1?" carta":" carte")+" → +"+tot+(tot===1?" Pokédollaro":" Pokédollari")+"!");cvPb();pkBarUpd()};
   e.querySelector(".cvg").onclick=ev=>{const b=ev.target.closest(".cvt");if(!b)return;const id=b.dataset.id,x=cvList().find(y=>y.c.id===id);if(!x)return;const k=cvSel[id]||0,m=ev.target.closest(".cvm");if(!m)return;if(m.dataset.d==="-1"){if(k>0)cvSel[id]=k-1}else if(cvRoom(x,k)>0)cvSel[id]=k+1;try{navigator.vibrate&&navigator.vibrate(8)}catch(q){}cvUpd()};
   return e}
 function cvNum(el,v){if(!el)return;const o=el.textContent;el.textContent=v;if(el.id==="cvp")el.classList.toggle("z",!v);if(String(v)!==o&&el.dataset.i&&(el.id!=="cvp"||v>0)){try{el.animate([{transform:"scale(1)"},{transform:"scale(1.3)"},{transform:"scale(1)"}],{duration:280,easing:"ease-out"})}catch(e){}}el.dataset.i=1}
@@ -5661,5 +5661,33 @@ setTimeout(upd,300)})();
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body #frm .frbody.spbody{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:24px;box-sizing:border-box}";document.head.appendChild(st)})();
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body #pkbar .ppr .pbg.ppg:first-child{width:79px!important;box-sizing:border-box;justify-content:center}html body #cvs .cvhd .cvpg:first-child{width:79px!important;box-sizing:border-box;justify-content:center}html body .mkbal{width:79px!important;padding:0!important;box-sizing:border-box;justify-content:center}html body #frm .frpl2 .frpg{width:79px;box-sizing:border-box;justify-content:center}html body #frm .cvhd.hdt:has(.frpl2) .frtb{margin:0 calc(var(--hbr,16px) + 123px) 0 52px!important}html body #rcp .rqt{padding-right:94px}";document.head.appendChild(st)})();
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body :is(#cvs .cvf2 .cvn small,#frm .frcs small){font:600 13px -apple-system,system-ui,sans-serif!important;color:#8e8e93!important}html:not(.gml) body :is(#cvs .cvf2 .cvn small,#frm .frcs small){color:rgba(235,235,245,.6)!important}";document.head.appendChild(st)})();
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html body #cvs #rcp{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;--rth:calc((88vh - 300px)/5)}
+html body #cvs #rcp .rqs{padding-top:24px}html body #cvs #rcp .rqt{min-height:44px;display:flex;align-items:center;margin-top:0}
+html body #cvs #rcp .frpl2{position:absolute;top:24px;right:16px;height:44px;display:flex;align-items:center}html body #cvs #rcp .frpg{height:44px;border-radius:22px;display:flex;align-items:center;padding:0 1px;box-sizing:border-box;background:var(--gbg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--gbd);box-shadow:inset 0 1px 0 var(--ghi),var(--gsh);color:var(--gtx)}html body #cvs #rcp .frpg button{height:38px;padding:0 12px 0 10px;gap:5px;border-radius:22px;background:none;border:0;box-shadow:none;color:var(--gtx);display:flex;align-items:center;justify-content:center;font:700 15px/1 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}html body #cvs #rcp .frpg svg{width:21px;height:21px;color:var(--gtx);margin:0}html:not(.gml) body #cvs #rcp .frpg svg,html:not(.gml) body #cvs #rcp .frpg button{color:#fff}
+#rcp .rqh svg{width:1.05em;height:1.05em;vertical-align:-.17em;margin-left:.3em;fill:currentColor}#rcp .rqh i{font-style:normal;margin:0 .5em}
+#rcp .rqq{align-self:center;flex:none;font:600 13px -apple-system,system-ui,sans-serif;color:#8e8e93;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}html:not(.gml) #rcp .rqq{color:rgba(235,235,245,.6)}
+html body #cvs #rcp .rqf .frb2{height:48px;margin:0;padding:0 18px;border:0;border-radius:24px;background:rgba(27,42,73,.1);color:#1b2a49;font:600 16px -apple-system,system-ui,sans-serif;flex:1;width:auto;white-space:nowrap}html body #cvs #rcp .rqf .frb2.p{background:#0a84ff;color:#fff}html:not(.gml) body #cvs #rcp .rqf .frb2{background:rgba(255,255,255,.12);color:#fff}html:not(.gml) body #cvs #rcp .rqf .frb2.p{background:#0a84ff}#rcp .rqf .frb2 svg{display:inline!important;width:1em!important;height:1em!important;vertical-align:-.14em}`;document.head.appendChild(st);
+const SY={C:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/></svg>',U:'<svg viewBox="0 0 24 24"><path d="M12 2.7 21.3 12 12 21.3 2.7 12Z"/></svg>',R:'<svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.4l7.1-.6Z"/></svg>'};
+const NM={C:["comune","comuni"],U:["non comune","non comuni"],R:["rara","rare"]};
+const kk=c=>{const d=rdOf(c);return d&&d.r&&SY[d.r]?d.r:"C"};
+function item(x,n){const c=x.c,sn=(typeof SETS!=="undefined"&&SETS[c.sid]?SETS[c.sid].n:""),nu=(typeof numTxt==="function"?numTxt(c):"");
+ return'<div class="rqi" data-q="'+c.id+'"><div class="rqx"><div class="cvf">'+face(c,0)+'</div><span class="cvr">'+trSym(c)+'</span></div><div class="rqn"><span>'+nmH(c.name)+'</span><small>'+esc([sn,nu].filter(Boolean).join(" · "))+'</small></div>'+(n>1?'<span class="rqq">×'+n+'</span>':"")+'<button class="rqm" data-id="'+c.id+'" aria-label="Rimuovi">−</button></div>'}
+window.cvRecap=function(go){const e=$("#cvs");if(!e)return;const old=document.getElementById("rcp");if(old)old.remove();
+ const d=document.createElement("div");d.id="rcp";d.innerHTML='<div class="rqb"></div><div class="rqs"><h3 class="rqt">Riepilogo conversione</h3><div class="frpl2"><div class="frpg"><button>'+COINL+'<b></b></button></div></div><div class="rqh"><span style="grid-column:1/-1;white-space:nowrap"></span></div><div class="rql"></div><div class="rqf"><button class="frb2" data-a="x">Modifica</button><button class="frb2 p" data-a="ok"></button></div></div>';
+ e.appendChild(d);
+ const draw=()=>{const L=cvList().filter(x=>(cvSel[x.c.id]||0)>0),G={R:[],U:[],C:[]},cnt={R:0,U:0,C:0};let tot=0;
+  L.forEach(x=>{const k=cvSel[x.c.id],r=kk(x.c);G[r].push([x,k]);cnt[r]+=k;tot+=k*cvPt(x.c)});
+  if(!L.length){d.remove();return false}
+  const y=d.querySelector(".rql").scrollTop;
+  d.querySelector(".rqh span").innerHTML=["C","U","R"].filter(r=>cnt[r]).map(r=>cnt[r]+" "+NM[r][cnt[r]===1?0:1]+SY[r]).join('<i>·</i>');
+  d.querySelector(".rql").innerHTML=["R","U","C"].filter(r=>G[r].length).map(r=>{const a=G[r].map(([x,k])=>item(x,k));return'<div class="rqw"><div class="rqc">'+a.filter((_,j)=>j%2===0).join("")+'</div><div class="rqc">'+a.filter((_,j)=>j%2===1).join("")+'</div></div>'}).join("");
+  d.querySelector(".rql").scrollTop=y;
+  d.querySelector(".frpg b").textContent=pkSt().pts||0;
+  d.querySelector('[data-a=ok]').innerHTML="Converti (+"+tot+COINL+")";return true};
+ draw();
+ d.onclick=ev=>{const b=ev.target.closest("button,.rqb");if(!b)return;
+  if(b.classList.contains("rqb")||b.dataset.a==="x"){d.remove();return}
+  if(b.dataset.a==="ok"){d.remove();go();return}
+  if(b.classList.contains("rqm")){const id=b.dataset.id,k=cvSel[id]||0;if(k>1)cvSel[id]=k-1;else delete cvSel[id];try{navigator.vibrate&&navigator.vibrate(8)}catch(q){}try{cvUpd()}catch(q){}draw()}}}})();
 </script>
 </body></html>

@@ -888,3 +888,6 @@
 ## v927 (DEV)
 - Chat: etichetta sulla bolla "Offro" diventa "Propongo"
 - PokéBank e Offri/Chiedi: etichette "Da convertire" e "Costo" più grandi, semibold, grigie (come i titoli di sezione)
+
+## v928 (DEV)
+- PokéBank: foglio "Riepilogo conversione" prima di convertire (riepilogo per rarità con simboli, carte con xN a sinistra del tasto −, Modifica / Converti (+N))
