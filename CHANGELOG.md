@@ -1010,3 +1010,6 @@
 - Dissolvenza ora copre anche Community (usciva/entrava senza).
 - Transizioni: dissolvenza solo tra le 5 pagine della barra; Collezione<->Album netto.
 - Bacheche: centro barra sempre validato (fallback altezza-52) cosi pallini e "Bacheca 1/x" non finiscono fuori schermo.
+
+## v963 (DEV)
+- Avvio: la copertura nascondeva solo #app, ma Bustine (#pk) sta fuori: ora nasconde tutto finche non e pronto.
