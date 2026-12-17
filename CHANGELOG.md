@@ -969,3 +969,6 @@
 
 ## v951 (DEV)
 - Pagina amico: un solo scambio espanso alla volta (aprendone uno si chiude il precedente).
+
+## v952 (DEV)
+- Missioni: niente barra menu (come il Mercatino); la barra torna alla chiusura.

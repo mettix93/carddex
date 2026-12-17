@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v951";
+const APPV="v952";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5739,8 +5739,8 @@ setInterval(sync,20000);document.addEventListener("visibilitychange",sync);setTi
 /* v940 (DEV): distanza uguale tra testo e icona (1px), ovunque; conferma Annulla con tasto grigio */
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body #frm .frbr .frs{gap:0}html body :is(#rcp,#cvs) .rqf .frb2 svg{margin:0 0 0 1px!important}html body #frm .frcs b .frbolt{margin:0 0 0 1px}html body #tst .frbolt{margin:0 0 0 1px}html body .coin.cm{margin-left:-2px}html body #cvi2 .cvfl .frbolt{margin-left:-5px}";document.head.appendChild(st)})();
 /* v941 (DEV): niente barra menu nel Mercatino */
-(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="body.mkOn #app #nv,body.mkOn #pknv{visibility:hidden!important;pointer-events:none!important}html body #mkp .msw2{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}";document.head.appendChild(st);
-const f=()=>{try{const m=document.getElementById("mkp"),on=!!m&&!m.hidden&&m.offsetParent!==null;if(document.body.classList.contains("mkOn")!==on)document.body.classList.toggle("mkOn",on)}catch(e){}};
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="body.mkOn #app #nv,body.mkOn #pknv{visibility:hidden!important;pointer-events:none!important}html body :is(#mkp,#msp) .msw2{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}";document.head.appendChild(st);
+const f=()=>{try{const vs=x=>{const m=document.getElementById(x);return !!m&&!m.hidden&&m.offsetParent!==null},on=vs("mkp")||vs("msp");if(document.body.classList.contains("mkOn")!==on)document.body.classList.toggle("mkOn",on)}catch(e){}};
 const pk=document.getElementById("pk");if(pk)new MutationObserver(f).observe(pk,{attributes:true,childList:true,subtree:true,attributeFilter:["hidden","class","style"]});
 document.addEventListener("click",()=>setTimeout(f,60),true);setInterval(f,1000);f()})();
 /* v943 (DEV): tasto Compra del Mercatino come gli altri: "Compra (−120 moneta)" */
