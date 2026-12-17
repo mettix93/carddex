@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v930";
+const APPV="v931";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5679,7 +5679,7 @@ window.cvRecap=function(go){const e=$("#cvs");if(!e)return;const old=document.ge
   L.sort((a,b)=>a.ci-b.ci||(a.c.num||0)-(b.c.num||0));L.forEach(x=>{const k=cvSel[x.c.id],r=kk(x.c);G[gk(x.c)].push([x,k]);cnt[r]+=k;tot+=k*cvPt(x.c)});
   if(!L.length){d.remove();return false}
   const y=d.querySelector(".rql").scrollTop;
-  d.querySelector(".rqh span").innerHTML=["C","U","R"].filter(r=>cnt[r]).map(r=>cnt[r]+" "+NM[r][cnt[r]===1?0:1]+SY[r]).join('<i>·</i>');
+  d.querySelector(".rqh span").innerHTML=["R","U","C"].filter(r=>cnt[r]).map(r=>cnt[r]+" "+NM[r][cnt[r]===1?0:1]+SY[r]).join('<i>·</i>');
   d.querySelector(".rql").innerHTML=["H","R","U","C"].filter(r=>G[r].length).map(r=>{const a=G[r].map(([x,k])=>item(x,k));return'<div class="rqw"><div class="rqc">'+a.filter((_,j)=>j%2===0).join("")+'</div><div class="rqc">'+a.filter((_,j)=>j%2===1).join("")+'</div></div>'}).join("");
   d.querySelector(".rql").scrollTop=y;
   d.querySelector(".frpg b").textContent=pkSt().pts||0;

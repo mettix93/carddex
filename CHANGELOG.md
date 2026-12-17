@@ -898,3 +898,6 @@
 
 ## v930 (DEV)
 - Pillola Pokédollari: testo+simbolo centrati esattamente (come in Mercatino) anche in Bustine e PokéBank; area di tocco su tutta la pillola
+
+## v931 (DEV)
+- Riepilogo conversione: riga sotto il titolo in ordine rare, non comuni, comuni
