@@ -987,3 +987,8 @@
 - Scelta carte (barra Annulla/Conferma) invariata.
 ## v957 (DEV)
 - Senza barra menu riscritto: regole CSS immediate (niente flash all avvio, in Bacheche e Squadra), correzioni verticali per frame; Bacheche non si muove piu durante/dopo lo swipe.
+
+## v958 (DEV)
+- Bolla della barra menu ferma se resta sulla stessa icona (tornando da pagine secondarie).
+- Avvio: app nascosta finche non parte (niente schermata grigia con tasti album).
+- Bacheche: "Bacheca 1/x" nella stessa posizione del numero pagina album; posizione barra ricalcolata se cambia la finestra.

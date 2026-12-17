@@ -12,7 +12,7 @@ const t=th+': ';
 ok(m.nb&&m.nv==='none',t+'Bacheche: barra nascosta');
 ok(Math.abs(m.xL-16)<.6&&Math.abs(m.fR-386)<.6,t+'freccia a sinistra, tasti a destra '+m.xL+'/'+m.fR);
 ok(Math.abs(m.dC-822)<1,t+'pallini al posto della barra '+m.dC.toFixed(1));
-const gs=[m.inf[0]-m.hb,m.cs[0]-m.inf[1],m.pn[0]-m.cs[1],m.dT-m.pn[1]];
+const gs=[m.inf[0]-m.hb,m.cs[0]-m.inf[1],m.pn[0]-m.cs[1]];ok(Math.abs((m.dT-m.pn[1])-36)<1.5,t+'Bacheca 1/x come numero pagina album (distanza dai pallini '+(m.dT-m.pn[1]).toFixed(1)+')');
 ok(Math.max(...gs)-Math.min(...gs)<2.5,t+'spazi uguali '+gs.map(x=>x.toFixed(1)).join('/'));
 if(th==='c'){await p.evaluate(()=>{document.querySelector('#set .bcfsb').click()});await p.waitForTimeout(900);
  const f=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),l=s=>R(document.querySelector('#set '+s)),o=s=>R(document.querySelector('#bcfs '+s));return {e:[o('.bfe').left,o('.bfe').top],fsb:[l('.bcfsb').left,l('.bcfsb').top],x:[o('.bfx').left,o('.bfx').top],bcx:[l('.bcx').left,l('.bcx').top]}});
