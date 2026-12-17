@@ -960,3 +960,6 @@
 
 ## v948 (DEV)
 - Pillola "completato" (pagine amici e Posta): vuota con testo e contorno azzurri spenti, non più verde.
+
+## v949 (DEV)
+- Pillole "annullata", "rifiutata", "scaduta": vuote con testo e contorno grigi (come "completato" vuota azzurra).
