@@ -966,3 +966,6 @@
 
 ## v950 (DEV)
 - Scambi conclusi: stati al maschile (annullato, rifiutato, scaduto, completato); "Ti offriva" diventa "Offriva".
+
+## v951 (DEV)
+- Pagina amico: un solo scambio espanso alla volta (aprendone uno si chiude il precedente).
