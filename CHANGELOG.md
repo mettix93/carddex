@@ -1029,3 +1029,6 @@
 
 ## v968 (DEV)
 - Pokedex: caselle senza carte, nome solo inizio e numero esatto
+
+## v969 (DEV)
+- Pokedex ricerca: per i Pokemon ottenuti contano solo le carte possedute (non piu le carte non ancora ottenute)
