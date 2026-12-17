@@ -954,3 +954,6 @@
 
 ## v946 (DEV)
 - Chat: Cerco e Offro una sola carta alla volta (scegliendone un’altra sostituisce la precedente); barra "Scegli una carta / Carta scelta".
+
+## v947 (DEV)
+- Chat: toccando un Offro la cui carta l’altro non ha più doppia compare "Carta non più disponibile" e non si apre lo scambio.
