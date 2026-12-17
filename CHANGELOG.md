@@ -858,3 +858,7 @@
 
 ## v918 (DEV)
 - Da Community verso un'altra pagina del menu (es. Account) ora c'e sempre la dissolvenza; prima era istantaneo quando la pagina era gia aperta sotto.
+
+## v919 (DEV)
+- Bustine: il contatore sta al centro; il bottone "+1 bustina" e diventato un cerchio (+) a destra, solo se il contatore non e pieno (spento se mancano Pokédollari). Tocco: popup di conferma.
+- Mercatino chiuso: "Riapre tra N giorni" conta i giorni di calendario (giovedi = 2 giorni); da venerdi 00:00 conto in ore e minuti.
