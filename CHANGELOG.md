@@ -1016,3 +1016,7 @@
 
 ## v964 (DEV)
 - Bacheche/Album: usa l altezza reale del layout (clientHeight) invece di innerHeight, che su iPhone in app a schermo intero riporta 812 invece di 874; diagnostica estesa.
+
+## v965 (DEV)
+- Avvio: copertura con opacity su body (nessuna schermata vecchia visibile)
+- Bacheche: #set senza overflow/scroll iOS/animazione per far comparire pallini e Bacheca n/N
