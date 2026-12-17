@@ -948,3 +948,6 @@
 
 ## v944 (DEV)
 - Bustine: riflesso specchiato (inclinazione opposta) e staccato dalla bustina quanto basta perché con il dondolio massimo gli angoli non si tocchino; solo DEV.
+
+## v945 (DEV)
+- Chat: toccando un Cerco di cui non hai la carta doppia compare un avviso e non si apre la scelta carte.

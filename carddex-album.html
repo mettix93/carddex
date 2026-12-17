@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v944";
+const APPV="v945";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4756,7 +4756,7 @@ function frEl(){let e=$("#frm");
       else if(a==="frso"){FR.sqo=1;frDraw();const q=document.getElementById("frsq");if(q)q.focus()}
       else if(a==="frsx"){FR.sqo=0;const had=(FR.sq||"").trim();FR.sq="";if(had)frDraw();else{const z=document.getElementById("cpsb");if(z)z.outerHTML=fsH(0,"","frso","frsx","frsq")}}
       else if(a==="cpok"){if(FR.cpk.spin){spPickOk();return}const S=FR.cpk.sel||[];if(!S.length)return;FR.chd={card:S.join(","),k:"o"};FR.v="ch";frDraw()}
-      else if(a==="chtr"){const ids=chIds(d.ids);FR.u=d.u;FR.ex=new Set();FR.v="fr";frDraw();await frCo(d.u);const my=frSpareOf(frColl(),frResv()),fs=frSpareOf(FR.co[d.u]||{});FR.gv={};FR.gt={};ids.forEach(i=>{if(d.k==="c"){if(my[i])FR.gv[i]=1}else if(fs[i])FR.gt[i]=1});FR.tab=d.k==="c"?"give":"take";FR.sq="";FR.sqo=0;FR.v="pr";frDraw()}
+      else if(a==="chtr"){const ids=chIds(d.ids);if(PKDEV&&d.k==="c"){let m0={};try{m0=frSpareOf(frColl(),frResv())}catch(x){}if(!ids.some(i=>m0[i])){toast(ids.length>1?"Non hai nessuna di queste carte doppia":"Non hai questa carta doppia");return}}FR.u=d.u;FR.ex=new Set();FR.v="fr";frDraw();await frCo(d.u);const my=frSpareOf(frColl(),frResv()),fs=frSpareOf(FR.co[d.u]||{});FR.gv={};FR.gt={};ids.forEach(i=>{if(d.k==="c"){if(my[i])FR.gv[i]=1}else if(fs[i])FR.gt[i]=1});FR.tab=d.k==="c"?"give":"take";FR.sq="";FR.sqo=0;FR.v="pr";frDraw()}
       else if(a==="alb"){frAlb()}else if(a==="dn"){if(FRS.on){FR.dn=null;FR.v="sim";frDraw()}else if(FR.dq.length){FR.dn=FR.dq[0];FR.v="ann";FR.dnA=null;frDraw()}else{FR.dn=null;e.hidden=true;FR.v="home";frLoad()}}
       else if(a==="send"){const tl=o=>{const r=[];Object.keys(o).forEach(i=>{for(let k=0;k<o[i];k++)r.push(i)});return r};b.disabled=true;try{await frSend(FR.u,tl(FR.gv),tl(FR.gt));toast("Proposta inviata: vale 24 ore");FR.v="mail"}catch(x){toast(x.message||"Errore")}frDraw()}
       else if(a==="see"){if(FR.dq[0]===FR.dn)FR.dq.shift();frDqSave();FR.v="anim";FR.dnA=null;frDraw()}else if(a==="skip"){frSkip()}else if(a==="ex"){if(FR.ex.has(d.t))FR.ex.delete(d.t);else FR.ex.add(d.t);frDraw()}else if(a==="cvc"){e.hidden=true;trTab("c")}else if(a==="inf"){cvInfo("t")}else if(a==="mail"){FR.v="mail";frDraw()}else if(a==="cod"){e.hidden=true;trTab("t")}
