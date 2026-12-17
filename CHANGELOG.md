@@ -924,3 +924,8 @@
 - Posta: bottoni sotto gli scambi espansi allineati a destra con i tasti principali
 - Offri/Chiedi: nuova frase sotto il titolo, "Stessa rarità, entro le tue Energie Scambio", su una riga
 - Riepilogo scambio: le copie della stessa carta sono voci separate, senza ×2
+
+## v938 (DEV)
+- Apertura bustina: i raggi dietro le carte hanno sempre lo stesso colore (non anticipano più holo/rara)
+- Orizzontale: nell'apertura bustina pacchetto più in alto e tasti Apri visibili
+- Pallino sulla tab Bustine quando il Mercatino è aperto e non visto, sparisce insieme a quello sul Mercatino
