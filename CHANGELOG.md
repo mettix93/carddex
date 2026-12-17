@@ -907,3 +907,7 @@
 
 ## v933 (DEV)
 - Swipe indietro da Mercatino: fondo pieno come le altre pagine (niente preview di Bustine sotto)
+
+## v934 (DEV)
+- Riepilogo conversione: il ×N ha lo stesso colore del tasto (−)
+- PokéBank: rientrando riparte sempre dalla cima della pagina

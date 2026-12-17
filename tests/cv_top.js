@@ -1,0 +1,14 @@
+const {chromium,devices}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:780},serviceWorkers:'block'});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(String(e)));
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await c.addInitScript(()=>{sessionStorage.cdmode='g';localStorage.setItem('carddex_env','dev');for(const k of['cv','fr','mk','sp','tt'])localStorage.setItem('carddex_info_'+k,'1')});
+await p.goto('http://localhost:8766/carddex-album.html');await p.waitForTimeout(1500);
+const sc=()=>p.evaluate(()=>{const e=document.querySelector('#cvs');if(!e)return null;return [...e.querySelectorAll('*'),e].filter(x=>x.scrollHeight>x.clientHeight+5&&/auto|scroll/.test(getComputedStyle(x).overflowY)).map(x=>(x.id||x.className)+':'+x.scrollTop)});
+await p.evaluate(()=>{let k=0;for(const co of COLS)for(const s of st[co.k]){if(k>=40)break;s.o=1;s.q=4;k++}});await p.evaluate(()=>{document.getElementById("pk").hidden=false;cvOpen()});await p.waitForTimeout(600);
+console.log(await sc());
+await p.evaluate(()=>{const e=document.querySelector('#cvs');[...e.querySelectorAll('*'),e].filter(x=>x.scrollHeight>x.clientHeight+5&&/auto|scroll/.test(getComputedStyle(x).overflowY)).forEach(x=>x.scrollTop=300)});
+console.log('dopo scroll',await sc());
+await p.evaluate(()=>{document.querySelector('#cvs').hidden=true;cvOpen()});await p.waitForTimeout(600);
+const r=await sc();console.log('riaperto',r);ok(r&&r.every(x=>/:0$/.test(x)),'PokéBank riparte dalla cima');
+ok(!er.length,'nessun errore '+er.join('|'));await b.close();process.exit(bad)})();
