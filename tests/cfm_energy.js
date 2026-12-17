@@ -1,0 +1,31 @@
+// v940 (DEV, energie): conferma Accetta/Annulla con costo/rimborso; distanza icona 1px; tasto Annulla grigio
+const {chromium,devices}=require('playwright');
+const PORT=process.env.PORT||8766;let bad=0;const ok=(c,m)=>{console.log((c?'OK   ':'FAIL ')+m);if(!c)bad=1};
+(async()=>{const b=await chromium.launch();
+for(const th of ['c','n']){const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:800},serviceWorkers:'block'});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(String(e)));
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await c.addInitScript(t=>{localStorage.setItem('carddex_devok','1');localStorage.setItem('carddex_env','dev');localStorage.setItem('carddex_theme',t);sessionStorage.cdmode='g';['cv','fr','mk','sp','tt'].forEach(k=>localStorage.setItem('carddex_info_'+k,'1'))},th);
+await p.goto('http://localhost:'+PORT+'/carddex-album.html');await p.waitForTimeout(1800);
+const setup=()=>p.evaluate(()=>{frOpen("t");FRS.setup();const by={C:[],U:[],R:[]};Object.values(CARDS).forEach(c=>{if(c.kd==="p"&&c.dex&&c.sid==="B"){const k=trK(c);if(by[k]&&by[k].length<6)by[k].push(c.id)}});const n=Date.now(),e=new Date(n+20*36e5).toISOString(),d=new Date(n-36e5).toISOString();
+FR.tr=[{id:"r1",from_user:"sim-g",to_user:"sim-me",give:[by.R[0]],get:[by.R[1]],status:"pending",created_at:d,expires_at:e},{id:"s1",from_user:"sim-me",to_user:"sim-m",give:[by.U[2]],get:[by.U[3]],status:"pending",created_at:d,expires_at:e}];FR.ex=new Set(["r1","s1"]);FR.v="mail";frDraw()});
+const gap=s=>p.evaluate(s=>{const v=document.querySelector(s+' svg'),n=v.previousSibling,r=document.createRange();r.selectNodeContents(n);const q=r.getClientRects(),l=q[q.length-1];return Math.round((v.getBoundingClientRect().left-l.right)*10)/10},s);
+await setup();await p.waitForTimeout(500);
+ok(await gap('#frm [data-a=acc]')===1&&await gap('#frm [data-a=can]')===1,th+': Accetta/Annulla icona a 1px');
+ok(await p.evaluate(()=>/Annulla \(\+2\s*\)?$/.test(document.querySelector('#frm [data-a=can]').textContent.replace(/\s+/g,' ').trim())||/\(\+2/.test(document.querySelector('#frm [data-a=can]').textContent)),th+': Annulla (+2)');
+await p.click('#frm [data-a=can]');await p.waitForTimeout(300);
+ok(await p.evaluate(()=>{const b=[...document.querySelectorAll('#trm .trbtn')];return b.length===2&&!b[0].classList.contains('p')&&/Annulla proposta/.test(b[0].textContent)&&/Riavrai 2 Energie Scambio/.test(document.querySelector('#trm .trn').textContent)}),th+': conferma Annulla grigia, "Riavrai 2 Energie Scambio"');
+ok(await gap('#trm .trbtn.pkcf')===1,th+': conferma icona a 1px');
+await p.evaluate(()=>document.querySelectorAll('#trm .trbtn')[1].click());await p.waitForTimeout(200);
+ok(await p.evaluate(()=>FR.tr.find(t=>t.id==="s1").status==="pending"),th+': Indietro non annulla');
+await p.click('#frm [data-a=acc]');await p.waitForTimeout(300);
+ok(await p.evaluate(()=>{const b=document.querySelector('#trm .trbtn.p');return !!b&&/Accetta/.test(b.textContent)&&/Usi 3 Energie Scambio/.test(document.querySelector('#trm .trn').textContent)}),th+': conferma Accetta blu con costo');
+await p.evaluate(()=>document.querySelectorAll('#trm .trbtn')[1].click());await p.waitForTimeout(200);
+ok(await p.evaluate(()=>FR.tr.find(t=>t.id==="r1").status==="pending"),th+': Annulla (conferma) non accetta');
+await p.click('#frm [data-a=can]');await p.waitForTimeout(300);const l0=await p.evaluate(()=>frPtLeft());
+await p.evaluate(()=>document.querySelectorAll('#trm .trbtn')[0].click());await p.waitForTimeout(500);
+ok(await p.evaluate(()=>FR.tr.find(t=>t.id==="s1").status==="cancelled")&&await p.evaluate(()=>frPtLeft())===l0+2,th+': annulla rimborsa 2');
+ok(await p.evaluate(()=>/Proposta annullata \(\+2/.test(document.querySelector('#tst').textContent)),th+': toast con rimborso');
+await setup();await p.waitForTimeout(300);await p.click('#frm [data-a=acc]');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#trm .trbtn.p').click());await p.waitForTimeout(800);
+ok(await p.evaluate(()=>FR.tr.find(t=>t.id==="r1").status==="accepted"),th+': conferma Accetta accetta');
+ok(!er.length,th+': nessun errore '+er.join('|'));await c.close()}
+await b.close();process.exit(bad)})();
