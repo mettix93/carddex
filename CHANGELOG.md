@@ -884,3 +884,7 @@
 
 ## v926 (DEV)
 - Chat: "Offri una carta" diventa "Proponi una carta" (menu + e titolo della scelta carte)
+
+## v927 (DEV)
+- Chat: etichetta sulla bolla "Offro" diventa "Propongo"
+- PokéBank e Offri/Chiedi: etichette "Da convertire" e "Costo" più grandi, semibold, grigie (come i titoli di sezione)

@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v926";
+const APPV="v927";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4812,7 +4812,7 @@ function chBn(L){if(!L.length||!chSeen())return;const m=L[L.length-1];if(m.id<=(
 function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user_id===(FR.me&&FR.me.uid)?"Tu":(m.name||"?"))+": "+(String(m.body||"").trim()||(m.card?"ha allegato una carta":""))):"Scrivi ai membri della community";
   return'<button class="frr" data-a="ch"><span class="fra chi">'+CHSV+'</span>'+'<span class="frn1">Chat della community<small>'+pv+"</small></span>"+(n?'<em class="frb">'+(n>9?"9+":n)+"</em>":"")+CH+"</button>"}
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
-const CHKL={c:"Cerco",o:"Offro",e:"Esibisco"};
+const CHKL={c:"Cerco",o:PKDEV?"Propongo":"Offro",e:"Esibisco"};
 const chIds=x=>String(x||"").split(",").filter(Boolean);
 function chCardH(m,mine,tm,nn){const ids=chIds(m.card).filter(i=>trCard(i)),c=ids.length&&trCard(ids[0]);if(!c)return"";const mc=frColl(),oc=FR.co[m.user_id]||null,dne=i=>m.kind==="e"?0:m.kind==="c"?(mine?mc[i]>0:!!(oc&&oc[i]>0)):(mine?!(frSpareOf(mc)[i]>0):!!(oc&&!(frSpareOf(oc)[i]>0))),dn=!mine&&m.kind!=="e"&&ids.every(dne)?" chdn":"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
   if(ids.length>1){const th=ids.map(i=>'<span class="chcf'+(dne(i)?" chg":"")+'"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join(""),inn=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+" carte</b></span><span class=\"chtl\">"+th+"</span>"+(tm?"<time>"+tm+"</time>":"");
@@ -5660,5 +5660,6 @@ setTimeout(upd,300)})();
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent=`html body #cvs .cvpl2 .cvpg{padding:0!important}html body #cvs #cvcv #cvcb{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum"!important}`;document.head.appendChild(st)})();
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body #frm .frbody.spbody{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:24px;box-sizing:border-box}";document.head.appendChild(st)})();
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body #pkbar .ppr .pbg.ppg:first-child{width:79px!important;box-sizing:border-box;justify-content:center}html body #cvs .cvhd .cvpg:first-child{width:79px!important;box-sizing:border-box;justify-content:center}html body .mkbal{width:79px!important;padding:0!important;box-sizing:border-box;justify-content:center}html body #frm .frpl2 .frpg{width:79px;box-sizing:border-box;justify-content:center}html body #frm .cvhd.hdt:has(.frpl2) .frtb{margin:0 calc(var(--hbr,16px) + 123px) 0 52px!important}html body #rcp .rqt{padding-right:94px}";document.head.appendChild(st)})();
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body :is(#cvs .cvf2 .cvn small,#frm .frcs small){font:600 13px -apple-system,system-ui,sans-serif!important;color:#8e8e93!important}html:not(.gml) body :is(#cvs .cvf2 .cvn small,#frm .frcs small){color:rgba(235,235,245,.6)!important}";document.head.appendChild(st)})();
 </script>
 </body></html>
