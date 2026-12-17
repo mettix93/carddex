@@ -865,3 +865,7 @@
 
 ## v920 (DEV)
 - Bustine: Missioni torna in basso a destra (cerchio come prima); in alto restano solo Mercatino e Pokédollari.
+
+## v921 (DEV)
+- Massimo Pokédollari 999 (numero non mostrato): conversione bloccata se supera il tetto (toast "Hai raggiunto il massimo di Pokédollari"), premi Sfida a squadre fermi a 999; via il "999+".
+- Pillole contatore tutte larghe 79 px: Pokédollari (Bustine, PokéBank, Mercatino), energie scambio, contatore bustine. Offri/Chiedi accorciato di 2 px per tenere le distanze.
