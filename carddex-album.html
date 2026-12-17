@@ -1878,7 +1878,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v971";
+const APPV="v972";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3610,13 +3610,13 @@ function pkNone(){const p=$("#pkp");if(!p)return;const z=!PKTEST&&pkAvail()<1,t=
 
 /* ===== scambio doppie con codici (solo carte delle bustine) ===== */
 let TRM="c",TR={reply:null};
-const TRN={C:["comune","comuni"],U:["non comune","non comuni"],R:["rara","rare"]},TRO=["C","U","R"];
+const TRN={C:["comune","comuni"],U:["non comune","non comuni"],R:["rara","rare"]},TRO=["C","U","R"],TRD=PKDEV?["R","U","C"]:["C","U","R"];
 const TRURL="https://mettix93.github.io/carddex/carddex-album.html";
 function trK(c){if(c.kd==="e")return"C";const d=rdOf(c),r=d&&d.r||"C";return TRN[r]?r:"C"}
 function trHolo(c){return c.kd!=="e"&&trK(c)==="R"&&!!c.h}
 let TRC=null;function trCard(id){if(!TRC){TRC={};Object.values(CARDS).forEach(c=>{TRC[c.id]=c})}return TRC[id]||null}
 function trTally(ids){const n={};ids.forEach(i=>{const c=trCard(i);const k=c?trK(c):"?";n[k]=(n[k]||0)+1});return n}
-function trTxt(ids){const n=trTally(ids),o=[];TRO.forEach(k=>{if(n[k])o.push(n[k]+" "+TRN[k][n[k]===1?0:1])});return o.join(" · ")||"nessuna carta"}
+function trTxt(ids){const n=trTally(ids),o=[];TRD.forEach(k=>{if(n[k])o.push(n[k]+" "+TRN[k][n[k]===1?0:1])});return o.join(" · ")||"nessuna carta"}
 function trSame(a,b){const x=trTally(a),y=trTally(b),k=Object.keys(x).concat(Object.keys(y));return k.every(q=>q!=="?"&&(x[q]||0)===(y[q]||0))}
 function trMs(a){return a.slice().sort().join(",")}
 function trH(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}

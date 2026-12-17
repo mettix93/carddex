@@ -1038,3 +1038,6 @@
 
 ## v971 (DEV)
 - Pokedex ricerca per tipo: tipi veri dei Pokemon (18 tipi, #1-386), non piu le energie delle carte
+
+## v972 (DEV)
+- Riepilogo scambio (trTxt): ordine rare, non comuni, comuni
