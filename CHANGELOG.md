@@ -1005,3 +1005,8 @@
 
 ## v961 (DEV)
 - Diagnostica Bacheche nella riga rossa in basso (bc<codice>/nc<centro barra>/<stato>).
+
+## v962 (DEV)
+- Dissolvenza ora copre anche Community (usciva/entrava senza).
+- Transizioni: dissolvenza solo tra le 5 pagine della barra; Collezione<->Album netto.
+- Bacheche: centro barra sempre validato (fallback altezza-52) cosi pallini e "Bacheca 1/x" non finiscono fuori schermo.
