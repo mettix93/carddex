@@ -862,3 +862,6 @@
 ## v919 (DEV)
 - Bustine: il contatore sta al centro; il bottone "+1 bustina" e diventato un cerchio (+) a destra, solo se il contatore non e pieno (spento se mancano Pokédollari). Tocco: popup di conferma.
 - Mercatino chiuso: "Riapre tra N giorni" conta i giorni di calendario (giovedi = 2 giorni); da venerdi 00:00 conto in ore e minuti.
+
+## v920 (DEV)
+- Bustine: Missioni torna in basso a destra (cerchio come prima); in alto restano solo Mercatino e Pokédollari.
