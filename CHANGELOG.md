@@ -901,3 +901,6 @@
 
 ## v931 (DEV)
 - Riepilogo conversione: riga sotto il titolo in ordine rare, non comuni, comuni
+
+## v932 (DEV)
+- Community: lo swipe indietro dal bordo non esce più dalla home di Community (pagina principale); resta sulle sottopagine
