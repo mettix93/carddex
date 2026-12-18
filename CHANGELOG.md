@@ -1102,3 +1102,6 @@
 
 ## v992
 - Bustine: pillola Missioni (icona + nome) a sinistra; (+) e contatore uniti in una sola pillola a destra, stessa larghezza (126 px); Mercatino resta solo icona.
+
+## v993
+- Mercatino: solo icona quando chiuso (grigia), icona + nome quando aperto (sabato).
