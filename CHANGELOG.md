@@ -1099,3 +1099,6 @@
 
 ## v991
 - Popup aggiornamento: nuova frase primo punto.
+
+## v992
+- Bustine: pillola Missioni (icona + nome) a sinistra; (+) e contatore uniti in una sola pillola a destra, stessa larghezza (126 px); Mercatino resta solo icona.
