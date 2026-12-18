@@ -1087,3 +1087,6 @@
 
 ## v987
 - Pokédex, evoluzioni: simboli ♂/♀ di Nidoran allineati al nome (stesso stile delle altre viste).
+
+## v988
+- Rilascio in attesa: l interruttore REL ora aspetta il via (RELDATE), non scatta più a mezzanotte.
