@@ -1048,3 +1048,6 @@
 ## v974 (DEV)
 - Pulizia: tolte 21 funzioni mai chiamate (pkPick ripristinata), schermata Home, 164 regole CSS di classi non usate
 - Dopo l invio di una proposta resti nella pagina utente (Posta non piu raggiunta in DEV)
+
+## v975 (DEV)
+- Pulizia CSS: tolte 483 dichiarazioni sovrascritte da regole successive con lo stesso selettore (nessuna differenza visiva, confronto pixel su 32 schermate)
