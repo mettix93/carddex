@@ -1108,3 +1108,7 @@
 
 ## v994
 - Bustine: frecce (tondine, toccabili) a inizio/fine della riga dei set, visibili solo se si puo scorrere in quel verso.
+
+## v995
+- Frecce set centrate sui cerchi.
+- Titoli "Serie originale/Neo/EX" nascosti in Album e Bustine (finche non arriva la seconda gen). Solo DEV/rilascio.
