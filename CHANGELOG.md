@@ -1063,3 +1063,6 @@
 
 ## v979 (DEV)
 - Bustine: il riquadro di ogni bustina include ora anche il riflesso (elemento invisibile), per evitare il taglio del riflesso su iPhone
+
+## v980 (DEV)
+- Riepilogo sbusto: "Apri un'altra (x)" diventa "Apri un'altra (x/6)"

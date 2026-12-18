@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v979";
+const APPV="v980";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3832,7 +3832,7 @@ function pkNext(dy,off){if(pkLock||!pkCur)return;pkLock=1;sfx("swipe");hap(1);do
     pkAp();pkShow();pkLock=0};
   if(a)a.onfinish=fin;else fin()}
 function pkSumBuild(){const s=$("#pksum"),n=pkAvail();
-  s.innerHTML=`<h2>Carte ottenute</h2><div class="pkgd">${pkAll().map((x,j)=>`<div data-j="${j}" class="${x.c.h?"ho":""}">${face(x.c,1)}${x.c.h?HOLO:""}${pkBadgeH(x,0)}</div>`).join("")}</div><div class="pkbt"><button id="pks1">Vai all’album</button>${PKMK?`<button class="p" id="pks2">Torna al mercatino</button>`:""}${n>0&&!PKMS?`<button class="p" id="pks2">Apri un’altra${PKTEST?"":" ("+n+")"}</button>`:""}${PKDEV&&n<1&&!PKMS&&!PKMK?`<button class="p" id="pks2">Chiudi</button>`:""}</div>`;
+  s.innerHTML=`<h2>Carte ottenute</h2><div class="pkgd">${pkAll().map((x,j)=>`<div data-j="${j}" class="${x.c.h?"ho":""}">${face(x.c,1)}${x.c.h?HOLO:""}${pkBadgeH(x,0)}</div>`).join("")}</div><div class="pkbt"><button id="pks1">Vai all’album</button>${PKMK?`<button class="p" id="pks2">Torna al mercatino</button>`:""}${n>0&&!PKMS?`<button class="p" id="pks2">Apri un’altra${PKTEST?"":" ("+n+(PKDEV?"/"+PKCAP:"")+")"}</button>`:""}${PKDEV&&n<1&&!PKMS&&!PKMK?`<button class="p" id="pks2">Chiudi</button>`:""}</div>`;
   s.hidden=true;$("#pks1").onclick=()=>{if(pkFlyB)return;pkDexOut(pkToAlbum)};const b=$("#pks2");if(b)b.onclick=()=>{if(pkFlyB)return;pkDexOut()};s.querySelectorAll(".pkgd>div").forEach(d=>d.onclick=()=>pkView(pkAll()[+d.dataset.j].c))}
 /* iOS: a fine sbusto la barra in basso può restare più in basso finché non si tocca un altro tasto: forza scroll a 0, nuovo calcolo del viewport e riallineamento, ripetuti */
 function pkKick(){const R=document.documentElement,f=()=>{try{if(window.scrollY||R.scrollTop||document.body.scrollTop){window.scrollTo(0,0);R.scrollTop=0;document.body.scrollTop=0}pkAlign()}catch(e){}};
