@@ -1090,3 +1090,6 @@
 
 ## v988
 - Rilascio in attesa: l interruttore REL ora aspetta il via (RELDATE), non scatta più a mezzanotte.
+
+## v989
+- Popup "Nuovo aggiornamento!" (1.1) al primo avvio dopo il rilascio; dopo il rilascio ricompaiono anche i popup PokéBank e Scambi. Rilascio ancora in attesa.
