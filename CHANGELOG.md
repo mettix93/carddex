@@ -1057,3 +1057,6 @@
 
 ## v977 (DEV)
 - Bacheche: scorrendo tra una bacheca e l'altra, nome, pallini e "Bacheca x/y" (e la schermata Aggiungi) non saltano più in alto durante la transizione
+
+## v978 (DEV)
+- Bustine: senza bustine da aprire, "Prossime bustine tra..." è a metà tra il bordo inferiore delle bustine e la pillola contatore, fisso al cambio di set
