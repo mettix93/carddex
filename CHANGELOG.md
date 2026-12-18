@@ -1115,3 +1115,6 @@
 
 ## v996
 - Bustine: (+) e contatore di nuovo separati in basso a destra (gap 8); nuova icona PokeBank (due monete) tra Mercatino e Pokedollari; icone della schermata uniformate (22px, stroke 2, punte tonde); gap 8 tra le icone. Mercatino aperto: solo icona colorata (il testo non ci sta con 3 pillole).
+
+## v997
+- Bustine: la pillola Pokedollari apre il popup Pokedollari (non piu PokeBank); PokeBank si apre dalla nuova icona.
