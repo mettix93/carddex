@@ -1075,3 +1075,6 @@
 
 ## v983 (DEV)
 - Bustine: il riflesso sotto le bustine e' ora un'immagine già sfumata (senza maschera), per evitare i tagli casuali su iPhone
+
+## v984 (DEV)
+- Bustine: tolto il riflesso pre-calcolato di v983 (peggiorava) e il trucco di v979; riflesso come in v982 ma piu leggero (senza ombra sul riflesso)
