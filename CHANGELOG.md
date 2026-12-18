@@ -1060,3 +1060,6 @@
 
 ## v978 (DEV)
 - Bustine: senza bustine da aprire, "Prossime bustine tra..." è a metà tra il bordo inferiore delle bustine e la pillola contatore, fisso al cambio di set
+
+## v979 (DEV)
+- Bustine: il riquadro di ogni bustina include ora anche il riflesso (elemento invisibile), per evitare il taglio del riflesso su iPhone

@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v978";
+const APPV="v979";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5412,7 +5412,7 @@ const od=frDraw;frDraw=function(){const r=od.apply(this,arguments);try{wire();co
 }catch(e){try{console.error(e)}catch(x){}}})();
 
 /* v944 DEV: riflesso bustine specchiato e staccato */
-(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body .pkci>img{-webkit-box-reflect:initial!important}html body .pkci .pkrf{position:absolute;left:0;top:calc(var(--cw)*818/480 + var(--cw)*.107 + 3px);width:100%;aspect-ratio:480/818;pointer-events:none;transform-origin:50% 95%;-webkit-mask-image:linear-gradient(rgba(0,0,0,.35),transparent 45%);mask-image:linear-gradient(rgba(0,0,0,.35),transparent 45%)}html body .pkci .pkrf img{display:block;width:100%;height:100%;transform:scaleY(-1);-webkit-box-reflect:initial!important}html body .pkci.sel .pkrf{visibility:hidden}";document.head.appendChild(st)})();
+(function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body .pkci>img{-webkit-box-reflect:initial!important}html body .pkci .pkrf{position:absolute;left:0;top:calc(var(--cw)*818/480 + var(--cw)*.107 + 3px);width:100%;aspect-ratio:480/818;pointer-events:none;transform-origin:50% 95%;-webkit-mask-image:linear-gradient(rgba(0,0,0,.35),transparent 45%);mask-image:linear-gradient(rgba(0,0,0,.35),transparent 45%)}html body .pkci .pkrf img{display:block;width:100%;height:100%;transform:scaleY(-1);-webkit-box-reflect:initial!important}html body .pkci.sel .pkrf{visibility:hidden}html body .pkci::after{content:\"\";position:absolute;left:0;top:0;width:1px;height:calc(var(--cw)*818/480*2 + var(--cw)*.107 + 6px);background:rgba(0,0,0,.004);pointer-events:none}";document.head.appendChild(st)})();
 
 /* v948 DEV: pillola "completato" vuota azzurra spenta (non più verde) */
 (function(){if(!PKDEV)return;const st=document.createElement("style");st.textContent="html body .frpl.ok{background:transparent!important;color:rgba(10,132,255,.6)!important;box-shadow:inset 0 0 0 1.5px rgba(10,132,255,.38)!important}html body .frpl:not(.go):not(.wt):not(.ok){background:transparent!important;color:#8e8e93!important;box-shadow:inset 0 0 0 1.5px rgba(142,142,147,.6)!important}";document.head.appendChild(st)})();
