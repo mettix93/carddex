@@ -1105,3 +1105,6 @@
 
 ## v993
 - Mercatino: solo icona quando chiuso (grigia), icona + nome quando aperto (sabato).
+
+## v994
+- Bustine: frecce (tondine, toccabili) a inizio/fine della riga dei set, visibili solo se si puo scorrere in quel verso.
