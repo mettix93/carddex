@@ -1069,3 +1069,6 @@
 
 ## v981 (DEV)
 - Album: il tasto per saltare l'animazione delle carte che entrano è sotto le pagine, centrato tra "Pagina x/y" e i pallini
+
+## v982 (DEV)
+- Bustine: senza bustine il titolo del set e il completamento restano al loro posto; "Prossime bustine tra..." e' un testo separato sotto le bustine, fisso (non si muove col dondolio)
