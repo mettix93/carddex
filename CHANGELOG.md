@@ -1072,3 +1072,6 @@
 
 ## v982 (DEV)
 - Bustine: senza bustine il titolo del set e il completamento restano al loro posto; "Prossime bustine tra..." e' un testo separato sotto le bustine, fisso (non si muove col dondolio)
+
+## v983 (DEV)
+- Bustine: il riflesso sotto le bustine e' ora un'immagine già sfumata (senza maschera), per evitare i tagli casuali su iPhone
