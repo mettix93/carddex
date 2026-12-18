@@ -1081,3 +1081,6 @@
 
 ## v985 (DEV)
 - Bustine: il contenitore delle bustine include ora lo spazio del riflesso (padding), per evitare che iOS lo tagli al bordo del contenitore
+
+## v986 (RILASCIO)
+- Interruttore REL: dalle 00:00 di sabato 19/12/2026 (ora di Roma) la versione App attiva le novità DEV (energie, Pokédollari, bustine, mercatino grigio, Delibird, @menzioni...). Strumenti dev, simulatori e Squadra restano solo in DEV.
