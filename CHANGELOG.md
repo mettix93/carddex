@@ -1066,3 +1066,6 @@
 
 ## v980 (DEV)
 - Riepilogo sbusto: "Apri un'altra (x)" diventa "Apri un'altra (x/6)"
+
+## v981 (DEV)
+- Album: il tasto per saltare l'animazione delle carte che entrano è sotto le pagine, centrato tra "Pagina x/y" e i pallini
