@@ -1054,3 +1054,6 @@
 
 ## v976 (DEV)
 - Delibird di Natale: tolto il testo sul Pokedex; effetti holo/neve gia visibili nella rivelazione (non solo dopo); popup Buon Natale compare da solo a mezzanotte di Roma (25 dic)
+
+## v977 (DEV)
+- Bacheche: scorrendo tra una bacheca e l'altra, nome, pallini e "Bacheca x/y" (e la schermata Aggiungi) non saltano più in alto durante la transizione

@@ -1,0 +1,15 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch();let bad=0;
+const c=await b.newContext({...devices['iPhone 13'],viewport:{width:402,height:874},serviceWorkers:'block',hasTouch:true});const p=await c.newPage();
+p.on('pageerror',e=>{console.log('ERR',e.message);bad=1});
+await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await c.addInitScript(()=>{localStorage.setItem('carddex_devok','1');localStorage.setItem('carddex_env','dev');['cv','fr','mk','sp','tt'].forEach(k=>localStorage.setItem('carddex_info_'+k,'1'));
+ window.__S=[];const T=s=>{const e=document.querySelector(s);return e?Math.round(e.getBoundingClientRect().top):'-'};
+ const f=()=>{if(window.__rec)window.__S.push([T('#set .bcinf'),T('#set .bcdt'),T('#set .bcpn')].join(','));requestAnimationFrame(f)};requestAnimationFrame(f)});
+await p.goto('http://localhost:'+(process.env.PORT||8766)+'/carddex-album.html');await p.waitForTimeout(2200);
+await p.evaluate(()=>{const K=Object.keys(CARDS).filter(k=>/^B\d/.test(k));BCH.length=0;for(let i=0;i<3;i++)BCH.push({id:'t'+i,nm:'Bacheca '+(i+1),o:'g',al:null,st:i==1?'w':'g',sz:1,cards:[K[i]]})});
+await p.tap('#nv button:has-text("Collezione")');await p.waitForTimeout(1200);
+await p.tap('.asc[data-m="b"]');await p.waitForTimeout(2500);
+const sw=async()=>{await p.evaluate(()=>{window.__S=[];window.__rec=1});await p.mouse.move(300,450);await p.mouse.down();await p.mouse.move(60,450,{steps:10});await p.mouse.up();await p.waitForTimeout(1500);const S=await p.evaluate(()=>{window.__rec=0;return window.__S});const u=[...new Set(S)];console.log(u.length,u.join(' | '));if(u.length>2)bad=1};
+for(let i=0;i<3;i++)await sw();
+await b.close();process.exit(bad)})();
