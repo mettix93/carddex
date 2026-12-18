@@ -1078,3 +1078,6 @@
 
 ## v984 (DEV)
 - Bustine: tolto il riflesso pre-calcolato di v983 (peggiorava) e il trucco di v979; riflesso come in v982 ma piu leggero (senza ombra sul riflesso)
+
+## v985 (DEV)
+- Bustine: il contenitore delle bustine include ora lo spazio del riflesso (padding), per evitare che iOS lo tagli al bordo del contenitore
