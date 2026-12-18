@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v990";
+const APPV="v991";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3592,7 +3592,7 @@ function cvInfo(m){let e=$("#cvi2");if(!e){e=document.createElement("div");e.id=
   e.style.zIndex="95";e.hidden=false}
 const UPVER="1.1";
 function upInfo(){cvInfo("c");const e=$("#cvi2");if(!e)return;const X=e.querySelector(".cvx").outerHTML,L=[
- 'Nuovo sistema di scambi: le <b>Energie Scambio</b> '+FRBOLT+'! Ogni giorno ne hai da spendere per scambiare carte.',
+ 'Nuovo sistema di scambi: le <b>Energie Scambio</b> '+FRBOLT+'! Ogni giorno ricevi Energie Scambio per scambiare carte.',
  '<b>Bustine</b>: ora puoi comprarle con i <b>Pokédollari</b> '+COINL+'! I Pop Pack torneranno presto in una nuova veste.',
  '<b>Chat</b>: scrivi <b>@nome</b> per taggare un amico. <b>Spin Roller</b>: l’attesa passa da 12 a 10 ore!',
  '<b>Pokédex</b>: aggiunte descrizioni personalizzate per ogni Pokémon.',

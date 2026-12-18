@@ -1096,3 +1096,6 @@
 
 ## v990
 - Popup aggiornamento: primo punto in 3 righe, ultimo "UI e UX migliorate".
+
+## v991
+- Popup aggiornamento: nuova frase primo punto.
