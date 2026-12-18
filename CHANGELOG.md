@@ -1093,3 +1093,6 @@
 
 ## v989
 - Popup "Nuovo aggiornamento!" (1.1) al primo avvio dopo il rilascio; dopo il rilascio ricompaiono anche i popup PokéBank e Scambi. Rilascio ancora in attesa.
+
+## v990
+- Popup aggiornamento: primo punto in 3 righe, ultimo "UI e UX migliorate".
