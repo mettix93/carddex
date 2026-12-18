@@ -1051,3 +1051,6 @@
 
 ## v975 (DEV)
 - Pulizia CSS: tolte 483 dichiarazioni sovrascritte da regole successive con lo stesso selettore (nessuna differenza visiva, confronto pixel su 32 schermate)
+
+## v976 (DEV)
+- Delibird di Natale: tolto il testo sul Pokedex; effetti holo/neve gia visibili nella rivelazione (non solo dopo); popup Buon Natale compare da solo a mezzanotte di Roma (25 dic)
