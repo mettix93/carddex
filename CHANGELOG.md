@@ -1084,3 +1084,6 @@
 
 ## v986 (RILASCIO)
 - Interruttore REL: dalle 00:00 di sabato 19/12/2026 (ora di Roma) la versione App attiva le novità DEV (energie, Pokédollari, bustine, mercatino grigio, Delibird, @menzioni...). Strumenti dev, simulatori e Squadra restano solo in DEV.
+
+## v987
+- Pokédex, evoluzioni: simboli ♂/♀ di Nidoran allineati al nome (stesso stile delle altre viste).

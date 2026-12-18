@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v986";
+const APPV="v987";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5308,7 +5308,7 @@ stage.addEventListener("pointerup",ev=>{const q=tp;tp=null;if(!q||!q.n||!ev.isPr
 const cur=()=>{if(!DXL||!document.body.classList.contains("dex")||vw.hidden||vw.classList.contains("mk"))return null;const s=LIST()[curI];if(!s)return null;let c;try{c=eff(s)}catch(e){return null}return c&&c.kd==="p"&&c.dex>0&&c.dex<=386&&PKI.d[c.dex]?c:null};
 const fm=(n,u)=>(n/10).toFixed(1).replace(".",",")+" "+u;
 function ev(d,D,own,sz){const r=own(d),nm=r?dxName(d,D.all):"#"+pad(d)+" ???";
-  return '<div class="evn'+(r?"":" no")+(sz.sm?" sm":"")+(d===sz.cur?" cur":"")+'"'+(r&&d!==sz.cur?' data-d="'+d+'"':"")+'><span class="cr"><img alt="" src="'+dxArt(d)+'" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+DXAW+d+'.png\'}"></span>'+'<small>'+(r?nm:"???")+'</small>'+'</div>'}
+  return '<div class="evn'+(r?"":" no")+(sz.sm?" sm":"")+(d===sz.cur?" cur":"")+'"'+(r&&d!==sz.cur?' data-d="'+d+'"':"")+'><span class="cr"><img alt="" src="'+dxArt(d)+'" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+DXAW+d+'.png\'}"></span>'+'<small>'+(r?nmH(nm):"???")+'</small>'+'</div>'}
 function tree(d,D,own,sz){const k=PKI.d[d].n.filter(x=>x<=151||x===sz.cur);let h=ev(d,D,own,sz);if(!k.length)return '<div class="ev">'+h+'</div>';
   const s2={cur:sz.cur,sm:k.length>=3};return '<div class="ev">'+h+'<span class="ar">→</span><div class="evc'+(k.length>3?" g2":"")+'">'+k.map(x=>tree(x,D,own,s2)).join("")+'</div></div>'}
 function lay(){const c=cur();if(!c||!ON)return;
