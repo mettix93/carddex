@@ -1123,3 +1123,6 @@
 - Gap visivo tra pillole/icone Bustine uguale a quello dei set (5px di gap geometrico = ~8px visibili).
 - Fix: scambi chiusi ricevuti (non accettati) mostravano Offriva/Chiedeva invertiti.
 - DEV: con 0 Energie Scambio "Proponi uno scambio" apre Offri/Chiedi (selezione bloccata), il pulsante dice "Senza energie".
+
+## v1000
+- DEV: a 0 Energie Scambio anche toccando la carta (non solo il +) compare "Non hai abbastanza Energie Scambio".
