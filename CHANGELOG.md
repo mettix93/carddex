@@ -1154,3 +1154,4 @@
 - v1018: in App: segnalini NUOVA!/Nx sulle proposte di scambio + testo grigio nel popup Pokédollari
 - v1019: salvagente: se iOS sposta la pagina in alto (tasti nascosti) la riporta a posto da sola
 - v1020: i nuovi utenti (primo avvio) partono con 6/6 bustine
+- v1021: missione Sottocarica contava 0 (le carte si chiamano "Energia Lampo"): ora le conta

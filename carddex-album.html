@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1020";
+const APPV="v1021";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3108,7 +3108,7 @@ const lead=(L)=>()=>L.reduce((a,r)=>a+Math.min(5,msD(c=>c.kd==="p"&&msRe(r)(c)))
 const L=[
 mk(0,1,"Un Pokémon misterioso","Completa il Pokédex di Kanto: registra tutti i 150 Pokémon.",msKanto,()=>150,{id:"mew",ok:"Mew Antico aggiunto: lo trovi nel Pokédex e nell’album Promo"}),
 mk(1,1,"Mascotte","Ottieni 25 carte Pikachu, di qualunque set.",()=>msN(c=>c.kd==="p"&&c.dex===25),()=>25),
-mk(2,1,"Sottocarica","Ottieni 10 carte Energia Elettro, di qualunque set.",()=>msN(c=>c.kd==="e"&&/elettro|lightning/i.test(c.name||"")),()=>10),
+mk(2,1,"Sottocarica","Ottieni 10 carte Energia Elettro, di qualunque set.",()=>msN(c=>c.kd==="e"&&/elettro|lampo|lightning/i.test(c.name||"")),()=>10),
 mk(3,2,"Il Pokémon clone","Ottieni 15 carte promo.",()=>msN(c=>msPr(c),1),()=>15),
 mk(4,2,"Pietratuono","Ottieni 5 carte Raichu, di qualunque set.",()=>msN(c=>c.kd==="p"&&c.dex===26),()=>5),
 mk(5,2,"Posta extra rapida","Scambia 50 carte.",()=>msSt().tc||0,()=>50),
