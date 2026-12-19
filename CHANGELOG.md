@@ -1141,3 +1141,4 @@
 - v1005 (DEV): icona Community con testa intera; icona Account con cerchio + iniziale/avatar
 - v1006 (DEV): icona Community con mezzo omino a sinistra; icona Account con avatar
 - v1007: RILASCIO in App (RELDATE 2026-12-19)
+- v1008: Natale: la simulazione (carddex_xmsim) vale solo in DEV, in App viene ignorata e rimossa
