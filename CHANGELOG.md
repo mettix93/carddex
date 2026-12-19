@@ -1140,3 +1140,4 @@
 - DEV: icona Community = persona intera + frecce di scambio in basso a destra (senza ritagli).
 - v1005 (DEV): icona Community con testa intera; icona Account con cerchio + iniziale/avatar
 - v1006 (DEV): icona Community con mezzo omino a sinistra; icona Account con avatar
+- v1007: RILASCIO in App (RELDATE 2026-12-19)
