@@ -1149,3 +1149,4 @@
 - v1013: sync compleanno anche all'avvio e al ritorno in primo piano
 - v1014 (solo DEV): proposte di scambio attive (ricevute e inviate): sulle carte che ricevi, pallino blu se nuova, ×N se la hai già
 - v1015 (solo DEV): proposte di scambio: segnalini NUOVA!/Nx come nelle bustine e nelle doppie
+- v1016 (solo DEV): segnalini NUOVA!/Nx in basso sulla carta nelle proposte
