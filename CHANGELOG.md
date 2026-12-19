@@ -1147,3 +1147,4 @@
 - v1011: Pikachu di compleanno: nelle carte esibite/viste di altri compare il nome del proprietario (non quello di chi guarda), senza data
 - v1012: compleanno nel profilo (colonna bd, SQL 23): la Pikachu di compleanno degli altri mostra anche la loro data
 - v1013: sync compleanno anche all'avvio e al ritorno in primo piano
+- v1014 (solo DEV): proposte di scambio attive (ricevute e inviate): sulle carte che ricevi, pallino blu se nuova, ×N se la hai già
