@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1011";
+const APPV="v1012";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2092,7 +2092,7 @@ let PFM=0,PFGO=0,PFRO=null,FCO=null,BRO=null;function broOff(){if(BRO){BCH=BRO.s
 const save=()=>{if(PFRO)return;try{if(PFM&&st.zPF)pfSync();const o=st.zPF?{...st,zPF:void 0}:st;localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}try{albWatch()}catch(e){}try{msSoon()}catch(e){}};
 function fillSt(){[...PCOLS,...GCOLS].forEach(c=>order(c));(MODE==="g"?GCOLS:COLS).forEach(c=>{if(!st[c.k])st[c.k]=order(c);else{const hx=[];st[c.k]=st[c.k].filter(x=>{if(!x.id)return true;const k=CARDS[x.id];if(!k)return false;if(genOk(k))return true;if(x.o||x.n||x.q>1)hx.push(x);return false});if(hx.length)try{const H=JSON.parse(localStorage.getItem(CK("carddex_hidx"))||"{}");H[SKEY+":"+c.k]=[...(H[SKEY+":"+c.k]||[]),...hx];localStorage.setItem(CK("carddex_hidx"),JSON.stringify(H))}catch(e){}}});{const q=st.gQ,gc=GCOLS.find(c=>c.k==="gQ");if(q&&gc){const want=orderSet(gc),have=new Map(),ids=new Set(want.map(x=>x.id));q.forEach(x=>{if(x&&x.id&&!have.has(x.id))have.set(x.id,x)});st.gQ=[...want.map(w=>have.get(w.id)||w),...q.filter(x=>!(x&&x.id&&ids.has(x.id)))]}}}
 albLoad();fillSt();cur=COLS[0].k;
-if(CARDS.Q24)try{Object.defineProperty(CARDS.Q24,"name",{get(){try{const w=q24Who(),n=w!=null?w:(JSON.parse(localStorage.getItem("carddex_user"))||{}).n;return"Pikachu di "+(n&&n.trim()?n.trim():"_____")}catch(e){return"Pikachu di _____"}},set(){},enumerable:true,configurable:true})}catch(e){}
+if(CARDS.Q24)try{Object.defineProperty(CARDS.Q24,"name",{get(){try{const w=q24Who(),n=w!=null?w.n:(JSON.parse(localStorage.getItem("carddex_user"))||{}).n;return"Pikachu di "+(n&&n.trim()?n.trim():"_____")}catch(e){return"Pikachu di _____"}},set(){},enumerable:true,configurable:true})}catch(e){}
 if(CARDS.J18)CARDS.J18.img="https://assets.tcgdex.net/en/base/base2/2/high.webp";
 Object.values(CARDS).forEach(c=>{if(c.twin)ALT[c.id]=c.twin});
 Object.keys(st).filter(k=>PCOLS.some(a=>a.k===k)).forEach(k=>{const L=st[k].filter(x=>!x.id||CARDS[x.id]);
@@ -2139,8 +2139,9 @@ function toppsPre(){if(!st.t)return;const S0=st.t,idle=window.requestIdleCallbac
 const TRH=c=>c.kd==="t"&&!!c.h&&!c.full&&!c.hz;
 function q24Give(){if(!CARDS.Q24){toast("Carta non trovata");return}let raw={};try{raw=JSON.parse(localStorage.getItem(GK("carddex2g")))||{}}catch(e){}const S=MODE==="g"?st:raw;if(!S.gQ)S.gQ=orderSet(GCOLS.find(c=>c.k==="gQ"));const e=S.gQ.find(x=>x&&x.id==="Q24");if(e){e.o=1;e.a=0}else S.gQ.push({id:"Q24",o:1,n:""});try{if(MODE==="g")save();else localStorage.setItem(GK("carddex2g"),JSON.stringify(raw))}catch(x){}DXL=[{id:"Q24",o:1}];openCard(0)}
 let Q24V=null;
-function q24Who(){try{if(Q24V!=null)return Q24V;if(typeof PFRO!=="undefined"&&PFRO){if(PFRO.ow)return PFRO.ow;if(PFRO.u&&FR.me&&PFRO.u!==FR.me.uid)return frNm(PFRO.u)}}catch(e){}return null}
-function q24ov(c){if(!c||c.id!=="Q24")return"";const w=q24Who(),u=w!=null?{n:w}:usrGet(),n=(u.n||"").trim();if(!n)return"";const d=u.bd?bdTxt(u):"",D=d.replace(/(\d+ )(.)/,(m,a,b)=>a+b.toUpperCase());const f=Math.min(8.2,30/(n.length*.5+.5)),g=Math.min(7.2,38/(Math.max(D.length,1)*.5));
+function q24Who(){try{if(Q24V!=null)return Q24V;if(typeof PFRO!=="undefined"&&PFRO){if(PFRO.ow)return PFRO.ow;if(PFRO.u&&FR.me&&PFRO.u!==FR.me.uid)return{n:frNm(PFRO.u),u:PFRO.u}}}catch(e){}return null}
+let BDS=0;async function bdSync(){if(FRS.on||Date.now()<BDS)return;BDS=Date.now()+60000;try{const me=await frEnsure(),u=usrGet();if(u.bd&&FR.bdm!==u.bd){await sbReq("/rest/v1/profiles?user_id=eq."+me.uid,{m:"PATCH",h:{Prefer:"return=minimal"},b:{bd:u.bd}});FR.bdm=u.bd}const r=await sbReq("/rest/v1/profiles?select=user_id,bd&bd=not.is.null");if(Array.isArray(r)){FR.bd={};r.forEach(x=>{if(x&&x.user_id&&x.bd)FR.bd[x.user_id]=x.bd})}}catch(e){}}
+function q24ov(c){if(!c||c.id!=="Q24")return"";const w=q24Who(),u=w!=null?{n:w.n,bd:(FR.bd||{})[w.u]||""}:usrGet(),n=(u.n||"").trim();if(!n)return"";const d=u.bd?bdTxt(u):"",D=d.replace(/(\d+ )(.)/,(m,a,b)=>a+b.toUpperCase());const f=Math.min(8.2,30/(n.length*.5+.5)),g=Math.min(7.2,38/(Math.max(D.length,1)*.5));
   return '<span class="q24o"><b class="q24n" style="font-size:'+f.toFixed(2)+'cqw">'+esc(n)+'</b>'+(D?'<b class="q24d" style="font-size:'+g.toFixed(2)+'cqw">'+esc(D)+'</b>':'')+'</span>'}
 function face(c,hi){const ph=`<div class="ph k${c.kd}"><b>${c.kd==="p"&&c.dex&&(!(()=>{try{return PKDEV}catch(e){return 0}})()||document.body.classList.contains("dex"))?"#"+pad(c.dex):""}</b><span>${nmH(c.name)}</span><i>${numTxt(c)}</i></div>`;
   let u=URLS[c.id]||(c.gid&&URLS[c.gid])||c.img||(c.sid==="S"?toppsU(c,hi):TD[c.sid]?`https://assets.tcgdex.net/en/${SER[c.sid]}/${TD[c.sid]}/${c.num}/${hi||c.sid==="Q"?"high":"low"}.webp`:"");
@@ -4701,6 +4702,7 @@ function frEl(){let e=$("#frm");
 async function frOpen(md){const e=frEl();FR.md=md||"t";const fresh=PKDEV&&(e.hidden||FR.v!=="home");
   FR.v=(!cuGet()||!(usrGet().n||"").trim())&&!FRS.on?"need":FRS.on?"sim":"home";FR.ld=FRS.on?0:1;e.hidden=false;if(fresh){const q=e.querySelector(".frbody"),w=e.querySelector(".frscr");if(q)q.scrollTop=0;if(w)w.scrollTop=0;FR.hn=""}frDraw();
   if(FR.v==="need")return;
+  try{bdSync()}catch(x){}
   await frPub(1);await frLoad();FR.ld=0;try{await chFetch();await chPoll(1)}catch(x){}frDraw()}
 
 
@@ -4751,7 +4753,7 @@ function chRow(CH){const L=FR.ch||[],m=L[L.length-1],n=FR.cn||0,pv=m?esc((m.user
 const chDay=d=>{const t=new Date(d),n=new Date(),y=new Date(Date.now()-864e5),s=x=>x.toDateString();return s(t)===s(n)?"Oggi":s(t)===s(y)?"Ieri":t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
 const CHKL={c:"Cerco",o:PKDEV?"Propongo":"Offro",e:"Esibisco"};
 const chIds=x=>String(x||"").split(",").filter(Boolean);
-function chCardH(m,mine,tm,nn){const q0=Q24V;Q24V=mine?null:frNm(m.user_id);try{return chCardH0(m,mine,tm,nn)}finally{Q24V=q0}}
+function chCardH(m,mine,tm,nn){const q0=Q24V;Q24V=mine?null:{n:frNm(m.user_id),u:m.user_id};try{return chCardH0(m,mine,tm,nn)}finally{Q24V=q0}}
 function chCardH0(m,mine,tm,nn){const ids=chIds(m.card).filter(i=>trCard(i)),c=ids.length&&trCard(ids[0]);if(!c)return"";const mc=frColl(),oc=FR.co[m.user_id]||null,dne=i=>m.kind==="e"?0:m.kind==="c"?(mine?mc[i]>0:!!(oc&&oc[i]>0)):(mine?!(frSpareOf(mc)[i]>0):!!(oc&&!(frSpareOf(oc)[i]>0))),dn=!mine&&m.kind!=="e"&&ids.every(dne)?" chdn":"";const k=m.kind==="o"?"o":m.kind==="e"?"e":"c",set=(PKSET[c.sid]||{}).n||"";
   if(ids.length>1){const th=ids.map(i=>'<span class="chcf'+(dne(i)?" chg":"")+'"><div class="cvf">'+face(trCard(i),0)+"</div></span>").join(""),inn=(nn?'<span class="chn chnc">'+esc(nn)+"</span>":"")+'<span class="chct"><span class="chk '+k+'">'+CHKL[k]+"</span><b>"+ids.length+" carte</b></span><span class=\"chtl\">"+th+"</span>"+(tm?"<time>"+tm+"</time>":"");
     return mine?'<div class="chc chmu" role="button" data-a="chdel" data-id="'+m.id+'">'+inn+"</div>":'<button class="chc chmu'+dn+'" data-a="chtr" data-u="'+m.user_id+'" data-k="'+k+'" data-ids="'+ids.join(",")+'">'+inn+"</button>"}
@@ -4963,10 +4965,10 @@ function chCover(col){let o=document.getElementById("chcv");if(!o){o=document.cr
 function chCvOff(){const o=document.getElementById("chcv");if(o)o.remove()}
 function chUncover(){const o=document.getElementById("chcv");if(o)o.remove();document.body.classList.remove("chcard");document.documentElement.style.removeProperty("background");try{topRefresh()}catch(e){}}
 function chShow(id,ou){const c=trCard(id)||CARDS[id];if(!c)return;const e=$("#frm");e.hidden=true;chKbOff();
-  PFRO={u:null,n:"",l:[id],ch:1,ow:ou?frNm(ou):""};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);
+  PFRO={u:null,n:"",l:[id],ch:1,ow:ou?{n:frNm(ou),u:ou}:null};document.body.classList.add("pfro");PFGO=1;aslGo(MODE);
   chCover(document.documentElement.classList.contains("gml")?"#f2f2f7":"#000");setTimeout(()=>{if(!PFRO)return;if(!PFM)try{pfOn()}catch(x){}try{openCard(0)}catch(x){}setTimeout(chCvOff,140);setTimeout(()=>{const v=$("#vw");if(PFRO&&PFRO.ch&&v&&v.hidden)chLeave()},900);const vw=$("#vw");if(vw){const mo=new MutationObserver(()=>{if(vw.hidden){mo.disconnect();chCover(document.documentElement.classList.contains("gml")?"#f2f2f7":"#000");setTimeout(chLeave,140)}});mo.observe(vw,{attributes:true,attributeFilter:["hidden"]})}},300)}
 function chLeave(){if(!(PFRO&&PFRO.ch)){chUncover();return}try{pfOff()}catch(e){}try{tabs();render();navSync()}catch(e){}chBack(null)}
-async function chOpen(){FR.v="ch";FR.chd=null;FR.chv="";frDraw();try{await chFetch();chMark();chList();const b=document.querySelector("#frm .frch");if(b)b.scrollTop=b.scrollHeight}catch(x){toast(x.message||"Errore")}}
+async function chOpen(){try{bdSync()}catch(e){}FR.v="ch";FR.chd=null;FR.chv="";frDraw();try{await chFetch();chMark();chList();const b=document.querySelector("#frm .frch");if(b)b.scrollTop=b.scrollHeight}catch(x){toast(x.message||"Errore")}}
 async function chSend(){const i=document.getElementById("chin");if(!i||FR.chs)return;const t=(i.value||"").trim().slice(0,400),d=FR.chd;if(!t&&!d)return;
   const row={body:t||" ",card:d?d.card:null,kind:d?d.k:null};FR.chs=1;const b=document.querySelector("#frm .chs");if(b)b.disabled=true;
   try{if(FRS.on){if(!FRS.chat)chSeed();FRS.chat.push({id:Date.now(),user_id:FR.me.uid,name:FR.me.name,...row,created_at:new Date().toISOString()})}

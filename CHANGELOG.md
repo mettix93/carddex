@@ -1145,3 +1145,4 @@
 - v1009: App: pulizia stato missione/carta Natale rimasto da prove (prima del 25/12)
 - v1010: anti-flash all'avvio anche in App dopo il rilascio (corpo nascosto finché la pagina è pronta)
 - v1011: Pikachu di compleanno: nelle carte esibite/viste di altri compare il nome del proprietario (non quello di chi guarda), senza data
+- v1012: compleanno nel profilo (colonna bd, SQL 23): la Pikachu di compleanno degli altri mostra anche la loro data
