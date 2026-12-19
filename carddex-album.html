@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1018";
+const APPV="v1019";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2241,6 +2241,8 @@ function dragEnd(dx,v){const k=D.k,o=PG[k],mode=D.mode,dir=D.dir,t0=tOf(D.p),fas
   animT(k,t0,tg,dir,Math.max(200,440*Math.abs(tg-t0)),()=>{
     if(mode==="pf"){pg++;applyState()}else if(mode==="pb"){pg--;applyState()}
     else{sp+=mode==="lf"?1:-1;busy=0;applyState()}})}
+/* v1019: se iOS sposta la pagina in alto (barra e tasti nascosti sotto la barra di stato) la si riporta a posto, ma solo se non si sta scrivendo */
+(function(){let T=0;const fix=()=>{try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(getComputedStyle(document.body).position!=="fixed")return;const vv=window.visualViewport,off=(window.scrollY||0)+(document.documentElement.scrollTop||0)+(document.body.scrollTop||0)+(vv?Math.max(0,vv.offsetTop):0);if(off>0.5){scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;try{vhSync()}catch(e){}try{sabSync()}catch(e){}}}catch(e){}},kick=()=>{fix();clearTimeout(T);T=setTimeout(fix,250)};addEventListener("scroll",kick,{passive:true});addEventListener("pageshow",kick);addEventListener("focus",kick);addEventListener("touchend",()=>setTimeout(fix,60),{passive:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden){kick();[300,900].forEach(ms=>setTimeout(fix,ms))}});if(window.visualViewport){visualViewport.addEventListener("scroll",kick);visualViewport.addEventListener("resize",kick)}setInterval(fix,2000)})();
 const relay=()=>{if(!busy){window.scrollTo(0,0);layoutPages()}};
 const settle=()=>{relay();[80,250,600,1200].forEach(ms=>setTimeout(relay,ms))};
 addEventListener("resize",settle);addEventListener("orientationchange",settle);addEventListener("pageshow",settle);addEventListener("load",settle);
