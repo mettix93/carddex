@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1008";
+const APPV="v1009";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3439,7 +3439,7 @@ function ulDemo(b){if(!msPop)ulShow(b,"s",1)}
 function msCheck(){try{ulCheck()}catch(e){}
   if(!PKX&&!msPop&&ulPend()){if(!msBusy()){ulPop();return}clearTimeout(msTm);msTm=setTimeout(msCheck,2000)}
   msCheck0()}
-function msCheck0(){try{msDay();const L=msReady(),M=msSt();msStamp(L);msBadge(L.length);const nw=L.filter(x=>!M["nt_"+x.id]);if(!nw.length||msPop)return;
+function msCheck0(){try{msDay();try{if(!PKX&&!xmOn()){const M0=msSt();if(M0.nt_natale||M0.c_natale||M0.rt_natale||M0.t_natale){["nt_natale","c_natale","rt_natale","t_natale"].forEach(k=>delete M0[k]);msSv(M0);let raw={};try{raw=JSON.parse(localStorage.getItem(GK("carddex2g")))||{}}catch(e){}const S=MODE==="g"?st:raw;if(S.gQ){const i=S.gQ.findIndex(x=>x&&x.id==="X2");if(i>=0){S.gQ.splice(i,1);if(MODE==="g")save();else localStorage.setItem(GK("carddex2g"),JSON.stringify(raw))}}}}}catch(e){}const L=msReady(),M=msSt();msStamp(L);msBadge(L.length);const nw=L.filter(x=>!M["nt_"+x.id]);if(!nw.length||msPop)return;
   if(msBusy()){clearTimeout(msTm);msTm=setTimeout(msCheck,2000);return}
   nw.forEach(x=>{M["nt_"+x.id]=1});msSv(M);
   const m=document.getElementById("msp");if(m&&!m.hidden){msBuild();return}
