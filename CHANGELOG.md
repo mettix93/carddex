@@ -1150,3 +1150,4 @@
 - v1014 (solo DEV): proposte di scambio attive (ricevute e inviate): sulle carte che ricevi, pallino blu se nuova, ×N se la hai già
 - v1015 (solo DEV): proposte di scambio: segnalini NUOVA!/Nx come nelle bustine e nelle doppie
 - v1016 (solo DEV): segnalini NUOVA!/Nx in basso sulla carta nelle proposte
+- v1017 (solo DEV): popup Pokédollari: testo grigio 'Converti le carte doppie in Pokédollari nella PokéBank'
