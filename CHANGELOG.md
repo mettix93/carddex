@@ -1132,3 +1132,6 @@
 
 ## v1002
 - DEV: Community, meno spazio tra sottotitolo e titolo "Chat".
+
+## v1003
+- DEV: Community, distanza sottotitolo-Chat uguale a quella titolo-sottotitolo (17px).
