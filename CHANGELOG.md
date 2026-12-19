@@ -1138,3 +1138,4 @@
 
 ## v1004
 - DEV: icona Community = persona intera + frecce di scambio in basso a destra (senza ritagli).
+- v1005 (DEV): icona Community con testa intera; icona Account con cerchio + iniziale/avatar
