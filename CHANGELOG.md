@@ -1143,3 +1143,4 @@
 - v1007: RILASCIO in App (RELDATE 2026-12-19)
 - v1008: Natale: la simulazione (carddex_xmsim) vale solo in DEV, in App viene ignorata e rimossa
 - v1009: App: pulizia stato missione/carta Natale rimasto da prove (prima del 25/12)
+- v1010: anti-flash all'avvio anche in App dopo il rilascio (corpo nascosto finché la pagina è pronta)
