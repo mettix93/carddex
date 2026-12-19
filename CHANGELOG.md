@@ -1151,3 +1151,4 @@
 - v1015 (solo DEV): proposte di scambio: segnalini NUOVA!/Nx come nelle bustine e nelle doppie
 - v1016 (solo DEV): segnalini NUOVA!/Nx in basso sulla carta nelle proposte
 - v1017 (solo DEV): popup Pokédollari: testo grigio 'Converti le carte doppie in Pokédollari nella PokéBank'
+- v1018: in App: segnalini NUOVA!/Nx sulle proposte di scambio + testo grigio nel popup Pokédollari
