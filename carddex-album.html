@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1021";
+const APPV="v1022";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3045,7 +3045,8 @@ function dxFillAnim(){if(dxFilling||!PKDQ.length||!document.body.classList.conta
     const go=()=>{if(!alive()){dxFilling=0;return}const {o}=dxScope(D,d),pf=DXPF[d]&&o.find(x=>x.c.id===DXPF[d]),c=pf?pf.c:o[0].c,m=face(c).match(/src="([^"]+)"/);if(!m){go1();return}const im=new Image();let k=0;const t=()=>{if(k++)return;go1()};im.onload=im.onerror=t;im.src=m[1];setTimeout(t,2500);if(im.complete)t()};
     if(vis())go();else{const top=slot.getBoundingClientRect().top-e.getBoundingClientRect().top+e.scrollTop,h=slot.getBoundingClientRect().height,band=lo-pt;dxScr(e,Math.max(0,top-pt-(band-h)/2));let last=-1,n=0;const w=()=>{if(!alive()){dxFilling=0;return}if(Math.abs(e.scrollTop-last)<.5||++n>60){setTimeout(go,120)}else{last=e.scrollTop;setTimeout(w,80)}};setTimeout(w,150)}};
   setTimeout(()=>run(0),150)}
-function pkAdd(c){for(const co of COLS){const s=st[co.k].find(x=>x.id===c.id)||st[co.k].find(x=>{const g=CARDS[x.id];return g&&g.opts&&g.opts.includes(c.id)});if(s&&!s.o&&CARDS[s.id]&&CARDS[s.id].opts)s.v=c.id;if(s){if(s.o){s.q=(s.q>1?s.q:1)+1;return{nw:0,q:s.q}}s.o=1;s.a=0;s.q=1;return{nw:1,q:1,k:co.k}}}return{nw:1,q:1}}
+function pkAdd(c){try{msAcI()}catch(e){}const r=pkAdd0(c);try{if(r&&c&&c.id&&(r.nw===0||r.k)){const M=msSt();M.ac=M.ac||{};M.ac[c.id]=(M.ac[c.id]||0)+1;msSv(M)}}catch(e){}return r}
+function pkAdd0(c){for(const co of COLS){const s=st[co.k].find(x=>x.id===c.id)||st[co.k].find(x=>{const g=CARDS[x.id];return g&&g.opts&&g.opts.includes(c.id)});if(s&&!s.o&&CARDS[s.id]&&CARDS[s.id].opts)s.v=c.id;if(s){if(s.o){s.q=(s.q>1?s.q:1)+1;return{nw:0,q:s.q}}s.o=1;s.a=0;s.q=1;return{nw:1,q:1,k:co.k}}}return{nw:1,q:1}}
 function pkLeft(){const d=new Date(),m=pkNoon(),s=Math.max(0,Math.round((m-d)/6e4)),h=Math.floor(s/60);return h+" h "+(s%60)+" min"}
 /* copia le regole grafiche della carta aperta (effetto holo) anche per le carte delle bustine */
 let pkCss=0;function pkCloneCss(){if(pkCss)return;pkCss=1;
@@ -3087,7 +3088,9 @@ msArtN=()=>{const A=msSt().art||{};return msArtL().filter(k=>A[k]).length};
 const msOwn=()=>{const o=[];Object.keys(st).forEach(k=>{if(!/^g[A-Z]$/.test(k)||!Array.isArray(st[k]))return;st[k].forEach(x=>{if(x&&x.id&&x.o){const c=CARDS[x.id];if(c)o.push({c,q:Math.max(1,x.q||1)})}})});return o};
 const msPr=c=>c.sid==="Q"||c.sid==="X";
 const msTy=c=>{if(!c||c.kd!=="p")return"";const o=rdOf(c);return(o&&o.t)||(c.dex?TYP[c.dex-1]||"":"")};
-const msN=(f,pr)=>msOwn().reduce((a,x)=>a+((pr||!msPr(x.c))&&f(x.c)?x.q:0),0);
+/* missioni "Ottieni N carte": contano tutte le copie ottenute (bustine e scambi), anche se poi scambiate o convertite; base di partenza = carte possedute al primo avvio di questa versione */
+const msAcI=()=>{const M=msSt();if(M.ac0)return M;M.ac={};msOwn().forEach(x=>{M.ac[x.c.id]=(M.ac[x.c.id]||0)+x.q});M.ac0=1;msSv(M);return M};
+const msN=(f,pr)=>{const M=msAcI(),own={};msOwn().forEach(x=>{own[x.c.id]=(own[x.c.id]||0)+x.q});let n=0;new Set([...Object.keys(M.ac||{}),...Object.keys(own)]).forEach(id=>{const c=CARDS[id];if(c&&(pr||!msPr(c))&&f(c))n+=Math.max((M.ac||{})[id]||0,own[id]||0)});return n};
 const msD=(f,pr)=>{const u=new Set();msOwn().forEach(x=>{if((pr||!msPr(x.c))&&f(x.c))u.add(x.c.id)});return u.size};
 /* set non ancora pubblicati (nascosti in App): il totale resta quello vero, così una missione "tutte le carte di…" non si completa in anticipo */
 const msGh={};const msGhL=sd=>{if(!msGh[sd]){const k0=new Set(Object.keys(CARDS));let L=[];try{L=parse(sd).map(c=>({...c}))}catch(e){}Object.keys(CARDS).forEach(k=>{if(!k0.has(k))delete CARDS[k]});msGh[sd]=L}return msGh[sd]};
