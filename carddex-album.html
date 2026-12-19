@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1019";
+const APPV="v1020";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2839,13 +2839,13 @@ Object.keys(PKSET).forEach(k=>{if(!relOk(k))delete PKSET[k]});
 let PKCUR="B";try{const q=localStorage.getItem(GK("carddex_pks"));if(q&&PKSET[q])PKCUR=q}catch(e){}
 const pkP=()=>PKSET[PKCUR].p,pkImg=x=>PKIMG[x.k]||x.img;
 const PKRH=12,pkDay=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4-PKRH*36e5)/864e5)},pkNoon=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),PKRH);if(m<=d)m.setDate(m.getDate()+1);return m};
-const pkSt=()=>{let o={};try{o=JSON.parse(localStorage.getItem(GK("carddex_pk"))||"{}")||{}}catch(e){}if(ENV==="dev"&&!o.d950){o.d950=1;o.pts=950;try{localStorage.setItem(GK("carddex_pk"),JSON.stringify(o))}catch(e){}}return o};
+const pkSt=()=>{let o={},nw=0;try{const r=localStorage.getItem(GK("carddex_pk"));nw=r==null;o=JSON.parse(r||"{}")||{}}catch(e){}if(nw&&ENV!=="dev")o.nu=1;if(ENV==="dev"&&!o.d950){o.d950=1;o.pts=950;try{localStorage.setItem(GK("carddex_pk"),JSON.stringify(o))}catch(e){}}return o};
 const pkSv=o=>{try{localStorage.setItem(GK("carddex_pk"),JSON.stringify(o))}catch(e){}try{msSoon()}catch(e){}};
 const PKTEST=false,PKX=ENV==="dev",PKDEV=PKX||REL,PKDAILY=3;let PKPOP=0;
 const FRCM=PKDEV&&!PKRC&&(()=>{try{return localStorage.getItem("carddex_frmode")==="ca"}catch(e){return false}})(),FREN=PKDEV&&!FRCM; /* v879 DEV: regole scambi a energie (FREN) oppure a carte come in App (FRCM) */
 const PKCAP=6;
 const PPOFF=PKDEV&&(()=>{try{return localStorage.getItem("carddex_pop")!=="1"}catch(e){return true}})(); /* v907 DEV: niente Pop Pack, la bustina si compra con i Pokédollari; localStorage carddex_pop=1 li riattiva */
-function pkSync(o){const d=pkDay();let ch=0;if(!o.lim3){let raw=o.start==null?PKDAILY:(d-o.start+1)*PKDAILY-Object.values(o.op||{}).reduce((a,b)=>a+b,0);if(raw<0){o.bonus=Math.max(0,(o.bonus||0)+raw);raw=0}o.dl=Math.min(PKCAP,raw);o.dd=d;o.lim3=1;ch=1}
+function pkSync(o){const d=pkDay();let ch=0;if(!o.lim3){let raw=o.nu&&o.start==null?PKCAP:o.start==null?PKDAILY:(d-o.start+1)*PKDAILY-Object.values(o.op||{}).reduce((a,b)=>a+b,0);if(raw<0){o.bonus=Math.max(0,(o.bonus||0)+raw);raw=0}o.dl=Math.min(PKCAP,raw);o.dd=d;o.lim3=1;ch=1}
   if(!o.lim4){o.dl=(o.dl||0)+(o.bonus||0);o.bonus=0;o.lim4=1;ch=1}
   if(o.dd<d){if((o.dl||0)<PKCAP)o.dl=Math.min(PKCAP,(o.dl||0)+PKDAILY*(d-o.dd));o.dd=d;ch=1}return ch}
 function pkAvail(){const o=pkSt();if(PKPOP)return o.pp||0;if(pkSync(o))pkSv(o);return o.dl||0}

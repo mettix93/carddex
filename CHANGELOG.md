@@ -1153,3 +1153,4 @@
 - v1017 (solo DEV): popup Pokédollari: testo grigio 'Converti le carte doppie in Pokédollari nella PokéBank'
 - v1018: in App: segnalini NUOVA!/Nx sulle proposte di scambio + testo grigio nel popup Pokédollari
 - v1019: salvagente: se iOS sposta la pagina in alto (tasti nascosti) la riporta a posto da sola
+- v1020: i nuovi utenti (primo avvio) partono con 6/6 bustine
