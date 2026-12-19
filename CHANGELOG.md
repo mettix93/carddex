@@ -1126,3 +1126,6 @@
 
 ## v1000
 - DEV: a 0 Energie Scambio anche toccando la carta (non solo il +) compare "Non hai abbastanza Energie Scambio".
+
+## v1001
+- DEV: Community, titoli "Chat" e "Scambi" (stile Account/Impostazioni) sopra le rispettive sezioni.
