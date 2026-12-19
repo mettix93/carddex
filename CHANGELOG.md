@@ -1135,3 +1135,6 @@
 
 ## v1003
 - DEV: Community, distanza sottotitolo-Chat uguale a quella titolo-sottotitolo (17px).
+
+## v1004
+- DEV: icona Community = persona intera + frecce di scambio in basso a destra (senza ritagli).
