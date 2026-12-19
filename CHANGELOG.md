@@ -1118,3 +1118,8 @@
 
 ## v997
 - Bustine: la pillola Pokedollari apre il popup Pokedollari (non piu PokeBank); PokeBank si apre dalla nuova icona.
+
+## v998-v999
+- Gap visivo tra pillole/icone Bustine uguale a quello dei set (5px di gap geometrico = ~8px visibili).
+- Fix: scambi chiusi ricevuti (non accettati) mostravano Offriva/Chiedeva invertiti.
+- DEV: con 0 Energie Scambio "Proponi uno scambio" apre Offri/Chiedi (selezione bloccata), il pulsante dice "Senza energie".
