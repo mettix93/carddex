@@ -1813,7 +1813,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1001";
+const APPV="v1002";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -5696,6 +5696,7 @@ html body div#pk #pkms span:not(.msbn){display:inline!important;font:700 15px/1 
 html body div#pk #pkms svg,html body div#pk #pkp .pkq svg,html body div#pk #pkbuy svg,html body #pk #pkbar .pbg svg{width:22px!important;height:22px!important;stroke-linecap:round;stroke-linejoin:round}
 html body #pk #pkbar #pkmk svg,html body #pk #pkbar #pkbp svg{width:22px!important;height:22px!important;stroke-linecap:round;stroke-linejoin:round}
 html body #pk #pkbar .pbg.pkbw{position:static!important}
+html body #frm .frbody>.ush:first-child{margin-top:4px}
 html body #pkbar .ppr .pbg.ppg #ppc svg,html body #pkbar .ppr .pbg.ppg #ppc .coin{width:22px!important;height:22px!important}
 html body div#pk #pkp .pkq{left:auto!important;right:16px!important;width:80px!important;padding:0 1px!important;justify-content:center!important;z-index:3}
 html body div#pk #pkbuy{left:auto!important;right:101px!important;z-index:4!important}

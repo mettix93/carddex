@@ -1129,3 +1129,6 @@
 
 ## v1001
 - DEV: Community, titoli "Chat" e "Scambi" (stile Account/Impostazioni) sopra le rispettive sezioni.
+
+## v1002
+- DEV: Community, meno spazio tra sottotitolo e titolo "Chat".
