@@ -1183,3 +1183,6 @@
 
 ## v1032 (DEV)
 - Squadra: taglio vuoto tra illustrazione e scheda (due pezzi con bordino), tasto cambia sotto il taglio.
+
+## v1033 (DEV)
+- Squadra: tasto vista in alto a destra, griglia / elenco (preferenza salvata).
