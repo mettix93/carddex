@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1026";
+const APPV="v1027";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4078,10 +4078,13 @@ function tmTys(c){let a=null;try{if(c.dex&&window.PKITY)a=window.PKITY(c.dex)}ca
 const tmChip=t=>'<i style="--tc:'+TYC[t]+'"><svg viewBox="2 3 32 33"><path d="'+TYI[t]+'"/></svg>'+t+'</i>';
 function tmTile(c,i){const ty=tmTys(c),c1=TYC[ty[0]];
   return'<div class="tmc" data-i="'+i+'" role="button" aria-label="'+esc(tmNm(c))+'" style="--c1:'+c1+';--c1a:'+c1+'28"><span class="tmx"><span class="tmxa"><i class="tmn">'+(i+1)+'</i>'+teamArt(c)+'</span><i class="tmxs"></i><span class="tmxf"><span class="tmxn">'+nmH(tmNm(c))+'</span><span class="tmxt">'+ty.map(tmChip).join("")+'</span></span></span><button class="tmsw" data-i="'+i+'" aria-label="Cambia Pokémon">'+TYSW+'</button></div>'}
+function tmTrainer(){let u={};try{u=usrGet()||{}}catch(e){}const n=(u.n||"").trim(),c=u.av&&(trCard(u.av)||CARDS[u.av]);
+  const av=c?'<span class="tmar tmav">'+teamArt(c)+'</span>':'<span class="tmav tmai">'+esc((n||"?")[0].toUpperCase())+'</span>';
+  return'<div class="tmtr">'+av+'<div class="tmtn"><small>ALLENATORE</small><b>'+esc(n||"Tu")+'</b></div><div class="tmtb">'+'<i></i>'.repeat(6)+'</div></div>'}
 function teamOpen(){const e=$("#set");if(!e)return;e.onclick=null;e.scrollTop=0;e.onscroll=null;e.style.removeProperty("top");e.style.removeProperty("padding-top");
   const ids=teamGet(),n=ids.length;let g="";
   for(let i=0;i<6;i++){const c=ids[i]?CARDS[ids[i]]:null;g+=c?tmTile(c,i):'<div class="tmc tme" data-i="'+i+'" role="button" aria-label="Aggiungi un Pokémon" style="--c1:rgba(127,127,140,.5);--c1a:transparent"><span class="tmx"><span class="tmxa"><b>+</b></span><span class="tmxf"><span class="tmxn">Slot '+(i+1)+'</span></span></span></div>'}
-  e.innerHTML='<div class="bchd"><h2>Squadra</h2><div class="bcbs"><button class="bcb bcx" data-a="back" aria-label="Indietro">'+XI+'</button></div></div><p class="tmsub">'+n+' / 6 Pokémon'+(n>1?' · Tieni premuto per riordinare':'')+'</p><div class="tmg">'+g+'</div>';
+  e.innerHTML='<div class="bchd"><h2>Squadra</h2><div class="bcbs"><button class="bcb bcx" data-a="back" aria-label="Indietro">'+XI+'</button></div></div><p class="tmsub">'+n+' / 6 Pokémon'+(n>1?' · Tieni premuto per riordinare':'')+'</p>'+tmTrainer()+'<div class="tmg">'+g+'</div>';
   tmBind(e,ids)}
 function tmBind(e,ids){const gr=e.querySelector(".tmg"),n=ids.length,tiles=[...gr.querySelectorAll(".tmc")];
   e.querySelector("[data-a=back]").onclick=()=>{try{bcPkEnd()}catch(x){}drawAsl()};
@@ -5645,6 +5648,10 @@ if(PKDEV){(function(){
 
 (function(){const st=document.createElement("style");st.textContent=
 "#set .tmsub{margin:2px 4px 10px;font-size:14px;opacity:.65}"+
+"#set .tmtr{display:flex;align-items:center;gap:12px;height:52px;margin:0 0 8px;padding:0 14px;box-sizing:border-box;border-radius:16px;background:#fff;border:1px solid #e3e5ea;box-shadow:0 1px 3px rgba(0,0,0,.06)}html:not(.gml) #set .tmtr{background:#171a22;border-color:#2b2f3a}"+
+"#set .tmtr .tmav{flex:none;width:36px;height:36px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.35);position:relative;display:block}#set .tmtr .tmai{display:flex;align-items:center;justify-content:center;background:#e53935;color:#fff;font:800 20px system-ui}"+
+"#set .tmtn{flex:1;min-width:0}#set .tmtn small{display:block;font:600 10px/1 system-ui;letter-spacing:.18em;opacity:.55}#set .tmtn b{display:block;margin-top:3px;font:800 20px/1.1 system-ui;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+"#set .tmtb{display:flex;gap:4px}#set .tmtb i{width:16px;height:16px;background:url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='18' fill='%23f3f4f7' stroke='%2314161c' stroke-width='3'/><path d='M2 20A18 18 0 0 1 38 20Z' fill='%23e53935'/><path d='M2 20H38' stroke='%2314161c' stroke-width='3'/><circle cx='20' cy='20' r='6' fill='%23fff' stroke='%2314161c' stroke-width='3'/></svg>\") center/contain no-repeat}"+
 "#set .tmg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}"+
 "#set .tmc{position:relative;display:block;min-width:0;padding:1.5px;background:var(--c1);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s}"+
 "#set .tmc.tmdrag{z-index:6;transition:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}"+
@@ -5652,7 +5659,7 @@ if(PKDEV){(function(){
 "#set .tmxa{position:relative;display:block;overflow:hidden;aspect-ratio:1.4;clip-path:polygon(0 0,100% 0,100% 84%,0 100%);z-index:1}"+
 "#set .tmxs{position:absolute;left:0;right:0;top:0;aspect-ratio:1.4;z-index:2;pointer-events:none;background:var(--c1);clip-path:polygon(0 calc(100% - 3px),100% calc(84% - 3px),100% 84%,0 100%)}"+
 "#set .tmn{position:absolute;left:0;top:0;z-index:3;min-width:38px;height:26px;padding:0 11px 0 9px;box-sizing:border-box;display:flex;align-items:center;background:rgba(8,10,16,.66);color:#fff;font:800 italic 15px system-ui;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}"+
-"#set .tmxf{height:64px;box-sizing:border-box;padding:6px 6px 10px;display:flex;flex-direction:column;gap:7px;min-width:0}"+
+"#set .tmxf{height:60px;box-sizing:border-box;padding:6px 6px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}"+
 "#set .tmxn{font:800 italic 16px/19px system-ui;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
 "#set .tmxt{display:flex;gap:6px}#set .tmxt i{flex:none;width:77px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;font:700 10.5px system-ui;font-style:normal;color:#fff;height:22px;padding:0 3px;border-radius:6px;background:var(--tc);text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 1px 3px rgba(0,0,0,.3)}#set .tmxt i svg{width:14px;height:14px;flex:none;fill:#fff;fill-rule:evenodd}"+
 "#set .tmsw{position:absolute;right:8px;top:8px;z-index:4;width:28px;height:28px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,16,.66);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#set .tmsw svg{width:16px;height:16px}"+

@@ -1168,3 +1168,6 @@
 
 ## v1026 (DEV)
 - Squadra, Pokédex di scelta: arruolati con contorno azzurro e spunta azzurra in alto a sinistra.
+
+## v1027 (DEV)
+- Squadra: banner Allenatore con avatar.
