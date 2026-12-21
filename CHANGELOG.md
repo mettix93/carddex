@@ -1171,3 +1171,6 @@
 
 ## v1027 (DEV)
 - Squadra: banner Allenatore con avatar.
+
+## v1028 (DEV)
+- Squadra: riquadri si adattano all altezza (niente tagli), numero grande bianco, avatar con ritaglio standard, nomi non maiuscoli.
