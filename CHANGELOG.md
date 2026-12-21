@@ -1186,3 +1186,6 @@
 
 ## v1033 (DEV)
 - Squadra: tasto vista in alto a destra, griglia / elenco (preferenza salvata).
+
+## v1034 (DEV)
+- Squadra: viste Collage 1/2/3, tasto vista apre la selezione (Griglia, Elenco, Collage 1-3).
