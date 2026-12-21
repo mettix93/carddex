@@ -1180,3 +1180,6 @@
 
 ## v1031 (DEV)
 - Squadra: schede stondate con bordino leggero, numeri dritti, tasto cambia allineato al nome.
+
+## v1032 (DEV)
+- Squadra: taglio vuoto tra illustrazione e scheda (due pezzi con bordino), tasto cambia sotto il taglio.
