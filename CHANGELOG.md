@@ -1177,3 +1177,6 @@
 
 ## v1029 (DEV)
 - Squadra: riquadri monocromatici (scuro/chiaro), linee da 2px uniformi, banner allineato.
+
+## v1031 (DEV)
+- Squadra: schede stondate con bordino leggero, numeri dritti, tasto cambia allineato al nome.
