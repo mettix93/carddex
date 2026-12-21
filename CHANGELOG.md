@@ -1159,3 +1159,6 @@
 
 ## v1023 (DEV)
 - Squadra: nuova pagina a riquadri 2x3 (tipi completi con colori/simboli, numero in vetro, indietro a sinistra, mai scorrevole, fix spostamento orizzontale), riordino con pressione lunga, scelta Pokémon dal Pokédex (solo Ottenuti, senza barra menu).
+
+## v1024 (DEV)
+- Squadra: icona cambia nuova, nel Pokédex di scelta niente totale e icona squadra al posto dei numeri.
