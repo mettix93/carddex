@@ -1156,3 +1156,6 @@
 - v1020: i nuovi utenti (primo avvio) partono con 6/6 bustine
 - v1021: missione Sottocarica contava 0 (le carte si chiamano "Energia Lampo"): ora le conta
 - v1022: missioni "Ottieni N carte" contano tutte le copie ottenute (bustine/scambi), anche se poi scambiate o convertite
+
+## v1023 (DEV)
+- Squadra: nuova pagina a riquadri 2x3 (tipi completi con colori/simboli, numero in vetro, indietro a sinistra, mai scorrevole, fix spostamento orizzontale), riordino con pressione lunga, scelta Pokémon dal Pokédex (solo Ottenuti, senza barra menu).
