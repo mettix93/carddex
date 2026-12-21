@@ -1165,3 +1165,6 @@
 
 ## v1025 (DEV)
 - Squadra: titolo Pokédex di scelta "Squadra", segno di Pokémon già in squadra = spunta, posizione speculare al badge holo.
+
+## v1026 (DEV)
+- Squadra, Pokédex di scelta: arruolati con contorno azzurro e spunta azzurra in alto a sinistra.
