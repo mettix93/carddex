@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1034";
+const APPV="v1035";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3427,7 +3427,7 @@ function msSoon(){clearTimeout(msTm);msTm=setTimeout(msCheck,450)}
 function msReady(){try{return msAll().filter(x=>!x.scn&&!msDone(x)&&x.n()>=x.N())}catch(e){return[]}}
 function msBadge(n){try{mkBadge()}catch(e){}try{const b=document.getElementById("pkms");if(b){let e=b.querySelector(".msbn");if(!n){if(e)e.remove()}else{if(!e){e=document.createElement("em");e.className="msbn";b.appendChild(e)}e.textContent=n}}
   document.querySelectorAll("button[data-t=b]").forEach(T=>{let d=T.querySelector(".msd");const has=T.querySelector(".fdt:not(.msd)");if(!n||has){if(d)d.remove();return}if(!d){d=document.createElement("span");d.className="fdt msd";T.appendChild(d)}})}catch(e){}}
-function msBusy(){const hid=id=>{const e=document.getElementById(id);return!e||e.hidden};return document.hidden||(typeof pkBusy!=="undefined"&&pkBusy)||document.querySelector(".msrv")||!hid("trm")||!hid("cvs")||document.getElementById("gate")||!hid("vw")}
+function msBusy(){const hid=id=>{const e=document.getElementById(id);return!e||e.hidden};return document.hidden||(typeof pkBusy!=="undefined"&&pkBusy)||document.querySelector(".msrv")||!hid("trm")||!hid("cvs")||(typeof FR!=="undefined"&&(FR.v==="anim"||FR.v==="done")&&!hid("frm"))||document.getElementById("gate")||!hid("vw")}
 const UL_PH={1:2,2:3};
 function ulCheck(){if(PKX)return;const U=ulGet();let ch=0;for(let b=1;b<PKBLK.length;b++){if(U[b])continue;if(!PKBLK[b].some(relOk))break;if(pkCov(b-1)>=PKTH&&ulDt(b)){U[b]={t:Date.now(),s:0,m:0};ch=1}else break}if(ch){ulSet(U);try{const q=document.getElementById("pk");if(q&&!q.hidden)pkRender()}catch(e){}}}
 function ulPend(){const U=ulGet();return Object.keys(U).map(Number).sort((a,c)=>a-c).some(b=>!U[b].s||(UL_PH[b]&&!U[b].m))}

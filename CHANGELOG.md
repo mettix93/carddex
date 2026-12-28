@@ -1189,3 +1189,6 @@
 
 ## v1034 (DEV)
 - Squadra: viste Collage 1/2/3, tasto vista apre la selezione (Griglia, Elenco, Collage 1-3).
+
+## v1035
+- Missioni sbloccate da carte ricevute con uno scambio: il pop up esce dopo aver chiuso il riepilogo dello scambio, non durante l animazione.
