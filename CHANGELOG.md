@@ -1192,3 +1192,6 @@
 
 ## v1035
 - Missioni sbloccate da carte ricevute con uno scambio: il pop up esce dopo aver chiuso il riepilogo dello scambio, non durante l animazione.
+
+## v1036
+- Energie speciali (es. Energia Incolore Doppia del set Base): ora contano con la loro rarità vera (non comune, rara) anche negli scambi e nei simboli, non più sempre come comuni.
