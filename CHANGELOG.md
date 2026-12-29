@@ -1195,3 +1195,6 @@
 
 ## v1036
 - Energie speciali (es. Energia Incolore Doppia del set Base): ora contano con la loro rarità vera (non comune, rara) anche negli scambi e nei simboli, non più sempre come comuni.
+
+## v1037
+- Conversione doppie in Pokédollari: alla conferma suona il suono delle monete.
