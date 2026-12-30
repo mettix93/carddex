@@ -1236,3 +1236,6 @@
 
 ## v1049
 - Missioni fase 2 n. 40-41-42: medaglia bronzo/argento/oro (5/10/20 vittorie in Sfida a squadre); oro a 20 vittorie
+
+## v1050
+- Missioni 40-41-42: ripristinati i nomi originali (Pokémon Center, Arena degli eroi, Torre delle sfide), restano le nuove descrizioni

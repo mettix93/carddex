@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1049";
+const APPV="v1050";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3149,7 +3149,7 @@ mk(36,3,"Ninna nanna di famiglia","Registra nel Pokédex Igglybuff, Jigglypuff e
 mk(37,3,"Maestro del dojo karate","Registra Hitmonchan, Hitmonlee, Tyrogue e Hitmontop.",()=>msDx([106,107,236,237]),()=>4),
 mk(38,3,"Un alfabeto antico","Completa l’alfabeto Unown: tutte le lettere disponibili.",()=>msUw().n,()=>msUw().N),
 mk(39,3,"Pokémon dall’oltretomba","Completa tutte le carte dei Pokémon spettro di prima generazione.",()=>msE(["B","J","F","R","Y","Z"],c=>c.kd==="p"&&[92,93,94].includes(c.dex)).n,()=>msE(["B","J","F","R","Y","Z"],c=>c.kd==="p"&&[92,93,94].includes(c.dex)).N),
-mk(40,2,"Medaglia di bronzo","Ottieni la medaglia di bronzo con 5 vittorie in Sfida a squadre.",()=>Math.min(5,(()=>{try{return tcRd().w||0}catch(e){return 0}})()),()=>5), mk(41,2,"Medaglia d’argento","Ottieni la medaglia d’argento con 10 vittorie in Sfida a squadre.",()=>Math.min(10,(()=>{try{return tcRd().w||0}catch(e){return 0}})()),()=>10), mk(42,2,"Medaglia d’oro","Ottieni la medaglia d’oro con 20 vittorie in Sfida a squadre.",()=>Math.min(20,(()=>{try{return tcRd().w||0}catch(e){return 0}})()),()=>20), mk(43,2,"Evoluzione tramite scambio","Dai o ricevi un Machoke qualunque tramite scambio.",tr1(67),()=>1),
+mk(40,2,"Pokémon Center","Ottieni la medaglia di bronzo con 5 vittorie in Sfida a squadre.",()=>Math.min(5,(()=>{try{return tcRd().w||0}catch(e){return 0}})()),()=>5), mk(41,2,"Arena degli eroi","Ottieni la medaglia d’argento con 10 vittorie in Sfida a squadre.",()=>Math.min(10,(()=>{try{return tcRd().w||0}catch(e){return 0}})()),()=>10), mk(42,2,"Torre delle sfide","Ottieni la medaglia d’oro con 20 vittorie in Sfida a squadre.",()=>Math.min(20,(()=>{try{return tcRd().w||0}catch(e){return 0}})()),()=>20), mk(43,2,"Evoluzione tramite scambio","Dai o ricevi un Machoke qualunque tramite scambio.",tr1(67),()=>1),
 mk(44,2,"Scambio a tre #1","Dai o ricevi un Electabuzz qualunque tramite scambio.",tr1(125),()=>1),
 mk(45,2,"Scambio a tre #2","Dai o ricevi un Magmar qualunque tramite scambio.",tr1(126),()=>1),
 mk(46,2,"Scambio a tre #3","Dai o ricevi un Scyther qualunque tramite scambio.",tr1(123),()=>1),
