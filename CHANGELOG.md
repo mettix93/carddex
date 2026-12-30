@@ -1213,3 +1213,6 @@
 
 ## v1042
 - Anche la scelta carta dalla chat (carte da cercare) non fa partire l'animazione di registrazione; "Vai all'album" dal riepilogo bustine la fa partire come sempre.
+
+## v1043
+- Squadra (solo DEV): restano tre viste, Griglia, Elenco e Collage (il vecchio Collage 2); chi aveva Collage 1 o 3 passa a Collage.

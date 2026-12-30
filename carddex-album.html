@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1042";
+const APPV="v1043";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4083,8 +4083,8 @@ function tmTile(c,i){const ty=tmTys(c),c1=TYC[ty[0]];
 function tmTrainer(){let u={};try{u=usrGet()||{}}catch(e){}const n=(u.n||"").trim(),c=u.av&&(trCard(u.av)||CARDS[u.av]);
   const a=u.av?avArt(u.av):"",ac=/^<img/.test(a),av=ac?'<span class="uav avc'+(/\/en\/ex\//.test(a)?" avx":"")+avKind(u.av)+' tmav">'+a+'</span>':'<span class="uav tmav tmai">'+esc((n||"?")[0].toUpperCase())+'</span>';
   return'<div class="tmtr">'+av+'<div class="tmtn"><small>ALLENATORE</small><b>'+esc(n||"Tu")+'</b></div><div class="tmtb">'+'<i></i>'.repeat(6)+'</div></div>'}
-const TMM=()=>{try{const v=localStorage.getItem("carddex_teamview");return["g","l","c1","c2","c3"].includes(v)?v:"g"}catch(e){return"g"}};
-const TMVN=[["g","Griglia"],["l","Elenco"],["c1","Collage 1"],["c2","Collage 2"],["c3","Collage 3"]];
+const TMM=()=>{try{const v=localStorage.getItem("carddex_teamview");return["g","l","c2"].includes(v)?v:v==="c1"||v==="c3"?"c2":"g"}catch(e){return"g"}};
+const TMVN=[["g","Griglia"],["l","Elenco"],["c2","Collage"]];
 function tmColl(gr,mode,ids){const W=gr.clientWidth,H=gr.clientHeight;if(!W||!H)return;const bg=document.documentElement.classList.contains("gml")?"#f2f2f7":"#000",G=5,
   cols=mode==="c1"?3:mode==="c2"?2:1,rows=mode==="c1"?2:mode==="c2"?3:6,sg=k=>k%2?1:-1,
   vx=(k,y)=>k*W/cols+sg(k)*(9-18*y/H),hy=(k,x)=>k*H/rows+sg(k)*((mode==="c3"?9:7)-(mode==="c3"?18:14)*x/W),
