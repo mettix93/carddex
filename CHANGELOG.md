@@ -1250,3 +1250,6 @@
 
 ## v1053
 - Popup: bustina Team Rocket al centro (sblocco set e novita); nuovo popup "Aggiornamento 1.2" (Rocket/Gym, missioni, Squadra e Sfide, Mercatino) con le tre bustine, una sola volta a tutti al primo accesso dal 15 gennaio 2027
+
+## v1054
+- Bustine Team Rocket, Gym Heroes, Gym Challenge: colori corretti (opzione B) per avvicinarle a Base/Jungle/Fossil: Rocket meno acceso, Heroes piu contrastato, Challenge meno saturo, bordo foil argento
