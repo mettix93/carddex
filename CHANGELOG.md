@@ -1258,3 +1258,4 @@
 - v1057: Mercatino, banco: holo fissa, carta centrale a sorte 50:50 tra holo e rara, rara fissa (via la non comune); testi e info aggiornati.
 - v1058: info Mercatino (i): spiega le tre carte del banco (holo, rara, sorpresa).
 - v1059: info Mercatino (i): tolta la specifica delle tre carte, testo com'era.
+- v1060: Mercatino, prezzi: rara holo 150, rara 80 (prima 120 e 60).
