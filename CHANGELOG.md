@@ -1222,3 +1222,8 @@
 
 ## v1045
 - Sfida a squadre (solo DEV): la linea in mezzo parte dalle tessere (non divide gli Allenatori), caselle vuote chiare in Classica, contorni delle tessere spessi come quelli degli Allenatori.
+
+## v1046 (DEV)
+- Sfida a squadre: premi 25/10 (vincitore/sfidante perdente), 5/2 ai votanti, pareggio 10 a testa; sfida annullata senza voti
+- Limiti: 1 sfida al giorno a giocatore, max 3 lanciate al giorno
+- Medaglie bronzo/argento/oro con icona Squadra

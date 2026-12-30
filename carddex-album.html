@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1045";
+const APPV="v1046";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4154,26 +4154,32 @@ function tmPkSet(id){const T=TMPK;if(!T)return;const a=teamGet(),sel=a.filter((x
   const nsy=navSync;navSync=function(){const r=nsy.apply(this,arguments);try{const t=$('#ttl');if(TMPK&&t&&document.body.classList.contains('dex'))t.textContent='Squadra'}catch(e){}return r};
   const dd=drawDex;drawDex=function(){const r=dd.apply(this,arguments);if(TMPK)try{tmPkDecor()}catch(e){errRep(e,"squadra dex")}return r}})();
 /* ===== Sfide a squadre (DEV): due squadre a confronto, voto della community per 10 ore ===== */
-const TCV=10*36e5,TCW=24*36e5,TCEXT=2*36e5,TCMAX=3,TCDAY=100,TCPV=5,TCPCAP=50,TCMINV=3;
-const TCMD=[null,{n:"Roccia",c:"#a89b85",i:'<path d="M12 4l6 3.5v7L12 18l-6-3.5v-7z"/>'},{n:"Cascata",c:"#3b9bff",i:'<path d="M12 4c3 4 5 6.4 5 9a5 5 0 0 1-10 0c0-2.6 2-5 5-9z"/>'},{n:"Tuono",c:"#ffb800",i:'<path d="M13 3L6 13h5l-1 8 8-11h-5z"/>'}];
+const TCV=10*36e5,TCW=24*36e5,TCEXT=2*36e5,TCMAXD=3,TCPW=25,TCPL=10,TCVW=5,TCVL=2;
+const TCMD=[null,{n:"Bronzo",c:"#CD7F32"},{n:"Argento",c:"#B8BCC6"},{n:"Oro",c:"#F5B301"}];
 const tcOff=()=>{try{return+localStorage.getItem("carddex_tcoff")||0}catch(e){return 0}},tcNow=()=>Date.now()+tcOff();
 const tcRd=()=>{try{const o=JSON.parse(localStorage.getItem(GK("carddex_tch"))||"{}")||{};o.l=Array.isArray(o.l)?o.l:[];o.w=o.w||0;o.e=o.e||{};o.sw=o.sw||{};return o}catch(e){return{l:[],w:0,e:{},sw:{}}}};
 const tcWr=o=>{try{localStorage.setItem(GK("carddex_tch"),JSON.stringify(o))}catch(e){}};
 const tcMe=()=>({u:(typeof FR!=="undefined"&&FR.me&&FR.me.uid)||"me",n:((usrGet().n||"")+"").trim()||"Tu"});
 const tcAct=x=>x.st==="wait"||x.st==="vote",tcPart=(x,u)=>x.a.u===u||!!(x.b&&x.b.u===u),tcMine=(o,u)=>o.l.find(x=>tcAct(x)&&tcPart(x,u));
 const tcWins=u=>{const o=tcRd();return u===tcMe().u?o.w:(o.sw[u]||0)},tcMedal=w=>w>=10?3:w>=5?2:w>=1?1:0;
-const tcMedalH=m=>m?'<i class="tcmd" style="--mc:'+TCMD[m].c+'" title="Medaglia '+TCMD[m].n+'"><svg viewBox="0 0 24 24" fill="currentColor">'+TCMD[m].i+"</svg></i>":"";
-const tcPrize=n=>n>=TCMINV?Math.min(TCPCAP,TCPV*n):0;
+const tcMedalH=m=>m?'<i class="tcmd" style="--mc:'+TCMD[m].c+'" title="Medaglia '+TCMD[m].n+'">'+TMIC+"</i>":"";
+const tcDayOf=t=>{try{return FRDAY(new Date(t))}catch(e){return new Date(t).toISOString().slice(0,10)}};
+/* limiti al giorno: una sola sfida a testa e al massimo 3 lanciate (le annullate non contano; vale il giorno del lancio) */
+const tcDayN=(o,t)=>o.l.filter(x=>x.st!=="void"&&tcDayOf(x.t0)===tcDayOf(t));
+function tcPts(n){if(!n)return;const k=pkSt(),n0=k.pts||0;k.pts=PKDEV?Math.max(n0,Math.min(999,n0+n)):n0+n;pkSv(k)}
+/* premio di chi sta guardando: sfidante 25 se vince / 10 se perde o pareggia; chi vota 5 se vota il vincitore, 2 altrimenti */
+function tcPayMe(x,w){const me=tcMe().u;let n=0,v=0;if(tcPart(x,me))n=(w&&x[w].u===me)?TCPW:TCPL;else if(x.votes[me]){v=1;n=(w&&x.votes[me]===w)?TCVW:TCVL}tcPts(n);if(v&&n)try{toast("Sfida conclusa: +"+n+" Pokédollari per il tuo voto")}catch(e){}return n}
+
 function tcLeft(ms){ms=Math.max(0,ms);const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h?h+"h "+String(m).padStart(2,"0")+"m":Math.max(1,m)+" min"}
 function tcCreate(mode,to){const o=tcRd(),me=tcMe(),t=teamGet();
   if(t.length!==6)return{err:"Prima completa la squadra (Album › Squadra)"};
   if(tcMine(o,me.u))return{err:"Hai già una sfida in corso"};
-  if(o.l.filter(tcAct).length>=TCMAX)return{err:"Troppe sfide in corso in chat, riprova più tardi"};
+  {const dn=tcDayN(o,tcNow());if(dn.length>=TCMAXD)return{err:"Oggi sono già state lanciate "+TCMAXD+" sfide"};if(dn.some(x=>tcPart(x,me.u)))return{err:"Hai già fatto una sfida oggi"};if(to&&dn.some(x=>tcPart(x,to.u)))return{err:to.n+" ha già fatto una sfida oggi"}}
   if(mode==="dm"){if(!to)return{err:"Scegli un amico"};if(tcMine(o,to.u))return{err:to.n+" ha già una sfida in corso"}}
   const x={id:"t"+Date.now().toString(36)+Math.floor(Math.random()*1e3),a:{u:me.u,n:me.n,team:t},b:null,mode,to:mode==="dm"?to:null,st:"wait",t0:tcNow(),votes:{},ext:0};o.l.unshift(x);tcWr(o);return{ok:1,id:x.id}}
 function tcAccept(id,who){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="wait")return{err:"Sfida non più disponibile"};
   if(who.u===x.a.u)return{err:"È la tua sfida"};if(x.mode==="dm"&&x.to&&x.to.u!==who.u)return{err:"Sfida riservata a "+x.to.n};
-  if(!who.team||who.team.length!==6)return{err:"Prima completa la squadra"};if(tcMine(o,who.u))return{err:"Hai già una sfida in corso"};
+  if(!who.team||who.team.length!==6)return{err:"Prima completa la squadra"};if(tcMine(o,who.u))return{err:"Hai già una sfida in corso"};if(tcDayN(o,tcNow()).some(y=>y.id!==id&&tcPart(y,who.u)))return{err:"Hai già fatto una sfida oggi"};
   x.b={u:who.u,n:who.n,team:who.team};x.st="vote";x.tv=tcNow();x.te=x.tv+TCV;tcWr(o);return{ok:1}}
 function tcEnd(id,u,why){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="wait")return{err:"Sfida non più disponibile"};if(u!==x.a.u&&!(x.to&&x.to.u===u))return{err:"Non puoi"};x.st="void";x.why=why;x.te=tcNow();x.notif=tcPart(x,tcMe().u)?1:0;tcWr(o);return{ok:1}}
 function tcVote(id,u,side){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="vote"||tcNow()>=x.te)return{err:"Votazione chiusa"};if(tcPart(x,u))return{err:"Chi partecipa non può votare"};if(x.votes[u])return{err:"Hai già votato"};if(side!=="a"&&side!=="b")return{err:"Voto non valido"};x.votes[u]=side;tcWr(o);return{ok:1}}
@@ -4182,9 +4188,8 @@ function tcTick(){const o=tcRd(),now=tcNow(),me=tcMe().u,out=[];let ch=0;
   o.l.forEach(x=>{if(x.st==="wait"&&now>=x.t0+TCW){x.st="void";x.why="exp";x.te=x.t0+TCW;x.notif=tcPart(x,me)?1:0;ch=1;if(x.notif)out.push(x.id)}
     else if(x.st==="vote"&&now>=x.te){const v=Object.values(x.votes),va=v.filter(k=>k==="a").length,vb=v.length-va,n=v.length;
       if(!n){x.st="void";x.why="novote";ch=1}
-      else if(va===vb){if(!x.ext){x.ext=1;x.te+=TCEXT;ch=1;return}x.st="done";x.res={w:null,va,vb,pz:0};ch=1}
-      else{const w=va>vb?"a":"b",wu=x[w].u;let pz=tcPrize(n);const day=(()=>{try{return FRDAY(new Date(now))}catch(e){return new Date(now).toISOString().slice(0,10)}})();pz=Math.max(0,Math.min(pz,TCDAY-(o.e[day]||0)));
-        x.st="done";x.res={w,va,vb,pz,m0:0};ch=1;if(wu===me){const m0=tcMedal(o.w);o.w++;o.e[day]=(o.e[day]||0)+pz;x.res.m=tcMedal(o.w)>m0?tcMedal(o.w):0;if(pz){const k=pkSt(),n0=k.pts||0;k.pts=PKDEV?Math.max(n0,Math.min(999,n0+pz)):n0+pz;pkSv(k)}}else o.sw[wu]=(o.sw[wu]||0)+1}
+      else if(va===vb){if(!x.ext){x.ext=1;x.te+=TCEXT;ch=1;return}x.st="done";x.res={w:null,va,vb,pz:TCPL,pl:TCPL};ch=1;tcPayMe(x,null)}
+      else{const w=va>vb?"a":"b",wu=x[w].u;x.st="done";x.res={w,va,vb,pz:TCPW,pl:TCPL,m0:0};ch=1;if(wu===me){const m0=tcMedal(o.w);o.w++;x.res.m=tcMedal(o.w)>m0?tcMedal(o.w):0}else o.sw[wu]=(o.sw[wu]||0)+1;tcPayMe(x,w)}
       if(x.st!=="wait"&&x.st!=="vote"){x.te=Math.min(x.te,now);x.notif=tcPart(x,me)?1:0;if(x.notif)out.push(x.id)}}});
   if(ch)tcWr(o);return out}
 function tcTickRun(q){let ids=[];try{ids=tcTick()}catch(e){}if(!q){try{tcBanSync()}catch(e){}}
@@ -4192,9 +4197,9 @@ function tcTickRun(q){let ids=[];try{ids=tcTick()}catch(e){}if(!q){try{tcBanSync
   if(p&&!q){p.notif=0;tcWr(o);tcResult(p)}}
 function tcResult(x){const me=tcMe().u,r=x.res,opp=x.a.u===me?x.b:x.a;let t,n;
   if(x.st==="void"){t="Sfida annullata";n=x.why==="novote"?"Nessun voto: nessun vincitore. Puoi lanciarne un’altra.":x.why==="exp"?"Nessuno ha accettato in tempo.":x.why==="dec"?"La sfida è stata rifiutata.":"La sfida è stata annullata."}
-  else if(!r||!r.w){t="Pareggio";n=r?r.va+" – "+r.vb+": nessun vincitore."+"":""}
-  else if(x[r.w].u===me){t="Hai vinto!";n=r.va+" – "+r.vb+(r.pz?" · +"+r.pz+" Pokédollari":" · servivano 3 voti per il premio")+(r.m?" · Nuova medaglia: "+TCMD[r.m].n+"!":"")}
-  else{t="Hai perso";n=r.va+" – "+r.vb+": ha vinto "+esc(x[r.w].n)+"."}
+  else if(!r||!r.w){t="Pareggio";n=r?r.va+" – "+r.vb+" · +"+(r.pl||TCPL)+" Pokédollari":""}
+  else if(x[r.w].u===me){t="Hai vinto!";n=r.va+" – "+r.vb+" · +"+(r.pz||TCPW)+" Pokédollari"+(r.m?" · Nuova medaglia: "+TCMD[r.m].n+"!":"")}
+  else{t="Hai perso";n=r.va+" – "+r.vb+": ha vinto "+esc(x[r.w].n)+" · +"+(r.pl||TCPL)+" Pokédollari"}
   const e=trSheet({t,n,h:r&&r.m&&x[r.w].u===me?'<div class="tcbig">'+tcMedalH(r.m)+"</div>":"",b:[{t:"Vedi la sfida",p:1,f:()=>tcOpen(x.id)},{t:"Chiudi"}]});if(e)e.style.zIndex="99"}
 function tcFriends(){const me=tcMe().u;let a=[];try{a=(FR.fs||[]).filter(f=>f.status==="accepted").map(f=>f.requester===me?f.addressee:f.requester).filter(Boolean).map(u=>({u,n:frNm(u)}))}catch(e){}
   if(!a.length&&ENV==="dev")a=TCSIM.map(x=>({u:x.u,n:x.n}));return a}
@@ -4236,14 +4241,14 @@ function tcDraw(id){const e=$("#tcv");if(!e)return;const o=tcRd(),x=o.l.find(y=>
     if(part)bar='<p class="tcms">Stai partecipando: non puoi votare.</p>';
     else if(voted)bar='<p class="tcms">Hai votato '+esc(x[voted==="a"?"a":"b"].n)+'. I risultati a fine votazione.</p>';
     else bar='<button class="tcb2 tca" data-a="va">Vota '+esc(x.a.n)+'</button><button class="tcb2 tcr" data-a="vb">Vota '+esc(x.b.n)+"</button>"}
-  else if(x.st==="done"){const r=x.res;if(r.w){st="Vince "+esc(x[r.w].n)+"!";sub=r.va+" – "+r.vb+(r.pz?" · premio "+r.pz+" Pokédollari":" · nessun premio (meno di 3 voti)")}else{st="Pareggio";sub=r.va+" – "+r.vb+" · nessun vincitore"}bar='<button class="tcb2 p" data-a="x">Chiudi</button>'}
+  else if(x.st==="done"){const r=x.res;if(r.w){st="Vince "+esc(x[r.w].n)+"!";sub=r.va+" – "+r.vb+" · premio "+(r.pz||TCPW)+" Pokédollari"}else{st="Pareggio";sub=r.va+" – "+r.vb+" · "+(r.pl||TCPL)+" Pokédollari a testa"}bar='<button class="tcb2 p" data-a="x">Chiudi</button>'}
   else{st="Sfida annullata";sub=x.why==="novote"?"Nessun voto: nessun vincitore":x.why==="exp"?"Nessuno ha accettato in tempo":x.why==="dec"?"Sfida rifiutata":"Annullata da "+esc(x.a.n);bar='<button class="tcb2 p" data-a="x">Chiudi</button>'}
   e.innerHTML='<div class="bchd"><h2 class="tct">Sfida a squadre</h2><div class="bcbs"><button class="bcb bcx" data-a="x" aria-label="Indietro">'+XI+'</button></div></div><p class="tmsub"><b>'+st+"</b><span>"+sub+'</span></p><div class="tcvs '+TCDC()+'">'+tcCol(x,"a",now)+tcCol(x,"b",now)+'<i class="tcvsb">VS</i></div><div class="tcbar">'+bar+"</div>"}
 /* simulazione DEV: sfidanti, accettazione, voti, avanzamento del tempo */
 const TCSIM=[{u:"sim-g",n:"Giulia"},{u:"sim-m",n:"Marco"},{u:"sim-a",n:"Anna"}];
 function tcSimTeam(u){let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))>>>0;const P=Object.values(CARDS).filter(c=>c.kd==="p"&&c.dex&&!c.go&&!c.opts&&!c.xm&&"BJFRYZ".includes(c.sid)),seen=new Set(),out=[];let k=0;while(out.length<6&&k<2000){h=(h*1664525+1013904223)>>>0;const c=P[h%P.length];k++;if(c&&!seen.has(c.dex)){seen.add(c.dex);out.push(c.id)}}return out}
 function tcDev(a){const o=tcRd(),me=tcMe();
-  if(a==="tc1"){const u=TCSIM.find(s=>!tcMine(o,s.u));if(!u){toast("Tutti i finti utenti hanno già una sfida");return}const x={id:"t"+Date.now().toString(36),a:{u:u.u,n:u.n,team:tcSimTeam(u.u)},b:null,mode:"open",to:null,st:"wait",t0:tcNow(),votes:{},ext:0};if(o.l.filter(tcAct).length>=TCMAX){toast("Troppe sfide in corso in chat",1);return}o.l.unshift(x);tcWr(o);toast(u.n+" ha lanciato una sfida aperta: aprila dalla chat")}
+  if(a==="tc1"){const u=TCSIM.find(s=>!tcMine(o,s.u));if(!u){toast("Tutti i finti utenti hanno già una sfida");return}const x={id:"t"+Date.now().toString(36),a:{u:u.u,n:u.n,team:tcSimTeam(u.u)},b:null,mode:"open",to:null,st:"wait",t0:tcNow(),votes:{},ext:0};if(tcDayN(o,tcNow()).length>=TCMAXD){toast("Oggi sono già state lanciate "+TCMAXD+" sfide",1);return}o.l.unshift(x);tcWr(o);toast(u.n+" ha lanciato una sfida aperta: aprila dalla chat")}
   else if(a==="tc2"){const x=o.l.find(y=>y.st==="wait"&&y.a.u===me.u);if(!x){toast("Lancia prima una tua sfida");return}const u=(x.mode==="dm"&&x.to?TCSIM.find(s=>s.u===x.to.u)||x.to:TCSIM.find(s=>!tcMine(o,s.u)));if(!u){toast("Nessuno disponibile");return}const r=tcAccept(x.id,{u:u.u,n:u.n,team:tcSimTeam(u.u)});toast(r.err||u.n+" ha accettato la sfida")}
   else if(a==="tc3"){const x=o.l.find(y=>y.st==="vote");if(!x){toast("Nessuna sfida in votazione");return}let n=0;for(let i=0;i<4;i++){const u="v"+Math.floor(Math.random()*1e5),r=tcVote(x.id,u,Math.random()<.5?"a":"b");if(r.ok)n++}toast(n+" voti simulati")}
   else if(a==="tc4"){try{localStorage.setItem("carddex_tcoff",String(tcOff()+TCV))}catch(e){}toast("Avanzato di 10 ore");tcTickRun()}
@@ -5738,7 +5743,7 @@ document.head.appendChild(st)})();
 "#tcv .tcbar{display:flex;gap:8px;padding-top:12px}"+
 "#tcv .tcb2{flex:1;height:48px;border:0;border-radius:24px;font:700 16px system-ui;background:#e5e5ea;color:#000}html:not(.gml) #tcv .tcb2{background:#2c2c2e;color:#fff}#tcv .tcb2.p{background:#0a84ff;color:#fff}html body #tcv .tcb2.tca{background:#2f7bff;color:#fff}html body #tcv .tcb2.tcr{background:#e5484d;color:#fff}"+
 "#tcv .tcms{margin:0;flex:1;text-align:center;font-size:14px;opacity:.7;padding:14px 0}"+
-".tcmd{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border-radius:50%;background:#10151f;color:var(--mc);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px var(--mc)}.tcmd svg{width:10px;height:10px}.tcbig{display:flex;justify-content:center;padding:6px}.tcbig .tcmd{position:static;width:44px;height:44px}.tcbig .tcmd svg{width:28px;height:28px}"+
+".tcmd{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border-radius:50%;background:#fff;color:var(--mc);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px var(--mc)}html:not(.gml) .tcmd{background:#10131a}.tcmd svg{width:10px;height:10px}.tcbig{display:flex;justify-content:center;padding:6px}.tcbig .tcmd{position:static;width:48px;height:48px;box-shadow:0 0 0 3px var(--mc)}.tcbig .tcmd svg{width:28px;height:28px}"+
 ".tcbn small{display:block;opacity:.75;font-size:.72rem;font-weight:400}";
 document.head.appendChild(st)})();
 (function(){const st=document.createElement("style");st.textContent=".unch{display:block;margin-top:4px;padding:0;border:0;background:none;color:#0a84ff;font:500 12px system-ui;text-align:left}";document.head.appendChild(st)})();
