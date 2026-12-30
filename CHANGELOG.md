@@ -1244,3 +1244,6 @@
 - Sfida a squadre: sfide reali via Supabase (SQL 24: tabelle team_challenges/team_votes, funzioni tc_*, chiusura automatica ogni minuto); premi pagati una volta; vittorie e medaglie dalle sfide chiuse
 - Squadra e Sfide: DEV sempre, in App dal 15 gennaio 2027 (TCON)
 - DEV: pulsante per passare tra sfide finte e reali
+
+## v1052
+- Sfide: la proroga di 2 h scatta se nessuno ha votato (una volta), il pareggio con voti chiude subito; SQL 25 + notifiche push (sfida ricevuta, accettata/votazione aperta, conclusa/annullata/rifiutata) con ramo nuovo nella funzione push; tocco sulla notifica apre la sfida

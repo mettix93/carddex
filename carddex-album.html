@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1051";
+const APPV="v1052";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -4201,12 +4201,12 @@ function tcAccept(id,who){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!==
   x.b={u:who.u,n:who.n,team:who.team};x.st="vote";x.tv=tcNow();x.te=x.tv+TCV;tcWr(o);return{ok:1}}
 function tcEnd(id,u,why){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="wait")return{err:"Sfida non più disponibile"};if(u!==x.a.u&&!(x.to&&x.to.u===u))return{err:"Non puoi"};x.st="void";x.why=why;x.te=tcNow();x.notif=tcPart(x,tcMe().u)?1:0;tcWr(o);return{ok:1}}
 function tcVote(id,u,side){const o=tcRd(),x=o.l.find(y=>y.id===id);if(!x||x.st!=="vote"||tcNow()>=x.te)return{err:"Votazione chiusa"};if(tcPart(x,u))return{err:"Chi partecipa non può votare"};if(x.votes[u])return{err:"Hai già votato"};if(side!=="a"&&side!=="b")return{err:"Voto non valido"};x.votes[u]=side;tcWr(o);return{ok:1}}
-/* chiude le sfide scadute: nessun voto = annullata, pari = proroga di 2 ore (una volta), poi nessun vincitore */
+/* chiude le sfide scadute: nessun voto = proroga di 2 ore (una volta) e poi annullata, pari = pareggio (nessun vincitore) */
 function tcTick(){if(TCREAL()){tcSync();return[]}const o=tcRd(),now=tcNow(),me=tcMe().u,out=[];let ch=0;
   o.l.forEach(x=>{if(x.st==="wait"&&now>=x.t0+TCW){x.st="void";x.why="exp";x.te=x.t0+TCW;x.notif=tcPart(x,me)?1:0;ch=1;if(x.notif)out.push(x.id)}
     else if(x.st==="vote"&&now>=x.te){const v=Object.values(x.votes),va=v.filter(k=>k==="a").length,vb=v.length-va,n=v.length;
-      if(!n){x.st="void";x.why="novote";ch=1}
-      else if(va===vb){if(!x.ext){x.ext=1;x.te+=TCEXT;ch=1;return}x.st="done";x.res={w:null,va,vb,pz:TCPL,pl:TCPL};ch=1;tcPayMe(x,null)}
+      if(!n){if(!x.ext){x.ext=1;x.te+=TCEXT;ch=1;return}x.st="void";x.why="novote";ch=1}
+      else if(va===vb){x.st="done";x.res={w:null,va,vb,pz:TCPL,pl:TCPL};ch=1;tcPayMe(x,null)}
       else{const w=va>vb?"a":"b",wu=x[w].u;x.st="done";x.res={w,va,vb,pz:TCPW,pl:TCPL,m0:0};ch=1;if(wu===me){const m0=tcMedal(o.w);o.w++;x.res.m=tcMedal(o.w)>m0?tcMedal(o.w):0}else o.sw[wu]=(o.sw[wu]||0)+1;tcPayMe(x,w);if(wu===me){try{msSoon()}catch(e){}}}
       if(x.st!=="wait"&&x.st!=="vote"){x.te=Math.min(x.te,now);x.notif=tcPart(x,me)?1:0;if(x.notif)out.push(x.id)}}});
   if(ch)tcWr(o);return out}
@@ -4257,7 +4257,7 @@ function tcDraw(id){const e=$("#tcv");if(!e)return;const o=tcRd(),x=o.l.find(y=>
     if(mineA)bar='<button class="tcb2" data-a="can">Annulla sfida</button>';
     else if(x.mode==="open"||x.to.u===me.u){bar='<button class="tcb2 p" data-a="acc">Accetta la sfida</button>'+(x.mode==="dm"?'<button class="tcb2" data-a="dec">Rifiuta</button>':"")}
     else bar='<p class="tcms">Solo '+esc(x.to.n)+" può accettare.</p>"}
-  else if(x.st==="vote"){st="Votazione aperta";sub=tcLeft(x.te-now)+(x.ext?" · proroga per il pareggio":"")+" · hanno votato "+nv;
+  else if(x.st==="vote"){st="Votazione aperta";sub=tcLeft(x.te-now)+(x.ext?" · proroga: nessun voto":"")+" · hanno votato "+nv;
     if(part)bar='<p class="tcms">Stai partecipando: non puoi votare.</p>';
     else if(voted)bar='<p class="tcms">Hai votato '+esc(x[voted==="a"?"a":"b"].n)+'. I risultati a fine votazione.</p>';
     else bar='<button class="tcb2 tca" data-a="va">Vota '+esc(x.a.n)+'</button><button class="tcb2 tcr" data-a="vb">Vota '+esc(x.b.n)+"</button>"}
@@ -4852,6 +4852,7 @@ async function chPoll(force){if(!FR.me)return;try{let n=0,unr=[];
   }catch(e){}}
 function goTo(x){try{if(!cuGet())return;x=String(x||"");const sp=x.match(/^sp:(\d+)$/);
   if(sp){frOpen("a").then(()=>spBub(+sp[1]));return}
+  const tc=x.match(/^tc:([0-9a-f-]{36})$/);if(tc){frOpen("a").then(()=>chOpen()).then(()=>tcPull()).then(()=>tcOpen(tc[1])).catch(()=>{});return}
   if(x==="ch"){frOpen("a").then(()=>chOpen());return}
   frOpen("a")}catch(e){}}
 function chBn(L){if(!L.length||!chSeen())return;const m=L[L.length-1];if(m.id<=(FR.bnId||0)||msBusy())return;FR.bnId=m.id;

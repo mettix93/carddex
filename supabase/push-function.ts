@@ -56,6 +56,36 @@ Deno.serve(async (req) => {
       n = await send(ids, b.status === "void"
         ? { title: "Spin Roller!", body: "Partita annullata: servivano almeno 3 giocatori", tag: "se" + b.id, go: "sp:" + b.id }
         : { title: "Spin Roller! concluso", body: "La ruota ha deciso: apri l'app per scoprire chi ha vinto", tag: "se" + b.id, go: "sp:" + b.id });
+    } else if (b.type === "tc_new") {
+      /* Sfida a squadre lanciata: avvisa l'amico sfidato (sfida mirata) oppure tutta la community (sfida aperta) */
+      const { data: c } = await sb.from("team_challenges").select("a_uid,mode,to_uid").eq("id", b.id).maybeSingle();
+      if (c) {
+        const nm = await name(c.a_uid);
+        n = c.mode === "dm" && c.to_uid
+          ? await send([c.to_uid], { title: "Sfida a squadre", body: nm + " ti ha sfidato: hai 24 ore per rispondere", tag: "tc" + b.id, go: "tc:" + b.id })
+          : await send(await members(c.a_uid), { title: "Sfida a squadre", body: nm + " cerca uno sfidante: accetta la sfida!", tag: "tc" + b.id, go: "tc:" + b.id });
+      }
+    } else if (b.type === "tc_vote") {
+      /* Sfida accettata: avvisa chi l'ha lanciata e apre la votazione alla community */
+      const { data: c } = await sb.from("team_challenges").select("a_uid,b_uid").eq("id", b.id).maybeSingle();
+      if (c && c.b_uid) {
+        const na = await name(c.a_uid), nb = await name(c.b_uid);
+        n = await send([c.a_uid], { title: "Sfida accettata!", body: nb + " ha accettato la tua sfida: la votazione è aperta", tag: "tc" + b.id, go: "tc:" + b.id });
+        n += await send((await members()).filter((u) => u !== c.a_uid && u !== c.b_uid), { title: "Votazione aperta", body: na + " vs " + nb + ": vota entro 10 ore", tag: "tv" + b.id, go: "tc:" + b.id });
+      }
+    } else if (b.type === "tc_end") {
+      /* Sfida conclusa o annullata: avvisa chi partecipava e chi ha votato */
+      const { data: c } = await sb.from("team_challenges").select("a_uid,b_uid,to_uid,st,why").eq("id", b.id).maybeSingle();
+      if (c && c.st === b.status) {
+        const { data: vt } = await sb.from("team_votes").select("voter").eq("cid", b.id);
+        const voters = (vt || []).map((x) => x.voter as string);
+        const par = [c.a_uid, c.b_uid].filter(Boolean) as string[];
+        const go = "tc:" + b.id, tag = "te" + b.id;
+        if (c.st === "done") n = await send([...new Set([...par, ...voters])], { title: "Sfida a squadre conclusa", body: "Apri l'app per vedere chi ha vinto", tag, go });
+        else if (c.why === "novote") n = await send(par, { title: "Sfida annullata", body: "Nessuno ha votato: la sfida è stata annullata", tag, go });
+        else if (c.why === "exp") n = await send([c.a_uid], { title: "Sfida annullata", body: "Nessuno ha accettato in tempo", tag, go });
+        else if (c.why === "dec") n = await send([c.a_uid], { title: "Sfida rifiutata", body: (c.to_uid ? await name(c.to_uid) : "L'amico") + " ha rifiutato la tua sfida", tag, go });
+      }
     } else if (b.type === "mention") {
       /* @Nome in chat: avvisa chi è taggato (come WhatsApp: arriva sempre). Il nome più lungo vince, niente doppioni, mai l'autore. */
       const { data: m } = await sb.from("chat_msgs").select("user_id,name,body").eq("id", b.id).maybeSingle();
