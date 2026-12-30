@@ -1207,3 +1207,6 @@
 
 ## v1040
 - Sbusto: l'uscita della carta senza dissolvenza totale, con fascia fissa in alto/basso, ora anche in App.
+
+## v1041
+- Quando arrivi in Album/Pokédex da una scelta (squadra, bacheca, carte da cercare) le carte e i Pokémon nuovi ancora da registrare contano già e si possono scegliere, ma l'animazione di registrazione non parte; resta in coda e parte alla prima apertura della pagina vera.
