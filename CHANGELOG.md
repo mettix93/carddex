@@ -1204,3 +1204,6 @@
 
 ## v1039
 - Sbusto (solo DEV): la carta che esce scivola fuori schermo senza sfumare tutta; sparisce attraverso una dissolvenza fissa in alto/basso. La successiva resta com'è.
+
+## v1040
+- Sbusto: l'uscita della carta senza dissolvenza totale, con fascia fissa in alto/basso, ora anche in App.
