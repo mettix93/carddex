@@ -1219,3 +1219,6 @@
 
 ## v1044
 - Sfida a squadre (solo DEV): pagina rifatta con la grafica della Squadra: banner Allenatore, tessere a tutta immagine con numero e tipi, linea in mezzo, sfidante blu e sfidato rosso (anche i tasti Vota), VS neutro, Classica e Notte.
+
+## v1045
+- Sfida a squadre (solo DEV): la linea in mezzo parte dalle tessere (non divide gli Allenatori), caselle vuote chiare in Classica, contorni delle tessere spessi come quelli degli Allenatori.
