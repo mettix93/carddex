@@ -1247,3 +1247,6 @@
 
 ## v1052
 - Sfide: la proroga di 2 h scatta se nessuno ha votato (una volta), il pareggio con voti chiude subito; SQL 25 + notifiche push (sfida ricevuta, accettata/votazione aperta, conclusa/annullata/rifiutata) con ramo nuovo nella funzione push; tocco sulla notifica apre la sfida
+
+## v1053
+- Popup: bustina Team Rocket al centro (sblocco set e novita); nuovo popup "Aggiornamento 1.2" (Rocket/Gym, missioni, Squadra e Sfide, Mercatino) con le tre bustine, una sola volta a tutti al primo accesso dal 15 gennaio 2027

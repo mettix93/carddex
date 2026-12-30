@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1052";
+const APPV="v1053";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -3430,10 +3430,13 @@ function ulCheck(){if(PKX)return;const U=ulGet();let ch=0;for(let b=1;b<PKBLK.le
 function ulPend(){const U=ulGet();return Object.keys(U).map(Number).sort((a,c)=>a-c).some(b=>!U[b].s||(UL_PH[b]&&!U[b].m))}
 function ulPop(){const U=ulGet();for(const b of Object.keys(U).map(Number).sort((a,c)=>a-c)){if(!U[b].s){ulShow(b,"s");return}if(UL_PH[b]&&!U[b].m){ulShow(b,"m");return}}}
 (function(){const c=document.createElement("style");c.textContent=".ulf{display:flex;justify-content:center;align-items:center;height:156px;margin:8px 0 18px}.ulf>*{flex:none;position:relative;margin:0 -11px;transform:rotate(var(--r,0deg));z-index:var(--z,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.32))}.ulf img{display:block;width:88px;aspect-ratio:480/818;object-fit:fill}.ulf .msmy{width:104px;height:146px}.msdvb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}.msdvb button{font:600 12px -apple-system,system-ui,sans-serif;padding:7px 11px;border-radius:12px;border:1px solid rgba(255,159,10,.6);background:rgba(255,159,10,.14);color:#ff9f0a}";document.head.appendChild(c)})();
+/* le tre bustine: quella di Team Rocket (R) sta sempre al centro */
+function ulMid(a){const i=a.indexOf("R");if(a.length===3&&i>=0&&i!==1){a.splice(i,1);a.splice(1,0,"R")}return a}
+function ulPacks(sets){sets=ulMid(sets.slice());const rot=sets.length===3?[-8,0,8]:sets.length===2?[-6,6]:[0];return'<div class="ulf">'+sets.map((x,i)=>{const q=PKSET[x]&&PKSET[x].p[0];return q?'<img alt="" style="--r:'+rot[i]+'deg;--z:'+(rot[i]?1:2)+'" src="'+pkImg(q)+'">':""}).join("")+"</div>"}
 function ulShow(b,k,demo){msPop=1;let fin=0;if(!demo){try{const q=document.getElementById("pk");if(q&&!q.hidden)pkRender()}catch(e){}}const sets=PKBLK[b].filter(relOk),ph=UL_PH[b];
   const done=nx=>{if(fin)return;fin=1;msPop=0;if(!demo){const U=ulGet();U[b]=U[b]||{};U[b][k]=1;ulSet(U)}if(nx)setTimeout(()=>{if(k==="s"&&ph)ulShow(b,"m",demo);else if(!demo)ulPop()},450);else if(!demo)msSoon()};
   let o;
-  if(k==="s"){const rot=sets.length===3?[-8,0,8]:sets.length===2?[-6,6]:[0],nm=sets.map(x=>PKSET[x]?PKSET[x].n:x);
+  if(k==="s"){const rot=sets.length===3?[-8,0,8]:sets.length===2?[-6,6]:[0],nm=sets.map(x=>PKSET[x]?PKSET[x].n:x);ulMid(sets);
     o={t:sets.length>1?"Nuovi set sbloccati!":"Nuovo set sbloccato!",n:nm.length>1?nm.slice(0,-1).join(", ")+" e "+nm[nm.length-1]:nm[0],
       h:'<div class="ulf">'+sets.map((x,i)=>{const p=PKSET[x]&&PKSET[x].p[0];return p?'<img alt="" style="--r:'+rot[i]+'deg;--z:'+(rot[i]?1:2)+'" src="'+pkImg(p)+'">':""}).join("")+"</div>",
       b:[{t:"Vai alle bustine",p:1,f:()=>{done(0);try{PKCUR=sets[0];localStorage.setItem(GK("carddex_pks"),sets[0])}catch(e){}const p=document.getElementById("pk"),open=p&&!p.hidden&&!p.classList.contains("pkfo");if(!open){try{goTab("b")}catch(e){}}setTimeout(()=>{try{pkRender()}catch(e){}},open?0:1000)}},{t:"Più tardi",f:()=>done(1)}]}}
@@ -3597,17 +3600,16 @@ function cvInfo(m){let e=$("#cvi2");if(!e){e=document.createElement("div");e.id=
   if(m==="s")e.innerHTML=spInfoH(X);else if(m==="m")e.innerHTML=mkInfoH(X);else if(m==="t"&&FREN)e.innerHTML=frInfoH(X);else if(m==="t")e.innerHTML='<div class="ptc">'+X+'<small>Come funziona</small><b class="cvit">Scambio doppie</b><ol class="cvst"><li><i>1</i><span>Scegli un <b>amico della community</b>.</span></li><li><i>2</i><span>Premi <b>Proponi</b>, scegli cosa <b>offri</b> e cosa <b>chiedi</b>, poi <b>Invia</b>.</span></li><li><i>3</i><span>Lui la trova nella tua pagina e può accettarla o rifiutarla: se accetta, lo scambio è fatto!</span></li></ol><p class="cvnt">Si scambia carta per carta con la <b>stessa rarità</b>. Solo <b>doppie</b>.</p></div>';
   else e.innerHTML='<div class="ptc">'+X+'<small>Come funziona</small><b class="cvit">Converti doppie</b><div class="cvrt"><div><span class="rs">'+RSY.C+'</span><em>Comune</em><b>'+(PKDEV?COINL:"1 "+COINL)+'</b></div><div><span class="rs">'+RSY.U+'</span><em>Non comune</em><b>'+(PKDEV?COINL.repeat(2):"2 "+COINL)+'</b></div><div><span class="rs">'+RSY.R+'</span><em>Rara</em><b>'+(PKDEV?COINL.repeat(3):"3 "+COINL)+'</b></div></div>'+(PKDEV?'<p class="cvnt">Solo doppie. Usa i Pokédollari per acquistare '+(PPOFF?"bustine":"Pop Pack")+' o carte rare al mercatino.</p>':'<div class="cvfl"><b>'+PKCOST+'</b>'+COINL+AR+'<b>+1</b>'+PKI+'<b>POP</b></div><p class="cvnt">Solo le <b>doppie</b>: una per carta resta nell’album. Un Pop Pack ha 5 carte.</p>')+'</div>';
   e.style.zIndex="95";e.hidden=false}
-const UPVER="1.1";
+const UPVER="1.2";
 function upInfo(){cvInfo("c");const e=$("#cvi2");if(!e)return;const X=e.querySelector(".cvx").outerHTML,L=[
- 'Nuovo sistema di scambi: le <b>Energie Scambio</b> '+FRBOLT+'! Ogni giorno ricevi Energie Scambio per scambiare carte.',
- '<b>Bustine</b>: ora puoi comprarle con i <b>Pokédollari</b> '+COINL+'! I Pop Pack torneranno presto in una nuova veste.',
- '<b>Chat</b>: scrivi <b>@nome</b> per taggare un amico. <b>Spin Roller</b>: l’attesa passa da 12 a 10 ore!',
- '<b>Pokédex</b>: aggiunte descrizioni personalizzate per ogni Pokémon.',
- '<b>Mercatino</b>: aperto ogni sabato, in arrivo dal 15 gennaio.',
+ '<b>Nuovi set</b>: arrivano <b>Team Rocket</b>, <b>Gym Heroes</b> e <b>Gym Challenge</b>! Si sbloccano completando l’85% dei primi tre set.',
+ '<b>Missioni</b>: nuove missioni con carte promo misteriose da scoprire.',
+ '<b>Squadra</b>: scegli 6 Pokémon tra le tue carte e lanciati nelle <b>Sfide a squadre</b> in chat! La community vota, tu vinci <b>Pokédollari</b> '+COINL+' e medaglie.',
+ '<b>Mercatino</b>: finalmente aperto, ogni sabato.',
  '<b>Generale</b>: bug fix, UI e UX migliorate.'];
- e.innerHTML='<div class="ptc">'+X+'<small>Aggiornamento '+UPVER+'</small><b class="cvit">Nuovo aggiornamento!</b><ul class="cvst upl">'+L.map(t=>'<li><i></i><span>'+t+'</span></li>').join("")+'</ul></div>';e.style.zIndex="96";e.hidden=false}
+ e.innerHTML='<div class="ptc">'+X+'<small>Aggiornamento '+UPVER+'</small><b class="cvit">Nuovo aggiornamento!</b>'+ulPacks(PKBLK[1])+'<ul class="cvst upl">'+L.map(t=>'<li><i></i><span>'+t+'</span></li>').join("")+'</ul></div>';e.style.zIndex="96";e.hidden=false}
 (function(){try{const st=document.createElement("style");st.textContent="#cvi2 .upl{gap:11px;margin:10px 0 2px}#cvi2 .upl li{font-size:14.5px;line-height:1.35}#cvi2 .upl i{width:8px;height:8px;margin:6px 4px 0 5px;font-size:0;line-height:0}#cvi2 .upl .coin,#cvi2 .upl .frbolt{display:inline-block!important;width:15px;height:15px;vertical-align:-2px;margin:0 0 0 2px}";document.head.appendChild(st)}catch(e){}})();
-function upOnce(){try{const K=GK("carddex_upd_"+UPVER),sim=PKX&&localStorage.getItem("carddex_updsim")==="1";if(!sim&&!(REL&&localStorage.getItem(K)!=="1"))return;localStorage.setItem(K,"1");if(sim)localStorage.removeItem("carddex_updsim");setTimeout(()=>{try{upInfo()}catch(e){}},1800)}catch(e){}}
+function upOnce(){try{const K=GK("carddex_upd_"+UPVER),sim=PKX&&localStorage.getItem("carddex_updsim")==="1";if(!sim&&!(REL&&TCON&&localStorage.getItem(K)!=="1"))return;localStorage.setItem(K,"1");if(sim)localStorage.removeItem("carddex_updsim");setTimeout(()=>{try{upInfo()}catch(e){}},1800)}catch(e){}}
 setTimeout(upOnce,0);
 function infoOnce(k,f){try{const K=GK("carddex_info_"+k+(REL&&(k==="cv"||k==="tt"||k==="fr")?"2":""));if(localStorage.getItem(K)==="1")return;localStorage.setItem(K,"1");setTimeout(()=>{try{f()}catch(e){}},450)}catch(e){}}
 function cvOpen(){pkAlign();const e=cvBuild();cvSel={};CVC=null;TR.reply=null;trTab("c",1);e.hidden=false;if(PKDEV){const g=$("#cvs .cvg");if(g)g.scrollTop=0}cvPb();if(PKDEV){const g=$("#cvs .cvg");if(g)g.scrollTop=0}let pp=0;if(!PKDEV){const k=Math.floor((pkSt().pts||0)/PKCOST);if(k>0){pp=1;ppGive(k);ptDone=k;cvPb();pkBarUpd();ptOpen(1)}}if(!pp)infoOnce("cv",()=>{if(!e.hidden)cvInfo("c")})}
