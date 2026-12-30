@@ -1210,3 +1210,6 @@
 
 ## v1041
 - Quando arrivi in Album/Pokédex da una scelta (squadra, bacheca, carte da cercare) le carte e i Pokémon nuovi ancora da registrare contano già e si possono scegliere, ma l'animazione di registrazione non parte; resta in coda e parte alla prima apertura della pagina vera.
+
+## v1042
+- Anche la scelta carta dalla chat (carte da cercare) non fa partire l'animazione di registrazione; "Vai all'album" dal riepilogo bustine la fa partire come sempre.

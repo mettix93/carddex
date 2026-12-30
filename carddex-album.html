@@ -1814,7 +1814,7 @@ const APPK="cd";
   S.removeItem=function(k){return this===L||this===window.sessionStorage?rm.call(this,P+k):rm.call(this,k)};
 })();
 /* diagnostica: ogni errore viene salvato (Impostazioni › Copia ultimo errore) e mostrato in un avviso, così niente resta bloccato in silenzio */
-const APPV="v1041";
+const APPV="v1042";
 function errRep(x,w){try{const m=String((x&&x.message)||x||"errore"),o={v:APPV,t:new Date().toISOString(),w:w||"",m:m,s:String((x&&x.stack)||"").split("\n").slice(0,5).join(" | ")};localStorage.setItem("carddex_err",JSON.stringify(o));try{if(typeof aqRun!=="undefined"&&aqRun)aqRun=0}catch(e){}try{const xo=document.getElementById("xo");if(xo)xo.classList.remove("on");document.body.classList.remove("xf")}catch(e){}try{if(typeof toast==="function")toast("Errore ("+(w||"app")+"): "+m.slice(0,80),1)}catch(e){}}catch(e){}}
 addEventListener("error",e=>errRep(e.error||e.message,"script"));addEventListener("unhandledrejection",e=>errRep(e.reason,"promessa"));
 const DEVOK=(()=>{try{return localStorage.getItem("carddex_devok")==="1"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}catch(e){return false}})();
@@ -2154,7 +2154,7 @@ const FVB='<span class="fvb"><svg viewBox="0 0 24 24" fill="none" xmlns="http://
 const MYS='<div class="mys"><div class="dxf"></div><div class="dxy"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13M12 17H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><s></s></div>';
 function slot(i){const s=LIST()[i],c=s.id&&eff(s),my=c&&(!s.o||(cur!=="?"&&aqHas(cur,s.id)))&&MODE==="g"&&ENV!=="dev"&&(c.sid==="Q"||c.sid==="X");
   if(my)return `<div class="slot my" data-i="${i}">${MYS}<u class="sn">${i+1}</u></div>`;
-  return `<div class="slot ${s.o&&c&&(BCK||!(cur!=="?"&&aqHas(cur,s.id)))?"on":""}${BCK&&BCK.sel&&BCK.sel.length&&s.id&&BCK.sel.includes(BCK.cerco?s.id:bcRes(s))?" bsel":""} ${c?"":"em"} ${c&&!s.o&&s.a?"ar":""}" data-i="${i}">${c?face(c):""}${c&&c.h?HOLO:""}<u class="sn">${i+1}</u>${s.n?NOTE:""}${s.fav?FVB:""}${s.id&&s.q>1?`<span class="cp">${s.q}x</span>`:""}</div>`}
+  return `<div class="slot ${s.o&&c&&(BCK||PFRO||!(cur!=="?"&&aqHas(cur,s.id)))?"on":""}${BCK&&BCK.sel&&BCK.sel.length&&s.id&&BCK.sel.includes(BCK.cerco?s.id:bcRes(s))?" bsel":""} ${c?"":"em"} ${c&&!s.o&&s.a?"ar":""}" data-i="${i}">${c?face(c):""}${c&&c.h?HOLO:""}<u class="sn">${i+1}</u>${s.n?NOTE:""}${s.fav?FVB:""}${s.id&&s.q>1?`<span class="cp">${s.q}x</span>`:""}</div>`}
 
 /* ===== pagine: copertina, piega dall'angolo, doppia pagina ===== */
 let LS=false,sp=0,PG=[],busy=0,D=null;
@@ -2894,7 +2894,7 @@ function aqEnter(pref){if(MODE!=="g"||!PKAQ.length||aqRun)return;aqClean();const
 let aqpOn=0,aqpK=null,aqpT=null,aqpBusy=0,aqpW=0,aqpZ=0,aqpFt=0;
 const aqpAlive=()=>MODE==="g"&&cur===aqpK&&!document.body.classList.contains("sett")&&!document.body.classList.contains("dex");
 function aqpList(k){const L=LIST();return PKAQ.filter(e=>e.k===k).map(e=>({e,i:L.findIndex(x=>x.id===e.id)})).filter(o=>o.i>=0).sort((a,b)=>a.i-b.i)}
-function aqAnim0(k){if(aqRun||aqpOn||MODE!=="g"||cur!==k||!aqAlive(k)||BCK||TMPK)return;aqClean();if(!PKAQ.some(e=>e.k===k))return;aqpStart(k)}
+function aqAnim0(k){if(aqRun||aqpOn||MODE!=="g"||cur!==k||!aqAlive(k)||BCK||PFRO||TMPK)return;aqClean();if(!PKAQ.some(e=>e.k===k))return;aqpStart(k)}
 function aqpLay(){const el=$("#aqp");if(!el)return;const bk=$("#book"),br=bk.getBoundingClientRect(),tt=$("#ttl"),tb=tt?tt.getBoundingClientRect().bottom:58,top=Math.round(tb-8),h=Math.max(100,Math.round(br.top-top-2));const bo=document.body.getBoundingClientRect();el.style.top=(top-bo.top)+"px";el.style.height=h+"px";el.style.setProperty("--ch",Math.round(h-14)+"px")}
 function aqpStart(k){if(aqpOn)return;if(FLT!=="a"){FLT="a";tabs();render()}
   if(!aqpList(k).length){aqBadge();return}
