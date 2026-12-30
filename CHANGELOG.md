@@ -1198,3 +1198,6 @@
 
 ## v1037
 - Conversione doppie in Pokédollari: alla conferma suona il suono delle monete.
+
+## v1038
+- Scambio, schermate Offri/Chiedi: i totali "Mancanti per..." e "Le hai già / Le ha già" contano le carte diverse, non più le copie.
