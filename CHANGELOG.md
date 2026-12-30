@@ -1227,3 +1227,6 @@
 - Sfida a squadre: premi 25/10 (vincitore/sfidante perdente), 5/2 ai votanti, pareggio 10 a testa; sfida annullata senza voti
 - Limiti: 1 sfida al giorno a giocatore, max 3 lanciate al giorno
 - Medaglie bronzo/argento/oro con icona Squadra
+
+## v1047 (DEV)
+- Medaglie sfide: bronzo 5, argento 10, oro 30 vittorie
