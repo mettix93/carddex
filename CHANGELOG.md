@@ -1216,3 +1216,6 @@
 
 ## v1043
 - Squadra (solo DEV): restano tre viste, Griglia, Elenco e Collage (il vecchio Collage 2); chi aveva Collage 1 o 3 passa a Collage.
+
+## v1044
+- Sfida a squadre (solo DEV): pagina rifatta con la grafica della Squadra: banner Allenatore, tessere a tutta immagine con numero e tipi, linea in mezzo, sfidante blu e sfidato rosso (anche i tasti Vota), VS neutro, Classica e Notte.
