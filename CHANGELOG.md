@@ -1254,3 +1254,4 @@
 ## v1054
 - Bustine Team Rocket, Gym Heroes, Gym Challenge: colori corretti (opzione B) per avvicinarle a Base/Jungle/Fossil: Rocket meno acceso, Heroes piu contrastato, Challenge meno saturo, bordo foil argento
 - v1055: bustine Team Rocket, Gym Heroes e Gym Challenge riallineate per luminosità/contrasto/saturazione a Base, Jungle e Fossil (le due Gym con gli stessi parametri).
+- v1056: bustine Rocket/Heroes/Challenge: gialli e blu corretti su tutta la bustina per far combaciare il logo Pokémon con quello di Base.
