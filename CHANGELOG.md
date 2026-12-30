@@ -1230,3 +1230,6 @@
 
 ## v1047 (DEV)
 - Medaglie sfide: bronzo 5, argento 10, oro 30 vittorie
+
+## v1048 (DEV)
+- Pannello dev: pulsante per portare le vittorie sfida a 4/9/29
