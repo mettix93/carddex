@@ -1201,3 +1201,6 @@
 
 ## v1038
 - Scambio, schermate Offri/Chiedi: i totali "Mancanti per..." e "Le hai già / Le ha già" contano le carte diverse, non più le copie.
+
+## v1039
+- Sbusto (solo DEV): la carta che esce scivola fuori schermo senza sfumare tutta; sparisce attraverso una dissolvenza fissa in alto/basso. La successiva resta com'è.
