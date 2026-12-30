@@ -1239,3 +1239,8 @@
 
 ## v1050
 - Missioni 40-41-42: ripristinati i nomi originali (Pokémon Center, Arena degli eroi, Torre delle sfide), restano le nuove descrizioni
+
+## v1051
+- Sfida a squadre: sfide reali via Supabase (SQL 24: tabelle team_challenges/team_votes, funzioni tc_*, chiusura automatica ogni minuto); premi pagati una volta; vittorie e medaglie dalle sfide chiuse
+- Squadra e Sfide: DEV sempre, in App dal 15 gennaio 2027 (TCON)
+- DEV: pulsante per passare tra sfide finte e reali
