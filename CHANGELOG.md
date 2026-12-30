@@ -1233,3 +1233,6 @@
 
 ## v1048 (DEV)
 - Pannello dev: pulsante per portare le vittorie sfida a 4/9/29
+
+## v1049
+- Missioni fase 2 n. 40-41-42: medaglia bronzo/argento/oro (5/10/20 vittorie in Sfida a squadre); oro a 20 vittorie
