@@ -1259,3 +1259,4 @@
 - v1058: info Mercatino (i): spiega le tre carte del banco (holo, rara, sorpresa).
 - v1059: info Mercatino (i): tolta la specifica delle tre carte, testo com'era.
 - v1060: Mercatino, prezzi: rara holo 150, rara 80 (prima 120 e 60).
+- v1061: popup "Sta arrivando il mercatino!": carte Gengar holo, Gyarados holo (al centro, con VENDUTA) e Snorlax.
